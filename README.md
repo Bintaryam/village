@@ -1,16 +1,18 @@
-# Where the Tide Rests
+# Red Island
 
-A short, atmospheric pixel-art exploration adventure set in a fictional traditional Emirati coastal village. Walk the shoreline, follow narrow sikkas, and explore walled courtyards and furnished rooms.
+An atmospheric Emirati coastal mystery in a fictional traditional village. This milestone contains the empty-village opening, a shoreline gathering and its immediate aftermath.
 
 ## Play
 
 - **Phone** · Open the private Codex preview when available, or open the GitHub Pages link from a published Actions run. Hold and drag the on-screen control to walk. Landscape gives the roomiest view.
 - **Desktop** · Walk with WASD or the arrow keys. Inspect nearby objects with E or Space.
 - **Interaction** · A small diamond appears near meaningful objects. On phones, tap the diamond button at the lower right while using the movement pad.
-- **Menu** · Tap Menu for sound and a confirmed restart. Desktop also supports Escape and M. Progress resumes from a lightweight local checkpoint; keep browser site data to retain it.
+- **Dialogue** · Tap the dialogue box or press E/Space to continue. Movement pauses until the conversation ends.
+- **Notebook** · Tap Notebook or press J. Swipe or use the mouse wheel to read observations in discovery order; tap Close or press J/Escape to return.
+- **Menu** · Sound, a confirmed restart, and the version label **Red Island | Opening 03**. M toggles sound. Checkpoints and observations use browser storage; clearing site data or private browsing may lose progress.
 - Walk through an open wooden threshold to change places. Walk back through it to return.
 
-This milestone adds a complete journey, richer domestic interiors and original coastal sound. Explore at your own pace; there are no objective markers. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
+The previous experimental progression is inactive. Red Island starts a separate save without deleting the old checkpoint. Explore the houses and shoreline; distant voices also have a short visual cue. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
 
 ## GitHub Pages setup
 
@@ -27,7 +29,7 @@ Publishing depends on GitHub Pages availability for the repository and current p
 
 Open `project.godot` with **Godot 4.5.1-stable**. Run the main scene from the editor or run `godot --path .`. Install the matching official export templates and run `tools/export_web.sh` to build into `build/web/`. Serve the output over HTTP. The export uses Compatibility and a single thread and can be hosted under a repository subdirectory.
 
-The workflow runs `tests/validate_content.py`, the Godot smoke suite in `tests/smoke.gd`, and `tests/browser_smoke.cjs` against the exported files. See [PROGRESS.md](PROGRESS.md) for the milestone's playtest results.
+The workflow runs content validation, the movement/door smoke suite, `tests/story.gd`, and desktop/mobile browser checks. `tools/export_story_qa.sh` produces an isolated test-only export for `tests/story_browser.cjs`; only `build/web` is published. See [PROGRESS.md](PROGRESS.md) for the milestone's playtest results.
 
 | File | Use |
 | --- | --- |

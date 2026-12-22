@@ -1,0 +1,37 @@
+extends Control
+## Chronological parchment viewport. Only witnessed entries are supplied by game state.
+var entries: Array = []
+var scroll := 0.0
+var content_height := 0.0
+var _font: Font = ThemeDB.fallback_font
+
+func refresh(observations: Array) -> void:
+	entries = observations
+	queue_redraw()
+
+func scroll_by(amount: float) -> void:
+	scroll = clampf(scroll+amount,0,maxf(0,content_height-size.y))
+	queue_redraw()
+
+func _draw() -> void:
+	var ink := Color("4d3e36")
+	var y := 14.0-scroll
+	if entries.is_empty():
+		draw_multiline_string(_font,Vector2(5,y+5),"Your observations will be kept here.",HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
+	for entry: Dictionary in entries:
+		var title := "%02d   %s" % [int(entry.sequence),entry.title]
+		draw_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_LEFT,302,12,ink)
+		y += 19
+		var summary: String = entry.summary
+		draw_multiline_string(_font,Vector2(5,y),summary,HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
+		y += _font.get_multiline_string_size(summary,HORIZONTAL_ALIGNMENT_LEFT,302,12).y+10
+		if entry.get("location","") != "":
+			draw_string(_font,Vector2(5,y),entry.location,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))
+			y += 16
+		draw_line(Vector2(5,y),Vector2(302,y),Color("b89870"),1)
+		y += 23
+	content_height = y+scroll
+	if content_height>size.y:
+		var top := scroll/content_height*size.y
+		var length := size.y/content_height*size.y
+		draw_rect(Rect2(size.x-5,top,3,length),Color("a37d60"))

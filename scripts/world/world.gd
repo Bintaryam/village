@@ -8,7 +8,7 @@ var zone_id: String
 var zone: Node2D
 var player: CharacterBody2D
 var _transitioning := false
-var adventure: Node2D
+var story: Node2D
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _curtain: ColorRect = $HUD/Curtain
@@ -16,10 +16,10 @@ var adventure: Node2D
 
 
 func _ready() -> void:
-	adventure = load("res://scripts/adventure/adventure.gd").new()
-	add_child(adventure)
-	adventure.setup(self)
-	if not adventure.restore():
+	story = load("res://scripts/story/opening.gd").new()
+	add_child(story)
+	story.setup(self)
+	if not story.restore():
 		open_zone("village")
 
 
@@ -69,7 +69,7 @@ func _install_zone(data: Dictionary, arrival: Vector2, heading: Vector2 = Vector
 
 	zone_id = data.id
 	zone = ZONE_SCENE.instantiate()
-	zone.build(adventure.prepare(data))
+	zone.build(story.prepare(data))
 	zone.door_entered.connect(_on_door_entered)
 	add_child(zone)
 	# Put the body at its landing before it joins the new zone's physics space.
@@ -80,17 +80,18 @@ func _install_zone(data: Dictionary, arrival: Vector2, heading: Vector2 = Vector
 	player.movement_input.touch_direction = _touch.direction
 	_update_camera()
 	_camera.force_update_scroll()
-	adventure.on_zone()
+	story.on_zone()
 
 
 func _on_door_entered(door: Area2D) -> void:
-	if _transitioning:
+	if _transitioning or not player.movement_enabled:
 		return
 	_transitioning = true
 	_travel.call_deferred(door.target_zone, door.target_door)
 
 
 func _travel(target_zone: String, target_door: String) -> void:
+	var source_zone := zone_id
 	var data := _read_zone(target_zone)
 	var landing: Dictionary = {}
 	for entry: Dictionary in data.get("doors", []):
@@ -105,14 +106,15 @@ func _travel(target_zone: String, target_door: String) -> void:
 	var held: Vector2 = player.movement_input.read_direction()
 	var arrival := ZONE_SCRIPT.point(landing.arrival)
 	var heading := (arrival - ZONE_SCRIPT.rectangle(landing.rect).get_center()).normalized()
-	adventure.play("wood", -14)
+	story.play("wood", -14)
 	player.movement_enabled = false
 	await _fade_to(1.0, 0.11).finished
+	story.on_travel(source_zone,target_zone)
 	_install_zone(data, arrival, heading, held)
 	await _fade_to(0.0, 0.15).finished
-	player.movement_enabled = true
+	player.movement_enabled = story.ui.mode == ""
 	_transitioning = false
-	adventure.save_checkpoint()
+	story.save_checkpoint()
 
 
 func _fade_to(alpha: float, duration: float) -> Tween:

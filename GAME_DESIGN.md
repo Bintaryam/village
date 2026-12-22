@@ -1,11 +1,9 @@
-# Milestone 01 · Coastal village
+# Red Island · The Returned Sailor
 
-The player arrives near the water and is free to wander. Shore activity is suggested through dhows, nets, baskets, and timber. The coastal lane opens into sandy sikkas and private walled houses. The well, shaded souq, date palms, a small buri, and the mosque exterior give the player bearings. The mosque is a quiet architectural landmark. The village and its crafts share one historical coastal setting.
+Preserve the existing fictional Emirati village, courtyard layouts, domestic interiors, movement and coastal atmosphere. The player first explores an empty settlement. Completed visits to three distinct residential compounds start a shoreline arrival; repeated rooms and houses do not increase the count. A two-minute active exploration fallback prevents a prolonged empty opening. The event stays available until the player chooses to approach and listen.
 
-The player walks onto an open timber threshold to enter a house. The next view reveals a courtyard open to the sky, with shaded edges and doors into furnished rooms. The same threshold language leads back outside. Each compound varies its courtyard proportions, room arrangement, and use of shade. Majlis seating, sleeping mats, chests, storage jars, and implements reflect the uses of individual rooms.
+Ten villagers and an arriving dhow form the gathering. Authored nonblocking walking paths enter from outside the camera, then disperse after the exact supplied conversation. The sailor, fisherman and a waiting woman remain available for their supplied follow-ups. Dialogue pauses movement, supports sequential speakers, and contains no choices or added revelations.
 
-The visual rhythm moves between the exposed shore, enclosed lanes, domestic courtyards, and quiet interiors. Small repeating motions on the water, boats, and palms carry the sense of weather. All play belongs to this exploration loop. Future mechanics are a creative decision for later milestones.
+A notebook records only the five deliberately authored observations, in actual discovery order. Entries have stable IDs, internal epoch-millisecond discovery timestamps and sequence numbers. Repeated conversations never duplicate memories. It is an observation record, without objectives, categories or inferred solutions.
 
-## Milestone 02
-
-Build on the existing village as a short, complete supernatural exploration adventure. Four connected environmental mechanisms reward observation and revisiting familiar spaces. Maintain minimal guidance, reversible changes, no inventory or combat, reliable simultaneous touch input, a local checkpoint and a quiet conclusion. Keep all discoveries and solutions in developer-only material. The creative director's first phone playtest determines pacing and further polish.
+This milestone ends its authored content after the gathering and immediate follow-ups, while leaving exploration open. No ending, puzzles, supernatural events, identity revelations or additional chapter is authorized. The previous experiment is inactive and preserved at `checkpoint/milestone-02`.

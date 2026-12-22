@@ -1,0 +1,49 @@
+extends "res://scripts/world/world.gd"
+## Explicit developer QA export only; production excludes tests and this copied fixture.
+func _ready() -> void:
+	super._ready()
+	story.state.storage_enabled = false
+
+func _input(event_input: InputEvent) -> void:
+	if not event_input is InputEventKey or not event_input.pressed or event_input.echo: return
+	match event_input.keycode:
+		KEY_0:
+			story.state.storage_enabled = true
+			story.save_checkpoint()
+		KEY_1:
+			if story.ui.mode!="": story.ui.close()
+			story.state.events.clear()
+			story.state.entries.clear()
+			story.state.houses.clear()
+			story.state.entered.clear()
+			story.state.elapsed = 0
+			story.state.arrival = 0
+			story.state.dispersal = 0
+			story.ui.entries = story.state.entries
+			open_zone("village")
+		KEY_2:
+			story.state.events["shoreline_gathering.started"] = true
+			story.state.arrival = 12
+			open_zone("village")
+			move_player_to(Vector2(654,608))
+		KEY_3:
+			story.start_dialogue("gathering")
+		KEY_4:
+			for id: String in ["empty_village","shore_gathering","returned_sailor","missing_crew","waiting_return"]: story.state.discover(id)
+			story.ui.toggle_notebook()
+		KEY_5:
+			story.state.events["shoreline_gathering.started"] = true
+			story.state.events["shoreline_gathering.completed"] = true
+			story.state.arrival = 12
+			story.state.dispersal = 18
+			open_zone("village")
+			move_player_to(Vector2(662,576))
+		KEY_6:
+			open_zone("merchant_majlis","view")
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if not is_instance_valid(story) or not is_instance_valid(story.ui): return
+	var ids: Array = []
+	for entry: Dictionary in story.state.entries: ids.append(entry.id)
+	JavaScriptBridge.eval("window.__redIslandQA = "+JSON.stringify({"mode":story.ui.mode,"line":story.ui.line_index,"wait":story.ui.wait,"entries":ids,"at":[player.position.x,player.position.y],"nearest":story.nearest,"scroll":story.ui.book.scroll,"completed":story.event.completed(),"actors":story.event.actors.size(),"pad":_touch.visible}))

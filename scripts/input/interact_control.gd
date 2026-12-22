@@ -3,9 +3,11 @@ extends Control
 signal activated
 var available := false
 var _finger := -1
-var _held := false
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		_finger = -1
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_E, KEY_SPACE]:
 		activated.emit()
 		get_viewport().set_input_as_handled()

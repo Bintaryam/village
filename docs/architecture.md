@@ -27,3 +27,13 @@ Each zone has a matching `data/zones/<id>.json`. IDs use lowercase letters, digi
 Player artwork uses `res://assets/sprites/player.png` with four columns and four rows of 16 × 24 pixels. Rows are south, west, east, north. Column zero is idle. Walking cycles through columns 1, 2, 3, 2. The bottom centre is the feet anchor.
 
 The desktop accepts WASD and arrow keys. Touch gets a directional control that supports holding, pointer changes, and release/cancellation. The Web shell owns browser safe-area and scrolling policy. Doors need no button.
+
+## Red Island opening
+
+`data/story/opening.json` defines the event, cast, authored paths, dialogue, conditional availability, follow-ups, inspections and discoveries. `scripts/story/` separates persistent state, scripted event staging, visual NPCs, audio, modal presentation and the notebook. `opening.gd` integrates these with the existing world and independent interaction finger; player movement and zone geometry retain their original owners. NPCs share `scenes/npc/npc.tscn` and four-direction 16 × 24 sheets, use authored routes and never block doorways or the player.
+
+A visit counts only after a village-to-courtyard entry and that compound's subsequent exit. Rooms do not count. Arrival and dispersal use saved event flags and elapsed values; actor paths and the vessel start beyond the camera. Conversation completion applies authored event/discovery IDs. Definitions can require completed events or witnessed discovery IDs; inspections may optionally register authored discoveries. `game_state.discover(id)` is also available to environmental and future event triggers; it deduplicates and appends the authored entry at observation time. Only witnessed entries are presented.
+
+`user://red_island_v3.json` stores visits, event and conversation states, ordered discoveries, epoch-millisecond timestamps, sequence numbers, mute and a safe player checkpoint. It does not import the old experimental save. Invalid files start fresh; unsafe positions fall back to the village arrival. Modal dialogue restarts from its first line after reload, without awarding an incomplete conversation's discovery. The browser storage test verifies actual page reload persistence.
+
+For browser UI checks, `tools/export_story_qa.sh` temporarily installs `tests/visual_story.gd` into a separate QA export and restores the production scene through an EXIT trap. Its staging shortcuts and state bridge never enter the production export. The Actions workflow tests both exports but uploads only `build/web` as the playable artifact/Pages content.

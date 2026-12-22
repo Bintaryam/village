@@ -73,12 +73,21 @@ jobs:
       - name: Validate opening, dialogue and notebook recovery
         run: godot --headless --path . --fixed-fps 60 --script tests/story.gd
 
+      - name: Validate clock, sleep, slots and debug isolation
+        run: godot --headless --path . --fixed-fps 60 --script tests/foundation.gd
+
       - name: Export the Web build
         run: tools/export_web.sh
 
       - name: Verify production export excludes obsolete and QA gameplay
         working-directory: ${{ runner.temp }}
         run: godot --headless --main-pack "$GITHUB_WORKSPACE/build/web/index.pck" --script "$GITHUB_WORKSPACE/tests/export_safety.gd"
+
+      - name: Verify future production disables developer tools
+        run: |
+          RED_ISLAND_PRODUCTION=1 WEB_OUTPUT_DIR=build/production-test tools/export_web.sh
+          cd "$RUNNER_TEMP"
+          godot --headless --main-pack "$GITHUB_WORKSPACE/build/production-test/index.pck" --script "$GITHUB_WORKSPACE/tests/production_guard.gd"
 
       - name: Export isolated story UI fixture (never published)
         run: tools/export_story_qa.sh
@@ -105,6 +114,7 @@ jobs:
           done
           node tests/browser_smoke.cjs http://127.0.0.1:4173/web/
           node tests/story_browser.cjs http://127.0.0.1:4173/story-qa/
+          node tests/foundation_browser.cjs
 
       - name: Upload the playable build
         uses: actions/upload-artifact@v4

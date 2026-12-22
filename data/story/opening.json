@@ -24,8 +24,6 @@
     "actors": [
       {
         "id": "sailor",
-        "label": "Returned Sailor",
-        "art": "sailor",
         "at": [
           686,
           600
@@ -54,8 +52,6 @@
       },
       {
         "id": "fisherman",
-        "label": "Fisherman",
-        "art": "man_sand",
         "at": [
           665,
           593
@@ -84,8 +80,6 @@
       },
       {
         "id": "waiting_woman",
-        "label": "Waiting Woman",
-        "art": "woman_indigo",
         "at": [
           664,
           610
@@ -114,8 +108,6 @@
       },
       {
         "id": "child_question",
-        "label": "Child",
-        "art": "child_rust",
         "at": [
           680,
           617
@@ -151,8 +143,6 @@
       },
       {
         "id": "woman_question",
-        "label": "Woman",
-        "art": "woman_olive",
         "at": [
           650,
           603
@@ -188,8 +178,6 @@
       },
       {
         "id": "villager_space",
-        "label": "Villager",
-        "art": "man_white",
         "at": [
           648,
           586
@@ -225,8 +213,6 @@
       },
       {
         "id": "child_waiting",
-        "label": "Child",
-        "art": "child_green",
         "at": [
           662,
           622
@@ -262,8 +248,6 @@
       },
       {
         "id": "woman_waiting",
-        "label": "Woman",
-        "art": "woman_brown",
         "at": [
           647,
           622
@@ -299,8 +283,6 @@
       },
       {
         "id": "man_waiting",
-        "label": "Villager",
-        "art": "man_olive",
         "at": [
           696,
           616
@@ -336,8 +318,6 @@
       },
       {
         "id": "man_older",
-        "label": "Villager",
-        "art": "man_sand",
         "at": [
           648,
           610
@@ -495,17 +475,23 @@
     "returned_sailor": {
       "title": "The Returned Sailor",
       "summary": "A man has returned from a missing pearling expedition. The other sailors are still unaccounted for. He claims he cannot remember what happened.",
-      "location": "Shoreline"
+      "location": "Shoreline",
+      "name_id": "sailor",
+      "named_summary": "Rashid has returned from the missing pearling expedition. The rest of the crew remain unaccounted for. He claims he cannot remember what happened."
     },
     "missing_crew": {
       "title": "The Missing Crew",
       "summary": "The fisherman says the dhow departed with an entire crew. He never expected to see it return.",
-      "location": "Shoreline"
+      "location": "Shoreline",
+      "name_id": "fisherman",
+      "named_summary": "Salem says the dhow departed with an entire crew. He never expected to see it return."
     },
     "waiting_return": {
       "title": "Waiting for Their Return",
       "summary": "Families have been gathering by the shore, hoping their loved ones would return. For many of them, the waiting continues.",
-      "location": "Shoreline"
+      "location": "Shoreline",
+      "name_id": "waiting_woman",
+      "named_summary": "Alya waited by the shore with other families, hoping their loved ones would return. For many of them, the waiting continues."
     }
   },
   "inspections": {
@@ -527,6 +513,15 @@
         ],
         "label": "Fishing nets",
         "text": "Nets and rope have been carefully laid out to dry."
+      },
+      {
+        "id": "home_threshold",
+        "at": [
+          335,
+          213
+        ],
+        "label": "My home",
+        "text": "The familiar woven mat marks my doorway."
       }
     ],
     "merchant_majlis": [

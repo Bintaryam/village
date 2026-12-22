@@ -13,7 +13,10 @@ var dispersal := 0.0
 var muted := false
 var definitions: Dictionary = {}
 var storage_enabled := true
-var storage_ok := true
+var clock: RefCounted
+var known_names: Dictionary = {}
+var environment: Dictionary = {}
+var last_sleep_night := -999
 
 func has_discovery(id: String) -> bool:
 	for entry: Dictionary in entries:
@@ -24,7 +27,9 @@ func discover(id: String) -> bool:
 	if not definitions.has(id) or has_discovery(id): return false
 	var entry: Dictionary = definitions[id].duplicate(true)
 	entry.id = id
-	entry.timestamp = int(Time.get_unix_time_from_system()*1000.0)
+	entry.timestamp = int(clock.minutes*60) if clock!=null else 0
+	entry.game_time = clock.stamp().duplicate(true) if clock!=null else null
+	if entry.has("named_summary") and known_names.get(entry.get("name_id",""),false): entry.summary = entry.named_summary
 	entry.sequence = entries.size()+1
 	entries.append(entry)
 	discovery_added.emit(entry)
@@ -41,18 +46,18 @@ func allowed(definition: Dictionary) -> bool:
 		if has_discovery(key): return false
 	return true
 
-func save_game(zone_id: String, at: Vector2) -> void:
-	if not storage_enabled: return
-	var file := FileAccess.open(SAVE_PATH,FileAccess.WRITE)
-	storage_ok = file != null
-	if file:
-		file.store_string(JSON.stringify({"version":3,"entered":entered,"houses":houses,"events":events,"conversations":conversations,"entries":entries,"elapsed":elapsed,"arrival":arrival,"dispersal":dispersal,"muted":muted,"zone":zone_id,"at":[at.x,at.y]}))
-		file.close()
+func snapshot(zone_id: String, at: Vector2) -> Dictionary:
+	return {"version":4,"entered":entered.duplicate(),"houses":houses.duplicate(),"events":events.duplicate(),"conversations":conversations.duplicate(),"entries":entries.duplicate(true),"elapsed":elapsed,"arrival":arrival,"dispersal":dispersal,"muted":muted,"zone":zone_id,"at":[at.x,at.y],"known_names":known_names.duplicate(),"environment":environment.duplicate(true),"last_sleep_night":last_sleep_night}
 
 func restore() -> Dictionary:
 	if not storage_enabled or not FileAccess.file_exists(SAVE_PATH): return {}
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if not data is Dictionary or data.get("version") != 3: return {}
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(SAVE_PATH))!=OK: return {}
+	var data = parser.data
+	return load_snapshot(data) if data is Dictionary else {}
+
+func load_snapshot(data: Dictionary) -> Dictionary:
+	if data.get("version")!=3 and data.get("version")!=4: return {}
 	for key in ["entered","houses","events","conversations"]:
 		if not data.get(key) is Dictionary: return {}
 		for value in data[key].values():
@@ -71,6 +76,14 @@ func restore() -> Dictionary:
 		if entry.get("sequence") != clean.size()+1: return {}
 		var authored: Dictionary = definitions[entry.id].duplicate(true)
 		authored.merge({"id":entry.id,"timestamp":entry.timestamp,"sequence":clean.size()+1})
+		var stamp = entry.get("game_time")
+		if stamp!=null:
+			if not stamp is Dictionary: return {}
+			for key in ["day","hour","minute"]:
+				if not (stamp.get(key) is int or stamp.get(key) is float) or stamp[key]!=int(stamp[key]) or stamp[key]<0: return {}
+			if stamp.hour>23 or stamp.minute>59 or not stamp.get("period") is String: return {}
+		authored.game_time = null if stamp==null else {"day":int(stamp.day),"hour":int(stamp.hour),"minute":int(stamp.minute),"period":stamp.period}
+		if entry.get("summary")==authored.get("named_summary",""): authored.summary = entry.summary
 		clean.append(authored)
 		seen[entry.id] = true
 	var id = data.get("zone")
@@ -79,6 +92,15 @@ func restore() -> Dictionary:
 	if not at is Array or at.size() != 2: return {}
 	for value in at:
 		if not (value is float or value is int) or not is_finite(float(value)): return {}
+	var names = data.get("known_names",{})
+	if not names is Dictionary or not data.get("environment",{}) is Dictionary: return {}
+	for value in names.values():
+		if not value is bool: return {}
+	var last = data.get("last_sleep_night",-999)
+	if not (last is int or last is float) or last!=int(last): return {}
+	known_names = names.duplicate()
+	environment = data.get("environment",{}).duplicate(true)
+	last_sleep_night = int(last)
 	entered = data.entered
 	houses = data.houses
 	events = data.events

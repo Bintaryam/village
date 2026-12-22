@@ -5,6 +5,7 @@ config_version=5
 [application]
 
 config/name="Red Island"
+config/version="0.0.3"
 run/main_scene="res://scenes/world/world.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
@@ -55,3 +56,7 @@ textures/default_filters/use_nearest_mipmap_filter=false
 textures/canvas_textures/default_texture_filter=0
 2d/snap/snap_2d_transforms_to_pixel=true
 environment/defaults/default_clear_color=Color(0.137255, 0.145098, 0.133333, 1)
+
+[red_island]
+
+development_tools=true

@@ -1,0 +1,52 @@
+{
+  "sailor": {
+    "name": "Rashid",
+    "role": "Pearl diver",
+    "art": "sailor"
+  },
+  "fisherman": {
+    "name": "Salem",
+    "role": "Fisherman",
+    "art": "man_sand"
+  },
+  "waiting_woman": {
+    "name": "Alya",
+    "role": "",
+    "art": "woman_blue"
+  },
+  "villager_space": {
+    "name": "Hamad",
+    "role": "Elder",
+    "art": "man_white"
+  },
+  "woman_question": {
+    "name": "Aisha",
+    "role": "",
+    "art": "woman_red"
+  },
+  "man_waiting": {
+    "name": "Khalfan",
+    "role": "",
+    "art": "man_olive"
+  },
+  "child_question": {
+    "name": "Saeed",
+    "role": "",
+    "art": "boy_cream"
+  },
+  "child_waiting": {
+    "name": "Fatima",
+    "role": "",
+    "art": "girl_orange"
+  },
+  "woman_waiting": {
+    "name": "Noura",
+    "role": "",
+    "art": "girl_purple"
+  },
+  "man_older": {
+    "name": "Mohammed",
+    "role": "",
+    "art": "boy_green"
+  }
+}

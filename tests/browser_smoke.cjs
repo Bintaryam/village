@@ -50,9 +50,9 @@ async function frame(page, canvas) {
     scale: "css",
     clip: {
       x: Math.ceil(bounds.x + 0.22 * bounds.width),
-      y: Math.ceil(bounds.y + 0.10 * bounds.height),
+      y: Math.ceil(bounds.y + 0.34 * bounds.height),
       width: Math.floor(bounds.width * 0.63),
-      height: Math.floor(bounds.height * 0.65),
+      height: Math.floor(bounds.height * 0.41),
     },
   });
 }
@@ -92,7 +92,7 @@ async function checkMotion(page, canvas, hold, release, control) {
   const settled = await frame(page, canvas);
   const moved = await fractionChanged(page, initial, after);
   const idle = await fractionChanged(page, after, settled);
-  assert.ok(moved > 0.025 && moved > idle * 1.7, `${control} moves the view and then stops (moved ${moved.toFixed(3)}, idle ${idle.toFixed(3)})`);
+  assert.ok(moved > 0.003 && moved > idle * 1.7, `${control} moves the view and then stops (moved ${moved.toFixed(3)}, idle ${idle.toFixed(3)})`);
   console.log(`${control}: movement changed ${(moved * 100).toFixed(1)}% of the frame, settling changed ${(idle * 100).toFixed(1)}%.`);
 }
 

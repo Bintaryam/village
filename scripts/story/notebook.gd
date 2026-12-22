@@ -1,4 +1,5 @@
 extends Control
+const CLOCK := preload("res://scripts/foundation/clock.gd")
 ## Chronological parchment viewport. Only witnessed entries are supplied by game state.
 var entries: Array = []
 var scroll := 0.0
@@ -19,6 +20,10 @@ func _draw() -> void:
 	if entries.is_empty():
 		draw_multiline_string(_font,Vector2(5,y+5),"Your observations will be kept here.",HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
 	for entry: Dictionary in entries:
+		var stamp = entry.get("game_time")
+		var when: String = "Earlier observation | time unrecorded" if stamp==null else CLOCK.format_stamp(stamp)
+		draw_string(_font,Vector2(5,y),when,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))
+		y += 18
 		var title := "%02d   %s" % [int(entry.sequence),entry.title]
 		draw_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_LEFT,302,12,ink)
 		y += 19

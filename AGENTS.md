@@ -1,6 +1,6 @@
 # Red Island
 
-Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. Milestone 03 resets experimental supernatural progression and establishes Red Island's empty-village opening, returned sailor gathering, reusable dialogue and chronological notebook. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
+Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. Version 0.0.3 extends the Returned Sailor opening with named Emirati characters, a personal home, a configurable clock and lighting, sleeping, empty mandoos storage, safe save slots and isolated developer tools. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
 
 - Pin editor, CI, and official export templates to Godot **4.5.1-stable**. Use GDScript, Compatibility, and a single-threaded Web export. Keep runtime dependencies native to Godot.
 - Keep the 384 × 216 viewport, 16 px construction grid, nearest filtering, and integer world art placement. Read [ART_DIRECTION.md](ART_DIRECTION.md) before adding assets. Preserve projection, palette, shadow direction, and feet anchors.

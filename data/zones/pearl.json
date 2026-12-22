@@ -1,0 +1,252 @@
+{
+  "id": "pearl",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      177,
+      157
+    ]
+  },
+  "solids": [
+    [
+      53,
+      30,
+      278,
+      7
+    ],
+    [
+      53,
+      37,
+      7,
+      161
+    ],
+    [
+      324,
+      37,
+      7,
+      161
+    ],
+    [
+      60,
+      191,
+      106,
+      7
+    ],
+    [
+      184,
+      191,
+      140,
+      7
+    ],
+    [
+      60,
+      37,
+      96,
+      46
+    ],
+    [
+      160,
+      37,
+      85,
+      41
+    ],
+    [
+      264,
+      37,
+      60,
+      56
+    ],
+    [
+      249,
+      120,
+      7,
+      6
+    ],
+    [
+      81,
+      173,
+      7,
+      5
+    ],
+    [
+      97,
+      177,
+      7,
+      5
+    ],
+    [
+      113,
+      173,
+      7,
+      5
+    ],
+    [
+      77,
+      109,
+      15,
+      7
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        166,
+        184,
+        18,
+        10
+      ],
+      "arrival": [
+        175,
+        167
+      ],
+      "target": "village",
+      "target_door": "pearl_gate"
+    },
+    {
+      "id": "majlis",
+      "rect": [
+        99,
+        83,
+        18,
+        10
+      ],
+      "arrival": [
+        108,
+        103
+      ],
+      "target": "pearl_majlis",
+      "target_door": "court"
+    },
+    {
+      "id": "family",
+      "rect": [
+        193,
+        78,
+        18,
+        10
+      ],
+      "arrival": [
+        202,
+        98
+      ],
+      "target": "pearl_family",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        285,
+        93,
+        18,
+        10
+      ],
+      "arrival": [
+        294,
+        113
+      ],
+      "target": "pearl_store",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/pearl_cutaway.png",
+      "at": [
+        53,
+        197
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/pearl_majlis_frontage.png",
+      "at": [
+        60,
+        83
+      ],
+      "offset": [
+        0,
+        -68
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/pearl_family_frontage.png",
+      "at": [
+        160,
+        78
+      ],
+      "offset": [
+        0,
+        -63
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/pearl_store_frontage.png",
+      "at": [
+        264,
+        93
+      ],
+      "offset": [
+        0,
+        -78
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        252,
+        123
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        84,
+        175
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        100,
+        179
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        116,
+        175
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        84,
+        112
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/rope.png",
+      "at": [
+        105,
+        118
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/pearl_courtyard.png"
+}

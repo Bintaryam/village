@@ -1,0 +1,264 @@
+{
+  "id": "merchant",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      197,
+      157
+    ]
+  },
+  "solids": [
+    [
+      42,
+      30,
+      300,
+      7
+    ],
+    [
+      42,
+      37,
+      7,
+      161
+    ],
+    [
+      335,
+      37,
+      7,
+      161
+    ],
+    [
+      49,
+      191,
+      137,
+      7
+    ],
+    [
+      204,
+      191,
+      131,
+      7
+    ],
+    [
+      49,
+      37,
+      105,
+      44
+    ],
+    [
+      162,
+      37,
+      89,
+      41
+    ],
+    [
+      276,
+      37,
+      59,
+      53
+    ],
+    [
+      49,
+      116,
+      57,
+      65
+    ],
+    [
+      260,
+      114,
+      7,
+      6
+    ],
+    [
+      285,
+      168,
+      7,
+      5
+    ],
+    [
+      307,
+      174,
+      7,
+      5
+    ],
+    [
+      318,
+      162,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        186,
+        184,
+        18,
+        10
+      ],
+      "arrival": [
+        195,
+        167
+      ],
+      "target": "village",
+      "target_door": "merchant_gate"
+    },
+    {
+      "id": "majlis",
+      "rect": [
+        92,
+        81,
+        18,
+        10
+      ],
+      "arrival": [
+        101,
+        101
+      ],
+      "target": "merchant_majlis",
+      "target_door": "court"
+    },
+    {
+      "id": "sleep",
+      "rect": [
+        197,
+        78,
+        18,
+        10
+      ],
+      "arrival": [
+        206,
+        98
+      ],
+      "target": "merchant_sleep",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        296,
+        90,
+        18,
+        10
+      ],
+      "arrival": [
+        305,
+        110
+      ],
+      "target": "merchant_store",
+      "target_door": "court"
+    },
+    {
+      "id": "kitchen",
+      "rect": [
+        106,
+        139,
+        10,
+        18
+      ],
+      "arrival": [
+        126,
+        148
+      ],
+      "target": "merchant_kitchen",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/merchant_cutaway.png",
+      "at": [
+        42,
+        197
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/merchant_majlis_frontage.png",
+      "at": [
+        49,
+        81
+      ],
+      "offset": [
+        0,
+        -66
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/merchant_sleep_frontage.png",
+      "at": [
+        162,
+        78
+      ],
+      "offset": [
+        0,
+        -63
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/merchant_store_frontage.png",
+      "at": [
+        276,
+        90
+      ],
+      "offset": [
+        0,
+        -75
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/merchant_kitchen_frontage.png",
+      "at": [
+        49,
+        181
+      ],
+      "offset": [
+        0,
+        -87
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        263,
+        117
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        288,
+        170
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        310,
+        176
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        321,
+        164
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/merchant_courtyard.png"
+}

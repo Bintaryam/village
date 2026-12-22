@@ -1,0 +1,116 @@
+{
+  "id": "fisher_sleep",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      191,
+      135
+    ]
+  },
+  "solids": [
+    [
+      102,
+      56,
+      179,
+      7
+    ],
+    [
+      102,
+      63,
+      7,
+      103
+    ],
+    [
+      274,
+      63,
+      7,
+      103
+    ],
+    [
+      109,
+      159,
+      73,
+      7
+    ],
+    [
+      200,
+      159,
+      74,
+      7
+    ],
+    [
+      236,
+      78,
+      17,
+      7
+    ],
+    [
+      251,
+      146,
+      6,
+      5
+    ],
+    [
+      126,
+      144,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        182,
+        152,
+        18,
+        10
+      ],
+      "arrival": [
+        191,
+        135
+      ],
+      "target": "fisher",
+      "target_door": "sleep"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/fisher_sleep_cutaway.png",
+      "at": [
+        102,
+        165
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        244,
+        81
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        254,
+        148
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        130,
+        146
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/fisher_sleep.png"
+}

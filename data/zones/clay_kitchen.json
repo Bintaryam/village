@@ -1,0 +1,162 @@
+{
+  "id": "clay_kitchen",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      135
+    ]
+  },
+  "solids": [
+    [
+      98,
+      56,
+      188,
+      7
+    ],
+    [
+      98,
+      63,
+      7,
+      103
+    ],
+    [
+      279,
+      63,
+      7,
+      103
+    ],
+    [
+      105,
+      159,
+      78,
+      7
+    ],
+    [
+      201,
+      159,
+      78,
+      7
+    ],
+    [
+      126,
+      87,
+      16,
+      8
+    ],
+    [
+      118,
+      100,
+      7,
+      5
+    ],
+    [
+      142,
+      99,
+      7,
+      5
+    ],
+    [
+      254,
+      80,
+      8,
+      5
+    ],
+    [
+      238,
+      83,
+      10,
+      6
+    ],
+    [
+      224,
+      83,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        152,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        135
+      ],
+      "target": "clay",
+      "target_door": "kitchen"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/clay_kitchen_cutaway.png",
+      "at": [
+        98,
+        165
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/brazier.png",
+      "at": [
+        134,
+        91
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        121,
+        102
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        145,
+        101
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        258,
+        82
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        243,
+        86
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        228,
+        85
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        155,
+        101
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/clay_kitchen.png"
+}

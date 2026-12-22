@@ -1,0 +1,17 @@
+# Godot editor and imported resources
+.godot/
+.import/
+.mono/
+
+# Generated builds, downloaded toolchains and test output
+build/
+test-results/
+playwright-report/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+*.tmp

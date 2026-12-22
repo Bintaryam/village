@@ -1,0 +1,162 @@
+{
+  "id": "fisher_kitchen",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      134
+    ]
+  },
+  "solids": [
+    [
+      104,
+      58,
+      176,
+      7
+    ],
+    [
+      104,
+      65,
+      7,
+      99
+    ],
+    [
+      273,
+      65,
+      7,
+      99
+    ],
+    [
+      111,
+      157,
+      72,
+      7
+    ],
+    [
+      201,
+      157,
+      72,
+      7
+    ],
+    [
+      132,
+      89,
+      16,
+      8
+    ],
+    [
+      124,
+      102,
+      7,
+      5
+    ],
+    [
+      148,
+      101,
+      7,
+      5
+    ],
+    [
+      248,
+      82,
+      8,
+      5
+    ],
+    [
+      232,
+      85,
+      10,
+      6
+    ],
+    [
+      218,
+      85,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        150,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        133
+      ],
+      "target": "fisher",
+      "target_door": "kitchen"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/fisher_kitchen_cutaway.png",
+      "at": [
+        104,
+        163
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/brazier.png",
+      "at": [
+        140,
+        93
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        127,
+        104
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        151,
+        103
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        252,
+        84
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        237,
+        88
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        222,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        161,
+        103
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/fisher_kitchen.png"
+}

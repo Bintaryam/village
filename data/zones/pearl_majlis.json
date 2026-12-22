@@ -1,0 +1,117 @@
+{
+  "id": "pearl_majlis",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      191,
+      137
+    ]
+  },
+  "solids": [
+    [
+      76,
+      49,
+      231,
+      7
+    ],
+    [
+      76,
+      56,
+      7,
+      116
+    ],
+    [
+      300,
+      56,
+      7,
+      116
+    ],
+    [
+      83,
+      165,
+      99,
+      7
+    ],
+    [
+      200,
+      165,
+      100,
+      7
+    ],
+    [
+      112,
+      147,
+      17,
+      7
+    ],
+    [
+      266,
+      152,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        182,
+        158,
+        18,
+        10
+      ],
+      "arrival": [
+        191,
+        141
+      ],
+      "target": "pearl",
+      "target_door": "majlis"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/pearl_majlis_cutaway.png",
+      "at": [
+        76,
+        171
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        179,
+        105
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        220,
+        107
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        120,
+        150
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        269,
+        154
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/pearl_majlis.png"
+}

@@ -1,0 +1,135 @@
+name: Validate and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  GODOT_VERSION: 4.5.1
+  PLAYWRIGHT_VERSION: 1.57.0
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set toolchain paths
+        run: |
+          echo "GODOT_DIR=$RUNNER_TEMP/godot-toolchain" >> "$GITHUB_ENV"
+          echo "XDG_DATA_HOME=$RUNNER_TEMP/godot-data" >> "$GITHUB_ENV"
+
+      - name: Cache the Godot editor and Web template
+        uses: actions/cache@v4
+        id: godot-cache
+        with:
+          path: |
+            ${{ runner.temp }}/godot-toolchain/godot
+            ${{ runner.temp }}/godot-data/godot/export_templates/${{ env.GODOT_VERSION }}.stable/web_nothreads_release.zip
+          key: godot-${{ runner.os }}-${{ runner.arch }}-${{ env.GODOT_VERSION }}-web-single-thread
+
+      - name: Install Godot and its official Web export template
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          downloads="$(mktemp -d "$RUNNER_TEMP/godot-download.XXXXXX")"
+          trap 'rm -r "$downloads"' EXIT
+          mkdir -p "$GODOT_DIR"
+          release="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          editor="Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          curl --fail --silent --show-error --location --retry 3 "$release/$editor.zip" -o "$downloads/editor.zip"
+          curl --fail --silent --show-error --location --retry 3 "$release/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o "$downloads/templates.tpz"
+          unzip -q "$downloads/editor.zip" -d "$downloads"
+          install -m 0755 "$downloads/$editor" "$GODOT_DIR/godot"
+          templates="$XDG_DATA_HOME/godot/export_templates/$GODOT_VERSION.stable"
+          mkdir -p "$templates"
+          unzip -p "$downloads/templates.tpz" templates/web_nothreads_release.zip > "$templates/web_nothreads_release.zip"
+          unzip -tq "$templates/web_nothreads_release.zip"
+
+      - name: Use the pinned Godot toolchain
+        shell: bash
+        run: |
+          [[ "$("$GODOT_DIR/godot" --version)" == "$GODOT_VERSION.stable."* ]]
+          echo "$GODOT_DIR" >> "$GITHUB_PATH"
+
+      - name: Import the project
+        run: godot --headless --editor --path . --import
+
+      - name: Validate navigation data
+        run: python3 tests/validate_content.py
+
+      - name: Run Godot smoke tests
+        run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd
+
+      - name: Export the Web build
+        run: tools/export_web.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/web-test" --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/web-test/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Verify the export in desktop and mobile Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/web-test/node_modules
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory build > "$RUNNER_TEMP/web-test-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/web/ -o /dev/null; then break; fi
+            sleep 0.25
+          done
+          node tests/browser_smoke.cjs http://127.0.0.1:4173/web/
+
+      - name: Upload the playable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: where-the-tide-rests-web
+          path: build/web/
+          if-no-files-found: error
+
+      - name: Upload browser test screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: build/browser-screenshots/
+          if-no-files-found: ignore
+
+      - name: Prepare GitHub Pages deployment
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web/
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PUBLISH_PAGES == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

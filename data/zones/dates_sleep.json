@@ -1,0 +1,116 @@
+{
+  "id": "dates_sleep",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      191,
+      137
+    ]
+  },
+  "solids": [
+    [
+      90,
+      52,
+      203,
+      7
+    ],
+    [
+      90,
+      59,
+      7,
+      111
+    ],
+    [
+      286,
+      59,
+      7,
+      111
+    ],
+    [
+      97,
+      163,
+      85,
+      7
+    ],
+    [
+      200,
+      163,
+      86,
+      7
+    ],
+    [
+      248,
+      74,
+      17,
+      7
+    ],
+    [
+      263,
+      150,
+      6,
+      5
+    ],
+    [
+      114,
+      148,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        182,
+        156,
+        18,
+        10
+      ],
+      "arrival": [
+        191,
+        139
+      ],
+      "target": "dates",
+      "target_door": "sleep"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/dates_sleep_cutaway.png",
+      "at": [
+        90,
+        169
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        256,
+        77
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        266,
+        152
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        118,
+        150
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/dates_sleep.png"
+}

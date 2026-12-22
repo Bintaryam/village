@@ -1,0 +1,232 @@
+{
+  "id": "weaver",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      181,
+      155
+    ]
+  },
+  "solids": [
+    [
+      51,
+      34,
+      281,
+      7
+    ],
+    [
+      51,
+      41,
+      7,
+      155
+    ],
+    [
+      325,
+      41,
+      7,
+      155
+    ],
+    [
+      58,
+      189,
+      112,
+      7
+    ],
+    [
+      188,
+      189,
+      137,
+      7
+    ],
+    [
+      58,
+      41,
+      109,
+      45
+    ],
+    [
+      216,
+      41,
+      109,
+      40
+    ],
+    [
+      276,
+      104,
+      49,
+      79
+    ],
+    [
+      84,
+      111,
+      7,
+      6
+    ],
+    [
+      79,
+      171,
+      7,
+      5
+    ],
+    [
+      95,
+      175,
+      7,
+      5
+    ],
+    [
+      111,
+      171,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        170,
+        182,
+        18,
+        10
+      ],
+      "arrival": [
+        179,
+        165
+      ],
+      "target": "village",
+      "target_door": "weaver_gate"
+    },
+    {
+      "id": "family",
+      "rect": [
+        103,
+        86,
+        18,
+        10
+      ],
+      "arrival": [
+        112,
+        106
+      ],
+      "target": "weaver_family",
+      "target_door": "court"
+    },
+    {
+      "id": "sleep",
+      "rect": [
+        261,
+        81,
+        18,
+        10
+      ],
+      "arrival": [
+        270,
+        101
+      ],
+      "target": "weaver_sleep",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        266,
+        134,
+        10,
+        18
+      ],
+      "arrival": [
+        256,
+        143
+      ],
+      "target": "weaver_store",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/weaver_cutaway.png",
+      "at": [
+        51,
+        195
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/weaver_family_frontage.png",
+      "at": [
+        58,
+        86
+      ],
+      "offset": [
+        0,
+        -67
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/weaver_sleep_frontage.png",
+      "at": [
+        216,
+        81
+      ],
+      "offset": [
+        0,
+        -62
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/weaver_store_frontage.png",
+      "at": [
+        276,
+        183
+      ],
+      "offset": [
+        0,
+        -101
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        87,
+        114
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        82,
+        173
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        98,
+        177
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        114,
+        173
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/weaver_courtyard.png"
+}

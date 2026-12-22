@@ -1,0 +1,117 @@
+{
+  "id": "dates_family",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      139,
+      136
+    ]
+  },
+  "solids": [
+    [
+      82,
+      51,
+      220,
+      7
+    ],
+    [
+      295,
+      58,
+      7,
+      112
+    ],
+    [
+      89,
+      163,
+      206,
+      7
+    ],
+    [
+      82,
+      58,
+      7,
+      43
+    ],
+    [
+      82,
+      119,
+      7,
+      44
+    ],
+    [
+      104,
+      80,
+      17,
+      7
+    ],
+    [
+      270,
+      82,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        86,
+        101,
+        10,
+        18
+      ],
+      "arrival": [
+        113,
+        110
+      ],
+      "target": "dates",
+      "target_door": "family"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/dates_family_cutaway.png",
+      "at": [
+        82,
+        169
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        217,
+        111
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        206,
+        114
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        112,
+        83
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        273,
+        84
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/dates_family.png"
+}

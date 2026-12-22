@@ -1,0 +1,232 @@
+{
+  "id": "guest",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      173,
+      152
+    ]
+  },
+  "solids": [
+    [
+      56,
+      39,
+      272,
+      7
+    ],
+    [
+      56,
+      46,
+      7,
+      147
+    ],
+    [
+      321,
+      46,
+      7,
+      147
+    ],
+    [
+      63,
+      186,
+      99,
+      7
+    ],
+    [
+      180,
+      186,
+      141,
+      7
+    ],
+    [
+      63,
+      46,
+      114,
+      46
+    ],
+    [
+      193,
+      46,
+      89,
+      41
+    ],
+    [
+      264,
+      104,
+      57,
+      72
+    ],
+    [
+      246,
+      115,
+      7,
+      6
+    ],
+    [
+      84,
+      168,
+      7,
+      5
+    ],
+    [
+      100,
+      172,
+      7,
+      5
+    ],
+    [
+      116,
+      168,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        162,
+        179,
+        18,
+        10
+      ],
+      "arrival": [
+        171,
+        162
+      ],
+      "target": "village",
+      "target_door": "guest_gate"
+    },
+    {
+      "id": "majlis",
+      "rect": [
+        111,
+        92,
+        18,
+        10
+      ],
+      "arrival": [
+        120,
+        112
+      ],
+      "target": "guest_majlis",
+      "target_door": "court"
+    },
+    {
+      "id": "sleep",
+      "rect": [
+        228,
+        87,
+        18,
+        10
+      ],
+      "arrival": [
+        237,
+        107
+      ],
+      "target": "guest_sleep",
+      "target_door": "court"
+    },
+    {
+      "id": "kitchen",
+      "rect": [
+        254,
+        131,
+        10,
+        18
+      ],
+      "arrival": [
+        244,
+        140
+      ],
+      "target": "guest_kitchen",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/guest_cutaway.png",
+      "at": [
+        56,
+        192
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/guest_majlis_frontage.png",
+      "at": [
+        63,
+        92
+      ],
+      "offset": [
+        0,
+        -68
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/guest_sleep_frontage.png",
+      "at": [
+        193,
+        87
+      ],
+      "offset": [
+        0,
+        -63
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/guest_kitchen_frontage.png",
+      "at": [
+        264,
+        176
+      ],
+      "offset": [
+        0,
+        -94
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        249,
+        118
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        87,
+        170
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        103,
+        174
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        119,
+        170
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/guest_courtyard.png"
+}

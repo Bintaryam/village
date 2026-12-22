@@ -26,3 +26,9 @@ The Web build contains a roughly 37 MiB uncompressed Godot WebAssembly runtime. 
 - [Fisher's sleeping room](docs/screenshots/06-fisher-sleeping-room.png)
 - [Mobile Web interface in landscape](docs/screenshots/07-mobile-web-landscape.png)
 - [Mobile Web interface in portrait](docs/screenshots/08-mobile-web-portrait.png)
+
+## Milestone 02 — The Other Side
+
+Implemented a complete exploration journey with environmental interactions, persistent shared world changes, four connected mechanisms, a conclusion, optional atmospheric incidents, richer domestic furnishings and original synthesized sound. Preserved the Godot 4.5.1 target, zone contracts, mobile movement and approval-gated Pages workflow. Added checkpoint recovery and an independent multi-touch action button. Developer-only content details live separately from player documentation.
+
+Local checks: pinned-engine import and Web export; content validation across 30 zones and 58 doorway endpoints; existing movement/touch/door smoke suite; complete progression and checkpoint recovery suite; Chromium desktop and mobile emulation with simultaneous touches and portrait resize. Rendered QA scene captures were inspected, and label, landing and rendering issues corrected. No actual phone or Safari test has been performed, and first-play duration/discoverability need the creative director's playtest. Browser storage and autoplay policies remain platform-dependent.

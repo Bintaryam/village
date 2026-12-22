@@ -1,6 +1,6 @@
 # Where the Tide Rests
 
-Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. Scope is environmental exploration through Milestone 01. Get creative direction before adding mechanics, story, progression, or other systems.
+Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. Milestone 02 authorizes a compact supernatural exploration adventure with environmental interaction, shared world changes and a complete conclusion. Preserve spoiler-free player communications; keep solutions and hidden content in the separate developer-only document. Get creative direction before expanding beyond that scope.
 
 - Pin editor, CI, and official export templates to Godot **4.5.1-stable**. Use GDScript, Compatibility, and a single-threaded Web export. Keep runtime dependencies native to Godot.
 - Keep the 384 × 216 viewport, 16 px construction grid, nearest filtering, and integer world art placement. Read [ART_DIRECTION.md](ART_DIRECTION.md) before adding assets. Preserve projection, palette, shadow direction, and feet anchors.

@@ -1,0 +1,555 @@
+{
+  "event": {
+    "id": "shoreline_gathering",
+    "houses": 3,
+    "fallback_seconds": 120,
+    "arrival_seconds": 12,
+    "dispersal_seconds": 18,
+    "observation_at": [
+      673,
+      607
+    ],
+    "observation_radius": 112,
+    "arrival_notice": "Voices carry from the shore.",
+    "boat": {
+      "from": [
+        970,
+        615
+      ],
+      "at": [
+        777,
+        615
+      ]
+    },
+    "actors": [
+      {
+        "id": "sailor",
+        "label": "Returned Sailor",
+        "art": "sailor",
+        "at": [
+          686,
+          600
+        ],
+        "from": [
+          730,
+          700
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            697,
+            602
+          ]
+        ],
+        "stay": true
+      },
+      {
+        "id": "fisherman",
+        "label": "Fisherman",
+        "art": "man_sand",
+        "at": [
+          665,
+          593
+        ],
+        "from": [
+          590,
+          700
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            662,
+            590
+          ]
+        ],
+        "stay": true
+      },
+      {
+        "id": "waiting_woman",
+        "label": "Waiting Woman",
+        "art": "woman_indigo",
+        "at": [
+          664,
+          610
+        ],
+        "from": [
+          590,
+          740
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            621
+          ]
+        ],
+        "stay": true
+      },
+      {
+        "id": "child_question",
+        "label": "Child",
+        "art": "child_rust",
+        "at": [
+          680,
+          617
+        ],
+        "from": [
+          601,
+          705
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "woman_question",
+        "label": "Woman",
+        "art": "woman_olive",
+        "at": [
+          650,
+          603
+        ],
+        "from": [
+          582,
+          700
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "villager_space",
+        "label": "Villager",
+        "art": "man_white",
+        "at": [
+          648,
+          586
+        ],
+        "from": [
+          574,
+          720
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "child_waiting",
+        "label": "Child",
+        "art": "child_green",
+        "at": [
+          662,
+          622
+        ],
+        "from": [
+          606,
+          730
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "woman_waiting",
+        "label": "Woman",
+        "art": "woman_brown",
+        "at": [
+          647,
+          622
+        ],
+        "from": [
+          579,
+          750
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "man_waiting",
+        "label": "Villager",
+        "art": "man_olive",
+        "at": [
+          696,
+          616
+        ],
+        "from": [
+          623,
+          720
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      },
+      {
+        "id": "man_older",
+        "label": "Villager",
+        "art": "man_sand",
+        "at": [
+          648,
+          610
+        ],
+        "from": [
+          570,
+          745
+        ],
+        "via": [
+          [
+            650,
+            655
+          ],
+          [
+            650,
+            638
+          ]
+        ],
+        "after": [
+          [
+            650,
+            638
+          ],
+          [
+            650,
+            660
+          ],
+          [
+            650,
+            710
+          ]
+        ]
+      }
+    ],
+    "conversation": "gathering",
+    "first_house_discovery": "empty_village",
+    "observation_discovery": "shore_gathering"
+  },
+  "dialogues": {
+    "gathering": {
+      "repeatable": false,
+      "requires": [
+        "shoreline_gathering.started"
+      ],
+      "unless": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "speaker": "Woman",
+          "actor": "woman_question",
+          "text": "Where are the others? Where is my husband?"
+        },
+        {
+          "speaker": "Returned Sailor",
+          "actor": "sailor",
+          "text": "I don't know. The sea took everything."
+        },
+        {
+          "speaker": "Fisherman",
+          "actor": "fisherman",
+          "text": "We searched for your dhow for weeks. How did you make it back?"
+        },
+        {
+          "speaker": "Returned Sailor",
+          "actor": "sailor",
+          "text": "I wish I could remember."
+        },
+        {
+          "speaker": "Child",
+          "actor": "child_question",
+          "text": "Is my father coming home too?"
+        },
+        {
+          "speaker": "Returned Sailor",
+          "actor": "sailor",
+          "text": "...",
+          "pause": 1.6
+        },
+        {
+          "speaker": "Villager",
+          "actor": "villager_space",
+          "text": "Give him some space. Let the man rest."
+        }
+      ],
+      "events": [
+        "shoreline_gathering.completed"
+      ],
+      "discoveries": [
+        "returned_sailor"
+      ]
+    },
+    "sailor_rest": {
+      "repeatable": true,
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "speaker": "Returned Sailor",
+          "actor": "sailor",
+          "text": "I need some rest. It has been a long journey."
+        }
+      ]
+    },
+    "fisherman_crew": {
+      "repeatable": true,
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "speaker": "Fisherman",
+          "actor": "fisherman",
+          "text": "That dhow left with an entire crew. I never thought I'd see it again."
+        }
+      ],
+      "discoveries": [
+        "missing_crew"
+      ]
+    },
+    "woman_waiting": {
+      "repeatable": true,
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "speaker": "Waiting Woman",
+          "actor": "waiting_woman",
+          "text": "We waited every evening. I thought today would finally be different."
+        }
+      ],
+      "discoveries": [
+        "waiting_return"
+      ]
+    }
+  },
+  "followups": {
+    "sailor": "sailor_rest",
+    "fisherman": "fisherman_crew",
+    "waiting_woman": "woman_waiting"
+  },
+  "discoveries": {
+    "empty_village": {
+      "title": "An Empty Village",
+      "summary": "The houses are quiet. I haven't seen anyone in the village.",
+      "location": "Village"
+    },
+    "shore_gathering": {
+      "title": "A Gathering by the Sea",
+      "summary": "A dhow has arrived. Men, women and children have gathered around a man on the shore.",
+      "location": "Shoreline"
+    },
+    "returned_sailor": {
+      "title": "The Returned Sailor",
+      "summary": "A man has returned from a missing pearling expedition. The other sailors are still unaccounted for. He claims he cannot remember what happened.",
+      "location": "Shoreline"
+    },
+    "missing_crew": {
+      "title": "The Missing Crew",
+      "summary": "The fisherman says the dhow departed with an entire crew. He never expected to see it return.",
+      "location": "Shoreline"
+    },
+    "waiting_return": {
+      "title": "Waiting for Their Return",
+      "summary": "Families have been gathering by the shore, hoping their loved ones would return. For many of them, the waiting continues.",
+      "location": "Shoreline"
+    }
+  },
+  "inspections": {
+    "village": [
+      {
+        "id": "well",
+        "at": [
+          424,
+          376
+        ],
+        "label": "Village well",
+        "text": "A worn rope rests against the cool stone."
+      },
+      {
+        "id": "nets",
+        "at": [
+          623,
+          509
+        ],
+        "label": "Fishing nets",
+        "text": "Nets and rope have been carefully laid out to dry."
+      }
+    ],
+    "merchant_majlis": [
+      {
+        "id": "coffee",
+        "at": [
+          191,
+          115
+        ],
+        "label": "Coffee service",
+        "text": "Small cups sit beside the coffee pot."
+      }
+    ],
+    "weaver_family": [
+      {
+        "id": "weaving",
+        "at": [
+          191,
+          137
+        ],
+        "label": "Woven mat",
+        "text": "Muted red and green threads form a patient pattern."
+      }
+    ]
+  }
+}

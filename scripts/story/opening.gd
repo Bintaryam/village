@@ -1,0 +1,221 @@
+extends Node2D
+## Small integration layer for interaction, configured events, dialogue and local memory.
+const STATE := preload("res://scripts/story/game_state.gd")
+const EVENT := preload("res://scripts/story/scripted_event.gd")
+const UI := preload("res://scripts/story/story_ui.gd")
+const AUDIO := preload("res://scripts/story/coastal_audio.gd")
+const CONTROL := preload("res://scripts/input/interact_control.gd")
+var world: Node2D
+var state: RefCounted
+var event: RefCounted
+var ui: Control
+var audio: Node2D
+var control: Control
+var content: Dictionary
+var nearest := ""
+var _points: Dictionary = {}
+var _marker: Line2D
+var _hint: Label
+var _cooldown := 0.0
+var _touch_was_visible := false
+
+func setup(owner_world: Node2D) -> void:
+	world = owner_world
+	content = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/opening.json"))
+	state = STATE.new()
+	state.definitions = content.discoveries
+	state.storage_enabled = DisplayServer.get_name()!="headless" and not "--test" in OS.get_cmdline_user_args()
+	event = EVENT.new()
+	event.config = content.event
+	event.state = state
+	event.world = world
+	audio = Node2D.new()
+	audio.set_script(AUDIO)
+	add_child(audio)
+	audio.crowd.position = EVENT.point(content.event.observation_at)
+	control = Control.new()
+	control.set_script(CONTROL)
+	control.position = Vector2(326,152)
+	control.size = Vector2(48,48)
+	control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world.get_node("HUD").add_child(control)
+	control.activated.connect(interact)
+	ui = Control.new()
+	ui.set_script(UI)
+	world.get_node("HUD").add_child(ui)
+	ui.conversation_finished.connect(_conversation_finished)
+	ui.line_changed.connect(_speaker_changed)
+	ui.lock_changed.connect(_lock)
+	ui.sound_requested.connect(_toggle_sound)
+	ui.restart_requested.connect(_restart)
+	state.discovery_added.connect(_discovered)
+	_marker = Line2D.new()
+	_marker.z_index = 5
+	_marker.width = 1
+	_marker.default_color = Color("fff3d8")
+	_marker.points = PackedVector2Array([Vector2(0,-3),Vector2(3,0),Vector2(0,3),Vector2(-3,0),Vector2(0,-3)])
+	add_child(_marker)
+	_hint = Label.new()
+	_hint.position = Vector2(100,7)
+	_hint.size = Vector2(214,22)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_size_override("font_size",11)
+	_hint.add_theme_color_override("font_color",Color("fff3d8"))
+	_hint.add_theme_color_override("font_shadow_color",Color("302f28"))
+	_hint.add_theme_constant_override("shadow_offset_x",1)
+	_hint.add_theme_constant_override("shadow_offset_y",1)
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world.get_node("HUD").add_child(_hint)
+	ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+
+func restore() -> bool:
+	var checkpoint: Dictionary = state.restore()
+	ui.entries = state.entries
+	audio.muted = state.muted
+	ui.muted = state.muted
+	if checkpoint.is_empty(): return false
+	var data: Dictionary = world._read_zone(checkpoint.zone)
+	var at: Vector2 = checkpoint.at
+	var safe := Rect2(8,8,data.size[0]-16,data.size[1]-16).has_point(at)
+	for solid: Array in data.solids:
+		if Rect2(solid[0]-4,solid[1]-4,solid[2]+8,solid[3]+8).has_point(at): safe = false
+	for door: Dictionary in data.doors:
+		if Rect2(door.rect[0]-5,door.rect[1]-5,door.rect[2]+10,door.rect[3]+10).has_point(at): safe = false
+	if not safe:
+		data = world._read_zone("village")
+		at = Vector2(584,470)
+	world._install_zone(data,at)
+	return true
+
+func prepare(data: Dictionary) -> Dictionary:
+	if data.id!="village": return data
+	var result := data.duplicate(true)
+	var props: Array = []
+	# The original dhow is the arriving vessel; the other harbour craft remain untouched.
+	for prop: Dictionary in result.props:
+		if not str(prop.texture).contains("/dhow_"): props.append(prop)
+	result.props = props
+	return result
+
+func on_zone() -> void:
+	_points.clear()
+	for data: Dictionary in content.inspections.get(world.zone_id,[]): _points[data.id] = data
+	nearest = ""
+	_hint.text = ""
+	_marker.visible = false
+	event.install()
+
+func on_travel(from: String, to: String) -> void:
+	event.transition(from,to)
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(world.player): return
+	_cooldown = maxf(0,_cooldown-delta)
+	if event.tick(delta,ui.mode=="" and not world._transitioning):
+		ui.notify(content.event.arrival_notice)
+		save_checkpoint()
+	audio.tick(delta,world,event.started() and not event.completed(),ui.mode=="dialogue")
+	_update_nearest()
+
+func _update_nearest() -> void:
+	nearest = ""
+	var closest := 27.0
+	var at := Vector2.ZERO
+	var title := ""
+	if ui.mode=="" and not world._transitioning:
+		for key: String in _points:
+			var point: Vector2 = EVENT.point(_points[key].at)
+			var distance: float = world.player.position.distance_to(point)
+			if distance<closest:
+				closest = distance
+				nearest = key
+				at = point
+				title = _points[key].label
+		if world.zone_id=="village" and event.started() and state.arrival>=float(content.event.arrival_seconds):
+			for key: String in event.actors:
+				var actor: Node2D = event.actors[key]
+				if event.completed() and not content.followups.has(key): continue
+				var distance: float = world.player.position.distance_to(actor.position)
+				if distance<closest:
+					closest = distance
+					nearest = "npc:"+key
+					at = actor.position
+					title = actor.label if event.completed() else "Listen to the gathering"
+	_marker.visible = nearest!=""
+	_marker.position = at-Vector2(0,31)
+	_hint.text = title
+	_hint.visible = ui.mode==""
+	control.available = nearest!=""
+	control.visible = ui.mode==""
+	control.queue_redraw()
+	if ui.mode!="": world._touch.visible = false
+
+func interact() -> void:
+	if _cooldown>0 or ui.mode!="" or world._transitioning: return
+	_cooldown = .35
+	if nearest.begins_with("npc:"):
+		var id: String = content.followups.get(nearest.trim_prefix("npc:"),"") if event.completed() else content.event.conversation
+		start_dialogue(id)
+	elif _points.has(nearest):
+		ui.notify(_points[nearest].text)
+		for id: String in _points[nearest].get("discoveries",[]): state.discover(id)
+
+func start_dialogue(id: String) -> bool:
+	if not content.dialogues.has(id) or ui.mode!="": return false
+	var data: Dictionary = content.dialogues[id]
+	if not state.allowed(data) or (not data.get("repeatable",true) and state.conversations.get(id,false)): return false
+	if id==content.event.conversation: state.discover(content.event.observation_discovery)
+	ui.start(id,data)
+	return true
+
+func _conversation_finished(id: String) -> void:
+	var data: Dictionary = content.dialogues[id]
+	state.conversations[id] = true
+	for key: String in data.get("events",[]): state.events[key] = true
+	for key: String in data.get("discoveries",[]): state.discover(key)
+	_cooldown = .4
+	save_checkpoint()
+
+func _speaker_changed(id: String) -> void:
+	event.speaker = id
+
+func _discovered(entry: Dictionary) -> void:
+	ui.entries = state.entries
+	ui.notify("Notebook: "+entry.title)
+	save_checkpoint()
+
+func _lock(locked: bool) -> void:
+	if not is_instance_valid(world.player): return
+	if locked:
+		_touch_was_visible = world._touch.visible
+	else:
+		world._touch.visible = _touch_was_visible
+	world._camera.offset = Vector2(0,64 if ui.mode=="dialogue" else 0)
+	world.player.movement_enabled = not locked and not world._transitioning
+	world.player.velocity = Vector2.ZERO
+	if not locked:
+		world.player._held_at_arrival = world.player.movement_input.read_direction()
+		world._touch.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	_cooldown = .3
+
+func play(id: String, volume := -14.0) -> void:
+	audio.play(id,volume)
+
+func _toggle_sound() -> void:
+	state.muted = not state.muted
+	audio.muted = state.muted
+	ui.muted = state.muted
+	save_checkpoint()
+
+func _restart() -> void:
+	DirAccess.remove_absolute(STATE.SAVE_PATH)
+	get_tree().reload_current_scene()
+
+func save_checkpoint() -> void:
+	if not is_instance_valid(world.player): return
+	state.save_game(world.zone_id,world.player.position)
+	if not state.storage_ok: ui.notify("Browser storage is unavailable this session.")
+
+func _notification(what: int) -> void:
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world) and is_instance_valid(world.player) and not world._transitioning:
+		save_checkpoint()

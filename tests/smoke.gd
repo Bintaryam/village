@@ -21,9 +21,6 @@ func _run() -> void:
 	world = WORLD_SCENE.instantiate()
 	root.add_child(world)
 	current_scene = world
-	if "--other" in OS.get_cmdline_user_args():
-		world.adventure.other = true
-		world.open_zone("village")
 	await physics_frame
 	player = world.player
 	if player == null:

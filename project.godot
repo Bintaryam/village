@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 
-config/name="Where the Tide Rests"
+config/name="Red Island"
 run/main_scene="res://scenes/world/world.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 

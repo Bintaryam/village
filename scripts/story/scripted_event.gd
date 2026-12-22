@@ -54,6 +54,7 @@ func install() -> void:
 	boat.play()
 	for data: Dictionary in config.actors:
 		if completed() and state.dispersal>=float(config.dispersal_seconds) and not data.get("stay",false): continue
+		if data.id == "sailor" and float(state.environment.get("sailor_walk",0)) >= 1: continue
 		var actor := NPC.instantiate()
 		actor.configure(data)
 		actors[data.id] = actor
@@ -68,6 +69,7 @@ func pose(delta: float) -> void:
 		var actor: Node2D = actors[id]
 		if not is_instance_valid(actor): continue
 		var data: Dictionary = actor.definition
+		if id == "sailor" and float(state.environment.get("sailor_walk",0)) > 0: continue
 		var points: Array = [data.from]
 		points.append_array(data.get("via",[]))
 		points.append(data.at)

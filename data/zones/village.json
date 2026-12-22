@@ -1801,27 +1801,6 @@
       ]
     },
     {
-      "texture": "res://assets/furniture/jar_glaze.png",
-      "at": [
-        506,
-        368
-      ]
-    },
-    {
-      "texture": "res://assets/furniture/jar_sand.png",
-      "at": [
-        515,
-        371
-      ]
-    },
-    {
-      "texture": "res://assets/furniture/basket.png",
-      "at": [
-        515,
-        363
-      ]
-    },
-    {
       "texture": "res://assets/furniture/sack.png",
       "at": [
         388,

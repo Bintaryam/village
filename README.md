@@ -9,8 +9,8 @@ An atmospheric Emirati coastal mystery in a fictional traditional village. This 
 - **Interaction** · A small diamond appears near meaningful objects. On phones, tap the diamond button at the lower right while using the movement pad.
 - **Dialogue** · Tap the dialogue box or press E/Space to continue. Movement pauses until the conversation ends.
 - **Notebook** · Tap Notebook or press J. Swipe or use the mouse wheel to read observations in discovery order; tap Close or press J/Escape to return.
-- **Menu / Escape** · Resume, Save Game, Load Game, sound, confirmed deletion and restart. There is one autosave and three manual slots. M toggles sound.
-- **Version** · `v0.0.3` remains at the bottom of the game; development Web builds also show a short commit identifier.
+- **Menu / Escape** · Resume, Settings and confirmed Restart Game. The game resumes one autosave. M toggles sound. Existing manual files stay on the device.
+- **Version** · `v0.0.4` remains at the bottom of the game; development Web builds also show a short commit identifier.
 - **Testing builds** · Tap the version stamp five times within three seconds, use F8, or open Menu → Developer tools. Enter a separate test session, choose coherent story checkpoints, change time, travel or reset test state. Choose **Exit testing** to restore your normal session. The TEST stamp identifies the isolated session.
 - **Persistence** · Browser site storage holds saves. Private browsing, clearing site data or changing deployment origin can lose access. Earlier journals are imported without deleting the original; historical in-game times remain unrecorded rather than invented.
 - Walk through an open wooden threshold to change places. Walk back through it to return.
@@ -44,4 +44,6 @@ The workflow runs content validation, the movement/door smoke suite, `tests/stor
 
 Built with Godot Engine, distributed under the MIT license. [Godot license and third-party notices](https://godotengine.org/license/)
 
-Production exports can disable every developer entry point with `RED_ISLAND_PRODUCTION=1 tools/export_web.sh`, or turn off the central development setting. The current phone-testing build enables tools. Save schema 4 preserves normal slots separately from the developer save.
+Production exports can disable every developer entry point with `RED_ISLAND_PRODUCTION=1 tools/export_web.sh`, or turn off the central development setting. The current phone-testing build enables tools. The autosave retains compatibility with the existing save schema. The developer save and audio settings use separate files.
+
+After the gathering, villagers return to the courtyard houses and public spaces. Several optional investigations can be explored independently. See [PROGRESSION.md](PROGRESSION.md) for the developer-facing progression network.

@@ -4,6 +4,7 @@ const STATE := preload("res://scripts/story/game_state.gd")
 const EVENT := preload("res://scripts/story/scripted_event.gd")
 const UI := preload("res://scripts/story/story_ui.gd")
 const AUDIO := preload("res://scripts/story/coastal_audio.gd")
+const INVESTIGATIONS := preload("res://scripts/story/investigations.gd")
 const CONTROL := preload("res://scripts/input/interact_control.gd")
 var world: Node2D
 var state: RefCounted
@@ -14,6 +15,7 @@ var control: Control
 var content: Dictionary
 var characters: Dictionary
 var foundation: Node2D
+var investigations: Node2D
 var nearest := ""
 var _points: Dictionary = {}
 var _marker: Line2D
@@ -48,11 +50,14 @@ func setup(owner_world: Node2D) -> void:
 	control.activated.connect(interact)
 	ui = Control.new()
 	ui.set_script(UI)
+	for id: String in characters: ui.voice_profiles[id] = characters[id].voice
 	world.get_node("HUD").add_child(ui)
 	ui.conversation_finished.connect(_conversation_finished)
 	ui.line_changed.connect(_speaker_changed)
 	ui.lock_changed.connect(_lock)
 	ui.sound_requested.connect(_toggle_sound)
+	ui.babble_requested.connect(_babble)
+	ui.babble_stopped.connect(audio.stop_voice)
 	state.discovery_added.connect(_discovered)
 	_marker = Line2D.new()
 	_marker.z_index = 5
@@ -74,7 +79,10 @@ func setup(owner_world: Node2D) -> void:
 	foundation = load("res://scripts/foundation/foundation.gd").new()
 	add_child(foundation)
 	foundation.setup(self)
-	ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+	investigations = INVESTIGATIONS.new()
+	add_child(investigations)
+	investigations.setup(self)
+	if foundation.saves.error == "": ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
 func person_name(id: String) -> String:
 	var person: Dictionary = characters.get(id,{})
@@ -87,8 +95,6 @@ func restore() -> bool:
 
 func install_checkpoint(checkpoint: Dictionary) -> void:
 	ui.entries = state.entries
-	audio.muted = state.muted
-	ui.muted = state.muted
 	var data: Dictionary = world._read_zone(checkpoint.zone)
 	var at: Vector2 = checkpoint.at
 	var safe := Rect2(8,8,data.size[0]-16,data.size[1]-16).has_point(at)
@@ -108,7 +114,7 @@ func prepare(data: Dictionary) -> Dictionary:
 	var props: Array = []
 	# The original dhow is the arriving vessel; the other harbour craft remain untouched.
 	for prop: Dictionary in result.props:
-		if not str(prop.texture).contains("/dhow_"): props.append(prop)
+		if not str(prop.texture).contains("/dhow_") and not str(prop.texture).ends_with("/donkey.png"): props.append(prop)
 	result.props = props
 	return result
 
@@ -120,6 +126,7 @@ func on_zone() -> void:
 	_marker.visible = false
 	event.install()
 	foundation.on_zone()
+	investigations.on_zone()
 
 func on_travel(from: String, to: String) -> void:
 	event.transition(from,to)
@@ -127,11 +134,13 @@ func on_travel(from: String, to: String) -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(world.player): return
 	_cooldown = maxf(0,_cooldown-delta)
-	if event.tick(minf(delta,.1),delta<.5 and foundation.focused and not foundation._was_hidden and ui.mode=="" and not world._transitioning):
-		ui.notify(content.event.arrival_notice)
-		save_checkpoint()
+	var active: bool = delta < .5 and foundation.focused and not foundation._was_hidden and ui.mode == "" and not world._transitioning
+	if not investigations.sea.active():
+		if event.tick(minf(delta,.1),active):
+			ui.notify(content.event.arrival_notice)
+			save_checkpoint()
+	investigations.tick(minf(delta,.1),active)
 	audio.tick(delta,world,event.started() and not event.completed(),ui.mode=="dialogue")
-	audio.shore.volume_db = -11 if foundation.clock.period() in ["Midday","Night"] else -7
 	_update_nearest()
 
 func _update_nearest() -> void:
@@ -139,7 +148,7 @@ func _update_nearest() -> void:
 	var closest := 27.0
 	var at := Vector2.ZERO
 	var title := ""
-	if ui.mode=="" and not world._transitioning:
+	if ui.mode=="" and not world._transitioning and not investigations.sea.active():
 		for key: String in _points:
 			var point: Vector2 = EVENT.point(_points[key].at)
 			var distance: float = world.player.position.distance_to(point)
@@ -148,22 +157,26 @@ func _update_nearest() -> void:
 				nearest = key
 				at = point
 				title = _points[key].label
+		var available: Dictionary = investigations.residents.duplicate()
 		if world.zone_id=="village" and event.started() and state.arrival>=float(content.event.arrival_seconds):
 			for key: String in event.actors:
-				var actor: Node2D = event.actors[key]
-				if event.completed() and not content.followups.has(key): continue
-				var distance: float = world.player.position.distance_to(actor.position)
-				if distance<closest:
-					closest = distance
-					nearest = "npc:"+key
-					at = actor.position
-					title = actor.label if event.completed() else "Listen to the gathering"
+				if not event.completed() or content.followups.has(key):
+					available[key] = event.actors[key]
+		for key: String in available:
+			var actor: Node2D = available[key]
+			var distance: float = world.player.position.distance_to(actor.position)
+			if distance < closest:
+				closest = distance
+				nearest = "npc:" + key
+				at = actor.position
+				title = actor.label if event.completed() else "Listen to the gathering"
+
 	_marker.visible = nearest!=""
 	_marker.position = at-Vector2(0,31)
 	_hint.text = title
 	_hint.visible = ui.mode==""
 	control.available = nearest!=""
-	control.visible = ui.mode==""
+	control.visible = ui.mode=="" and not investigations.sea.active()
 	control.queue_redraw()
 	if ui.mode!="": world._touch.visible = false
 
@@ -171,10 +184,16 @@ func interact() -> void:
 	if _cooldown>0 or ui.mode!="" or world._transitioning: return
 	_cooldown = .35
 	if nearest.begins_with("npc:"):
-		var id: String = content.followups.get(nearest.trim_prefix("npc:"),"") if event.completed() else content.event.conversation
+		var actor_id := nearest.trim_prefix("npc:")
+		var id: String = content.event.conversation
+		if event.completed():
+			id = investigations.talk(actor_id)
+			if id == "": id = content.followups.get(actor_id, "")
 		start_dialogue(id)
 	elif nearest in ["bed","mandoos"]:
 		foundation.execute(nearest)
+	elif investigations.interact(nearest):
+		return
 	elif _points.has(nearest):
 		ui.notify(_points[nearest].text)
 		for id: String in _points[nearest].get("discoveries",[]): state.discover(id)
@@ -223,11 +242,11 @@ func _lock(locked: bool) -> void:
 func play(id: String, volume := -14.0) -> void:
 	audio.play(id,volume)
 
+func _babble(actor_id: String) -> void:
+	audio.voice(characters.get(actor_id, {}).get("voice","man"))
+
 func _toggle_sound() -> void:
-	state.muted = not state.muted
-	audio.muted = state.muted
-	ui.muted = state.muted
-	save_checkpoint()
+	foundation.change_setting("muted", not audio.muted)
 
 func save_checkpoint() -> void:
 	if is_instance_valid(world.player): foundation.autosave()

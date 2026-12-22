@@ -13,6 +13,7 @@ func _run() -> void:
 	current_scene = world
 	await steps(3)
 	story = world.story
+	story.ui.typewriter = false
 	world.open_zone("village")
 	check(not story.state.allowed({"requires_discoveries":["returned_sailor"]}),"Discovery-conditioned dialogue is initially unavailable")
 	check(not story.event.started() and story.event.actors.is_empty(),"Opening is empty")
@@ -166,6 +167,7 @@ func _run() -> void:
 	current_scene = world
 	await steps(3)
 	story = world.story
+	story.ui.typewriter = false
 	world.open_zone("village")
 	check(not story.start_dialogue("fisherman_crew"),"Conditional conversation unavailable early")
 	story.state.elapsed = float(story.content.event.fallback_seconds)

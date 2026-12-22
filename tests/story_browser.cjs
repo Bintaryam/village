@@ -28,7 +28,7 @@ const url = process.argv[2] || 'http://127.0.0.1:4173/story-qa/';
  for(let i=0;i<7;i++){
   assert.equal((await state()).line,i);
   if(i===5){await tap(170,174);assert.equal((await state()).line,5,'Silence holds before advancing')}
-  await page.waitForFunction(()=>window.__redIslandQA.wait===0);
+  await page.waitForFunction(()=>window.__redIslandQA.wait===0 && window.__redIslandQA.reveal===-1);
   if(i%2)await page.keyboard.press('Space');else await tap(170,174);
   await page.waitForTimeout(70);
  }
@@ -36,12 +36,12 @@ const url = process.argv[2] || 'http://127.0.0.1:4173/story-qa/';
  assert.equal((await state()).completed,true);
  assert.equal((await state()).pad,true,'Movement pad restored on phone');
  await page.keyboard.press('5');await page.waitForFunction(()=>window.__redIslandQA.actors===3);await page.waitForTimeout(450);await shot('04-aftermath');
- await page.keyboard.press('e');await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');await page.waitForFunction(()=>window.__redIslandQA.wait===0);await tap(170,174);await page.waitForTimeout(450);
+ await page.keyboard.press('e');await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');await page.waitForFunction(()=>window.__redIslandQA.wait===0 && window.__redIslandQA.reveal===-1);await tap(170,174);await page.waitForTimeout(450);
  assert.ok((await state()).entries.includes('missing_crew'));
  await page.keyboard.down('ArrowDown');await page.waitForFunction(()=>window.__redIslandQA.at[1]>=607);await page.keyboard.up('ArrowDown');
  await page.keyboard.down('ArrowLeft');await page.waitForFunction(()=>window.__redIslandQA.at[0]<=650);await page.keyboard.up('ArrowLeft');await page.waitForTimeout(200);
  assert.equal((await state()).nearest,'npc:waiting_woman');
- await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');await page.waitForFunction(()=>window.__redIslandQA.wait===0);await page.keyboard.press('e');await page.waitForTimeout(450);
+ await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');await page.waitForFunction(()=>window.__redIslandQA.wait===0 && window.__redIslandQA.reveal===-1);await page.keyboard.press('e');await page.waitForTimeout(450);
  const entries=(await state()).entries;
  assert.deepEqual(entries,['shore_gathering','returned_sailor','missing_crew','waiting_return']);
  await tap(45,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='notebook');await page.waitForTimeout(300);await shot('05-notebook');

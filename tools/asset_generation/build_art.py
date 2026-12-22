@@ -272,7 +272,6 @@ def make_village(assets):
     place(zone, assets, "launch", 797, 553, fps=1.4)
     for key, x, y in (("net", 623, 497), ("rope", 642, 472), ("chest", 618, 465),
                       ("basket", 606, 459), ("rope", 630, 509), ("sack", 594, 439),
-                      ("jar_glaze", 506, 368), ("jar_sand", 515, 371), ("basket", 515, 363),
                       ("sack", 388, 536), ("chest", 395, 528), ("basket", 379, 545)):
         place(zone, assets, key, x, y, (9, 5) if key in ("chest", "sack") else None)
 

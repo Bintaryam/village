@@ -1,0 +1,212 @@
+{
+  "id": "clay",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      217,
+      157
+    ]
+  },
+  "solids": [
+    [
+      57,
+      34,
+      270,
+      7
+    ],
+    [
+      57,
+      41,
+      7,
+      157
+    ],
+    [
+      320,
+      41,
+      7,
+      157
+    ],
+    [
+      64,
+      191,
+      142,
+      7
+    ],
+    [
+      224,
+      191,
+      96,
+      7
+    ],
+    [
+      64,
+      41,
+      98,
+      37
+    ],
+    [
+      172,
+      41,
+      101,
+      52
+    ],
+    [
+      64,
+      108,
+      53,
+      74
+    ],
+    [
+      119,
+      173,
+      7,
+      5
+    ],
+    [
+      135,
+      177,
+      7,
+      5
+    ],
+    [
+      151,
+      173,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        206,
+        184,
+        18,
+        10
+      ],
+      "arrival": [
+        215,
+        167
+      ],
+      "target": "village",
+      "target_door": "clay_gate"
+    },
+    {
+      "id": "kitchen",
+      "rect": [
+        104,
+        78,
+        18,
+        10
+      ],
+      "arrival": [
+        113,
+        98
+      ],
+      "target": "clay_kitchen",
+      "target_door": "court"
+    },
+    {
+      "id": "family",
+      "rect": [
+        213,
+        93,
+        18,
+        10
+      ],
+      "arrival": [
+        222,
+        113
+      ],
+      "target": "clay_family",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        117,
+        136,
+        10,
+        18
+      ],
+      "arrival": [
+        137,
+        145
+      ],
+      "target": "clay_store",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/clay_cutaway.png",
+      "at": [
+        57,
+        197
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/clay_kitchen_frontage.png",
+      "at": [
+        64,
+        78
+      ],
+      "offset": [
+        0,
+        -59
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/clay_family_frontage.png",
+      "at": [
+        172,
+        93
+      ],
+      "offset": [
+        0,
+        -74
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/clay_store_frontage.png",
+      "at": [
+        64,
+        182
+      ],
+      "offset": [
+        0,
+        -96
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        122,
+        175
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        138,
+        179
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        154,
+        175
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/clay_courtyard.png"
+}

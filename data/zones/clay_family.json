@@ -1,0 +1,117 @@
+{
+  "id": "clay_family",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      135
+    ]
+  },
+  "solids": [
+    [
+      88,
+      53,
+      208,
+      7
+    ],
+    [
+      88,
+      60,
+      7,
+      108
+    ],
+    [
+      289,
+      60,
+      7,
+      108
+    ],
+    [
+      95,
+      161,
+      88,
+      7
+    ],
+    [
+      201,
+      161,
+      88,
+      7
+    ],
+    [
+      110,
+      82,
+      17,
+      7
+    ],
+    [
+      264,
+      84,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        154,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        137
+      ],
+      "target": "clay",
+      "target_door": "family"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/clay_family_cutaway.png",
+      "at": [
+        88,
+        167
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        217,
+        113
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        206,
+        116
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        118,
+        85
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        267,
+        86
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/clay_family.png"
+}

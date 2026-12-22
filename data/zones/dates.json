@@ -1,0 +1,252 @@
+{
+  "id": "dates",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      226,
+      154
+    ]
+  },
+  "solids": [
+    [
+      54,
+      31,
+      277,
+      7
+    ],
+    [
+      54,
+      38,
+      7,
+      157
+    ],
+    [
+      324,
+      38,
+      7,
+      157
+    ],
+    [
+      61,
+      188,
+      154,
+      7
+    ],
+    [
+      233,
+      188,
+      91,
+      7
+    ],
+    [
+      61,
+      38,
+      104,
+      49
+    ],
+    [
+      182,
+      38,
+      76,
+      39
+    ],
+    [
+      267,
+      99,
+      57,
+      80
+    ],
+    [
+      111,
+      113,
+      7,
+      6
+    ],
+    [
+      80,
+      104,
+      7,
+      6
+    ],
+    [
+      82,
+      170,
+      7,
+      5
+    ],
+    [
+      98,
+      174,
+      7,
+      5
+    ],
+    [
+      114,
+      170,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        215,
+        181,
+        18,
+        10
+      ],
+      "arrival": [
+        224,
+        164
+      ],
+      "target": "village",
+      "target_door": "dates_gate"
+    },
+    {
+      "id": "sleep",
+      "rect": [
+        104,
+        87,
+        18,
+        10
+      ],
+      "arrival": [
+        113,
+        107
+      ],
+      "target": "dates_sleep",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        211,
+        77,
+        18,
+        10
+      ],
+      "arrival": [
+        220,
+        97
+      ],
+      "target": "dates_store",
+      "target_door": "court"
+    },
+    {
+      "id": "family",
+      "rect": [
+        257,
+        130,
+        10,
+        18
+      ],
+      "arrival": [
+        247,
+        139
+      ],
+      "target": "dates_family",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/dates_cutaway.png",
+      "at": [
+        54,
+        194
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/dates_sleep_frontage.png",
+      "at": [
+        61,
+        87
+      ],
+      "offset": [
+        0,
+        -71
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/dates_store_frontage.png",
+      "at": [
+        182,
+        77
+      ],
+      "offset": [
+        0,
+        -61
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/dates_family_frontage.png",
+      "at": [
+        267,
+        179
+      ],
+      "offset": [
+        0,
+        -102
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        114,
+        116
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        83,
+        107
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        85,
+        172
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        101,
+        176
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        117,
+        172
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/dates_courtyard.png"
+}

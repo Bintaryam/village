@@ -1,0 +1,117 @@
+{
+  "id": "weaver_family",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      136
+    ]
+  },
+  "solids": [
+    [
+      82,
+      51,
+      220,
+      7
+    ],
+    [
+      82,
+      58,
+      7,
+      112
+    ],
+    [
+      295,
+      58,
+      7,
+      112
+    ],
+    [
+      89,
+      163,
+      94,
+      7
+    ],
+    [
+      201,
+      163,
+      94,
+      7
+    ],
+    [
+      104,
+      80,
+      17,
+      7
+    ],
+    [
+      270,
+      82,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        156,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        139
+      ],
+      "target": "weaver",
+      "target_door": "family"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/weaver_family_cutaway.png",
+      "at": [
+        82,
+        169
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        217,
+        111
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        206,
+        114
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        112,
+        83
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        273,
+        84
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/weaver_family.png"
+}

@@ -1,0 +1,181 @@
+{
+  "id": "clay_store",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      218,
+      134
+    ]
+  },
+  "solids": [
+    [
+      109,
+      58,
+      166,
+      7
+    ],
+    [
+      109,
+      65,
+      7,
+      99
+    ],
+    [
+      116,
+      157,
+      152,
+      7
+    ],
+    [
+      268,
+      65,
+      7,
+      37
+    ],
+    [
+      268,
+      120,
+      7,
+      37
+    ],
+    [
+      132,
+      81,
+      12,
+      6
+    ],
+    [
+      162,
+      86,
+      12,
+      6
+    ],
+    [
+      192,
+      81,
+      12,
+      6
+    ],
+    [
+      222,
+      86,
+      12,
+      6
+    ],
+    [
+      241,
+      131,
+      8,
+      5
+    ],
+    [
+      131,
+      114,
+      8,
+      5
+    ],
+    [
+      241,
+      143,
+      8,
+      5
+    ],
+    [
+      131,
+      127,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        261,
+        102,
+        10,
+        18
+      ],
+      "arrival": [
+        244,
+        111
+      ],
+      "target": "clay",
+      "target_door": "store"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/clay_store_cutaway.png",
+      "at": [
+        109,
+        163
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        138,
+        84
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        168,
+        89
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        198,
+        84
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        228,
+        89
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        245,
+        133
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        135,
+        116
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        245,
+        145
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        135,
+        129
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/clay_store.png"
+}

@@ -1,0 +1,181 @@
+{
+  "id": "dates_store",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      135
+    ]
+  },
+  "solids": [
+    [
+      103,
+      56,
+      178,
+      7
+    ],
+    [
+      103,
+      63,
+      7,
+      103
+    ],
+    [
+      274,
+      63,
+      7,
+      103
+    ],
+    [
+      110,
+      159,
+      73,
+      7
+    ],
+    [
+      201,
+      159,
+      73,
+      7
+    ],
+    [
+      126,
+      79,
+      12,
+      6
+    ],
+    [
+      156,
+      84,
+      12,
+      6
+    ],
+    [
+      186,
+      79,
+      12,
+      6
+    ],
+    [
+      216,
+      84,
+      12,
+      6
+    ],
+    [
+      247,
+      103,
+      8,
+      5
+    ],
+    [
+      125,
+      112,
+      8,
+      5
+    ],
+    [
+      247,
+      115,
+      8,
+      5
+    ],
+    [
+      125,
+      125,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        152,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        135
+      ],
+      "target": "dates",
+      "target_door": "store"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/dates_store_cutaway.png",
+      "at": [
+        103,
+        165
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        132,
+        82
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        162,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        192,
+        82
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        222,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        251,
+        105
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        129,
+        114
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        251,
+        117
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        129,
+        127
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/dates_store.png"
+}

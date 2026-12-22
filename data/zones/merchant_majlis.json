@@ -1,0 +1,117 @@
+{
+  "id": "merchant_majlis",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      191,
+      136
+    ]
+  },
+  "solids": [
+    [
+      82,
+      51,
+      219,
+      7
+    ],
+    [
+      82,
+      58,
+      7,
+      112
+    ],
+    [
+      294,
+      58,
+      7,
+      112
+    ],
+    [
+      89,
+      163,
+      93,
+      7
+    ],
+    [
+      200,
+      163,
+      94,
+      7
+    ],
+    [
+      118,
+      145,
+      17,
+      7
+    ],
+    [
+      260,
+      150,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        182,
+        156,
+        18,
+        10
+      ],
+      "arrival": [
+        191,
+        139
+      ],
+      "target": "merchant",
+      "target_door": "majlis"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/merchant_majlis_cutaway.png",
+      "at": [
+        82,
+        169
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        179,
+        107
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        220,
+        109
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        126,
+        148
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        263,
+        152
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/merchant_majlis.png"
+}

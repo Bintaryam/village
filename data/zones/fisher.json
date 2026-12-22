@@ -1,0 +1,246 @@
+{
+  "id": "fisher",
+  "kind": "courtyard",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      230,
+      152
+    ]
+  },
+  "solids": [
+    [
+      45,
+      38,
+      294,
+      7
+    ],
+    [
+      45,
+      45,
+      7,
+      148
+    ],
+    [
+      332,
+      45,
+      7,
+      148
+    ],
+    [
+      52,
+      186,
+      167,
+      7
+    ],
+    [
+      237,
+      186,
+      95,
+      7
+    ],
+    [
+      52,
+      45,
+      109,
+      45
+    ],
+    [
+      169,
+      45,
+      76,
+      44
+    ],
+    [
+      271,
+      45,
+      61,
+      53
+    ],
+    [
+      257,
+      123,
+      7,
+      6
+    ],
+    [
+      73,
+      168,
+      7,
+      5
+    ],
+    [
+      89,
+      172,
+      7,
+      5
+    ],
+    [
+      105,
+      168,
+      7,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "gate",
+      "rect": [
+        219,
+        179,
+        18,
+        10
+      ],
+      "arrival": [
+        228,
+        162
+      ],
+      "target": "village",
+      "target_door": "fisher_gate"
+    },
+    {
+      "id": "sleep",
+      "rect": [
+        97,
+        90,
+        18,
+        10
+      ],
+      "arrival": [
+        106,
+        110
+      ],
+      "target": "fisher_sleep",
+      "target_door": "court"
+    },
+    {
+      "id": "store",
+      "rect": [
+        198,
+        89,
+        18,
+        10
+      ],
+      "arrival": [
+        207,
+        109
+      ],
+      "target": "fisher_store",
+      "target_door": "court"
+    },
+    {
+      "id": "kitchen",
+      "rect": [
+        292,
+        98,
+        18,
+        10
+      ],
+      "arrival": [
+        301,
+        118
+      ],
+      "target": "fisher_kitchen",
+      "target_door": "court"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/fisher_cutaway.png",
+      "at": [
+        45,
+        192
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/fisher_sleep_frontage.png",
+      "at": [
+        52,
+        90
+      ],
+      "offset": [
+        0,
+        -67
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/fisher_store_frontage.png",
+      "at": [
+        169,
+        89
+      ],
+      "offset": [
+        0,
+        -66
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/fisher_kitchen_frontage.png",
+      "at": [
+        271,
+        98
+      ],
+      "offset": [
+        0,
+        -75
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        260,
+        126
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        76,
+        170
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        92,
+        174
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        108,
+        170
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/net.png",
+      "at": [
+        297,
+        171
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/rope.png",
+      "at": [
+        276,
+        174
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/fisher_courtyard.png"
+}

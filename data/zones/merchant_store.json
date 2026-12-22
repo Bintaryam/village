@@ -1,0 +1,181 @@
+{
+  "id": "merchant_store",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      192,
+      133
+    ]
+  },
+  "solids": [
+    [
+      115,
+      60,
+      154,
+      7
+    ],
+    [
+      115,
+      67,
+      7,
+      95
+    ],
+    [
+      262,
+      67,
+      7,
+      95
+    ],
+    [
+      122,
+      155,
+      61,
+      7
+    ],
+    [
+      201,
+      155,
+      61,
+      7
+    ],
+    [
+      138,
+      83,
+      12,
+      6
+    ],
+    [
+      168,
+      88,
+      12,
+      6
+    ],
+    [
+      198,
+      83,
+      12,
+      6
+    ],
+    [
+      228,
+      88,
+      12,
+      6
+    ],
+    [
+      235,
+      107,
+      8,
+      5
+    ],
+    [
+      137,
+      116,
+      8,
+      5
+    ],
+    [
+      235,
+      119,
+      8,
+      5
+    ],
+    [
+      137,
+      129,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        183,
+        148,
+        18,
+        10
+      ],
+      "arrival": [
+        192,
+        131
+      ],
+      "target": "merchant",
+      "target_door": "store"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/merchant_store_cutaway.png",
+      "at": [
+        115,
+        161
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        144,
+        86
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        174,
+        91
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        204,
+        86
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        234,
+        91
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        239,
+        109
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        141,
+        118
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        239,
+        121
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        141,
+        131
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/merchant_store.png"
+}

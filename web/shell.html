@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#252e2b">
+  <title>$GODOT_PROJECT_NAME</title>
+  <link rel="icon" href="data:,">
+  $GODOT_HEAD_INCLUDE
+  <style>
+    :root { color-scheme: dark; background: #252e2b; color: #f1d9ad; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+    body { font-family: system-ui, sans-serif; }
+    #safe-area {
+      position: fixed;
+      inset: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    #stage { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+    #canvas { display: block; image-rendering: pixelated; touch-action: none; user-select: none; }
+    #canvas:focus { outline: none; }
+    #status, noscript {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: .75rem;
+      padding: 1.25rem;
+      text-align: center;
+      background: #252e2b;
+    }
+    #status[hidden] { display: none; }
+    #status-name { margin: 0; font: 500 clamp(1.1rem, 4vw, 1.7rem) Georgia, serif; }
+    #status-message { margin: 0; max-width: 28rem; color: #dfcaad; }
+    progress { width: min(12rem, 60vw); height: 6px; accent-color: #79b6a5; }
+  </style>
+</head>
+<body>
+  <main id="safe-area">
+    <div id="stage">
+      <canvas id="canvas" width="384" height="216" tabindex="0"
+              aria-label="Where the Tide Rests. Walk with the touch control, WASD or arrow keys."></canvas>
+    </div>
+    <div id="status" role="status">
+      <p id="status-name">$GODOT_PROJECT_NAME</p>
+      <p id="status-message">Loading the village…</p>
+      <progress id="loading-progress" aria-label="Download progress"></progress>
+    </div>
+    <noscript>Enable JavaScript to play Where the Tide Rests.</noscript>
+  </main>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const config = $GODOT_CONFIG;
+    const canvas = document.getElementById("canvas");
+    const stage = document.getElementById("stage");
+    const status = document.getElementById("status");
+    const progress = document.getElementById("loading-progress");
+
+    // Size on device-pixel boundaries so Godot's logical pixel grid stays crisp.
+    function resizeCanvas() {
+      const density = window.devicePixelRatio || 1;
+      const available = Math.min(stage.clientWidth / 384, stage.clientHeight / 216) * density;
+      const scale = Math.max(1, Math.floor(available));
+      const width = 384 * scale;
+      const height = 216 * scale;
+      const fit = Math.min(available, 1);
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      canvas.style.width = (width / density * fit) + "px";
+      canvas.style.height = (height / density * fit) + "px";
+    }
+
+    resizeCanvas();
+    new ResizeObserver(resizeCanvas).observe(stage);
+    window.addEventListener("resize", resizeCanvas);
+    canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+    function showError(error) {
+      document.getElementById("status-message").textContent =
+        error instanceof Error ? error.message : String(error);
+      status.setAttribute("role", "alert");
+      progress.hidden = true;
+    }
+
+    if (typeof Engine === "undefined") {
+      showError("The game files could not load. Refresh to try again.");
+    } else {
+      const missing = Engine.getMissingFeatures({ threads: false });
+      if (missing.length) {
+        showError("This browser is missing " + missing.join(", ") + ".");
+      } else {
+        const engine = new Engine(config);
+        engine.startGame({
+          canvas,
+          onProgress(current, total) {
+            if (total > 0) {
+              progress.max = total;
+              progress.value = current;
+            }
+          }
+        }).then(() => { status.hidden = true; }).catch(showError);
+      }
+    }
+  </script>
+</body>
+</html>

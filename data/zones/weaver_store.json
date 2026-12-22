@@ -1,0 +1,181 @@
+{
+  "id": "weaver_store",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      160,
+      135
+    ]
+  },
+  "solids": [
+    [
+      103,
+      56,
+      178,
+      7
+    ],
+    [
+      274,
+      63,
+      7,
+      103
+    ],
+    [
+      110,
+      159,
+      164,
+      7
+    ],
+    [
+      103,
+      63,
+      7,
+      39
+    ],
+    [
+      103,
+      120,
+      7,
+      39
+    ],
+    [
+      126,
+      79,
+      12,
+      6
+    ],
+    [
+      156,
+      84,
+      12,
+      6
+    ],
+    [
+      186,
+      79,
+      12,
+      6
+    ],
+    [
+      216,
+      84,
+      12,
+      6
+    ],
+    [
+      247,
+      103,
+      8,
+      5
+    ],
+    [
+      125,
+      126,
+      8,
+      5
+    ],
+    [
+      247,
+      115,
+      8,
+      5
+    ],
+    [
+      125,
+      139,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        107,
+        102,
+        10,
+        18
+      ],
+      "arrival": [
+        134,
+        111
+      ],
+      "target": "weaver",
+      "target_door": "store"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/weaver_store_cutaway.png",
+      "at": [
+        103,
+        165
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        132,
+        82
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        162,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        192,
+        82
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        222,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        251,
+        105
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        129,
+        128
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        251,
+        117
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        129,
+        141
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/weaver_store.png"
+}

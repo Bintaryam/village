@@ -1,0 +1,2281 @@
+{
+  "id": "village",
+  "kind": "village",
+  "size": [
+    896,
+    656
+  ],
+  "markers": {
+    "arrival": [
+      584,
+      470
+    ],
+    "sikka": [
+      417,
+      284
+    ],
+    "harbour": [
+      684,
+      465
+    ],
+    "well_square": [
+      455,
+      370
+    ]
+  },
+  "solids": [
+    [
+      0,
+      0,
+      112,
+      656
+    ],
+    [
+      0,
+      0,
+      896,
+      59
+    ],
+    [
+      0,
+      629,
+      896,
+      27
+    ],
+    [
+      707,
+      0,
+      189,
+      4
+    ],
+    [
+      707,
+      4,
+      189,
+      4
+    ],
+    [
+      708,
+      8,
+      188,
+      4
+    ],
+    [
+      708,
+      12,
+      188,
+      4
+    ],
+    [
+      708,
+      16,
+      188,
+      4
+    ],
+    [
+      708,
+      20,
+      188,
+      4
+    ],
+    [
+      708,
+      24,
+      188,
+      4
+    ],
+    [
+      709,
+      28,
+      187,
+      4
+    ],
+    [
+      709,
+      32,
+      187,
+      4
+    ],
+    [
+      711,
+      36,
+      185,
+      4
+    ],
+    [
+      711,
+      40,
+      185,
+      4
+    ],
+    [
+      713,
+      44,
+      183,
+      4
+    ],
+    [
+      713,
+      48,
+      183,
+      4
+    ],
+    [
+      713,
+      52,
+      183,
+      4
+    ],
+    [
+      713,
+      56,
+      183,
+      4
+    ],
+    [
+      713,
+      60,
+      183,
+      4
+    ],
+    [
+      713,
+      64,
+      183,
+      4
+    ],
+    [
+      714,
+      68,
+      182,
+      4
+    ],
+    [
+      715,
+      72,
+      181,
+      4
+    ],
+    [
+      716,
+      76,
+      180,
+      4
+    ],
+    [
+      717,
+      80,
+      179,
+      4
+    ],
+    [
+      718,
+      84,
+      178,
+      4
+    ],
+    [
+      719,
+      88,
+      177,
+      4
+    ],
+    [
+      720,
+      92,
+      176,
+      4
+    ],
+    [
+      721,
+      96,
+      175,
+      4
+    ],
+    [
+      722,
+      100,
+      174,
+      4
+    ],
+    [
+      723,
+      104,
+      173,
+      4
+    ],
+    [
+      725,
+      108,
+      171,
+      4
+    ],
+    [
+      726,
+      112,
+      170,
+      4
+    ],
+    [
+      729,
+      116,
+      167,
+      4
+    ],
+    [
+      730,
+      120,
+      166,
+      4
+    ],
+    [
+      731,
+      124,
+      165,
+      4
+    ],
+    [
+      731,
+      128,
+      165,
+      4
+    ],
+    [
+      732,
+      132,
+      164,
+      4
+    ],
+    [
+      733,
+      136,
+      163,
+      4
+    ],
+    [
+      734,
+      140,
+      162,
+      4
+    ],
+    [
+      735,
+      144,
+      161,
+      4
+    ],
+    [
+      736,
+      148,
+      160,
+      4
+    ],
+    [
+      736,
+      152,
+      160,
+      4
+    ],
+    [
+      738,
+      156,
+      158,
+      4
+    ],
+    [
+      737,
+      160,
+      159,
+      4
+    ],
+    [
+      737,
+      164,
+      159,
+      4
+    ],
+    [
+      737,
+      168,
+      159,
+      4
+    ],
+    [
+      737,
+      172,
+      159,
+      4
+    ],
+    [
+      738,
+      176,
+      158,
+      4
+    ],
+    [
+      738,
+      180,
+      158,
+      4
+    ],
+    [
+      740,
+      184,
+      156,
+      4
+    ],
+    [
+      740,
+      188,
+      156,
+      4
+    ],
+    [
+      742,
+      192,
+      154,
+      4
+    ],
+    [
+      741,
+      196,
+      155,
+      4
+    ],
+    [
+      742,
+      200,
+      154,
+      4
+    ],
+    [
+      742,
+      204,
+      154,
+      4
+    ],
+    [
+      742,
+      208,
+      154,
+      4
+    ],
+    [
+      742,
+      212,
+      154,
+      4
+    ],
+    [
+      742,
+      216,
+      154,
+      4
+    ],
+    [
+      744,
+      220,
+      152,
+      4
+    ],
+    [
+      744,
+      224,
+      152,
+      4
+    ],
+    [
+      745,
+      228,
+      151,
+      4
+    ],
+    [
+      746,
+      232,
+      150,
+      4
+    ],
+    [
+      745,
+      236,
+      151,
+      4
+    ],
+    [
+      745,
+      240,
+      151,
+      4
+    ],
+    [
+      745,
+      244,
+      151,
+      4
+    ],
+    [
+      745,
+      248,
+      151,
+      4
+    ],
+    [
+      745,
+      252,
+      151,
+      4
+    ],
+    [
+      747,
+      256,
+      149,
+      4
+    ],
+    [
+      747,
+      260,
+      149,
+      4
+    ],
+    [
+      748,
+      264,
+      148,
+      4
+    ],
+    [
+      747,
+      268,
+      149,
+      4
+    ],
+    [
+      745,
+      272,
+      151,
+      4
+    ],
+    [
+      744,
+      276,
+      152,
+      4
+    ],
+    [
+      742,
+      280,
+      154,
+      4
+    ],
+    [
+      741,
+      284,
+      155,
+      4
+    ],
+    [
+      740,
+      288,
+      156,
+      4
+    ],
+    [
+      740,
+      292,
+      156,
+      4
+    ],
+    [
+      739,
+      296,
+      157,
+      4
+    ],
+    [
+      738,
+      300,
+      158,
+      4
+    ],
+    [
+      736,
+      304,
+      160,
+      4
+    ],
+    [
+      733,
+      308,
+      163,
+      4
+    ],
+    [
+      732,
+      312,
+      164,
+      4
+    ],
+    [
+      729,
+      316,
+      167,
+      4
+    ],
+    [
+      727,
+      320,
+      169,
+      4
+    ],
+    [
+      725,
+      324,
+      171,
+      4
+    ],
+    [
+      724,
+      328,
+      172,
+      4
+    ],
+    [
+      722,
+      332,
+      174,
+      4
+    ],
+    [
+      722,
+      336,
+      174,
+      4
+    ],
+    [
+      720,
+      340,
+      176,
+      4
+    ],
+    [
+      717,
+      344,
+      179,
+      4
+    ],
+    [
+      715,
+      348,
+      181,
+      4
+    ],
+    [
+      713,
+      352,
+      183,
+      4
+    ],
+    [
+      710,
+      356,
+      186,
+      4
+    ],
+    [
+      708,
+      360,
+      188,
+      4
+    ],
+    [
+      707,
+      364,
+      189,
+      4
+    ],
+    [
+      704,
+      368,
+      192,
+      4
+    ],
+    [
+      703,
+      372,
+      193,
+      4
+    ],
+    [
+      701,
+      376,
+      195,
+      4
+    ],
+    [
+      699,
+      380,
+      197,
+      4
+    ],
+    [
+      696,
+      384,
+      200,
+      4
+    ],
+    [
+      694,
+      388,
+      202,
+      4
+    ],
+    [
+      691,
+      392,
+      205,
+      4
+    ],
+    [
+      689,
+      396,
+      207,
+      4
+    ],
+    [
+      687,
+      400,
+      209,
+      4
+    ],
+    [
+      687,
+      404,
+      209,
+      4
+    ],
+    [
+      686,
+      408,
+      210,
+      4
+    ],
+    [
+      685,
+      412,
+      211,
+      4
+    ],
+    [
+      684,
+      416,
+      212,
+      4
+    ],
+    [
+      682,
+      420,
+      214,
+      4
+    ],
+    [
+      681,
+      424,
+      215,
+      4
+    ],
+    [
+      678,
+      428,
+      218,
+      4
+    ],
+    [
+      677,
+      432,
+      219,
+      4
+    ],
+    [
+      676,
+      436,
+      220,
+      4
+    ],
+    [
+      675,
+      440,
+      221,
+      4
+    ],
+    [
+      674,
+      444,
+      222,
+      4
+    ],
+    [
+      674,
+      448,
+      222,
+      4
+    ],
+    [
+      741,
+      452,
+      155,
+      4
+    ],
+    [
+      741,
+      456,
+      155,
+      4
+    ],
+    [
+      741,
+      460,
+      155,
+      4
+    ],
+    [
+      741,
+      464,
+      155,
+      4
+    ],
+    [
+      741,
+      468,
+      155,
+      4
+    ],
+    [
+      741,
+      472,
+      155,
+      4
+    ],
+    [
+      741,
+      476,
+      155,
+      4
+    ],
+    [
+      662,
+      480,
+      234,
+      4
+    ],
+    [
+      661,
+      484,
+      235,
+      4
+    ],
+    [
+      660,
+      488,
+      236,
+      4
+    ],
+    [
+      658,
+      492,
+      238,
+      4
+    ],
+    [
+      657,
+      496,
+      239,
+      4
+    ],
+    [
+      656,
+      500,
+      240,
+      4
+    ],
+    [
+      653,
+      504,
+      243,
+      4
+    ],
+    [
+      652,
+      508,
+      244,
+      4
+    ],
+    [
+      651,
+      512,
+      245,
+      4
+    ],
+    [
+      651,
+      516,
+      245,
+      4
+    ],
+    [
+      650,
+      520,
+      246,
+      4
+    ],
+    [
+      650,
+      524,
+      246,
+      4
+    ],
+    [
+      651,
+      528,
+      245,
+      4
+    ],
+    [
+      652,
+      532,
+      244,
+      4
+    ],
+    [
+      654,
+      536,
+      242,
+      4
+    ],
+    [
+      656,
+      540,
+      240,
+      4
+    ],
+    [
+      658,
+      544,
+      238,
+      4
+    ],
+    [
+      660,
+      548,
+      236,
+      4
+    ],
+    [
+      664,
+      552,
+      232,
+      4
+    ],
+    [
+      666,
+      556,
+      230,
+      4
+    ],
+    [
+      669,
+      560,
+      227,
+      4
+    ],
+    [
+      672,
+      564,
+      224,
+      4
+    ],
+    [
+      674,
+      568,
+      222,
+      4
+    ],
+    [
+      676,
+      572,
+      220,
+      4
+    ],
+    [
+      680,
+      576,
+      216,
+      4
+    ],
+    [
+      683,
+      580,
+      213,
+      4
+    ],
+    [
+      688,
+      584,
+      208,
+      4
+    ],
+    [
+      693,
+      588,
+      203,
+      4
+    ],
+    [
+      698,
+      592,
+      198,
+      4
+    ],
+    [
+      703,
+      596,
+      193,
+      4
+    ],
+    [
+      708,
+      600,
+      188,
+      4
+    ],
+    [
+      712,
+      604,
+      184,
+      4
+    ],
+    [
+      716,
+      608,
+      180,
+      4
+    ],
+    [
+      720,
+      612,
+      176,
+      4
+    ],
+    [
+      723,
+      616,
+      173,
+      4
+    ],
+    [
+      727,
+      620,
+      169,
+      4
+    ],
+    [
+      730,
+      624,
+      166,
+      4
+    ],
+    [
+      734,
+      628,
+      162,
+      4
+    ],
+    [
+      737,
+      632,
+      159,
+      4
+    ],
+    [
+      741,
+      636,
+      155,
+      4
+    ],
+    [
+      743,
+      640,
+      153,
+      4
+    ],
+    [
+      745,
+      644,
+      151,
+      4
+    ],
+    [
+      748,
+      648,
+      148,
+      4
+    ],
+    [
+      750,
+      652,
+      146,
+      4
+    ],
+    [
+      431,
+      202,
+      141,
+      104
+    ],
+    [
+      441,
+      310,
+      6,
+      4
+    ],
+    [
+      451,
+      311,
+      8,
+      4
+    ],
+    [
+      591,
+      259,
+      118,
+      105
+    ],
+    [
+      286,
+      245,
+      119,
+      104
+    ],
+    [
+      424,
+      390,
+      129,
+      99
+    ],
+    [
+      434,
+      493,
+      6,
+      4
+    ],
+    [
+      444,
+      494,
+      8,
+      4
+    ],
+    [
+      260,
+      415,
+      124,
+      108
+    ],
+    [
+      270,
+      527,
+      6,
+      4
+    ],
+    [
+      280,
+      528,
+      8,
+      4
+    ],
+    [
+      263,
+      109,
+      123,
+      84
+    ],
+    [
+      406,
+      540,
+      130,
+      64
+    ],
+    [
+      411,
+      359,
+      27,
+      12
+    ],
+    [
+      581,
+      141,
+      105,
+      46
+    ],
+    [
+      581,
+      602,
+      46,
+      22
+    ],
+    [
+      560,
+      411,
+      32,
+      9
+    ],
+    [
+      586,
+      421,
+      6,
+      5
+    ],
+    [
+      595,
+      417,
+      6,
+      5
+    ],
+    [
+      608,
+      418,
+      36,
+      9
+    ],
+    [
+      636,
+      428,
+      6,
+      5
+    ],
+    [
+      645,
+      424,
+      6,
+      5
+    ],
+    [
+      651,
+      386,
+      33,
+      9
+    ],
+    [
+      677,
+      396,
+      6,
+      5
+    ],
+    [
+      686,
+      392,
+      6,
+      5
+    ],
+    [
+      614,
+      463,
+      9,
+      5
+    ],
+    [
+      590,
+      437,
+      9,
+      5
+    ],
+    [
+      384,
+      534,
+      9,
+      5
+    ],
+    [
+      391,
+      526,
+      9,
+      5
+    ],
+    [
+      176,
+      328,
+      82,
+      64
+    ],
+    [
+      182,
+      166,
+      7,
+      6
+    ],
+    [
+      211,
+      151,
+      7,
+      6
+    ],
+    [
+      227,
+      179,
+      7,
+      6
+    ],
+    [
+      174,
+      198,
+      7,
+      6
+    ],
+    [
+      204,
+      216,
+      7,
+      6
+    ],
+    [
+      236,
+      204,
+      7,
+      6
+    ],
+    [
+      177,
+      238,
+      7,
+      6
+    ],
+    [
+      223,
+      237,
+      7,
+      6
+    ],
+    [
+      250,
+      267,
+      7,
+      6
+    ],
+    [
+      285,
+      217,
+      7,
+      6
+    ],
+    [
+      379,
+      148,
+      7,
+      6
+    ],
+    [
+      450,
+      154,
+      7,
+      6
+    ],
+    [
+      513,
+      196,
+      7,
+      6
+    ],
+    [
+      559,
+      163,
+      7,
+      6
+    ],
+    [
+      654,
+      205,
+      7,
+      6
+    ],
+    [
+      693,
+      234,
+      7,
+      6
+    ],
+    [
+      565,
+      325,
+      7,
+      6
+    ],
+    [
+      603,
+      378,
+      7,
+      6
+    ],
+    [
+      552,
+      432,
+      7,
+      6
+    ],
+    [
+      552,
+      544,
+      7,
+      6
+    ],
+    [
+      395,
+      506,
+      7,
+      6
+    ],
+    [
+      268,
+      392,
+      7,
+      6
+    ],
+    [
+      648,
+      428,
+      7,
+      6
+    ],
+    [
+      631,
+      528,
+      7,
+      6
+    ],
+    [
+      574,
+      563,
+      7,
+      6
+    ],
+    [
+      388,
+      597,
+      7,
+      6
+    ],
+    [
+      281,
+      552,
+      7,
+      6
+    ],
+    [
+      174,
+      442,
+      7,
+      6
+    ],
+    [
+      480,
+      629,
+      7,
+      6
+    ],
+    [
+      666,
+      566,
+      7,
+      6
+    ]
+  ],
+  "doors": [
+    {
+      "id": "merchant_gate",
+      "rect": [
+        498,
+        306,
+        20,
+        11
+      ],
+      "arrival": [
+        508,
+        326
+      ],
+      "target": "merchant",
+      "target_door": "gate"
+    },
+    {
+      "id": "pearl_gate",
+      "rect": [
+        633,
+        364,
+        20,
+        11
+      ],
+      "arrival": [
+        643,
+        384
+      ],
+      "target": "pearl",
+      "target_door": "gate"
+    },
+    {
+      "id": "weaver_gate",
+      "rect": [
+        329,
+        349,
+        20,
+        11
+      ],
+      "arrival": [
+        339,
+        369
+      ],
+      "target": "weaver",
+      "target_door": "gate"
+    },
+    {
+      "id": "fisher_gate",
+      "rect": [
+        499,
+        489,
+        20,
+        11
+      ],
+      "arrival": [
+        509,
+        509
+      ],
+      "target": "fisher",
+      "target_door": "gate"
+    },
+    {
+      "id": "clay_gate",
+      "rect": [
+        329,
+        523,
+        20,
+        11
+      ],
+      "arrival": [
+        339,
+        543
+      ],
+      "target": "clay",
+      "target_door": "gate"
+    },
+    {
+      "id": "dates_gate",
+      "rect": [
+        325,
+        193,
+        20,
+        11
+      ],
+      "arrival": [
+        335,
+        213
+      ],
+      "target": "dates",
+      "target_door": "gate"
+    },
+    {
+      "id": "guest_gate",
+      "rect": [
+        452,
+        604,
+        20,
+        11
+      ],
+      "arrival": [
+        462,
+        624
+      ],
+      "target": "guest",
+      "target_door": "gate"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/environment/surf_0.png",
+      "at": [
+        626,
+        0
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "frames": [
+        "res://assets/environment/surf_0.png",
+        "res://assets/environment/surf_1.png",
+        "res://assets/environment/surf_2.png",
+        "res://assets/environment/surf_3.png"
+      ],
+      "fps": 2.25
+    },
+    {
+      "texture": "res://assets/architecture/merchant_exterior.png",
+      "at": [
+        501,
+        306
+      ],
+      "offset": [
+        -70,
+        -128
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        444,
+        312
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        455,
+        313
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/pearl_exterior.png",
+      "at": [
+        650,
+        364
+      ],
+      "offset": [
+        -59,
+        -129
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/weaver_exterior.png",
+      "at": [
+        345,
+        349
+      ],
+      "offset": [
+        -59,
+        -128
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/fisher_exterior.png",
+      "at": [
+        488,
+        489
+      ],
+      "offset": [
+        -64,
+        -123
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        437,
+        495
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        448,
+        496
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/clay_exterior.png",
+      "at": [
+        322,
+        523
+      ],
+      "offset": [
+        -62,
+        -132
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        273,
+        529
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        284,
+        530
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/dates_exterior.png",
+      "at": [
+        324,
+        193
+      ],
+      "offset": [
+        -61,
+        -108
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/guest_exterior.png",
+      "at": [
+        471,
+        604
+      ],
+      "offset": [
+        -65,
+        -88
+      ]
+    },
+    {
+      "texture": "res://assets/environment/well.png",
+      "at": [
+        424,
+        365
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/mosque.png",
+      "at": [
+        633,
+        164
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/buri.png",
+      "at": [
+        604,
+        613
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/stall0.png",
+      "at": [
+        576,
+        415
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        589,
+        423
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        598,
+        419
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/stall1.png",
+      "at": [
+        626,
+        422
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        639,
+        430
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        648,
+        426
+      ]
+    },
+    {
+      "texture": "res://assets/architecture/stall2.png",
+      "at": [
+        667,
+        390
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        680,
+        398
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        689,
+        394
+      ]
+    },
+    {
+      "texture": "res://assets/environment/dhow_0.png",
+      "at": [
+        738,
+        514
+      ],
+      "frames": [
+        "res://assets/environment/dhow_0.png",
+        "res://assets/environment/dhow_1.png",
+        "res://assets/environment/dhow_2.png",
+        "res://assets/environment/dhow_3.png"
+      ],
+      "fps": 1.6
+    },
+    {
+      "texture": "res://assets/environment/launch_0.png",
+      "at": [
+        767,
+        446
+      ],
+      "frames": [
+        "res://assets/environment/launch_0.png",
+        "res://assets/environment/launch_1.png",
+        "res://assets/environment/launch_2.png",
+        "res://assets/environment/launch_3.png"
+      ],
+      "fps": 1.9
+    },
+    {
+      "texture": "res://assets/environment/launch_0.png",
+      "at": [
+        797,
+        553
+      ],
+      "frames": [
+        "res://assets/environment/launch_0.png",
+        "res://assets/environment/launch_1.png",
+        "res://assets/environment/launch_2.png",
+        "res://assets/environment/launch_3.png"
+      ],
+      "fps": 1.4
+    },
+    {
+      "texture": "res://assets/furniture/net.png",
+      "at": [
+        623,
+        497
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/rope.png",
+      "at": [
+        642,
+        472
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        618,
+        465
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        606,
+        459
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/rope.png",
+      "at": [
+        630,
+        509
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        594,
+        439
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        506,
+        368
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        515,
+        371
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        515,
+        363
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        388,
+        536
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/chest.png",
+      "at": [
+        395,
+        528
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        379,
+        545
+      ]
+    },
+    {
+      "texture": "res://assets/environment/donkey.png",
+      "at": [
+        207,
+        367
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        242,
+        376
+      ]
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        185,
+        169
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        214,
+        154
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        230,
+        182
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        177,
+        201
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        207,
+        219
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        239,
+        207
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        180,
+        241
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        226,
+        240
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        253,
+        270
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        288,
+        220
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        382,
+        151
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        453,
+        157
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        516,
+        199
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        562,
+        166
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        657,
+        208
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        696,
+        237
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        568,
+        328
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        606,
+        381
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        555,
+        435
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        555,
+        547
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        398,
+        509
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        271,
+        395
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        651,
+        431
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        634,
+        531
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        577,
+        566
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        391,
+        600
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        284,
+        555
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    },
+    {
+      "texture": "res://assets/environment/palm_0_0.png",
+      "at": [
+        177,
+        445
+      ],
+      "frames": [
+        "res://assets/environment/palm_0_0.png",
+        "res://assets/environment/palm_0_1.png",
+        "res://assets/environment/palm_0_2.png",
+        "res://assets/environment/palm_0_3.png"
+      ],
+      "fps": 1.7
+    },
+    {
+      "texture": "res://assets/environment/palm_1_0.png",
+      "at": [
+        483,
+        632
+      ],
+      "frames": [
+        "res://assets/environment/palm_1_0.png",
+        "res://assets/environment/palm_1_1.png",
+        "res://assets/environment/palm_1_2.png",
+        "res://assets/environment/palm_1_3.png"
+      ],
+      "fps": 1.95
+    },
+    {
+      "texture": "res://assets/environment/palm_2_0.png",
+      "at": [
+        669,
+        569
+      ],
+      "frames": [
+        "res://assets/environment/palm_2_0.png",
+        "res://assets/environment/palm_2_1.png",
+        "res://assets/environment/palm_2_2.png",
+        "res://assets/environment/palm_2_3.png"
+      ],
+      "fps": 2.2
+    }
+  ],
+  "ground": "res://assets/environment/village_ground.png"
+}

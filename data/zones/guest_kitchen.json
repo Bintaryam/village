@@ -1,0 +1,162 @@
+{
+  "id": "guest_kitchen",
+  "kind": "room",
+  "size": [
+    384,
+    216
+  ],
+  "markers": {
+    "view": [
+      161,
+      134
+    ]
+  },
+  "solids": [
+    [
+      104,
+      58,
+      176,
+      7
+    ],
+    [
+      273,
+      65,
+      7,
+      99
+    ],
+    [
+      111,
+      157,
+      162,
+      7
+    ],
+    [
+      104,
+      65,
+      7,
+      37
+    ],
+    [
+      104,
+      120,
+      7,
+      37
+    ],
+    [
+      132,
+      89,
+      16,
+      8
+    ],
+    [
+      124,
+      94,
+      7,
+      5
+    ],
+    [
+      148,
+      93,
+      7,
+      5
+    ],
+    [
+      248,
+      82,
+      8,
+      5
+    ],
+    [
+      232,
+      85,
+      10,
+      6
+    ],
+    [
+      218,
+      85,
+      8,
+      5
+    ]
+  ],
+  "doors": [
+    {
+      "id": "court",
+      "rect": [
+        108,
+        102,
+        10,
+        18
+      ],
+      "arrival": [
+        135,
+        111
+      ],
+      "target": "guest",
+      "target_door": "kitchen"
+    }
+  ],
+  "props": [
+    {
+      "texture": "res://assets/architecture/guest_kitchen_cutaway.png",
+      "at": [
+        104,
+        163
+      ],
+      "offset": [
+        0,
+        -9
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/brazier.png",
+      "at": [
+        140,
+        93
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        127,
+        96
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        151,
+        95
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_sand.png",
+      "at": [
+        252,
+        84
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/sack.png",
+      "at": [
+        237,
+        88
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        222,
+        87
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        161,
+        103
+      ]
+    }
+  ],
+  "ground": "res://assets/architecture/guest_kitchen.png"
+}

@@ -1,12 +1,16 @@
 # Where the Tide Rests
 
-A top-down pixel-art exploration prototype set in a fictional traditional Emirati coastal village. Walk the shoreline, follow narrow sikkas, and explore walled courtyards and furnished rooms.
+A short, atmospheric pixel-art exploration adventure set in a fictional traditional Emirati coastal village. Walk the shoreline, follow narrow sikkas, and explore walled courtyards and furnished rooms.
 
 ## Play
 
 - **Phone** · Open the private Codex preview when available, or open the GitHub Pages link from a published Actions run. Hold and drag the on-screen control to walk. Landscape gives the roomiest view.
-- **Desktop** · Walk with WASD or the arrow keys.
+- **Desktop** · Walk with WASD or the arrow keys. Inspect nearby objects with E or Space.
+- **Interaction** · A small diamond appears near meaningful objects. On phones, tap the diamond button at the lower right while using the movement pad.
+- **Menu** · Tap Menu for sound and a confirmed restart. Desktop also supports Escape and M. Progress resumes from a lightweight local checkpoint; keep browser site data to retain it.
 - Walk through an open wooden threshold to change places. Walk back through it to return.
+
+This milestone adds a complete journey, richer domestic interiors and original coastal sound. Explore at your own pace; there are no objective markers. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
 
 ## GitHub Pages setup
 

@@ -258,9 +258,9 @@ def courtyard(key, tone, assets, index):
 
 def bench(draw, x, y, w, height, variant):
     colours = (
-        ("#865742", "#ae7458", "#c89062", "#d6a97a"),
+        ("#633f36", "#975d4c", "#bd8265", "#d6a97a"),
         ("#78634b", "#a38762", "#c09e70", "#d5b282"),
-        ("#727260", "#92907a", "#b3a48a", "#d2bd8f"),
+        ("#40594d", "#638060", "#95a36e", "#d2bd8f"),
     )
     dark, base, top, highlight = colours[variant]
     box(draw, (x+2, y+3, w, height), "#927155")
@@ -384,6 +384,25 @@ def furnished_room(house, kind, side, assets, index):
         for xx in range(x+48, x+width-45, 17):
             box(draw, (xx, y+4, 7, 6), "#8d604a")
             box(draw, (xx+1, y+4, 6, 2), "#bb8d68")
+    # Purposeful domestic details follow the room perimeter, leaving thresholds clear.
+    for sx in (-5, 2):
+        ax, ay = arrival[0]+sx, arrival[1]-5
+        box(draw, (ax, ay, 3, 6), "#805b47")
+        line(draw, [(ax, ay+2), (ax+2, ay+3)], "#cc946a")
+    if kind in ("sleep", "family", "store"):
+        for layer, colour in enumerate(("#638060", "#a36653", "#ded0aa")):
+            box(draw, (x+width-59+layer, y+10-layer*3, 20, 4), colour)
+            line(draw, [(x+width-57, y+11-layer*3), (x+width-42, y+11-layer*3)], "#d6b68a")
+    if kind in ("majlis", "family"):
+        for cx in range(x+28, x+width-25, 24):
+            box(draw, (cx, y+10, 11, 7), "#6e514b")
+            box(draw, (cx, y+9, 10, 6), "#a36653" if index%2 else "#638060")
+            line(draw, [(cx+2,y+10), (cx+7,y+13)], "#cc946a")
+    if kind == "kitchen":
+        draw.ellipse((x+width-56,y+25,x+width-39,y+34), fill="#6e514b")
+        draw.ellipse((x+width-55,y+24,x+width-40,y+31), fill="#ae8057")
+        line(draw, [(x+width-51,y+25), (x+width-44,y+27)], "#d4b58a")
+        line(draw, [(x+width-40,y+29), (x+width-29,y+30)], "#805b47", 2)
     if side != "south":
         zone["markers"]["view"] = [arrival[0]+(26 if side=="west" else -26), camera_mark[1]]
     zone["ground"] = export(image, "architecture", zone_id)

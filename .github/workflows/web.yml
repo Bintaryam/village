@@ -70,6 +70,12 @@ jobs:
       - name: Run Godot smoke tests
         run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd
 
+      - name: Verify counterpart movement and doorway crossings
+        run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd -- --other
+
+      - name: Validate adventure progression and recovery
+        run: godot --headless --path . --fixed-fps 60 --script tests/adventure.gd
+
       - name: Export the Web build
         run: tools/export_web.sh
 

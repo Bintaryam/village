@@ -21,6 +21,8 @@ func _run() -> void:
 	world = WORLD_SCENE.instantiate()
 	root.add_child(world)
 	current_scene = world
+	_check(world.zone_id == "dates_sleep", "Player starts at home")
+	world.open_zone("village")
 	await physics_frame
 	player = world.player
 	if player == null:

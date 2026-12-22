@@ -1,0 +1,255 @@
+{
+  "home": "dates",
+  "home_room": "dates_sleep",
+  "home_marker": "view",
+  "real_seconds_per_hour": 60,
+  "periods": [
+    {
+      "id": "Morning",
+      "hour": 6,
+      "tint": "fff0d8"
+    },
+    {
+      "id": "Midday",
+      "hour": 11,
+      "tint": "fff8eb"
+    },
+    {
+      "id": "Afternoon",
+      "hour": 15,
+      "tint": "f6d5ad"
+    },
+    {
+      "id": "Sunset",
+      "hour": 18,
+      "tint": "e8ac8b"
+    },
+    {
+      "id": "Night",
+      "hour": 20,
+      "tint": "8294bf"
+    }
+  ],
+  "night_start": 20,
+  "night_end": 6,
+  "sleep": [
+    {
+      "hours": 3,
+      "weight": 1
+    },
+    {
+      "hours": 6,
+      "weight": 4
+    },
+    {
+      "hours": 8,
+      "weight": 5
+    },
+    {
+      "hours": 10,
+      "weight": 1
+    }
+  ],
+  "locations": {
+    "dates": "My courtyard",
+    "dates_sleep": "My room",
+    "dates_family": "My family room",
+    "dates_store": "My storeroom",
+    "village": "Village",
+    "merchant": "Merchant courtyard",
+    "weaver": "Weaver courtyard",
+    "fisher": "Fisher courtyard"
+  },
+  "items": {},
+  "checkpoints": [
+    {
+      "id": "home",
+      "name": "Start inside my home",
+      "zone": "dates_sleep",
+      "at": [
+        191,
+        137
+      ],
+      "minutes": 420
+    },
+    {
+      "id": "empty",
+      "name": "Empty village exploration",
+      "zone": "village",
+      "at": [
+        335,
+        213
+      ],
+      "minutes": 430
+    },
+    {
+      "id": "gathering",
+      "name": "Gathering ready",
+      "at": [
+        654,
+        608
+      ],
+      "zone": "village",
+      "houses": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "entered": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "elapsed": 120,
+      "events": {
+        "shoreline_gathering.started": true
+      },
+      "arrival": 12,
+      "minutes": 510,
+      "discoveries": [
+        {
+          "id": "empty_village",
+          "minutes": 465
+        },
+        {
+          "id": "shore_gathering",
+          "minutes": 510
+        }
+      ]
+    },
+    {
+      "id": "conversation_done",
+      "name": "After the group conversation",
+      "at": [
+        654,
+        608
+      ],
+      "zone": "village",
+      "houses": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "entered": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "elapsed": 120,
+      "events": {
+        "shoreline_gathering.started": true,
+        "shoreline_gathering.completed": true
+      },
+      "arrival": 12,
+      "minutes": 530,
+      "discoveries": [
+        {
+          "id": "empty_village",
+          "minutes": 465
+        },
+        {
+          "id": "shore_gathering",
+          "minutes": 510
+        },
+        {
+          "id": "returned_sailor",
+          "minutes": 525
+        }
+      ],
+      "conversations": {
+        "gathering": true
+      },
+      "dispersal": 0,
+      "known_names": {
+        "sailor": true,
+        "fisherman": true,
+        "woman_question": true,
+        "child_question": true,
+        "villager_space": true
+      }
+    },
+    {
+      "id": "aftermath",
+      "name": "Post-gathering exploration",
+      "at": [
+        654,
+        608
+      ],
+      "zone": "village",
+      "houses": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "entered": {
+        "merchant": true,
+        "weaver": true,
+        "fisher": true
+      },
+      "elapsed": 120,
+      "events": {
+        "shoreline_gathering.started": true,
+        "shoreline_gathering.completed": true
+      },
+      "arrival": 12,
+      "minutes": 530,
+      "discoveries": [
+        {
+          "id": "empty_village",
+          "minutes": 465
+        },
+        {
+          "id": "shore_gathering",
+          "minutes": 510
+        },
+        {
+          "id": "returned_sailor",
+          "minutes": 525
+        }
+      ],
+      "conversations": {
+        "gathering": true
+      },
+      "dispersal": 18,
+      "known_names": {
+        "sailor": true,
+        "fisherman": true,
+        "woman_question": true,
+        "child_question": true,
+        "villager_space": true
+      }
+    }
+  ],
+  "lighting": [
+    {
+      "id": "Night",
+      "hour": 5,
+      "tint": "8294bf"
+    },
+    {
+      "id": "Morning",
+      "hour": 6,
+      "tint": "fff0d8"
+    },
+    {
+      "id": "Midday",
+      "hour": 11,
+      "tint": "fff8eb"
+    },
+    {
+      "id": "Afternoon",
+      "hour": 15,
+      "tint": "f6d5ad"
+    },
+    {
+      "id": "Sunset",
+      "hour": 18,
+      "tint": "e8ac8b"
+    },
+    {
+      "id": "Night",
+      "hour": 20,
+      "tint": "8294bf"
+    }
+  ]
+}

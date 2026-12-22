@@ -2,8 +2,12 @@ extends Control
 signal conversation_finished(id: String)
 signal line_changed(actor_id: String)
 signal lock_changed(locked: bool)
-signal restart_requested
 signal sound_requested
+signal menu_requested
+var clock: RefCounted
+var version := ""
+var build_id := ""
+var testing := false
 const NOTEBOOK := preload("res://scripts/story/notebook.gd")
 var mode := ""
 var conversation_id := ""
@@ -15,7 +19,6 @@ var entries: Array = []
 var toast := ""
 var toast_time := 0.0
 var muted := false
-var restart_armed := false
 var _font: Font = ThemeDB.fallback_font
 var _touch_scroll := -1
 var _cooldown := 0.0
@@ -75,7 +78,6 @@ func toggle_notebook() -> void:
 func close() -> void:
 	mode = ""
 	book.visible = false
-	restart_armed = false
 	_touch_scroll = -1
 	lock_changed.emit(false)
 	_cooldown = .2
@@ -92,8 +94,11 @@ func _input(event: InputEvent) -> void:
 		if event.keycode==KEY_J:
 			toggle_notebook()
 			get_viewport().set_input_as_handled()
-		elif event.keycode==KEY_ESCAPE and mode in ["menu","notebook"]:
+		elif event.keycode==KEY_ESCAPE and mode=="notebook":
 			close()
+			get_viewport().set_input_as_handled()
+		elif event.keycode==KEY_ESCAPE and mode=="":
+			menu_requested.emit()
 			get_viewport().set_input_as_handled()
 		elif event.keycode==KEY_M:
 			sound_requested.emit()
@@ -118,29 +123,19 @@ func _input(event: InputEvent) -> void:
 		if mode=="notebook" and Rect2(16,45,352,148).has_point(at): _touch_scroll = event.index
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: at = event.position
 	if at.x<0: return
+	if mode in ["panel","storage"]: return
 	if mode=="dialogue":
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
 	elif mode=="notebook":
 		if Rect2(305,12,65,34).has_point(at) and _cooldown<=0: close()
 		get_viewport().set_input_as_handled()
-	elif mode=="menu":
-		if _cooldown<=0:
-			if Rect2(227,31,148,30).has_point(at): close()
-			elif Rect2(227,61,148,30).has_point(at): sound_requested.emit()
-			elif Rect2(227,91,148,30).has_point(at):
-				if restart_armed: restart_requested.emit()
-				else: restart_armed = true
-			elif not Rect2(222,28,155,122).has_point(at): close()
-			_cooldown = .25
-		get_viewport().set_input_as_handled()
 	elif _cooldown<=0:
 		if Rect2(6,3,91,28).has_point(at):
 			toggle_notebook()
 			get_viewport().set_input_as_handled()
 		elif Rect2(319,3,60,28).has_point(at):
-			mode = "menu"
-			lock_changed.emit(true)
+			menu_requested.emit()
 			_cooldown = .2
 			get_viewport().set_input_as_handled()
 
@@ -154,6 +149,7 @@ func _text(at: Vector2, text: String, font_size := 12, width := 340.0, colour :=
 	draw_string(_font,at,text,HORIZONTAL_ALIGNMENT_LEFT,width,font_size,colour)
 
 func _draw() -> void:
+	if mode in ["panel","storage"]: return
 	if mode=="dialogue":
 		_paper(Rect2(12,121,360,86))
 		var line: Dictionary = definition.lines[line_index]
@@ -168,16 +164,16 @@ func _draw() -> void:
 		draw_line(Vector2(28,44),Vector2(355,44),Color("a37d60"),1)
 		_text(Vector2(28,199),"Oldest first  |  Swipe to read",10,280)
 	else:
+		if clock!=null:
+			var stamp: Dictionary = clock.stamp()
+			draw_rect(Rect2(240,3,74,28),Color("302f28b8"))
+			_text(Vector2(245,14),"Day "+str(stamp.day),10,69,Color("fff3d8"))
+			_text(Vector2(245,26),clock.format_time(stamp),10,69,Color("fff3d8"))
+		_text(Vector2(147,213),("TEST | " if testing else "")+"v"+version+(" "+build_id if build_id!="" else ""),9,160,Color("fff3d8"))
 		draw_rect(Rect2(6,3,91,26),Color("302f28b8"))
-		_text(Vector2(12,20),"Notebook [J]",11,83,Color("fff3d8"))
+		_text(Vector2(12,20),"Notebook",11,83,Color("fff3d8"))
 		draw_rect(Rect2(319,3,60,26),Color("302f28b8"))
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
-		if mode=="menu":
-			_paper(Rect2(224,30,153,116))
-			_text(Vector2(235,50),"Resume",12,130)
-			_text(Vector2(235,80),"Sound: off" if muted else "Sound: on",12,130)
-			_text(Vector2(235,110),"Confirm restart?" if restart_armed else "Restart opening",12,135)
-			_text(Vector2(235,136),"Red Island | Opening 03",9,136)
-		elif toast_time>0:
+		if toast_time>0:
 			draw_rect(Rect2(79,33,237,28),Color("302f28d9"))
 			draw_multiline_string(_font,Vector2(85,45),toast,HORIZONTAL_ALIGNMENT_CENTER,225,10,-1,Color("fff3d8"))

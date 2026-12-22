@@ -9,10 +9,13 @@ An atmospheric Emirati coastal mystery in a fictional traditional village. This 
 - **Interaction** · A small diamond appears near meaningful objects. On phones, tap the diamond button at the lower right while using the movement pad.
 - **Dialogue** · Tap the dialogue box or press E/Space to continue. Movement pauses until the conversation ends.
 - **Notebook** · Tap Notebook or press J. Swipe or use the mouse wheel to read observations in discovery order; tap Close or press J/Escape to return.
-- **Menu** · Sound, a confirmed restart, and the version label **Red Island | Opening 03**. M toggles sound. Checkpoints and observations use browser storage; clearing site data or private browsing may lose progress.
+- **Menu / Escape** · Resume, Save Game, Load Game, sound, confirmed deletion and restart. There is one autosave and three manual slots. M toggles sound.
+- **Version** · `v0.0.3` remains at the bottom of the game; development Web builds also show a short commit identifier.
+- **Testing builds** · Tap the version stamp five times within three seconds, use F8, or open Menu → Developer tools. Enter a separate test session, choose coherent story checkpoints, change time, travel or reset test state. Choose **Exit testing** to restore your normal session. The TEST stamp identifies the isolated session.
+- **Persistence** · Browser site storage holds saves. Private browsing, clearing site data or changing deployment origin can lose access. Earlier journals are imported without deleting the original; historical in-game times remain unrecorded rather than invented.
 - Walk through an open wooden threshold to change places. Walk back through it to return.
 
-The previous experimental progression is inactive. Red Island starts a separate save without deleting the old checkpoint. Explore the houses and shoreline; distant voices also have a short visual cue. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
+You begin at home on Day 0 at 07:00. The clock advances while exploring and pauses in menus and dialogue. Sleep at your own mat at night; your mandoos starts empty. Home visits do not count toward the shoreline event. A woven threshold identifies the house. Explore the houses and shoreline; distant voices also have a short visual cue. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
 
 ## GitHub Pages setup
 
@@ -40,3 +43,5 @@ The workflow runs content validation, the movement/door smoke suite, `tests/stor
 | [PROGRESS.md](PROGRESS.md) | Verified behavior and remaining playtest conditions |
 
 Built with Godot Engine, distributed under the MIT license. [Godot license and third-party notices](https://godotengine.org/license/)
+
+Production exports can disable every developer entry point with `RED_ISLAND_PRODUCTION=1 tools/export_web.sh`, or turn off the central development setting. The current phone-testing build enables tools. Save schema 4 preserves normal slots separately from the developer save.

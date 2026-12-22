@@ -17,6 +17,7 @@ func completed() -> bool:
 
 func transition(from: String, to: String) -> void:
 	var target: Dictionary = world._read_zone(to)
+	if state.clock!=null and (from==state.clock.config.home or to==state.clock.config.home): return
 	if from=="village" and target.kind=="courtyard": state.entered[to] = true
 	if to=="village" and state.entered.has(from) and not state.houses.has(from):
 		state.houses[from] = true

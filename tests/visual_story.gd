@@ -3,12 +3,14 @@ extends "res://scripts/world/world.gd"
 func _ready() -> void:
 	super._ready()
 	story.state.storage_enabled = false
+	story.foundation.saves.enabled = false
 
 func _input(event_input: InputEvent) -> void:
 	if not event_input is InputEventKey or not event_input.pressed or event_input.echo: return
 	match event_input.keycode:
 		KEY_0:
 			story.state.storage_enabled = true
+			story.foundation.saves.enabled = true
 			story.save_checkpoint()
 		KEY_1:
 			if story.ui.mode!="": story.ui.close()
@@ -46,4 +48,4 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(story) or not is_instance_valid(story.ui): return
 	var ids: Array = []
 	for entry: Dictionary in story.state.entries: ids.append(entry.id)
-	JavaScriptBridge.eval("window.__redIslandQA = "+JSON.stringify({"mode":story.ui.mode,"line":story.ui.line_index,"wait":story.ui.wait,"entries":ids,"at":[player.position.x,player.position.y],"nearest":story.nearest,"scroll":story.ui.book.scroll,"completed":story.event.completed(),"actors":story.event.actors.size(),"pad":_touch.visible}))
+	JavaScriptBridge.eval("window.__redIslandQA = "+JSON.stringify({"mode":story.ui.mode,"line":story.ui.line_index,"wait":story.ui.wait,"entries":ids,"at":[player.position.x,player.position.y],"nearest":story.nearest,"scroll":story.ui.book.scroll,"completed":story.event.completed(),"actors":story.event.actors.size(),"pad":_touch.visible,"zone":zone_id,"minutes":story.foundation.clock.minutes,"stamp":story.foundation.clock.stamp(),"dev":story.foundation.developer.active,"rows":story.foundation.panel.rows,"panel_title":story.foundation.panel.title,"panel_scroll":story.foundation.panel.scroll,"chest":story.foundation._chest.texture.resource_path if is_instance_valid(story.foundation._chest) else "","speaker":story.ui.definition.lines[story.ui.line_index].speaker if story.ui.mode=="dialogue" else "","sleep_night":story.state.last_sleep_night,"transition":_transitioning,"save1":story.foundation.saves.read_slot("1").get("clock_minutes",-1),"save2":story.foundation.saves.read_slot("2").get("clock_minutes",-1),"save3":story.foundation.saves.read_slot("3").get("clock_minutes",-1),"version":story.ui.version}))

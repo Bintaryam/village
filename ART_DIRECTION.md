@@ -1,4 +1,4 @@
-# Where the Tide Rests · Art direction
+# Red Island · Art direction
 
 A fictional Emirati Gulf village drawn from the coastal building traditions of Al Jazirah Al Hamra in Ras Al Khaimah. The visual setting is a pre-oil coastal settlement at a warm, settled hour. The name is a working title for the exploration prototype.
 
@@ -34,3 +34,9 @@ Compose around the shore, layered compound silhouettes, and narrow lanes that oc
 Use authored raster patterns for final in-game art. Texture generators may arrange hand-designed pixel marks and repeat material patterns from a recorded seed. Building footprints, routes, furnishings, and shoreline composition are authored.
 
 The local heritage reference documents varied courtyard plans, sikkas connecting houses to the souq and mosque, and construction with coral blocks, beach rock, mangrove beams, and date palm matting. These inform the village's materials and relationships. [Ras Al Khaimah Tourism · Al Jazeera Al Hamra](https://visitrasalkhaimah.com/discover/attractions/al-jazirah-al-hamra/)
+
+## Character identity and home
+
+Keep 16 × 24 feet-anchored four-direction cells, shared idle/walk timing, and the existing pixel density. Men vary in complexion, facial hair, robe colour and age; use kandura, ghitra and agal, with an isama variant without agal. Rashid alone wears a weathered maritime shirt, striped wizar and overlapping isama. Adult women have black shaylas, long muted red/green/blue/orange/purple dresses, sparse woven/embroidered marks, and a few bronze/gold facial pixels suggesting the brow, cheek wings and nose ridge of an Emirati burqa. It is a facial garment, not a full-body veil. Girls are smaller, in patterned dresses with uncovered hair and no burqa; boys have simple child-sized clothing. All designs are original, with no Freej characters or costumes copied.
+
+The home reuses the modest dates compound. A small woven threshold identifies it. The mandoos uses warm dark timber, brass bands, corner ornaments, latch and a hinged lid, at the established furnishing scale. Day/night palette modulation stays readable; interiors retain warmer light than outdoors.

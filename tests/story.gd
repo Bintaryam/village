@@ -13,6 +13,7 @@ func _run() -> void:
 	current_scene = world
 	await steps(3)
 	story = world.story
+	world.open_zone("village")
 	check(not story.state.allowed({"requires_discoveries":["returned_sailor"]}),"Discovery-conditioned dialogue is initially unavailable")
 	check(not story.event.started() and story.event.actors.is_empty(),"Opening is empty")
 	check(story.prepare(world._read_zone("weaver_family"))==world._read_zone("weaver_family"),"No alternate geometry")
@@ -142,6 +143,7 @@ func _run() -> void:
 	touch(1,pad,false)
 	# Save/reload and invalid checkpoint behavior, including chronological timestamp fields.
 	story.state.storage_enabled = true
+	story.foundation.saves.enabled = true
 	story.save_checkpoint()
 	var observed: Array = ids()
 	var first_time: float = story.state.entries[0].timestamp
@@ -149,12 +151,13 @@ func _run() -> void:
 	check(story.restore(),"Persistent state restores")
 	check(ids()==observed and story.state.entries[0].timestamp==first_time,"Order and discovery timestamp persist")
 	check(story.event.completed() and story.state.houses.size()==3,"Event and house flags persist")
-	var file := FileAccess.open(story.STATE.SAVE_PATH,FileAccess.WRITE)
+	var file := FileAccess.open(story.foundation.saves.path("autosave"),FileAccess.WRITE)
 	file.store_string('{"version":3,"entries":[]}')
 	file.close()
 	check(not story.restore(),"Malformed save is ignored safely")
-	DirAccess.remove_absolute(story.STATE.SAVE_PATH)
+	story.foundation.saves.delete_slot("autosave")
 	story.state.storage_enabled = false
+	story.foundation.saves.enabled = false
 	world.queue_free()
 	await steps(4)
 	# Fresh run: fallback, no invented observation, and opposite follow-up order.
@@ -163,6 +166,7 @@ func _run() -> void:
 	current_scene = world
 	await steps(3)
 	story = world.story
+	world.open_zone("village")
 	check(not story.start_dialogue("fisherman_crew"),"Conditional conversation unavailable early")
 	story.state.elapsed = float(story.content.event.fallback_seconds)
 	await steps(3)

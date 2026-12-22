@@ -12,6 +12,8 @@ var ui: Control
 var audio: Node2D
 var control: Control
 var content: Dictionary
+var characters: Dictionary
+var foundation: Node2D
 var nearest := ""
 var _points: Dictionary = {}
 var _marker: Line2D
@@ -22,6 +24,10 @@ var _touch_was_visible := false
 func setup(owner_world: Node2D) -> void:
 	world = owner_world
 	content = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/opening.json"))
+	characters = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/characters.json"))
+	for actor: Dictionary in content.event.actors:
+		actor.merge(characters[actor.id],true)
+		actor.label = person_name(actor.id)
 	state = STATE.new()
 	state.definitions = content.discoveries
 	state.storage_enabled = DisplayServer.get_name()!="headless" and not "--test" in OS.get_cmdline_user_args()
@@ -47,7 +53,6 @@ func setup(owner_world: Node2D) -> void:
 	ui.line_changed.connect(_speaker_changed)
 	ui.lock_changed.connect(_lock)
 	ui.sound_requested.connect(_toggle_sound)
-	ui.restart_requested.connect(_restart)
 	state.discovery_added.connect(_discovered)
 	_marker = Line2D.new()
 	_marker.z_index = 5
@@ -57,23 +62,33 @@ func setup(owner_world: Node2D) -> void:
 	add_child(_marker)
 	_hint = Label.new()
 	_hint.position = Vector2(100,7)
-	_hint.size = Vector2(214,22)
+	_hint.size = Vector2(135,22)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint.add_theme_font_size_override("font_size",11)
+	_hint.add_theme_font_size_override("font_size",10)
 	_hint.add_theme_color_override("font_color",Color("fff3d8"))
 	_hint.add_theme_color_override("font_shadow_color",Color("302f28"))
 	_hint.add_theme_constant_override("shadow_offset_x",1)
 	_hint.add_theme_constant_override("shadow_offset_y",1)
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	world.get_node("HUD").add_child(_hint)
+	foundation = load("res://scripts/foundation/foundation.gd").new()
+	add_child(foundation)
+	foundation.setup(self)
 	ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
+func person_name(id: String) -> String:
+	var person: Dictionary = characters.get(id,{})
+	return str(person.get("name",id))+(" ("+str(person.role)+")" if person.get("role","")!="" else "")
+
 func restore() -> bool:
-	var checkpoint: Dictionary = state.restore()
+	var restored: bool = foundation.restore()
+	if not restored and foundation.saves.error!="": ui.notify(foundation.saves.error)
+	return restored
+
+func install_checkpoint(checkpoint: Dictionary) -> void:
 	ui.entries = state.entries
 	audio.muted = state.muted
 	ui.muted = state.muted
-	if checkpoint.is_empty(): return false
 	var data: Dictionary = world._read_zone(checkpoint.zone)
 	var at: Vector2 = checkpoint.at
 	var safe := Rect2(8,8,data.size[0]-16,data.size[1]-16).has_point(at)
@@ -85,9 +100,9 @@ func restore() -> bool:
 		data = world._read_zone("village")
 		at = Vector2(584,470)
 	world._install_zone(data,at)
-	return true
 
 func prepare(data: Dictionary) -> Dictionary:
+	data = foundation.prepare(data)
 	if data.id!="village": return data
 	var result := data.duplicate(true)
 	var props: Array = []
@@ -104,6 +119,7 @@ func on_zone() -> void:
 	_hint.text = ""
 	_marker.visible = false
 	event.install()
+	foundation.on_zone()
 
 func on_travel(from: String, to: String) -> void:
 	event.transition(from,to)
@@ -111,10 +127,11 @@ func on_travel(from: String, to: String) -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(world.player): return
 	_cooldown = maxf(0,_cooldown-delta)
-	if event.tick(delta,ui.mode=="" and not world._transitioning):
+	if event.tick(minf(delta,.1),delta<.5 and foundation.focused and not foundation._was_hidden and ui.mode=="" and not world._transitioning):
 		ui.notify(content.event.arrival_notice)
 		save_checkpoint()
 	audio.tick(delta,world,event.started() and not event.completed(),ui.mode=="dialogue")
+	audio.shore.volume_db = -11 if foundation.clock.period() in ["Midday","Night"] else -7
 	_update_nearest()
 
 func _update_nearest() -> void:
@@ -156,13 +173,17 @@ func interact() -> void:
 	if nearest.begins_with("npc:"):
 		var id: String = content.followups.get(nearest.trim_prefix("npc:"),"") if event.completed() else content.event.conversation
 		start_dialogue(id)
+	elif nearest in ["bed","mandoos"]:
+		foundation.execute(nearest)
 	elif _points.has(nearest):
 		ui.notify(_points[nearest].text)
 		for id: String in _points[nearest].get("discoveries",[]): state.discover(id)
 
 func start_dialogue(id: String) -> bool:
 	if not content.dialogues.has(id) or ui.mode!="": return false
-	var data: Dictionary = content.dialogues[id]
+	var data: Dictionary = content.dialogues[id].duplicate(true)
+	for line: Dictionary in data.lines:
+		if characters.has(line.get("actor","")): line.speaker = person_name(line.actor)
 	if not state.allowed(data) or (not data.get("repeatable",true) and state.conversations.get(id,false)): return false
 	if id==content.event.conversation: state.discover(content.event.observation_discovery)
 	ui.start(id,data)
@@ -178,6 +199,7 @@ func _conversation_finished(id: String) -> void:
 
 func _speaker_changed(id: String) -> void:
 	event.speaker = id
+	if characters.has(id): state.known_names[id] = true
 
 func _discovered(entry: Dictionary) -> void:
 	ui.entries = state.entries
@@ -186,9 +208,9 @@ func _discovered(entry: Dictionary) -> void:
 
 func _lock(locked: bool) -> void:
 	if not is_instance_valid(world.player): return
-	if locked:
+	if locked and world.player.movement_enabled:
 		_touch_was_visible = world._touch.visible
-	else:
+	elif not locked:
 		world._touch.visible = _touch_was_visible
 	world._camera.offset = Vector2(0,64 if ui.mode=="dialogue" else 0)
 	world.player.movement_enabled = not locked and not world._transitioning
@@ -207,14 +229,8 @@ func _toggle_sound() -> void:
 	ui.muted = state.muted
 	save_checkpoint()
 
-func _restart() -> void:
-	DirAccess.remove_absolute(STATE.SAVE_PATH)
-	get_tree().reload_current_scene()
-
 func save_checkpoint() -> void:
-	if not is_instance_valid(world.player): return
-	state.save_game(world.zone_id,world.player.position)
-	if not state.storage_ok: ui.notify("Browser storage is unavailable this session.")
+	if is_instance_valid(world.player): foundation.autosave()
 
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world) and is_instance_valid(world.player) and not world._transitioning:

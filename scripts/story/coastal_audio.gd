@@ -1,61 +1,130 @@
 extends Node2D
-## Reused coastal sounds with one original positional crowd layer.
+## Separate gain controls, movement-synced Foley, and wordless speech cues.
 var muted := false
 var audible := true
+var settings: Dictionary = {}
 var shore: AudioStreamPlayer2D
 var crowd: AudioStreamPlayer2D
 var sounds: Dictionary = {}
-var _step := 0.0
-var _motif := 20.0
+var speech: AudioStreamPlayer
+var speech_samples: Array[AudioStream] = []
+var _stride := 0.0
+var _music_wait := 11.0
+var _fade := 1.0
+var _voice_index := 0
+var _step_sample := ""
+var _suspended := false
 
 func _ready() -> void:
-	audible = DisplayServer.get_name()!="headless"
-	for id in ["step","wood","motif"]:
-		var audio := AudioStreamPlayer.new()
-		audio.stream = load("res://assets/audio/%s.wav" % id)
-		add_child(audio)
-		sounds[id] = audio
+	audible = DisplayServer.get_name() != "headless"
+	for id in ["wood","theme","sand","stone","wood_step","rug","dig"]:
+		var sound := AudioStreamPlayer.new()
+		sound.stream = load("res://assets/audio/%s.wav" % id)
+		add_child(sound)
+		sounds[id] = sound
+	speech = AudioStreamPlayer.new()
+	add_child(speech)
+	for i in range(3):
+		speech_samples.append(load("res://assets/audio/voice_%d.wav" % i))
 	shore = _positional("shore",Vector2(725,465),340,-7)
 	crowd = _positional("crowd",Vector2(627,560),950,-12)
 
-func _positional(id: String, at: Vector2, distance: float, volume: float) -> AudioStreamPlayer2D:
-	var audio := AudioStreamPlayer2D.new()
-	audio.stream = load("res://assets/audio/%s.wav" % id)
-	audio.position = at
-	audio.max_distance = distance
-	audio.attenuation = 1.4
-	audio.volume_db = volume
-	add_child(audio)
-	return audio
+func _positional(id: String, at: Vector2, distance: float, level: float) -> AudioStreamPlayer2D:
+	var sound := AudioStreamPlayer2D.new()
+	sound.stream = load("res://assets/audio/%s.wav" % id)
+	sound.position = at
+	sound.max_distance = distance
+	sound.attenuation = 1.4
+	sound.volume_db = level
+	add_child(sound)
+	return sound
+
+func gain(key: String) -> float:
+	return 0.0 if muted else float(settings.get(key,1.0))
+
+func _db(base: float, amount: float) -> float:
+	return base + linear_to_db(maxf(.0001,amount))
 
 func play(id: String, volume := -14.0) -> void:
-	if muted or not audible: return
-	sounds[id].volume_db = volume
+	if not audible or not sounds.has(id): return
+	var category := "music" if id == "theme" else "effects"
+	if gain(category) <= 0: return
+	sounds[id].volume_db = _db(volume,gain(category))
 	sounds[id].play()
 
+func preview(id: String) -> void:
+	play(id, -15.0)
+	if id == "theme": _music_wait = 55.0
+
+func voice(profile: String) -> void:
+	if not audible or gain("dialogue") <= 0: return
+	var pitch := float({"rough":.78,"man":.94,"elder":.68,"woman":1.13,"child":1.42}.get(profile,1.0))
+	_voice_index = (_voice_index + 1) % speech_samples.size()
+	speech.stream = speech_samples[_voice_index]
+	speech.pitch_scale = pitch * randf_range(.91,1.08)
+	speech.volume_db = _db(-15.0 if profile == "rough" else -13.0,gain("dialogue"))
+	speech.play()
+
+func stop_voice() -> void:
+	if is_instance_valid(speech): speech.stop()
+
+func fade_village() -> void:
+	_suspended = true
+	if not audible: return
+	create_tween().tween_property(self,"_fade",0.0,.65)
+
 func tick(delta: float, world: Node2D, gathering: bool, talking: bool) -> void:
-	_step -= delta
-	_motif -= delta
-	if world.player.get_real_velocity().length()>10 and _step<=0:
-		play("step",-14)
-		_step = .32
-	if _motif<=0 and not gathering and not talking:
-		play("motif",-23)
-		_motif = 55
-	if audible and not muted:
-		if world.zone_id=="village":
-			if not shore.playing: shore.play()
-		else: shore.stop()
-		crowd.volume_db = -28 if talking else -12
-		if gathering and world.zone_id=="village":
+	if not audible: return
+	var at: Vector2 = world.player.position
+	var sea: bool = world.zone_id == "endless_sea"
+	if not sea and not world._transitioning:
+		_suspended = false
+		_fade = move_toward(_fade,1.0,delta * 1.1)
+	var moving: bool = world.player.movement_enabled and not world._transitioning and world.player.get_real_velocity().length() > 10.0
+	if moving:
+		_stride += world.player.get_real_velocity().length() * delta
+		if _stride >= 18.5:
+			_stride = fmod(_stride,18.5)
+			_step_sample = "sand"
+			if sea or (world.zone_id == "village" and Rect2(631,452,110,27).has_point(at)): _step_sample = "wood_step"
+			elif world.zone.kind == "room":
+				_step_sample = "rug" if Rect2(118,78,152,63).has_point(at) else "stone"
+			elif world.zone.kind == "courtyard" or (world.zone_id == "village" and Rect2(432,352,63,48).has_point(at)): _step_sample = "stone"
+			sounds[_step_sample].pitch_scale = randf_range(.88,1.12)
+			play(_step_sample,-18.0)
+	elif _step_sample != "":
+		sounds[_step_sample].stop()
+		_step_sample = ""
+		_stride = 0.0
+	if sea:
+		sounds.theme.stop()
+		shore.stop()
+		crowd.stop()
+		return
+	if not _suspended and not gathering and not talking and world.story.ui.mode == "":
+		_music_wait -= delta
+		if _music_wait <= 0 and gain("music") > 0:
+			play("theme",-17)
+			_music_wait = randf_range(58,78)
+	sounds.theme.volume_db = _db(-17.0 if not talking else -25.0, gain("music") * _fade)
+	var ambience := gain("ambience") * _fade
+	var period: String = world.story.foundation.clock.period()
+	var shore_level := -11.0 if period in ["Midday","Night"] else -7.0
+	shore.volume_db = _db(shore_level,ambience)
+	crowd.volume_db = _db(-28.0 if talking else -12.0,ambience)
+	if world.zone_id == "village" and ambience > .01:
+		if not shore.playing: shore.play()
+		if gathering:
 			if not crowd.playing: crowd.play()
 		else: crowd.stop()
 	else:
 		shore.stop()
 		crowd.stop()
-		for sound: AudioStreamPlayer in sounds.values(): sound.stop()
+	if gain("dialogue") <= 0: stop_voice()
 
 func _exit_tree() -> void:
+	stop_voice()
+	speech.stream = null
 	for sound: AudioStreamPlayer in sounds.values():
 		sound.stop()
 		sound.stream = null

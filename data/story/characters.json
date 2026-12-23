@@ -1,52 +1,68 @@
 {
   "sailor": {
-    "name": "Rashid",
+    "name": "Rashed",
     "role": "Pearl diver",
-    "art": "sailor"
+    "art": "sailor",
+    "voice": "rough"
   },
   "fisherman": {
     "name": "Salem",
     "role": "Fisherman",
-    "art": "man_sand"
+    "art": "man_sand",
+    "voice": "man"
   },
   "waiting_woman": {
     "name": "Alya",
     "role": "",
-    "art": "woman_blue"
+    "art": "woman_blue",
+    "voice": "woman"
   },
   "villager_space": {
     "name": "Hamad",
     "role": "Elder",
-    "art": "man_white"
+    "art": "man_white",
+    "voice": "elder"
   },
   "woman_question": {
     "name": "Aisha",
     "role": "",
-    "art": "woman_red"
+    "art": "woman_red",
+    "voice": "woman"
   },
   "man_waiting": {
     "name": "Khalfan",
     "role": "",
-    "art": "man_olive"
+    "art": "man_olive",
+    "voice": "man"
   },
   "child_question": {
     "name": "Saeed",
     "role": "",
-    "art": "boy_cream"
+    "art": "boy_cream",
+    "voice": "child"
   },
   "child_waiting": {
     "name": "Fatima",
     "role": "",
-    "art": "girl_orange"
+    "art": "girl_orange",
+    "voice": "child"
   },
   "woman_waiting": {
     "name": "Noura",
     "role": "",
-    "art": "girl_purple"
+    "art": "girl_purple",
+    "voice": "child"
   },
   "man_older": {
     "name": "Mohammed",
     "role": "",
-    "art": "boy_green"
+    "art": "boy_green",
+    "voice": "child"
+  },
+  "keeper": {
+    "name": "Obaid",
+    "role": "Donkey keeper",
+    "art": "man_elder",
+    "voice": "elder"
   }
 }

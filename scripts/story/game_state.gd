@@ -83,7 +83,10 @@ func load_snapshot(data: Dictionary) -> Dictionary:
 				if not (stamp.get(key) is int or stamp.get(key) is float) or stamp[key]!=int(stamp[key]) or stamp[key]<0: return {}
 			if stamp.hour>23 or stamp.minute>59 or not stamp.get("period") is String: return {}
 		authored.game_time = null if stamp==null else {"day":int(stamp.day),"hour":int(stamp.hour),"minute":int(stamp.minute),"period":stamp.period}
-		if entry.get("summary")==authored.get("named_summary",""): authored.summary = entry.summary
+		if entry.get("summary")==authored.get("named_summary",""):
+			authored.summary = entry.summary
+		elif entry.id == "returned_sailor" and str(entry.get("summary","")).begins_with("Rashid has returned"):
+			authored.summary = authored.named_summary
 		clean.append(authored)
 		seen[entry.id] = true
 	var id = data.get("zone")

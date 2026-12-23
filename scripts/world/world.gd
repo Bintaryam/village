@@ -47,7 +47,7 @@ func move_player_to(location: Vector2) -> void:
 
 
 func _read_zone(id: String) -> Dictionary:
-	var path := "res://data/zones/%s.json" % id
+	var path := "res://data/story/sea_zone.json" if id == "endless_sea" else "res://data/zones/%s.json" % id
 	if not FileAccess.file_exists(path):
 		push_error("Missing zone data: %s" % path)
 		return {}

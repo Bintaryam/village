@@ -4,6 +4,14 @@ signal line_changed(actor_id: String)
 signal lock_changed(locked: bool)
 signal sound_requested
 signal menu_requested
+signal babble_requested(actor_id: String)
+signal babble_stopped
+var typewriter := true
+var quiet_scene := false
+var dialogue_text: Label
+var _reveal_wait := 0.0
+var _syllable := 0
+var voice_profiles: Dictionary = {}
 var clock: RefCounted
 var version := ""
 var build_id := ""
@@ -32,6 +40,16 @@ func _ready() -> void:
 	book.clip_contents = true
 	book.visible = false
 	add_child(book)
+	dialogue_text = Label.new()
+	dialogue_text.position = Vector2(24,148)
+	dialogue_text.size = Vector2(334,44)
+	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	dialogue_text.add_theme_font_size_override("font_size",12)
+	dialogue_text.add_theme_color_override("font_color",Color("4d3e36"))
+	dialogue_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dialogue_text.hide()
+	add_child(dialogue_text)
 
 func notify(text: String) -> void:
 	toast = text
@@ -49,15 +67,28 @@ func start(id: String, content: Dictionary) -> void:
 func _show_line() -> void:
 	var line: Dictionary = definition.lines[line_index]
 	wait = maxf(.25,float(line.get("pause",0)))
+	babble_stopped.emit()
+	dialogue_text.text = line.text
+	dialogue_text.visible_characters = 0 if typewriter and not line.has("pause") else -1
+	dialogue_text.show()
+	_reveal_wait = 0.0
+	_syllable = 0
 	line_changed.emit(line.get("actor",""))
 	queue_redraw()
 
 func advance() -> void:
-	if mode != "dialogue" or wait>0: return
+	if mode != "dialogue": return
+	if dialogue_text.visible_characters >= 0:
+		dialogue_text.visible_characters = -1
+		babble_stopped.emit()
+		return
+	if wait > 0.0: return
 	line_index += 1
 	if line_index < definition.lines.size(): _show_line()
 	else:
 		var finished := conversation_id
+		babble_stopped.emit()
+		dialogue_text.hide()
 		conversation_id = ""
 		mode = ""
 		line_changed.emit("")
@@ -67,6 +98,7 @@ func advance() -> void:
 	queue_redraw()
 
 func toggle_notebook() -> void:
+	if quiet_scene: return
 	if mode not in ["","notebook"] or _cooldown>0: return
 	mode = "" if mode=="notebook" else "notebook"
 	book.visible = mode=="notebook"
@@ -76,6 +108,8 @@ func toggle_notebook() -> void:
 	queue_redraw()
 
 func close() -> void:
+	babble_stopped.emit()
+	dialogue_text.hide()
 	mode = ""
 	book.visible = false
 	_touch_scroll = -1
@@ -85,9 +119,31 @@ func close() -> void:
 
 func _process(delta: float) -> void:
 	wait = maxf(0,wait-delta)
+	if mode == "dialogue" and dialogue_text.visible_characters >= 0:
+		reveal(delta)
 	_cooldown = maxf(0,_cooldown-delta)
 	toast_time = maxf(0,toast_time-delta)
 	queue_redraw()
+
+func reveal(delta: float) -> void:
+	_reveal_wait -= delta
+	var sentence := dialogue_text.text
+	var actor: String = definition.lines[line_index].get("actor","")
+	var profile: String = voice_profiles.get(actor,"man")
+	var interval := 7 if profile in ["elder","rough"] else (4 if profile == "child" else 5)
+	while _reveal_wait <= 0 and dialogue_text.visible_characters < sentence.length():
+		var letter := sentence[dialogue_text.visible_characters]
+		dialogue_text.visible_characters += 1
+		_reveal_wait += .026
+		if letter in [",",";",":",".","?","!","—"]:
+			_reveal_wait += .11 if letter == "," else .19
+			_syllable = 0
+		elif letter != " ":
+			if _syllable % interval == 0: babble_requested.emit(actor)
+			_syllable += 1
+	if dialogue_text.visible_characters >= sentence.length():
+		dialogue_text.visible_characters = -1
+		babble_stopped.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -123,7 +179,7 @@ func _input(event: InputEvent) -> void:
 		if mode=="notebook" and Rect2(16,45,352,148).has_point(at): _touch_scroll = event.index
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: at = event.position
 	if at.x<0: return
-	if mode in ["panel","storage"]: return
+	if mode in ["panel","storage","digging"]: return
 	if mode=="dialogue":
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
@@ -150,13 +206,15 @@ func _text(at: Vector2, text: String, font_size := 12, width := 340.0, colour :=
 
 func _draw() -> void:
 	if mode in ["panel","storage"]: return
+	if quiet_scene:
+		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
+		return
 	if mode=="dialogue":
 		_paper(Rect2(12,121,360,86))
 		var line: Dictionary = definition.lines[line_index]
 		_text(Vector2(24,139),line.speaker,12)
 		draw_line(Vector2(24,144),Vector2(360,144),Color("b89870"),1)
-		draw_multiline_string(_font,Vector2(24,160),line.text,HORIZONTAL_ALIGNMENT_LEFT,334,12,-1,Color("4d3e36"))
-		_text(Vector2(228,198),"Listen..." if wait>0 else "Tap / E / Space  >",10,132)
+		_text(Vector2(228,198),"Tap to show line" if dialogue_text.visible_characters>=0 else ("Listen..." if wait>0 else "Tap / E / Space  >"),10,132)
 	elif mode=="notebook":
 		_paper(Rect2(14,12,356,193))
 		_text(Vector2(28,36),"Notebook",15)

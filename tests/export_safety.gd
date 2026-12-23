@@ -7,7 +7,7 @@ func _initialize() -> void:
 			push_error("Non-production script found in playable export")
 			quit(1)
 			return
-	if not FileAccess.file_exists("res://data/story/opening.json") or ProjectSettings.get_setting("application/config/name")!="Red Island":
+	if not FileAccess.file_exists("res://data/story/opening.json") or not FileAccess.file_exists("res://data/story/sea_zone.json") or ProjectSettings.get_setting("application/config/name")!="Red Island":
 		push_error("Missing Red Island production content")
 		quit(1)
 		return

@@ -96,11 +96,11 @@ func run() -> void:
 	f.clock.minutes += 300
 	s.state.discover("empty_village")
 	check(s.state.entries.size()==1 and s.state.entries[0].game_time==stamp,"Repeated observation preserves original in-game time")
-	check(s.person_name("sailor")=="Rashid (Pearl diver)" and s.person_name("fisherman")=="Salem (Fisherman)","Stable names and roles")
+	check(s.person_name("sailor")=="Rashed (Pearl diver)" and s.person_name("fisherman")=="Salem (Fisherman)","Stable names and roles")
 	check(not s.state.known_names.get("sailor",false),"No name learned before encountering its speaker")
 	s._speaker_changed("sailor")
 	s.state.discover("returned_sailor")
-	check(s.state.entries[-1].summary.begins_with("Rashid"),"Journal uses a learned name")
+	check(s.state.entries[-1].summary.begins_with("Rashed"),"Journal uses a learned name")
 	# Dedicated isolated user data in CI/headless tests; all fixture files are removed below.
 	f.saves.enabled = true
 	f.saves.protected_autosave = false

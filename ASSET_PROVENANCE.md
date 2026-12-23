@@ -21,3 +21,9 @@ The same Python 3.12/Pillow generator synthesizes `assets/audio/crowd.wav`: filt
 ## Version 0.0.3
 
 `tools/asset_generation/identity.py` builds original Emirati clothing variants from this project's existing sprite parts and integer-coordinate drawing primitives. It includes adult male age/complexion/wrap variants, five embroidered dress palettes with black shaylas and bronze facial burqa shapes, uncovered child-girl hair/dresses, simple child-boy clothing, and two original mandoos lid states. No copyrighted animation characters, costumes, downloaded reference pixels or external generation service are used. The home marker is an original woven textile in the existing palette. Regenerate with `npcs.py` followed by `identity.py`; existing village geometry and player artwork remain unchanged.
+
+## Version 0.0.4
+
+`identity.py` revises the existing native-resolution sprite sheets with white male clothing, shaded black abayas and shaylas, bronze Emirati facial burqas with visible eyes, and age-appropriate children’s dress. Rashed retains the original maritime sprite. `investigation_art.py` draws three original donkey variants, burial marks, a shovel and button, and a water-only scene using the project's own dock drawing. Both use the existing Python/Pillow art pipeline.
+
+`village_audio.py` synthesizes an original oud-inspired plucked theme, three brief wordless vowel-like samples, and four foot-contact sounds plus a digging scrape. The theme uses original phrases and rests. Dialogue changes each sample’s pitch and timing through character profiles. Assets use the project’s existing permission terms. No third-party recordings or sampled game audio are included.

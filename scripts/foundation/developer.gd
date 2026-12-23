@@ -9,7 +9,7 @@ func enabled() -> bool:
 	return ProjectSettings.get_setting("red_island/development_tools",false) and not OS.has_feature("production")
 
 func begin() -> void:
-	if not enabled(): return
+	if not enabled() or app.story.world.zone_id == "endless_sea": return
 	if active: return
 	normal_snapshot = app.capture().duplicate(true)
 	normal_protected = app.saves.protected_autosave
@@ -29,6 +29,7 @@ func exit_session() -> void:
 func preset(definition: Dictionary) -> void:
 	if not enabled(): return
 	begin()
+	if not active: return
 	var fresh: RefCounted = app.story.STATE.new()
 	var data: Dictionary = fresh.snapshot(definition.get("zone",app.config.home_room),Vector2(191,137))
 	for key in ["events","conversations","houses","entered","arrival","dispersal","elapsed","known_names","at"]:

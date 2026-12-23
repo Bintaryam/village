@@ -6,6 +6,8 @@ const SLEEP := preload("res://scripts/foundation/sleep.gd")
 const LIGHT := preload("res://scripts/foundation/atmosphere.gd")
 const PANEL := preload("res://scripts/ui/list_panel.gd")
 const DEVELOPER := preload("res://scripts/foundation/developer.gd")
+const PREFERENCES := preload("res://scripts/foundation/preferences.gd")
+var settings := PREFERENCES.new()
 var story: Node2D
 var config: Dictionary
 var clock: RefCounted
@@ -18,6 +20,8 @@ var lighting: Node2D
 var focused := true
 var _was_hidden := false
 var _save_pending := false
+var _checkpoint_elapsed := 0.0
+var _storage_notice_shown := false
 var _confirm_action := ""
 var _gesture_count := 0
 var _gesture_time := 0.0
@@ -32,6 +36,8 @@ func setup(owner_story: Node2D) -> void:
 	storage.definitions = config.items
 	saves = SAVES.new()
 	saves.enabled = story.state.storage_enabled
+	if saves.enabled: settings.load_settings()
+	apply_settings()
 	storage.changed.connect(autosave)
 	sleep = SLEEP.new()
 	sleep.config = config
@@ -85,41 +91,81 @@ func apply_snapshot(data: Dictionary) -> bool:
 func restore() -> bool:
 	var data: Dictionary = saves.read_slot("autosave")
 	if not data.is_empty():
-		if apply_snapshot(data): return true
+		if apply_snapshot(data):
+			migrate_audio_preference(data)
+			return true
 		saves.protected_autosave = true
-		saves.error = "Autosave is invalid; it was kept. Manual slots are available."
+		saves.error = "Autosave is invalid. The original has been kept."
 		return false
 	if saves.exists("autosave"): return false
+	var newest: Dictionary = {}
+	var latest := -1
+	for slot in ["1","2","3"]:
+		var candidate: Dictionary = saves.read_slot(slot)
+		var modified := int(FileAccess.get_modified_time(saves.path(slot))) if not candidate.is_empty() else 0
+		if not candidate.is_empty() and modified > latest:
+			newest = candidate
+			latest = modified
+	if not newest.is_empty() and apply_snapshot(newest):
+		migrate_audio_preference(newest)
+		autosave()
+		return true
 	# Legacy journal: preserve original file and never fabricate historical in-game times.
 	if story.state.storage_enabled and not FileAccess.file_exists(saves.LEGACY_DONE) and FileAccess.file_exists(story.STATE.SAVE_PATH):
 		var parser := JSON.new()
 		var parsed := parser.parse(FileAccess.get_file_as_string(story.STATE.SAVE_PATH))
 		var legacy = parser.data if parsed==OK else null
 		if legacy is Dictionary and apply_snapshot(legacy):
+			migrate_audio_preference(legacy)
 			story.ui.notify("Previous journal restored. Older observation times are unknown.")
 			return true
 	return false
 
-func stable() -> bool:
-	return is_instance_valid(story.world.player) and not story.world._transitioning and story.ui.mode!="dialogue" and not (story.event.started() and not story.event.completed() and story.state.arrival<float(story.content.event.arrival_seconds))
+func migrate_audio_preference(data: Dictionary) -> void:
+	if not settings.loaded and data.get("muted",false) == true:
+		change_setting("muted",true)
 
-func manual_stable() -> bool:
-	return stable() and not (story.event.completed() and story.state.dispersal<float(story.content.event.dispersal_seconds))
+func stable() -> bool:
+	return is_instance_valid(story.world.player) and not story.world._transitioning and story.world.zone_id != "endless_sea" and story.ui.mode in ["","panel","notebook","storage"] and not (story.event.started() and not story.event.completed() and story.state.arrival < float(story.content.event.arrival_seconds))
+
+func save_at(zone_id: String, at: Vector2) -> void:
+	var data := capture()
+	data.zone = zone_id
+	data.at = [at.x, at.y]
+	if not saves.write_slot("autosave", data):
+		story.ui.notify(saves.error if saves.error != "" else "The previous autosave has been kept.")
+	elif saves.enabled and OS.has_feature("web") and not OS.is_userfs_persistent() and not _storage_notice_shown:
+		_storage_notice_shown = true
+		story.ui.notify("This browser can only keep progress for this session.")
 
 func autosave() -> void:
 	if not stable():
 		_save_pending = true
 		return
 	_save_pending = false
-	if not saves.write_slot("autosave",capture()):
-		story.ui.notify(saves.error if saves.error!="" else "Autosave retained. Use a manual slot or manage saves.")
+	_checkpoint_elapsed = 0.0
+	save_at(story.world.zone_id, story.world.player.position)
+
+func apply_settings() -> void:
+	story.audio.settings = settings.values
+	story.audio.muted = settings.values.muted
+	story.ui.typewriter = settings.values.typewriter
+
+func change_setting(key: String, value: Variant) -> void:
+	settings.values[key] = value
+	apply_settings()
+	if saves.enabled and settings.save_settings() != OK:
+		story.ui.notify("Settings could not be saved on this device.")
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(story) or not is_instance_valid(story.world.player): return
 	var hidden := bool(JavaScriptBridge.eval("document.hidden")) if OS.has_feature("web") else false
 	var active: bool = delta<.5 and focused and not hidden and not _was_hidden and story.ui.mode=="" and not story.world._transitioning
 	_was_hidden = hidden
-	clock.tick(minf(delta,.1),active)
+	clock.tick(minf(delta,.1),active and story.world.zone_id != "endless_sea")
+	if active and story.world.zone_id != "endless_sea":
+		_checkpoint_elapsed += delta
+		if _checkpoint_elapsed >= 30.0 and stable(): autosave()
 	story.ui.testing = developer.active
 	if _save_pending and stable() and story.ui.mode=="": autosave()
 	if _chest!=null and is_instance_valid(_chest):
@@ -136,7 +182,7 @@ func on_zone() -> void:
 		_chest.offset.y = -12
 		_chest.texture = load("res://assets/home/mandoos_closed.png")
 		story.world.zone.get_node("Foreground").add_child(_chest)
-		story._points.mandoos = {"id":"mandoos","at":[244,90],"label":"My mandoos","text":""}
+		story._points.mandoos = {"id":"mandoos","at":[244,90],"label":"My Mandoos","text":""}
 		story._points.bed = {"id":"bed","at":[145,106],"label":"My sleeping mat","text":""}
 
 func prepare(data: Dictionary) -> Dictionary:
@@ -166,24 +212,20 @@ func row(id: String, label: String, detail := "", disabled := false) -> Dictiona
 
 func pause_menu() -> void:
 	if story.world._transitioning: return
-	var rows := [row("resume","Resume"),row("save","Save Game","Three manual slots",not manual_stable() or developer.active),row("load","Load Game","Autosave and manual slots",developer.active),row("sound","Sound: off" if story.state.muted else "Sound: on"),row("delete","Manage saved games","",developer.active),row("restart","Restart","Reset testing only" if developer.active else "Manual saves will be kept")]
-	if developer.enabled(): rows.append(row("dev","Developer tools", "Testing session" if developer.active else "Separate from normal saves"))
+	var rows := [row("resume","Resume"), row("settings","Settings","Audio and dialogue"), row("restart","Restart Game","Reset testing only" if developer.active else "Start a new playthrough",story.world.zone_id == "endless_sea")]
+	if developer.enabled() and story.world.zone_id != "endless_sea":
+		rows.append(row("dev","Developer tools","Testing session" if developer.active else "Separate from normal saves"))
 	open_panel("Red Island | "+story.ui.version,rows)
 
-func slots(saving: bool, deleting := false) -> void:
+func settings_menu() -> void:
 	var rows: Array = []
-	for id in (["1","2","3"] if saving else ["autosave","1","2","3"]):
-		var data: Dictionary = saves.read_slot(id)
-		var detail := "Empty"
-		if saves.exists(id):
-			if not data.get("game_time") is Dictionary or not data.get("game_time",{}).has_all(["day","hour","minute"]): data = {}
-			else:
-				for key in ["day","hour","minute"]:
-					var value = data.get("game_time",{}).get(key)
-					if not (value is float or value is int) or not is_finite(float(value)) or value<0: data = {}
-			detail = "Invalid / incompatible (kept)" if data.is_empty() else CLOCK.format_stamp(data.get("game_time",clock.stamp()))+" | "+str(data.get("location","Village"))
-		rows.append(row(("delete:" if deleting else ("write:" if saving else "load:"))+id,"Autosave" if id=="autosave" else "Slot "+id,detail,(not saving and (not saves.exists(id) or (not deleting and data.is_empty())))))
-	open_panel("Delete saved game" if deleting else ("Save Game" if saving else "Load Game"),rows)
+	var labels := {"music":"Music", "ambience":"Environmental ambience", "effects":"Sound effects and footsteps", "dialogue":"Dialogue sounds"}
+	for key: String in labels:
+		rows.append(row("volume:"+key, labels[key], "%d%%" % roundi(float(settings.values[key])*100)))
+	rows.append(row("typewriter","Typewriter: "+("On" if settings.values.typewriter else "Off")))
+	rows.append(row("sound","All audio: "+("Muted" if settings.values.muted else "On")))
+	rows.append(row("pause","Back"))
+	open_panel("Settings",rows)
 
 func confirm(id: String, text: String) -> void:
 	_confirm_action = id
@@ -195,40 +237,29 @@ func command(id: String) -> void:
 		_confirm_action = ""
 		execute(action)
 	elif id=="cancel": pause_menu()
-	elif id.begins_with("write:"):
-		if not manual_stable(): return
-		if saves.exists(id.get_slice(":",1)): confirm(id,"Overwrite this save?")
-		else: execute(id)
-	elif id.begins_with("load:"): confirm(id,"Load and leave this moment?")
-	elif id.begins_with("delete:"): confirm(id,"Delete this saved game?")
-	elif id=="restart": confirm(id,"Restart? Autosave will be replaced.")
+	elif id=="restart": confirm(id,"Restart and reset this playthrough?")
 	elif id=="sleep": confirm("sleep_now","Rest until you wake?")
 	else: execute(id)
 
 func execute(id: String) -> void:
 	if id=="resume": close_panel()
-	elif id=="save": slots(true)
-	elif id=="load": slots(false)
-	elif id=="delete":
-		if not developer.active: slots(false,true)
+	elif id=="pause": pause_menu()
+	elif id=="settings": settings_menu()
 	elif id=="sound":
 		story._toggle_sound()
-		pause_menu()
-	elif id.begins_with("write:"):
-		if not manual_stable() or developer.active: return
-		var ok: bool = saves.write_slot(id.get_slice(":",1),capture(),true)
-		close_panel()
-		story.ui.notify("Game saved." if ok else saves.error)
-	elif id.begins_with("load:"):
-		if developer.active or story.world._transitioning: return
-		var data: Dictionary = saves.read_slot(id.get_slice(":",1))
-		if not data.is_empty() and apply_snapshot(data):
-			close_panel()
-			autosave()
-		else: story.ui.notify("Cannot load this save. Its file was kept.")
-	elif id.begins_with("delete:"):
-		saves.delete_slot(id.get_slice(":",1))
-		slots(false,true)
+		settings_menu()
+	elif id=="typewriter":
+		change_setting("typewriter", not settings.values.typewriter)
+		settings_menu()
+	elif id.begins_with("volume:"):
+		var key := id.get_slice(":",1)
+		var rows: Array = []
+		for level in [0,25,50,75,100]:
+			rows.append(row("level:%s:%d" % [key,level],"%d%%" % level))
+		open_panel("Volume",rows)
+	elif id.begins_with("level:"):
+		change_setting(id.get_slice(":",1),float(id.get_slice(":",2))/100)
+		settings_menu()
 	elif id=="restart":
 		if developer.active:
 			developer.preset(config.checkpoints[0])
@@ -249,7 +280,7 @@ func execute(id: String) -> void:
 			item_row.icon = item.icon
 			rows.append(item_row)
 		if rows.is_empty(): rows.append(row("","Empty","A place for things worth keeping.",true))
-		open_panel("My mandoos",rows,"storage")
+		open_panel("My Mandoos",rows,"storage")
 	elif id.begins_with("item:"):
 		var item: Dictionary = storage.definitions[id.trim_prefix("item:")]
 		open_panel(item.name,[row("mandoos","Back to storage",item.description)],"storage")
@@ -282,7 +313,7 @@ func dev_menu() -> void:
 	if not developer.active:
 		open_panel("Developer testing",[row("dev:enter","Enter test session","Normal saves remain untouched"),row("resume","Return to game")])
 	else:
-		open_panel("Testing | separate save",[row("dev:checkpoints","Story checkpoints"),row("dev:time","Time controls"),row("dev:travel","Travel"),row("dev:clear","Clear test notebook"),row("dev:retrigger","Retrigger gathering"),row("dev:summary","Inspect test state"),row("dev:reset","Reset test playthrough"),row("dev:exit","Exit testing","Return to your normal game")])
+		open_panel("Testing | separate save",[row("dev:checkpoints","Story checkpoints"),row("dev:time","Time controls"),row("dev:travel","Travel"),row("dev:investigate","Investigations and audio"),row("dev:clear","Clear test notebook"),row("dev:retrigger","Retrigger gathering"),row("dev:summary","Inspect test state"),row("dev:reset","Reset test playthrough"),row("dev:exit","Exit testing","Return to your normal game")])
 
 func dev_command(id: String) -> void:
 	if not developer.enabled(): return
@@ -329,11 +360,96 @@ func dev_command(id: String) -> void:
 		story.state.entries.clear()
 		story.ui.entries = story.state.entries
 		dev_menu()
+	elif id=="investigate" or id.begins_with("branch:"):
+		branch_tools(id.trim_prefix("branch:"))
 	elif id=="summary":
 		open_panel("Test state",[row("","Completed: "+str(story.event.completed()),"Gathering started: "+str(story.event.started()),true),row("","Visits: %d | Memories: %d" % [story.state.houses.size(),story.state.entries.size()],CLOCK.format_stamp(clock.stamp()),true),row("dev","Back")])
 
+func branch_tools(id: String) -> void:
+	var branch: Node2D = story.investigations
+	if id=="investigate":
+		open_panel("Investigation testing",[
+			row("dev:branch:populated","Populated village"), row("dev:branch:home","Rashed’s courtyard"),
+			row("dev:branch:default","Rashed: resting"), row("dev:branch:evidence","Rashed: evidence response"),
+			row("dev:branch:voices","Character voices"), row("dev:branch:audio","Music and footsteps"),
+			row("dev:branch:sea","Visit Endless Sea"), row("dev:branch:reset_sea","Reset dock encounter"),
+			row("dev:branch:shovel","Toggle shovel"), row("dev:branch:dig","Visit burial sites"),
+			row("dev:branch:reset_dig","Reset buried finds"), row("dev:branch:item","Toggle test collectible"),
+			row("dev:branch:donkeys","Visit donkey enclosure"), row("dev:branch:midday","Donkeys at midday"),
+			row("dev:branch:state","Inspect discoveries")])
+		return
+	if id == "voices":
+		var rows: Array = []
+		for actor: String in story.characters: rows.append(row("dev:branch:voice:"+actor,story.person_name(actor)))
+		open_panel("Voice previews",rows)
+		return
+	if id.begins_with("voice:"):
+		story._babble(id.trim_prefix("voice:"))
+		return
+	if id == "audio":
+		var rows: Array = []
+		for sample in ["theme","sand","stone","wood_step","rug","dig"]:
+			rows.append(row("dev:branch:play:"+sample,sample.replace("_"," ").capitalize()))
+		open_panel("Audio previews",rows)
+		return
+	if id.begins_with("play:"):
+		story.audio.preview(id.trim_prefix("play:"))
+		return
+	if id == "state":
+		var rows := [row("","Dock encounter: "+str(story.state.events.get("endless_sea.completed",false)),"Shovel: "+str(branch.has_shovel()),true)]
+		for entry: Dictionary in story.state.entries: rows.append(row("",entry.title,entry.id,true))
+		open_panel("Observed in this test",rows)
+		return
+	if id == "populated" or not branch.settled():
+		developer.preset(config.checkpoints[4])
+		story.state.environment.sailor_walk = 1.0
+	match id:
+		"home","default","evidence":
+			story.state.environment.sailor_walk = 1.0
+			story.world.open_zone(branch.data.sailor.home,"view")
+			if id == "evidence":
+				story.state.conversations.erase("sailor_evidence")
+				story.state.discover("sailor_bundle")
+		"sea":
+			close_panel()
+			branch.sea.travel(true)
+			return
+		"reset_sea":
+			story.state.events.erase("endless_sea.completed")
+			_remove_memory("endless_sea")
+			_branch_travel(Vector2(704,465))
+		"shovel":
+			story.state.environment.shovel = not branch.has_shovel()
+		"dig":
+			_branch_travel(Vector2(322,565))
+		"reset_dig":
+			for spot: Dictionary in branch.data.burials:
+				story.state.environment.erase(spot.id)
+				_remove_memory(spot.memory)
+			storage.quantities.erase("pewter_button")
+			story.state.conversations.erase("sailor_evidence")
+			_remove_memory("sailor_evidence")
+			branch.draw_props()
+		"item":
+			if storage.quantities.has("pewter_button"): storage.quantities.erase("pewter_button")
+			else: storage.add("pewter_button")
+		"donkeys","midday":
+			clock.set_hour(12 if id=="midday" else 8)
+			_branch_travel(Vector2(220,412))
+	close_panel()
+	if id in ["default","evidence"]: story.start_dialogue("sailor_home" if id=="default" else "sailor_evidence")
+	autosave()
+
+func _branch_travel(at: Vector2) -> void:
+	story.world._install_zone(story.world._read_zone("village"),at)
+
+func _remove_memory(id: String) -> void:
+	for index in range(story.state.entries.size()-1,-1,-1):
+		if story.state.entries[index].id == id: story.state.entries.remove_at(index)
+	for index in range(story.state.entries.size()): story.state.entries[index].sequence = index+1
+
 func _input(event: InputEvent) -> void:
-	if not developer.enabled() or story.world._transitioning: return
+	if not developer.enabled() or story.world._transitioning or story.world.zone_id == "endless_sea": return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8 and story.ui.mode in ["","panel"]:
 		dev_menu()
 		get_viewport().set_input_as_handled()

@@ -10,6 +10,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if clock==null or not is_instance_valid(world.zone): return
+	if world.zone_id == "endless_sea":
+		modulation.color = Color.WHITE
+		return
 	var keys: Array = clock.config.get("lighting",clock.config.periods)
 	var hour := fmod(clock.minutes,1440)/60.0
 	var before: Dictionary = keys[-1]

@@ -1,0 +1,398 @@
+{
+  "sailor": {
+    "home": "fisher",
+    "at": [
+      109,
+      133
+    ],
+    "departure_delay": 25,
+    "route": [
+      [
+        697,
+        602
+      ],
+      [
+        642,
+        591
+      ],
+      [
+        630,
+        563
+      ],
+      [
+        605,
+        544
+      ],
+      [
+        575,
+        514
+      ],
+      [
+        509,
+        509
+      ],
+      [
+        509,
+        494
+      ]
+    ]
+  },
+  "residents": [
+    {
+      "id": "woman_question",
+      "zone": "weaver",
+      "at": [
+        155,
+        142
+      ],
+      "talk": [
+        "burial_clue",
+        "aisha_repeat"
+      ]
+    },
+    {
+      "id": "villager_space",
+      "zone": "village",
+      "at": [
+        403,
+        380
+      ],
+      "talk": [
+        "hamad_greeting"
+      ]
+    },
+    {
+      "id": "man_waiting",
+      "zone": "village",
+      "at": [
+        568,
+        455
+      ],
+      "talk": [
+        "khalfan_greeting"
+      ]
+    },
+    {
+      "id": "child_question",
+      "zone": "village",
+      "at": [
+        263,
+        405
+      ],
+      "talk": [
+        "midday_heat"
+      ]
+    },
+    {
+      "id": "child_waiting",
+      "zone": "weaver",
+      "at": [
+        138,
+        111
+      ],
+      "pace": 8,
+      "talk": [
+        "fatima_greeting"
+      ]
+    },
+    {
+      "id": "woman_waiting",
+      "zone": "village",
+      "at": [
+        273,
+        400
+      ],
+      "pace": 5,
+      "talk": [
+        "noura_greeting"
+      ]
+    },
+    {
+      "id": "man_older",
+      "zone": "village",
+      "at": [
+        234,
+        409
+      ],
+      "pace": 7,
+      "talk": [
+        "mohammed_greeting"
+      ]
+    },
+    {
+      "id": "keeper",
+      "zone": "village",
+      "at": [
+        204,
+        404
+      ],
+      "talk": [
+        "keeper_hello"
+      ]
+    }
+  ],
+  "donkeys": [
+    [
+      188,
+      352
+    ],
+    [
+      214,
+      351
+    ],
+    [
+      244,
+      351
+    ],
+    [
+      186,
+      379
+    ],
+    [
+      216,
+      379
+    ],
+    [
+      244,
+      378
+    ]
+  ],
+  "shovel": {
+    "zone": "fisher",
+    "at": [
+      290,
+      155
+    ]
+  },
+  "burials": [
+    {
+      "id": "sailor_bundle",
+      "at": [
+        322,
+        565
+      ],
+      "label": "Stone-ringed sand",
+      "memory": "sailor_bundle",
+      "feedback": "A woven cord with a brass tag. The initials belong to a sailor."
+    },
+    {
+      "id": "loose_button",
+      "at": [
+        630,
+        487
+      ],
+      "label": "Scuffed sand",
+      "memory": "loose_button",
+      "item": "pewter_button",
+      "feedback": "A loose pewter button. I’ll keep it in the Mandoos."
+    }
+  ],
+  "dialogues": {
+    "sailor_home": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "Forgive me. I need some rest."
+        }
+      ]
+    },
+    "sailor_evidence": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "That tag belonged to a man who sailed with us. I remember the cord. Beyond that, I cannot help you."
+        }
+      ],
+      "requires_discoveries": [
+        "sailor_bundle"
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "sailor_evidence"
+      ]
+    },
+    "sailor_after_evidence": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "I wish I could tell you more about him."
+        }
+      ],
+      "requires_discoveries": [
+        "sailor_evidence"
+      ]
+    },
+    "alya_ordinary": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "I’ve left his cup out. It’s a small thing, but it keeps me busy."
+        }
+      ]
+    },
+    "burial_clue": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "woman_question",
+          "text": "Some families buried their valuables before the men sailed. It kept them safe while the houses were quiet."
+        },
+        {
+          "actor": "woman_question",
+          "text": "There are three pale stones south of the clay house. One of the crew left a little bundle there. You can borrow the shovel in the fisherman’s courtyard."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "burial_clue"
+      ]
+    },
+    "aisha_repeat": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "woman_question",
+          "text": "Three pale stones, just south of the clay house."
+        }
+      ]
+    },
+    "hamad_greeting": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "villager_space",
+          "text": "The shade is good by the well this time of day."
+        }
+      ]
+    },
+    "khalfan_greeting": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "man_waiting",
+          "text": "I’ll mend the nets before the light goes."
+        }
+      ]
+    },
+    "midday_heat": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "child_question",
+          "text": "My family says to stay in the shade at Al Gayla. The sand gets so hot by midday."
+        }
+      ]
+    },
+    "fatima_greeting": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "child_waiting",
+          "text": "I’m seeing how far I can hop without touching a seam."
+        }
+      ]
+    },
+    "noura_greeting": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "woman_waiting",
+          "text": "We were playing here before everyone went to the shore."
+        }
+      ]
+    },
+    "mohammed_greeting": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "man_older",
+          "text": "Sometimes they come right up to the fence."
+        }
+      ]
+    },
+    "keeper_hello": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "keeper",
+          "text": "Peace be with you. I have five donkeys to feed, and each one thinks it should eat first."
+        }
+      ],
+      "discoveries": [
+        "keeper_five"
+      ]
+    }
+  },
+  "discoveries": {
+    "burial_clue": {
+      "title": "Three Pale Stones",
+      "summary": "Aisha says some families buried their valuables before sailing. She remembers a bundle marked by stones south of the clay house.",
+      "location": "Village"
+    },
+    "sailor_bundle": {
+      "title": "A Sailor’s Cord",
+      "summary": "I unearthed a woven cord with a brass tag. It seems to belong to one of the missing sailors. Rashed may recognize it.",
+      "location": "Village"
+    },
+    "loose_button": {
+      "title": "A Loose Pewter Button",
+      "summary": "I found an unmarked button in loose sand and put it in my Mandoos.",
+      "location": "Shoreline"
+    },
+    "sailor_evidence": {
+      "title": "A Familiar Cord",
+      "summary": "Rashed recognized the cord as a crew member’s belonging. He had little else to say.",
+      "location": "Rashed’s courtyard"
+    },
+    "keeper_five": {
+      "title": "Five Donkeys",
+      "summary": "Obaid says he keeps five donkeys.",
+      "location": "Donkey enclosure"
+    },
+    "count_six": {
+      "title": "Six at the Fence",
+      "summary": "I counted six donkeys in the enclosure.",
+      "location": "Donkey enclosure"
+    },
+    "count_midday": {
+      "title": "The Midday Count",
+      "summary": "At midday I counted five donkeys in the enclosure.",
+      "location": "Donkey enclosure"
+    },
+    "endless_sea": {
+      "title": "A Moment at Sea",
+      "summary": "For a moment, I imagined the village had disappeared. There was nothing but water in every direction. Perhaps I was daydreaming.",
+      "location": "Dock"
+    }
+  }
+}

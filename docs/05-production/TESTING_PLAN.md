@@ -7,3 +7,7 @@ Audit evidence appears in the [repository audit](REPOSITORY_AUDIT.md). It separa
 - **Exercise phones.** Use desktop Chromium and mobile emulation for movement, interaction, notebook and settings. Record a separate real phone/Safari pass for touch targets, orientation, audio after a gesture and browser storage. Record build, browser and whether the test was simulated or physical.
 - **Check progression and evidence.** Exercise normal and timed opening triggers, multiple branch orders and skipping optional encounters. Check that NPCs only reference acquired knowledge and that observations, testimony and confirmed evidence stay distinct. Assert chronological order, immutable in-game timestamps and duplicate prevention. Include checkpoint coverage for every new chapter.
 - **Check recovery.** Verify suspension, sleep boundaries, supported save migration, interrupted transitions and reload on either side of a major event. Confirm invalid saves remain protected, Restart requires consent, settings persist and the debug session leaves the normal autosave intact.
+
+## Returned Sailor · v0.0.5
+
+Investigation coverage includes refusal, paused game clock, rest snapshot restoration, waking independently of Salem, topic availability and dream deduplication.

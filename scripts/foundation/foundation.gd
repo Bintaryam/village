@@ -162,7 +162,9 @@ func _process(delta: float) -> void:
 	var hidden := bool(JavaScriptBridge.eval("document.hidden")) if OS.has_feature("web") else false
 	var active: bool = delta<.5 and focused and not hidden and not _was_hidden and story.ui.mode=="" and not story.world._transitioning
 	_was_hidden = hidden
+	var previous_minutes: float = clock.minutes
 	clock.tick(minf(delta,.1),active and story.world.zone_id != "endless_sea")
+	story.investigations.advance_rest(clock.minutes - previous_minutes)
 	if active and story.world.zone_id != "endless_sea":
 		_checkpoint_elapsed += delta
 		if _checkpoint_elapsed >= 30.0 and stable(): autosave()
@@ -219,7 +221,7 @@ func pause_menu() -> void:
 
 func settings_menu() -> void:
 	var rows: Array = []
-	var labels := {"music":"Music", "ambience":"Environmental ambience", "effects":"Sound effects and footsteps", "dialogue":"Dialogue sounds"}
+	var labels := {"music":"Music", "ambience":"Ambience", "effects":"Sound Effects"}
 	for key: String in labels:
 		rows.append(row("volume:"+key, labels[key], "%d%%" % roundi(float(settings.values[key])*100)))
 	rows.append(row("typewriter","Typewriter: "+("On" if settings.values.typewriter else "Off")))
@@ -371,12 +373,37 @@ func branch_tools(id: String) -> void:
 		open_panel("Investigation testing",[
 			row("dev:branch:populated","Populated village"), row("dev:branch:home","Rashed’s courtyard"),
 			row("dev:branch:default","Rashed: resting"), row("dev:branch:evidence","Rashed: evidence response"),
+			row("dev:branch:rest_info","Rest: %.1f minutes left" % branch.rest_remaining()),
+			row("dev:branch:rest_duration","Toggle test duration (30 / 90 min)"),
+			row("dev:branch:rest_skip","Advance rest clock"),
+			row("dev:branch:salem_account","Toggle Salem account"),
 			row("dev:branch:voices","Character voices"), row("dev:branch:audio","Music and footsteps"),
 			row("dev:branch:sea","Visit Endless Sea"), row("dev:branch:reset_sea","Reset dock encounter"),
 			row("dev:branch:shovel","Toggle shovel"), row("dev:branch:dig","Visit burial sites"),
 			row("dev:branch:reset_dig","Reset buried finds"), row("dev:branch:item","Toggle test collectible"),
 			row("dev:branch:donkeys","Visit donkey enclosure"), row("dev:branch:midday","Donkeys at midday"),
 			row("dev:branch:state","Inspect discoveries")])
+		return
+	if id == "rest_info":
+		return
+	if id == "rest_duration":
+		branch.rest_override = 30.0 if branch.rest_override != 30.0 else 90.0
+		branch_tools("investigate")
+		return
+	if id == "rest_skip":
+		var minutes: float = branch.rest_remaining()
+		clock.minutes += minutes
+		branch.advance_rest(minutes)
+		branch_tools("investigate")
+		return
+	if id == "salem_account":
+		if story.state.has_discovery("salem_account"):
+			_remove_memory("salem_account")
+			story.state.conversations.erase("salem_expedition")
+		else:
+			story.state.discover("salem_account")
+			story.state.conversations.salem_expedition = true
+		branch_tools("investigate")
 		return
 	if id == "voices":
 		var rows: Array = []
@@ -407,6 +434,12 @@ func branch_tools(id: String) -> void:
 		"home","default","evidence":
 			story.state.environment.sailor_walk = 1.0
 			story.world.open_zone(branch.data.sailor.home,"view")
+			if id == "default":
+				for key in ["rashed_visited", "rashed_resting", "rashed_awake"]:
+					story.state.events.erase(key)
+				for key in ["sailor_refusal", "sailor_awake", "sailor_salem", "sailor_dream"]:
+					story.state.conversations.erase(key)
+				_remove_memory("deck_dream")
 			if id == "evidence":
 				story.state.conversations.erase("sailor_evidence")
 				story.state.discover("sailor_bundle")
@@ -437,7 +470,7 @@ func branch_tools(id: String) -> void:
 			clock.set_hour(12 if id=="midday" else 8)
 			_branch_travel(Vector2(220,412))
 	close_panel()
-	if id in ["default","evidence"]: story.start_dialogue("sailor_home" if id=="default" else "sailor_evidence")
+	if id in ["default","evidence"]: story.start_dialogue("sailor_refusal" if id=="default" else "sailor_evidence")
 	autosave()
 
 func _branch_travel(at: Vector2) -> void:

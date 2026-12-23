@@ -88,3 +88,7 @@ Each row gives player action and trigger, discovery, notebook, reward/connection
 | N21 | Revisit midday evidence / encounter Alya's later story | D22 observation, not compulsory named Lead | Optional interpretation; Alya's main revelation route remains undecided | P/O · times, reset, identity visibility CP |
 
 **Gate review:** Solid graph links define only the opening and the proposed shovel route. N14–N20 are a narrative sequence, not approved hard requirements. The required evidence set, pearl transfer and mandatory route are unresolved; prototype alternate paths before choosing gates. The initial visit cannot be missable by waiting for a day; X means only that it is one-time and can be skipped for the whole playthrough. Exact initial notebook wording is specified in [DISCOVERY_MAP.md](DISCOVERY_MAP.md).
+
+## Returned Sailor · v0.0.5
+
+N05 and N07 now include the v0.0.5 home rest and Salem account. Salem is independent of the clock and does not gate Rashed waking.

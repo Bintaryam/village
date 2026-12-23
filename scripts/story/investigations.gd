@@ -13,6 +13,7 @@ var props: Node2D
 var active_time := 0.0
 var _populated := false
 var _digging := false
+var rest_override := 0.0
 
 func setup(owner: Node2D) -> void:
 	story = owner
@@ -108,7 +109,49 @@ func tick(delta: float, walking_time: bool) -> void:
 func animal_count() -> int:
 	return 5 if story.foundation.clock.period() == "Midday" else 6
 
+func rest_remaining() -> float:
+	var duration := rest_override if rest_override > 0.0 else float(data.sailor.rest_minutes)
+	return maxf(0.0, duration - float(story.state.environment.get("rashed_rest_elapsed", 0.0)))
+
+func advance_rest(game_minutes: float) -> void:
+	var state: RefCounted = story.state
+	if not state.events.get("rashed_resting", false) or game_minutes <= 0.0:
+		return
+	state.environment.rashed_rest_elapsed = float(state.environment.get("rashed_rest_elapsed", 0.0)) + game_minutes
+	if rest_remaining() <= 0.0:
+		state.events.rashed_resting = false
+		state.events.rashed_awake = true
+		story.save_checkpoint()
+
+func home_conversation() -> String:
+	var state: RefCounted = story.state
+	if not state.conversations.get("sailor_refusal", false):
+		return "sailor_refusal"
+	if not state.events.get("rashed_awake", false):
+		return "sailor_resting"
+	if not state.conversations.get("sailor_awake", false):
+		return "sailor_awake"
+	if state.has_discovery("salem_account") and not state.conversations.get("sailor_salem", false):
+		return "sailor_salem"
+	if not state.conversations.get("sailor_dream", false):
+		return "sailor_dream"
+	return ""
+
+func dialogue_started(id: String) -> void:
+	if id != "sailor_refusal" or story.state.events.get("rashed_visited", false):
+		return
+	story.state.events.rashed_visited = true
+	story.state.events.rashed_resting = true
+	story.state.environment.rashed_rest_started = story.foundation.clock.minutes
+	story.state.environment.rashed_rest_elapsed = 0.0
+
 func talk(actor_id: String) -> String:
+	if actor_id == "fisherman" and not story.state.conversations.get("salem_expedition", false):
+		return "salem_expedition"
+	if actor_id == "sailor" and residents.has("sailor"):
+		var topic := home_conversation()
+		if topic != "":
+			return topic
 	var options: Array = []
 	if residents.has(actor_id): options = residents[actor_id].definition.talk
 	elif actor_id == "waiting_woman": options = ["woman_waiting", "alya_ordinary"]

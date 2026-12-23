@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  await fs.mkdir('build/browser-screenshots/v004',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
- assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.4');await shot('01-home-morning');
+ assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.5');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
  await keyUntil('ArrowRight',()=>window.__redIslandQA.at[0]>=239);
  await page.waitForTimeout(180);assert.equal((await state()).nearest,'mandoos');

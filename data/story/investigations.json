@@ -35,7 +35,8 @@
         509,
         494
       ]
-    ]
+    ],
+    "rest_minutes": 90
   },
   "residents": [
     {
@@ -351,6 +352,82 @@
       "discoveries": [
         "keeper_five"
       ]
+    },
+    "sailor_refusal": {
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "Forgive me. I’m exhausted. I need some rest. Perhaps we can speak later."
+        }
+      ],
+      "repeatable": false
+    },
+    "sailor_resting": {
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "Come back in a little while."
+        }
+      ],
+      "repeatable": true
+    },
+    "sailor_awake": {
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "You came back. I’m feeling a little better now."
+        },
+        {
+          "actor": "sailor",
+          "text": "If you’re asking about the voyage, Salem knew the men who went."
+        }
+      ],
+      "repeatable": false
+    },
+    "salem_expedition": {
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "Rashed and I have known each other since we were boys. We learned our way around boats together."
+        },
+        {
+          "actor": "fisherman",
+          "text": "I was meant to sail with that crew. I fell ill before we left, so Rashed went in my place."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "salem_account"
+      ]
+    },
+    "sailor_salem": {
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "Salem told you, then. Yes, I took his place."
+        },
+        {
+          "actor": "sailor",
+          "text": "We’d sailed together before. I thought there would be a next time."
+        }
+      ],
+      "repeatable": false
+    },
+    "sailor_dream": {
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "I had a dream while I rested. I was standing on a deck."
+        },
+        {
+          "actor": "sailor",
+          "text": "There was sea all around me. I remember the deck beneath my feet. That’s all."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "deck_dream"
+      ]
     }
   },
   "discoveries": {
@@ -393,6 +470,16 @@
       "title": "A Moment at Sea",
       "summary": "For a moment, I imagined the village had disappeared. There was nothing but water in every direction. Perhaps I was daydreaming.",
       "location": "Dock"
+    },
+    "salem_account": {
+      "title": "Before the Voyage",
+      "summary": "Salem says he and Rashed grew up around boats together. Salem fell ill before departure, and Rashed took his place.",
+      "source": "Salem"
+    },
+    "deck_dream": {
+      "title": "A Dream at Sea",
+      "summary": "Rashed described a dream about standing on a deck with sea all around him.",
+      "source": "Rashed"
     }
   }
 }

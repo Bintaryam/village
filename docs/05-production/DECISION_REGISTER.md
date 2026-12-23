@@ -79,3 +79,9 @@ Prompt 02's **CONFIRMED** corresponds to this register's **CONFIRMED CANON**; it
 ## Returned Sailor · v0.0.5
 
 APPROVED DESIGN DIRECTION · Milestone 1: Rashed’s recovery is independent of Salem’s account. The dream is ambiguous, and neither conversation changes the gathering or reveals author-only information.
+
+## Milestone 2 · The Buried Things
+
+**APPROVED DESIGN DIRECTION** · The three stones now mark Alya’s savings. A separate site holds a pearl-diving cord without an assigned owner. A shell fossil replaces the button for future digs. Existing button entries, excavation flags and Mandoos contents stay valid. Aisha lends the tool from her existing home and keeps it in the centre of the fisher courtyard. House plaques identify both places before entry. Boys and ordinary men wear white ghitras and black agals. The initial Endless Sea now depicts swimmers without making the encounter mandatory.
+
+**PROPOSED IDEA** · The coral site beside an old mooring post just north of the dock is provisional. **UNRESOLVED** · Its route from Rashed’s possessions to that location is unknown to the player and undecided in the chronology.

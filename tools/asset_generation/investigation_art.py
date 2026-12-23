@@ -74,11 +74,114 @@ def donkey(draw, hide, lit):
     box(draw,(2,9,3,3),'#bdb097')
     box(draw,(5,7,1,1),'#312c2b')
 
-sea()
-art('shovel',(22,22),shovel)
-art('sailor_bundle',(22,14),stones)
-art('loose_button',(22,14),sand)
-art('excavated',(22,14),hole)
-art('button',(12,12),lambda d: (d.ellipse((2,2,10,10),fill='#aaa494',outline='#635e53'),box(d,(5,5,3,2),'#635e53')))
-for i,(hide,lit) in enumerate([('#82736a','#a49380'),('#a3947e','#bcb198'),('#71675f','#98877b')]):
-    art('donkey_%d'%i,(28,23),lambda d,h=hide,l=lit: donkey(d,h,l))
+
+def burial_patch(draw, damp=False):
+    fill, dark, light = ('#a58b68', '#836f57', '#c0a27b') if damp else ('#c29d71', '#a47e53', '#dfbb89')
+    polygon(draw, [(1,9),(4,5),(10,3),(18,4),(23,8),(21,12),(13,14),(4,13)], fill)
+    for x,y,length in [(3,9,4),(6,6,3),(14,5,5),(17,10,4),(9,12,5)]:
+        line(draw, [(x,y),(x+length,y)], dark if y%2 else light)
+
+
+def savings_site(draw):
+    burial_patch(draw)
+    for x,y in [(4,8),(10,4),(16,8)]:
+        polygon(draw, [(x,y+2),(x+1,y),(x+4,y),(x+5,y+3),(x+2,y+4)], '#ac9b82')
+        line(draw,[(x+1,y),(x+4,y)],'#f0dfb9')
+
+
+def cord_site(draw):
+    burial_patch(draw)
+    line(draw, [(7,10),(9,8),(14,8),(16,6)], '#70523e', 2)
+    line(draw, [(7,9),(9,7),(14,7),(16,5)], '#b68862')
+
+
+def fossil_site(draw):
+    burial_patch(draw)
+    polygon(draw,[(11,10),(10,7),(13,5),(17,6),(19,9),(15,11)],'#9d8d70')
+    line(draw,[(12,8),(13,6),(16,6),(17,8),(15,9)],'#e5ca9d')
+
+
+def coral_site(draw):
+    burial_patch(draw, True)
+    line(draw,[(11,9),(13,7),(13,5)],'#a64d57',2)
+    line(draw,[(13,7),(16,6)],'#e78c79')
+    box(draw,(13,5,2,1),'#f0ae83')
+
+
+def savings_find(draw):
+    polygon(draw,[(4,2),(10,2),(10,5),(13,10),(11,14),(3,14),(1,11),(4,5)],'#896149')
+    polygon(draw,[(5,3),(9,3),(9,6),(11,10),(9,12),(3,12),(3,9)],'#bb8e5c')
+    line(draw,[(3,5),(10,5)],'#e0b981')
+    draw.ellipse((4,8,10,12),fill='#dba952',outline='#8d633b')
+    line(draw,[(6,8),(8,8)],'#f3d487')
+
+
+def cord_find(draw):
+    draw.ellipse((2,4,13,14),outline='#614b3b',width=2)
+    draw.ellipse((3,4,13,13),outline='#b08b61')
+    line(draw,[(7,5),(5,3),(3,3),(2,1)],'#c7a578',2)
+    for x,y in [(4,4),(11,6),(10,12),(3,10)]: box(draw,(x,y,1,1),'#e0bf8d')
+
+
+def fossil_find(draw):
+    polygon(draw,[(1,11),(2,5),(6,2),(10,2),(14,6),(13,12),(9,14),(4,14)],'#948365')
+    polygon(draw,[(3,11),(3,6),(7,3),(10,3),(12,6),(12,10),(9,13),(5,13)],'#bdab89')
+    line(draw,[(4,10),(4,7),(7,4),(10,5),(11,8),(9,11),(6,10),(6,7),(8,6),(9,8),(8,9)],'#e6d2aa')
+
+
+def coral_find(draw):
+    for points,colour in [
+        ([(7,14),(7,8),(4,5),(4,2)],'#bf5862'),
+        ([(7,10),(10,6),(13,5)],'#d76e70'),
+        ([(7,12),(11,11),(13,9)],'#af536c'),
+        ([(7,8),(8,4),(8,1)],'#eb987e'),
+        ([(5,7),(2,7),(1,5)],'#e18579'),
+    ]:
+        line(draw,points,colour,2)
+    for x,y in [(4,2),(8,1),(13,5),(1,5)]: box(draw,(x,y,2,1),'#f4bc9b')
+    line(draw,[(4,14),(10,14)],'#a45d69',2)
+
+
+def mooring_post(draw):
+    line(draw,[(3,16),(8,16)],'#816a51',2)
+    box(draw,(3,3,5,13),'#735a48')
+    box(draw,(3,3,1,11),'#aa8661')
+    box(draw,(4,2,4,2),'#b8926b')
+    line(draw,[(2,7),(8,8)],'#c0a37b',2)
+    line(draw,[(1,10),(4,9),(8,10)],'#9f815e')
+
+
+def swimmer(draw, frame):
+    # The water cuts across the figure at elbow height.
+    arm = (1,3,4)[frame]
+    line(draw,[(2,8),(5,7),(11,7),(15,8)], '#658d89')
+    box(draw,(7,2,3,3),'#a08e81')
+    box(draw,(7,2,3,1),'#454a4c')
+    polygon(draw,[(5,6),(7,5),(10,5),(12,6),(11,8),(6,8)],'#7c7772')
+    line(draw,[(5,6),(3,arm+3),(1,arm+4)],'#91877d')
+    line(draw,[(11,6),(13,8-arm),(15,9-arm)],'#91877d')
+    line(draw,[(3,9),(8,8),(13,9)], '#9eb6a9')
+
+
+def buried_things():
+    for name,paint in [('savings_site',savings_site),('cord_site',cord_site),
+                       ('fossil_site',fossil_site),('coral_site',coral_site)]:
+        art(name,(25,16),paint)
+    for name,paint in [('savings_find',savings_find),('cord_find',cord_find),
+                       ('fossil_find',fossil_find),('coral_find',coral_find)]:
+        art(name,(16,16),paint)
+    art('mooring_post',(11,18),mooring_post)
+    for frame in range(3):
+        art(f'swimmer_{frame}',(17,11),lambda d,f=frame: swimmer(d,f))
+
+
+if __name__ == '__main__':
+    sea()
+    art('shovel',(22,22),shovel)
+    art('sailor_bundle',(22,14),stones)
+    art('loose_button',(22,14),sand)
+    art('excavated',(22,14),hole)
+    art('button',(12,12),lambda d: (d.ellipse((2,2,10,10),fill='#aaa494',outline='#635e53'),box(d,(5,5,3,2),'#635e53')))
+    for i,(hide,lit) in enumerate([('#82736a','#a49380'),('#a3947e','#bcb198'),('#71675f','#98877b')]):
+        art('donkey_%d'%i,(28,23),lambda d,h=hide,l=lit: donkey(d,h,l))
+    buried_things()

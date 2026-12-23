@@ -47,7 +47,7 @@
         142
       ],
       "talk": [
-        "burial_clue",
+        "aisha_shovel",
         "aisha_repeat"
       ]
     },
@@ -161,31 +161,71 @@
   "shovel": {
     "zone": "fisher",
     "at": [
-      290,
-      155
+      203,
+      143
     ]
   },
   "burials": [
     {
-      "id": "sailor_bundle",
+      "id": "alya_savings",
       "at": [
         322,
         565
       ],
-      "label": "Stone-ringed sand",
-      "memory": "sailor_bundle",
-      "feedback": "A woven cord with a brass tag. The initials belong to a sailor."
+      "art": "savings_site",
+      "find": "savings_find",
+      "name": "Three stones",
+      "label": "Three pale stones",
+      "memory": "alya_savings",
+      "ownership": "Alya’s household",
+      "hint": "Three pale stones mark loose sand. A shovel would help.",
+      "feedback": "More than I expected. What else is buried around the village?"
     },
     {
-      "id": "loose_button",
+      "id": "sailor_bundle",
       "at": [
-        630,
-        487
+        473,
+        512
       ],
+      "art": "cord_site",
+      "find": "cord_find",
+      "name": "Diving cord",
       "label": "Scuffed sand",
-      "memory": "loose_button",
-      "item": "pewter_button",
-      "feedback": "A loose pewter button. I’ll keep it in the Mandoos."
+      "memory": "sailor_bundle",
+      "ownership": "Maritime evidence",
+      "hint": "Something fibrous shows through the sand. I need a shovel.",
+      "feedback": "A pearl diver’s cord. Someone at the shore might know more."
+    },
+    {
+      "id": "shell_fossil",
+      "at": [
+        349,
+        602
+      ],
+      "art": "fossil_site",
+      "find": "fossil_find",
+      "name": "Fossil",
+      "label": "Loose sand around a shell",
+      "memory": "shell_fossil",
+      "item": "shell_fossil",
+      "ownership": "Unclaimed · Mandoos",
+      "hint": "A ridged stone peeks out of the sand. I need a shovel.",
+      "feedback": "A shell turned to stone. I’ll keep it in my Mandoos."
+    },
+    {
+      "id": "living_coral",
+      "at": [
+        646,
+        448
+      ],
+      "art": "coral_site",
+      "find": "coral_find",
+      "name": "Living coral",
+      "label": "Damp sand by the post",
+      "memory": "living_coral",
+      "ownership": "Retained evidence",
+      "hint": "A little colour shows in the damp sand. A shovel would help.",
+      "feedback": "This coral almost seems alive. I should ask someone from the shore."
     }
   ],
   "dialogues": {
@@ -207,7 +247,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "That tag belonged to a man who sailed with us. I remember the cord. Beyond that, I cannot help you."
+          "text": "That’s a pearl-diving cord. We used lines like this to signal back to the dhow. I don’t know who used this one."
         }
       ],
       "requires_discoveries": [
@@ -225,7 +265,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "I wish I could tell you more about him."
+          "text": "It’s a diving cord. There isn’t much else I can tell you."
         }
       ],
       "requires_discoveries": [
@@ -243,25 +283,6 @@
         }
       ]
     },
-    "burial_clue": {
-      "requires": [
-        "shoreline_gathering.completed"
-      ],
-      "lines": [
-        {
-          "actor": "woman_question",
-          "text": "Some families buried their valuables before the men sailed. It kept them safe while the houses were quiet."
-        },
-        {
-          "actor": "woman_question",
-          "text": "There are three pale stones south of the clay house. One of the crew left a little bundle there. You can borrow the shovel in the fisherman’s courtyard."
-        }
-      ],
-      "repeatable": false,
-      "discoveries": [
-        "burial_clue"
-      ]
-    },
     "aisha_repeat": {
       "requires": [
         "shoreline_gathering.completed"
@@ -269,9 +290,10 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "Three pale stones, just south of the clay house."
+          "text": "If you’re looking for the shovel, I left it in the middle of the fisher courtyard."
         }
-      ]
+      ],
+      "repeatable": true
     },
     "hamad_greeting": {
       "requires": [
@@ -302,7 +324,7 @@
       "lines": [
         {
           "actor": "child_question",
-          "text": "My family says to stay in the shade at Al Gayla. The sand gets so hot by midday."
+          "text": "My family says to stay in the shade at midday. The sand gets so hot."
         }
       ]
     },
@@ -428,18 +450,154 @@
       "discoveries": [
         "deck_dream"
       ]
+    },
+    "alya_burial_lead": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "Before he left, my husband buried some of our savings. We were putting them aside for the house."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "He marked the spot with three pale stones south of the clay house. Aisha lent him her shovel."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I keep thinking I ought to bring them home. If you find them, would you bring them to me?"
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "three_stones"
+      ]
+    },
+    "alya_savings_return": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "That’s our pouch. I tied the mouth of it myself."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I haven’t had the heart to ask him about it. It’s good to have this home. Thank you."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "savings_returned"
+      ],
+      "requires_discoveries": [
+        "alya_savings"
+      ],
+      "events": [
+        "alya_savings_returned"
+      ]
+    },
+    "aisha_shovel": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "woman_question",
+          "text": "Yes, I lent Rashed my shovel. I left it in the middle of the open yard at the Fisher’s House."
+        },
+        {
+          "actor": "woman_question",
+          "text": "You’re welcome to borrow it. It should be lying out on the sand."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "aisha_shovel"
+      ]
+    },
+    "salem_coral": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "I’ve seen coral washed up here, but it’s usually pale by then."
+        },
+        {
+          "actor": "fisherman",
+          "text": "This still looks fresh. I couldn’t tell you where it came from."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "salem_coral_reply"
+      ],
+      "requires_discoveries": [
+        "living_coral"
+      ],
+      "on_start_event": "coral_shown_salem"
+    },
+    "rashed_coral": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "Coral? All sorts of things wash up here."
+        },
+        {
+          "actor": "sailor",
+          "text": "I wouldn’t concern yourself with it."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "rashed_coral_reply"
+      ],
+      "requires_discoveries": [
+        "living_coral"
+      ],
+      "on_start_event": "coral_shown_rashed"
+    },
+    "salem_diving_cord": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "That’s a diving cord. A diver used a line like this to signal to the man tending him on the dhow."
+        },
+        {
+          "actor": "fisherman",
+          "text": "I can’t tell who used this one."
+        }
+      ],
+      "repeatable": false,
+      "discoveries": [
+        "salem_cord_reply"
+      ],
+      "requires_discoveries": [
+        "sailor_bundle"
+      ]
     }
   },
   "discoveries": {
     "burial_clue": {
       "title": "Three Pale Stones",
-      "summary": "Aisha says some families buried their valuables before sailing. She remembers a bundle marked by stones south of the clay house.",
+      "summary": "Aisha told me that some families buried valuables before a voyage to keep them safe.",
       "location": "Village"
     },
     "sailor_bundle": {
-      "title": "A Sailor’s Cord",
-      "summary": "I unearthed a woven cord with a brass tag. It seems to belong to one of the missing sailors. Rashed may recognize it.",
-      "location": "Village"
+      "title": "The Diving Cord",
+      "summary": "I uncovered a braided pearl-diving cord with a working loop. I can keep it as evidence and ask a diver or fisherman about it.",
+      "location": "South of the Fisher’s House",
+      "kind": "lead"
     },
     "loose_button": {
       "title": "A Loose Pewter Button",
@@ -447,9 +605,11 @@
       "location": "Shoreline"
     },
     "sailor_evidence": {
-      "title": "A Familiar Cord",
-      "summary": "Rashed recognized the cord as a crew member’s belonging. He had little else to say.",
-      "location": "Rashed’s courtyard"
+      "title": "A Diver’s Signal",
+      "summary": "Rashed identified the cord as pearl-diving equipment used to signal to the dhow. He did not recognize an owner.",
+      "location": "Village",
+      "kind": "observation",
+      "source": "Rashed"
     },
     "keeper_five": {
       "title": "Five Donkeys",
@@ -480,6 +640,115 @@
       "title": "A Dream at Sea",
       "summary": "Rashed described a dream about standing on a deck with sea all around him.",
       "source": "Rashed"
+    },
+    "three_stones": {
+      "title": "Three Stones",
+      "summary": "Alya says her husband buried their household savings before leaving for the expedition. Three pale stones mark the spot south of the clay house. Aisha lent him a shovel. I could ask her at her courtyard.",
+      "location": "Village",
+      "kind": "lead",
+      "source": "Alya"
+    },
+    "aisha_shovel": {
+      "title": "Aisha’s Shovel",
+      "summary": "Aisha left her shovel in the middle of the open yard at the Fisher’s House. She said I can borrow it.",
+      "location": "Fisher courtyard",
+      "kind": "lead",
+      "source": "Aisha"
+    },
+    "borrowed_shovel": {
+      "title": "Borrowed Shovel",
+      "summary": "I took the shovel from the middle of the fisher courtyard. I can use it where the sand looks disturbed.",
+      "location": "Fisher courtyard",
+      "kind": "observation"
+    },
+    "alya_savings": {
+      "title": "A Pouch under Three Stones",
+      "summary": "I unearthed a tied pouch with gold beneath the three pale stones. I should show it to Alya.",
+      "location": "South of the clay house",
+      "kind": "lead"
+    },
+    "savings_returned": {
+      "title": "Alya’s Buried Savings",
+      "summary": "Alya recognized the pouch and said she had tied it herself. I returned the household savings to her.",
+      "location": "Village",
+      "kind": "observation",
+      "source": "Alya"
+    },
+    "salem_cord_reply": {
+      "title": "A Line to the Dhow",
+      "summary": "Salem says pearl divers signaled to the person tending their line. He could not tell who used this cord.",
+      "location": "Shoreline",
+      "kind": "observation",
+      "source": "Salem"
+    },
+    "shell_fossil": {
+      "title": "A Shell in Stone",
+      "summary": "I found the ridges of an old shell preserved in a stone. I put it in my Mandoos.",
+      "location": "South of the clay house",
+      "kind": "observation"
+    },
+    "living_coral": {
+      "title": "Living Coral",
+      "summary": "I found a colourful piece of coral in damp sand by the old mooring post, just north of the dock. It looks unusually fresh. I could show it to someone who knows the sea.",
+      "location": "Shoreline",
+      "kind": "lead"
+    },
+    "salem_coral_reply": {
+      "title": "Salem and the Coral",
+      "summary": "Salem said stranded coral usually looks pale. This piece looked fresh to him, but he could not say where it came from.",
+      "location": "Shoreline",
+      "kind": "observation",
+      "source": "Salem"
+    },
+    "rashed_coral_reply": {
+      "title": "Rashed and the Coral",
+      "summary": "Rashed said all sorts of things wash up here and told me not to concern myself with it.",
+      "location": "Village",
+      "kind": "observation",
+      "source": "Rashed"
+    },
+    "endless_sea_swimmers": {
+      "title": "A Moment at Sea",
+      "summary": "For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.",
+      "location": "Dock",
+      "kind": "encounter"
     }
-  }
+  },
+  "signs": [
+    {
+      "id": "aisha_sign",
+      "at": [
+        281,
+        343
+      ],
+      "lines": [
+        "Aisha’s Courtyard"
+      ]
+    },
+    {
+      "id": "fisher_sign",
+      "at": [
+        454,
+        474
+      ],
+      "lines": [
+        "Fisher’s House",
+        "Rashed’s House"
+      ]
+    },
+    {
+      "id": "obaid_sign",
+      "at": [
+        221,
+        387
+      ],
+      "lines": [
+        "Obaid’s Courtyard"
+      ]
+    }
+  ],
+  "mooring_post": [
+    666,
+    447
+  ]
 }

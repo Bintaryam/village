@@ -43,7 +43,9 @@ def boy(row,frame,green=False):
  for x in (5+s,9-s):box(d,(x,22,2,2),'#805b47')
  box(d,(4,15+s,2,3),'#bc825c');box(d,(11,15-s,2,3),'#905e47')
  d.ellipse((4,6+bob,11,13+bob),fill='#f1eee5')
- line(d,[(4,8+bob),(8,7+bob),(11,8+bob)],'#cbc6ba')
+ # The ghutra falls below the crown, with a clear dark agal across it.
+ polygon(d,[(4,8+bob),(6,7+bob),(10,7+bob),(12,9+bob),(12,14+bob),(10,14+bob),(9,10+bob),(6,10+bob),(5,14+bob),(3,13+bob)],'#e2dfd6')
+ line(d,[(4,8+bob),(6,7+bob),(10,7+bob),(11,8+bob)],'#383437')
  if row!=3:
   box(d,(7 if row in (1,2) else 5,9+bob,5 if row in (1,2) else 6,4),'#bc825c')
   box(d,(9 if row in (1,2) else 6,10+bob,1,1),'#433c37')
@@ -64,7 +66,7 @@ def main():
  sheet('boy_cream',lambda r,f:boy(r,f))
  sheet('boy_green',lambda r,f:boy(r,f,True))
  # Men retain the common body animation but gain individual complexion, facial hair and wraps.
- for name,beard,skin,isama in [('man_white','#a89f92','#a46e4e',True),('man_sand','#634c3c','#bd825c',False),('man_olive','#55433b','#cb9670',False),('man_elder','#c1b8aa','#a97050',False)]:
+ for name,beard,skin in [('man_white','#a89f92','#a46e4e'),('man_sand','#634c3c','#bd825c'),('man_olive','#55433b','#cb9670'),('man_elder','#c1b8aa','#a97050')]:
   im=Image.open(ROOT/'assets/sprites/player.png').convert('RGBA')
   for r in range(4):
    for f in range(4):
@@ -75,9 +77,8 @@ def main():
      line(d,[(x+6,y+8),(x+9,y+8)],beard)
     elif r in (1,2):
      d.point((x+(5 if r==1 else 10),y+8),fill=beard)
-    if isama:
-     box(d,(x+4,y+3,8,2),'#e1ded3')
-     line(d,[(x+5,y+3),(x+10,y+4)],'#faf6eb')
+    # Preserve the original white ghutra silhouette and accent the agal.
+    line(d,[(x+4,y+4),(x+6,y+3),(x+10,y+3),(x+11,y+4)],'#383437')
     if name=='man_elder':
      # Lower the head one pixel, leaving the feet and native art resolution fixed.
      top=r*24

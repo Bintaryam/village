@@ -30,12 +30,15 @@ func on_zone() -> void:
 	residents.clear()
 	donkeys.clear()
 	_populated = false
+	if is_instance_valid(props):
+		props.queue_free()
 	props = Node2D.new()
 	props.z_index = -1
 	story.world.zone.add_child(props)
 	if sea.active():
 		props.set_script(SURFACE)
 		return
+	refresh_excavation()
 	if settled(): populate()
 
 func populate() -> void:
@@ -45,11 +48,7 @@ func populate() -> void:
 		if person.zone == zone_id: add_resident(person)
 	if zone_id == data.sailor.home and progress() >= 1:
 		add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
-	if zone_id == data.shovel.zone:
-		set_point("shovel", data.shovel.at, "Borrow shovel")
 	if zone_id == "village":
-		for spot: Dictionary in data.burials:
-			set_point(spot.id, spot.at, spot.label)
 		set_point("donkey_count", [220,403], "Count the donkeys")
 		for i in range(data.donkeys.size()):
 			var sprite := Sprite2D.new()
@@ -58,7 +57,6 @@ func populate() -> void:
 			sprite.flip_h = i % 2 == 1
 			story.world.zone.get_node("Foreground").add_child(sprite)
 			donkeys.append(sprite)
-	draw_props()
 
 func add_resident(person: Dictionary) -> void:
 	var actor := NPC.instantiate()
@@ -138,6 +136,9 @@ func home_conversation() -> String:
 	return ""
 
 func dialogue_started(id: String) -> void:
+	var shown: String = story.content.dialogues[id].get("on_start_event", "")
+	if not shown.is_empty():
+		story.state.events[shown] = true
 	if id != "sailor_refusal" or story.state.events.get("rashed_visited", false):
 		return
 	story.state.events.rashed_visited = true
@@ -146,51 +147,109 @@ func dialogue_started(id: String) -> void:
 	story.state.environment.rashed_rest_elapsed = 0.0
 
 func talk(actor_id: String) -> String:
-	if actor_id == "fisherman" and not story.state.conversations.get("salem_expedition", false):
-		return "salem_expedition"
+	if actor_id == "fisherman":
+		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord"])
 	if actor_id == "sailor" and residents.has("sailor"):
+		if story.state.events.get("rashed_awake", false):
+			var coral := available_dialogue(["rashed_coral"])
+			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":
 			return topic
 	var options: Array = []
 	if residents.has(actor_id): options = residents[actor_id].definition.talk
-	elif actor_id == "waiting_woman": options = ["woman_waiting", "alya_ordinary"]
-	elif actor_id == "sailor": options = ["sailor_evidence", "sailor_after_evidence"]
-	for id: String in options:
-		var dialogue: Dictionary = story.content.dialogues.get(id, {})
-		if not dialogue.is_empty() and story.state.allowed(dialogue) and not story.state.conversations.get(id, false): return id
+	elif actor_id == "waiting_woman":
+		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_ordinary"]
+	elif actor_id == "sailor": options = ["rashed_coral", "sailor_evidence", "sailor_after_evidence"]
+	var unseen := available_dialogue(options)
+	if unseen != "": return unseen
 	for id: String in options:
 		var dialogue: Dictionary = story.content.dialogues.get(id, {})
 		if not dialogue.is_empty() and dialogue.get("repeatable",true) and story.state.allowed(dialogue): return id
 	return ""
 
-func set_point(id: String, at: Array, label: String) -> void:
-	story._points[id] = {"id":id, "at":at, "label":label}
+func available_dialogue(options: Array) -> String:
+	for id: String in options:
+		var dialogue: Dictionary = story.content.dialogues.get(id, {})
+		if not dialogue.is_empty() and story.state.allowed(dialogue) and not story.state.conversations.get(id, false):
+			return id
+	return ""
+
+func conversation_prompt(actor_id: String, actor_label: String) -> String:
+	if actor_id in ["sailor", "fisherman", "waiting_woman"]:
+		match talk(actor_id):
+			"salem_coral": return "Show coral to Salem"
+			"rashed_coral": return "Show coral to Rashed"
+			"alya_savings_return": return "Return savings to Alya"
+	return actor_label
+
+func set_point(id: String, at: Array, label: String, marker := true) -> void:
+	story._points[id] = {"id":id, "at":at, "label":label, "marker":marker}
 
 func has_shovel() -> bool:
 	return story.state.environment.get("shovel",false) == true
 
-func draw_props() -> void:
-	if not is_instance_valid(props): return
-	for child: Node in props.get_children(): child.queue_free()
-	if story.world.zone_id == data.shovel.zone and not has_shovel():
-		add_prop("shovel", data.shovel.at)
+func refresh_excavation() -> void:
+	if not is_instance_valid(props) or sea.active(): return
+	for child: Node in props.get_children():
+		props.remove_child(child)
+		child.queue_free()
+	if story.world.zone_id == data.shovel.zone:
+		story._points.erase("shovel")
+		if not has_shovel():
+			add_prop("shovel", data.shovel.at)
+			set_point("shovel", data.shovel.at, "Borrow Aisha’s shovel", false)
 	if story.world.zone_id == "village":
+		add_prop("mooring_post", data.mooring_post)
+		for sign: Dictionary in data.signs:
+			add_sign(sign)
 		for spot: Dictionary in data.burials:
-			var image: String = "excavated" if story.state.environment.get(spot.id,false) else spot.id
-			add_prop(image,spot.at)
+			var dug: bool = story.state.environment.get(spot.id, false)
+			var sprite := add_prop("excavated" if dug else str(spot.art), spot.at)
+			sprite.name = StringName(spot.id)
+			var label: String = spot.label
+			if dug:
+				label = "Excavated sand"
+			elif has_shovel():
+				label = "Dig · " + label
+			set_point(spot.id, spot.at, label, false)
 
-func add_prop(id: String, at: Array) -> void:
+func add_sign(sign: Dictionary) -> void:
+	var plaque := PanelContainer.new()
+	plaque.name = StringName(sign.id)
+	plaque.z_index = 2
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var wood := StyleBoxFlat.new()
+	wood.bg_color = Color("644633")
+	wood.border_color = Color("aa8058")
+	wood.set_border_width_all(1)
+	wood.content_margin_left = 4
+	wood.content_margin_right = 4
+	var label := Label.new()
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.text = "\n".join(sign.lines)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 10)
+	label.add_theme_color_override("font_color", Color("fff1ce"))
+	plaque.add_theme_stylebox_override("panel", wood)
+	plaque.add_child(label)
+	props.add_child(plaque)
+	plaque.position = (EVENT.point(sign.at) - plaque.get_combined_minimum_size() / 2.0).round()
+
+func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()
+	sprite.name = StringName(id)
 	sprite.texture = load("res://assets/investigation/%s.png" % id)
 	sprite.position = EVENT.point(at)
 	props.add_child(sprite)
+	return sprite
 
 func interact(id: String) -> bool:
 	if id == "shovel":
 		if not has_shovel():
 			story.state.environment.shovel = true
-			draw_props()
+			story.state.discover("borrowed_shovel")
+			refresh_excavation()
 			story.ui.notify("I borrowed the courtyard shovel.")
 			story.save_checkpoint()
 		else: story.ui.notify("I already have the shovel.")
@@ -205,7 +264,7 @@ func interact(id: String) -> bool:
 	for spot: Dictionary in data.burials:
 		if spot.id != id: continue
 		if story.state.environment.get(id,false): story.ui.notify("I already dug here.")
-		elif not has_shovel(): story.ui.notify("Loose sand. I’ll need a shovel.")
+		elif not has_shovel(): story.ui.notify(spot.hint)
 		elif not _digging: dig(spot)
 		return true
 	return false
@@ -227,11 +286,26 @@ func dig(spot: Dictionary) -> void:
 	motion.tween_property(tool,"position:y",tool.position.y + 5,.25)
 	await motion.finished
 	tool.queue_free()
-	story.state.environment[spot.id] = true
-	if spot.has("item"): story.foundation.storage.add(spot.item)
-	story.state.discover(spot.memory)
-	draw_props()
+	record_excavation(spot)
+	refresh_excavation()
+	var reveal := Sprite2D.new()
+	reveal.texture = load("res://assets/investigation/%s.png" % spot.find)
+	reveal.position = EVENT.point(spot.at)
+	reveal.z_index = 2
+	world.zone.add_child(reveal)
+	var rise := reveal.create_tween()
+	rise.tween_property(reveal, "position:y", reveal.position.y - 13.0, .19)
+	rise.tween_interval(.40)
+	rise.tween_property(reveal, "modulate:a", 0.0, .20)
+	await rise.finished
+	reveal.queue_free()
 	story.ui.close()
 	story.ui.notify(spot.feedback)
 	_digging = false
 	story.save_checkpoint()
+
+func record_excavation(spot: Dictionary) -> void:
+	if story.state.environment.get(spot.id, false): return
+	story.state.environment[spot.id] = true
+	if spot.has("item"): story.foundation.storage.add(spot.item)
+	story.state.discover(spot.memory)

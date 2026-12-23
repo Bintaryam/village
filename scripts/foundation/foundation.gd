@@ -380,9 +380,13 @@ func branch_tools(id: String) -> void:
 			row("dev:branch:voices","Character voices"), row("dev:branch:audio","Music and footsteps"),
 			row("dev:branch:sea","Visit Endless Sea"), row("dev:branch:reset_sea","Reset dock encounter"),
 			row("dev:branch:shovel","Toggle shovel"), row("dev:branch:dig","Visit burial sites"),
+			row("dev:branch:excavation","Excavation checkpoints and state"),
 			row("dev:branch:reset_dig","Reset buried finds"), row("dev:branch:item","Toggle test collectible"),
 			row("dev:branch:donkeys","Visit donkey enclosure"), row("dev:branch:midday","Donkeys at midday"),
 			row("dev:branch:state","Inspect discoveries")])
+		return
+	if id.begins_with("excavation"):
+		excavation_testing(id.trim_prefix("excavation").trim_prefix(":"))
 		return
 	if id == "rest_info":
 		return
@@ -453,25 +457,145 @@ func branch_tools(id: String) -> void:
 			_branch_travel(Vector2(704,465))
 		"shovel":
 			story.state.environment.shovel = not branch.has_shovel()
+			branch.refresh_excavation()
 		"dig":
 			_branch_travel(Vector2(322,565))
 		"reset_dig":
 			for spot: Dictionary in branch.data.burials:
-				story.state.environment.erase(spot.id)
-				_remove_memory(spot.memory)
-			storage.quantities.erase("pewter_button")
-			story.state.conversations.erase("sailor_evidence")
-			_remove_memory("sailor_evidence")
-			branch.draw_props()
+				reset_excavation(spot)
+			branch.refresh_excavation()
 		"item":
-			if storage.quantities.has("pewter_button"): storage.quantities.erase("pewter_button")
-			else: storage.add("pewter_button")
+			if storage.quantities.has("shell_fossil"): storage.quantities.erase("shell_fossil")
+			else: storage.add("shell_fossil")
 		"donkeys","midday":
 			clock.set_hour(12 if id=="midday" else 8)
 			_branch_travel(Vector2(220,412))
 	close_panel()
 	if id in ["default","evidence"]: story.start_dialogue("sailor_refusal" if id=="default" else "sailor_evidence")
 	autosave()
+
+func excavation_testing(action: String) -> void:
+	if not developer.enabled() or not developer.active: return
+	var branch: Node2D = story.investigations
+	const PATH := "dev:branch:excavation:"
+	if action.is_empty():
+		var rows := [
+			row(PATH+"play:alya_burial_lead", "Alya’s first lead"),
+			row(PATH+"play:aisha_shovel", "Aisha and the shovel"),
+			row(PATH+"yard", "Visit shovel courtyard", "Borrowed: %s" % branch.has_shovel()),
+			row(PATH+"toggle", "Grant or remove shovel"),
+			row(PATH+"play:alya_savings_return", "Return the savings"),
+			row(PATH+"play:salem_coral", "Show coral to Salem"),
+			row(PATH+"play:rashed_coral", "Show coral to Rashed"),
+			row(PATH+"both", "Checkpoint: both coral responses heard"),
+			row(PATH+"complete", "Checkpoint: all sites excavated"),
+			row(PATH+"inspect", "Inspect evidence and Mandoos"),
+			row(PATH+"dialogue", "Reset excavation conversations"),
+		]
+		for spot: Dictionary in branch.data.burials:
+			rows.append(row(PATH+"site:"+spot.id, spot.name, spot.ownership))
+		rows.append(row("dev:time", "Set the game clock"))
+		rows.append(row("dev:investigate","Back"))
+		open_panel("Excavation testing",rows)
+		return
+	if action == "inspect":
+		var rows: Array = []
+		for spot: Dictionary in branch.data.burials:
+			rows.append(row("",spot.name, "%s · Excavated: %s" % [spot.ownership, story.state.environment.get(spot.id,false)],true))
+		for id in ["alya_savings_returned","coral_shown_salem","coral_shown_rashed"]:
+			rows.append(row("",id,str(story.state.events.get(id,false)),true))
+		for id in ["salem_coral","rashed_coral"]:
+			rows.append(row("",id+" response heard",str(story.state.conversations.get(id,false)),true))
+		for id: String in storage.quantities:
+			rows.append(row("",storage.definitions[id].name,"Mandoos × %d" % storage.quantities[id],true))
+		for entry: Dictionary in story.state.entries:
+			rows.append(row("",entry.title,entry.id,true))
+		rows.append(row("dev:branch:excavation","Back"))
+		open_panel("Test evidence and ownership",rows)
+		return
+	var verb := action.get_slice(":",0)
+	var target := action.get_slice(":",1)
+	for spot: Dictionary in branch.data.burials:
+		if spot.id != target: continue
+		match verb:
+			"site":
+				open_panel(spot.name,[row(PATH+"go:"+target,"Visit site"),
+					row(PATH+"grant:"+target,"Grant discovery"),
+					row(PATH+"reset:"+target,"Reset site and discovery"),
+					row("dev:branch:excavation","Back")])
+				return
+			"go":
+				_branch_travel(story.EVENT.point(spot.at) + Vector2(0,12))
+				close_panel()
+				return
+			"grant": branch.record_excavation(spot)
+			"reset": reset_excavation(spot)
+		branch.refresh_excavation()
+		autosave()
+		excavation_testing("site:"+target)
+		return
+	if not branch.settled() and (verb == "play" or action in ["complete","both","dialogue"]):
+		developer.preset(config.checkpoints[4])
+	match action:
+		"yard":
+			story.world.open_zone(branch.data.shovel.zone,"view")
+			close_panel()
+			return
+		"toggle":
+			story.state.environment.shovel = not branch.has_shovel()
+		"complete":
+			story.state.environment.shovel = true
+			for spot: Dictionary in branch.data.burials: branch.record_excavation(spot)
+		"both":
+			for spot: Dictionary in branch.data.burials:
+				if spot.id == "living_coral": branch.record_excavation(spot)
+			for id in ["salem_coral", "rashed_coral"]:
+				story.investigations.dialogue_started(id)
+				story._conversation_finished(id)
+		"dialogue":
+			for id in ["alya_burial_lead","aisha_shovel","alya_savings_return","salem_coral","rashed_coral","salem_diving_cord","sailor_evidence"]:
+				reset_excavation_dialogue(id)
+	if verb == "play":
+		reset_excavation_dialogue(target)
+		var dialogue: Dictionary = story.content.dialogues[target]
+		for spot: Dictionary in branch.data.burials:
+			if spot.memory in dialogue.get("requires_discoveries",[]): branch.record_excavation(spot)
+		match target:
+			"aisha_shovel": story.world.open_zone("weaver","view")
+			"rashed_coral":
+				story.state.environment.sailor_walk = 1.0
+				story.state.events.rashed_resting = false
+				story.state.events.rashed_awake = true
+				story.state.events.rashed_visited = true
+				story.state.conversations.sailor_refusal = true
+				story.world.open_zone(branch.data.sailor.home,"view")
+			_: _branch_travel(Vector2(659,590))
+		close_panel()
+		story.start_dialogue(target)
+		return
+	branch.refresh_excavation()
+	autosave()
+	excavation_testing("")
+
+func reset_excavation(spot: Dictionary) -> void:
+	story.state.environment.erase(spot.id)
+	_remove_memory(spot.memory)
+	if spot.has("item"): storage.quantities.erase(spot.item)
+	match spot.id:
+		"alya_savings": reset_excavation_dialogue("alya_savings_return")
+		"sailor_bundle":
+			reset_excavation_dialogue("sailor_evidence")
+			reset_excavation_dialogue("salem_diving_cord")
+		"living_coral":
+			reset_excavation_dialogue("salem_coral")
+			reset_excavation_dialogue("rashed_coral")
+
+func reset_excavation_dialogue(id: String) -> void:
+	var dialogue: Dictionary = story.content.dialogues[id]
+	story.state.conversations.erase(id)
+	for event_id: String in dialogue.get("events",[]): story.state.events.erase(event_id)
+	story.state.events.erase(dialogue.get("on_start_event",""))
+	for memory: String in dialogue.get("discoveries",[]): _remove_memory(memory)
 
 func _branch_travel(at: Vector2) -> void:
 	story.world._install_zone(story.world._read_zone("village"),at)

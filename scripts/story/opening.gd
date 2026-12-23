@@ -169,9 +169,9 @@ func _update_nearest() -> void:
 				closest = distance
 				nearest = "npc:" + key
 				at = actor.position
-				title = actor.label if event.completed() else "Listen to the gathering"
+				title = investigations.conversation_prompt(key, actor.label) if event.completed() else "Listen to the gathering"
 
-	_marker.visible = nearest!=""
+	_marker.visible = nearest != "" and _points.get(nearest, {}).get("marker", true)
 	_marker.position = at-Vector2(0,31)
 	_hint.text = title
 	_hint.visible = ui.mode==""

@@ -14,9 +14,9 @@ Observation records a meaningful fact personally noticed or learned. Lead record
 | D06 | Salem describes expedition · Before the Voyage / Observation | His account of illness, replacement and friendship, attributed; K01–K03 | N07 |
 | D07 | Obtain shovel · Borrowed Shovel / Observation | Actual acquisition and source; K08. Skip entry if it adds no meaningful information beyond D05. | N08 |
 | D08 | Recover savings · Beneath the Stones / Observation | Visible possessions, ownership only if learned; K09 | N09 |
-| D09 | Find coral / hear reaction · Living Coral / Observation | Describe appearance; separate actual reaction from attribution of origin; K05/K06. A later distinct observation receives a different stable ID. | N10 |
-| D10 | Existing cord found · A Sailor's Cord / Lead | Physical evidence and identifiable tag, not an inferred owner beyond available evidence; K11 | N11 |
-| D11 | Existing unclaimed button · A Loose Button / Observation | Stored in Mandoos | N11 |
+| D09 | Find coral / hear reaction · Living Coral / Lead and separate Observations | Describe appearance; separate actual reaction from attribution of origin; K05/K06. Separate runtime IDs `living_coral`, `salem_coral_reply`, and `rashed_coral_reply`. | N10 |
+| D10 | Diving cord found · The Diving Cord / Lead | Braided pearl-diving equipment. No individual owner identified; K11 | N11 |
+| D11 | Unclaimed shell fossil · A Shell in Stone / Observation | Stored in Mandoos. Legacy button entries are retained | N11 |
 | D12 | Compare counts · The Donkeys / Observation | Only actual counts and times observed; K12. No named creature. | N12 |
 | D13 | Safe return from first sea encounter · A Moment at Sea / Encounter | Preserve exact proposed text below and encounter timestamp; K07 | N13 |
 | D14 | Evidence compared or NPC responds · Conflicting Accounts / Observation | Explicit source and precise discrepancy, no automatic guilt; K11/K13 | N14 |
@@ -29,10 +29,12 @@ Observation records a meaningful fact personally noticed or learned. Lead record
 | D21 | Witness ending · The Last Pearl / Encounter | Only if notebook remains accessible; K20 | N20 |
 | D22 | Encounter optional midday pattern or approved Alya reveal | Separate IDs for genuinely different observations; K12/K19 only when acquired | N21 |
 
-**D13 proposed replacement wording, not current implementation:** “For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.” The current build has an empty sea and a different entry. It is available once after the gathering, without a day restriction, and is never necessary for the main story. Freeze time on entry, record the captured in-game time on return, and recover safely on reload.
+**D13 wording for new encounters since v0.0.6:** “For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.” Earlier witnesses retain their original entry. It is available once after the gathering, without a day restriction, and is never necessary for the main story. Freeze time on entry, record the captured in-game time on return, and recover safely on reload.
 
 Existing fisherman and waiting-woman follow-ups and other authored discoveries remain in the live journal; this table describes major design nodes, not a replacement or deletion list. Future authored IDs must map to existing runtime IDs without losing entries. Evaluate every discovery via an isolated debug grant, reset, timestamp and alternative-order test.
 
 ## Returned Sailor · v0.0.5
 
 D06 is implemented as `salem_account`. Rashed’s separate `deck_dream` observation records his account without assigning a supernatural explanation.
+
+v0.0.6 uses `three_stones` for Alya’s Lead, `aisha_shovel` for Aisha’s location Lead, `borrowed_shovel` for pickup, and `savings_returned` for the ownership handoff. All entries keep the clock stamp and discovery order. The sea’s newer entry uses `endless_sea_swimmers` so earlier saves keep their witnessed account.

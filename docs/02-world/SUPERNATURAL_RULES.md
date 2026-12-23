@@ -1,0 +1,10 @@
+# Supernatural concepts
+
+**Author-only spoilers · Prompt 02.** These are Red Island's fictional rules, not claims of historical supernatural events or uniform regional folklore. The [decision register](../05-production/DECISION_REGISTER.md) records implementation differences and open questions.
+
+- **CONFIRMED — Endless Sea:** a real realm associated with drowning and banishment. Its inhabitants include beings from different backgrounds and eras, not only pearl divers. People appear to swim endlessly. The authority and mechanisms behind banishment are UNRESOLVED.
+- **APPROVED DIRECTION — encounters:** an optional first dock visit after the gathering can be mistaken for a daydream. Numerous figures should appear without immediate hostility; the current build depicts empty water. A later special pearl enables deliberate return even if the first encounter was missed.
+- **CONFIRMED — special pearls:** extraordinary supernatural clams produce pearls capable of releasing exactly one trapped individual; a pearl loses its power after that release. They are forbidden or heavily restricted in the supernatural world. Some reached human hands through pearling. The central pearl is somewhere in the village, with location, ownership and provenance UNRESOLVED. Whether using it to enter consumes it is also UNRESOLVED; non-consuming access is a proposal only.
+- **CONFIRMED — identities:** Rashed becomes Bu Darya; Alya becomes Umm Al Duwais before his return; Himarat Al Gayla is connected to an animal in Obaid's care. Their transformation mechanisms and the optional creature's full nature remain UNRESOLVED. These individual fictional histories do not define every version of the folklore.
+- **CONFIRMED — mermaid:** marriage to a human violates her community's law, leading to her banishment. Rashed learned about the sea, laws, clams and banishment from her. He does not know where she is within the realm. The authority and enforcement are UNRESOLVED.
+- **CONFIRMED — coral:** the mermaid's distinctive living colourful gift to Rashed is separate from Alya's buried savings. Its location and any function beyond a personal keepsake are UNRESOLVED.

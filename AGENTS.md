@@ -10,4 +10,20 @@ Build a warm, restrained, fictional Emirati coastal village inspired by the trad
 - Validate import, content connectivity, movement, collision, and transitions after map changes. Export and smoke-test under a URL subdirectory. Inspect actual gameplay in a compact touch viewport. Report emulation and on-device checks separately.
 - Work on a branch and prepare a pull request. Keep the user's repository visibility and Pages settings as they are unless authorized to change them. PR runs build and validate. Pages publishing requires an approved main-branch workflow with `PUBLISH_PAGES` enabled. Ignore export binaries, editor caches, and local secrets.
 
-- Whenever implementing a gameplay mechanic, story event, character state, discovery, item, location or progression milestone, evaluate whether it should be accessible, configurable or testable through the developer tools. Where appropriate, extend the existing developer menu with relevant controls, coherent checkpoint presets and state inspection. Developer actions must remain isolated from normal player saves.
+## Permanent continuity rules
+
+Red Island's existing game is its permanent foundation. Develop it incrementally. Never restart it or replace the village with generated content. Preserve completed architecture, houses, interiors, environments and artwork unless a specific refinement is requested. Extend existing systems in place and avoid duplicate or unnecessary architecture. Preserve movement, mobile controls, interaction, existing dialogue and the shoreline gathering, notebook, clock, Mandoos, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
+
+Check the branch and working tree before editing. Make a Git checkpoint before significant changes. Preserve uncommitted developer work, using a separate branch or worktree if needed. Never use destructive Git commands to solve ordinary development problems. Obtain approval before merging or publishing.
+
+## Documentation authority
+
+Use approved repository documents as the creative reference. Read the [decision register](docs/05-production/DECISION_REGISTER.md) and relevant design records before changing story or gameplay. Update affected documents together when decisions change. Record important decisions as CONFIRMED CANON, APPROVED DESIGN DIRECTION, PROPOSED IDEA, UNRESOLVED, INTENTIONALLY AMBIGUOUS, or REJECTED. The running game is evidence of implementation, not proof of canon. Surface contradictions between the build, documentation and new direction. Never silently pick an interpretation or invent missing decisions. Keep private author knowledge out of player-facing text until the player learns it.
+
+## Developer testing and release checks
+
+Whenever implementing a new gameplay mechanic, story event, character state, discovery, item, location or progression milestone, evaluate whether it should be accessible, configurable or testable through the developer tools.
+
+Where appropriate, add trigger and reset controls, story checkpoints, coherent state presets, location teleportation, NPC dialogue-state testing, item and discovery configuration, time manipulation, and state inspection. Consider this in every implementation milestone. Every new chapter needs checkpoints so the developer can test new content without replaying the opening. Isolate developer sessions from normal player autosaves and disable the tools for production configurations.
+
+Ordinary play uses one autosave and a confirmed Restart Game action. Use disposable user storage when testing saves, migration or restart. Test different discovery orders, optional branches and reloads for softlocks, chronology and dialogue consistency. Preserve actual in-game discovery times.

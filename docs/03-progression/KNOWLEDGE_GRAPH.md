@@ -38,3 +38,7 @@
 | Alya | Existing waiting response | Savings lead K10; K09 return; later evidence about Rashed only once communicated | Do not infer hidden identity or unestablished knowledge. |
 | Aisha | Existing burial clue | Proposed shovel loan and follow-up K08 | Early shovel pickup does not erase later context. |
 | Obaid | Ordinary keeper | Only observations actually shared, e.g. K12 | No named creature explanation; time changes alone do not imply player observed them. |
+
+## Returned Sailor · v0.0.5
+
+K01–K03 are now available as Salem’s attributed testimony via the stable runtime discovery ID `salem_account`.

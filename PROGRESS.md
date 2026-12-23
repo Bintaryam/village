@@ -44,3 +44,7 @@ Validation includes all 30 zones/58 doorways, distinct completed visits and repe
 Preserves the Returned Sailor opening and adds named cast definitions, original adult/child clothing variants, the reused personal dates-house base, empty brass-fitted mandoos, a configurable Day 0 clock, readable day/night palettes, once-per-night weighted sleep, timestamped observations, an autosave and three confirmed manual slots. Developer checkpoints/time/navigation use an isolated save and restore normal play on exit. A central visible version and development commit identifier distinguish builds.
 
 Native checks cover all original navigation, home-visit exclusion, opening progression, time/day rollover, modal/inactive pauses, sleep night IDs, original notebook timestamps, storage, manual slots, corruption protection, migration and developer isolation. Actual Chromium phone emulation exercises the five-tap entry, named dialogue, storage, time changes, night lighting, sleep, three manual files, confirmation, browser reload and portrait HUD. Rendered home, clothing, menus and night views were inspected. Physical phone/Safari testing remains pending. No further story chapter, supernatural encounter or collectible content is added.
+
+## Returned Sailor · v0.0.5
+
+v0.0.5 adds clock-driven rest and separate investigation topics for Rashed and Salem, with timestamped notebook observations, developer controls, clothing refinements and quieter audio.

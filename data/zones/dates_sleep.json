@@ -100,15 +100,15 @@
     {
       "texture": "res://assets/furniture/jar_sand.png",
       "at": [
-        266,
-        152
+        281,
+        85
       ]
     },
     {
       "texture": "res://assets/furniture/basket.png",
       "at": [
-        118,
-        150
+        266,
+        89
       ]
     }
   ],

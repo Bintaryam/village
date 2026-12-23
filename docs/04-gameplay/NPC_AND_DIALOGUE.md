@@ -7,3 +7,7 @@ Each meaningful response checks event availability, player knowledge and whether
 Rashed (`sailor`) rests and later responds to Salem's account, the cord, coral and justified contradictions; his claims are not author truth. Salem (`fisherman`) offers credible maritime memories and genuine survivor guilt, not supernatural certainty. Alya (`waiting_woman`) discusses savings and later recovered belongings without exposing her hidden identity. Aisha (`woman_question`) can contextualize the shovel; existing clue allocation must be reconciled before changes. Obaid (`keeper`) remains an ordinary friendly keeper, not an expositor for the optional mystery. Maryam has no established runtime ID; resolve her identity before adding content. Other named characters retain IDs and modest roles.
 
 Every future dialogue milestone needs coherent checkpoints, direct state inspection, replay/reset, competing-topic and different-order tests, mobile readability, and isolated save verification. Names, locations and story facts remain subject to [decision register](../05-production/DECISION_REGISTER.md).
+
+## Returned Sailor · v0.0.5
+
+v0.0.5 implements separate Rashed refusal, awake, Salem follow-up and dream topics. Salem’s expedition account can precede or follow the first home visit.

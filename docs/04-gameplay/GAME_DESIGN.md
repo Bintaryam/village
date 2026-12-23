@@ -39,3 +39,7 @@ IDs are design references only. New spaces are proposals and must justify their 
 | L13 Optional hidden environments | Only add a compact room, impossible courtyard or maritime location if it gives context or a new interpretation. | NPCs and time depend on approved content; no essential truth solely here. |
 
 Flow, classification, and every node's developer checkpoint are in [master flowchart](../03-progression/MASTER_FLOWCHART.md). Test different discovery orders and softlock recovery before any implementation milestone is considered complete.
+
+## Returned Sailor · v0.0.5
+
+Rashed rests for 90 minutes of active game-clock progress after his first home interaction. Dialogue, suspension, menu time and sleep jumps do not advance that counter.

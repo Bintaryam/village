@@ -75,3 +75,7 @@ Prompt 02's **CONFIRMED** corresponds to this register's **CONFIRMED CANON**; it
 | Unrewarding areas and excessive scope: a full alternate map or random excavations could add travel without meaning. | Reuse village foundations, propose compact purposeful changes, remove sites that lack context and leave deeper sea unplanned. Scale and first implementation slice require approval. |
 | Narrative inconsistency: wash-up versus shipped dhow; first sea's figures versus shipped empty scene; final pearl transfer and crew fates are not explained. | Preserve shipped staging until explicit reconciliation. Treat figures as future direction and final route as provisional; do not invent ownership, fates or Rashed's mechanism. |
 | One-use pearl can create a softlock if entry consumes its release power or reload happens mid-transition. | Decide entry and release semantics before implementation; design non-consuming entry as one proposed option, protect state at safe boundaries, and test missed encounter, spent state and reload. |
+
+## Returned Sailor · v0.0.5
+
+APPROVED DESIGN DIRECTION · Milestone 1: Rashed’s recovery is independent of Salem’s account. The dream is ambiguous, and neither conversation changes the gathering or reveals author-only information.

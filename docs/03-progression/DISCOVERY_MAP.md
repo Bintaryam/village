@@ -32,3 +32,7 @@ Observation records a meaningful fact personally noticed or learned. Lead record
 **D13 proposed replacement wording, not current implementation:** “For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.” The current build has an empty sea and a different entry. It is available once after the gathering, without a day restriction, and is never necessary for the main story. Freeze time on entry, record the captured in-game time on return, and recover safely on reload.
 
 Existing fisherman and waiting-woman follow-ups and other authored discoveries remain in the live journal; this table describes major design nodes, not a replacement or deletion list. Future authored IDs must map to existing runtime IDs without losing entries. Evaluate every discovery via an isolated debug grant, reset, timestamp and alternative-order test.
+
+## Returned Sailor · v0.0.5
+
+D06 is implemented as `salem_account`. Rashed’s separate `deck_dream` observation records his account without assigning a supernatural explanation.

@@ -205,6 +205,7 @@ func start_dialogue(id: String) -> bool:
 		if characters.has(line.get("actor","")): line.speaker = person_name(line.actor)
 	if not state.allowed(data) or (not data.get("repeatable",true) and state.conversations.get(id,false)): return false
 	if id==content.event.conversation: state.discover(content.event.observation_discovery)
+	investigations.dialogue_started(id)
 	ui.start(id,data)
 	return true
 

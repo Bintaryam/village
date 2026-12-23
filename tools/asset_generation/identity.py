@@ -13,6 +13,8 @@ def woman(row,frame,colours,child=False):
  line(d,[(5,top+9),(5,18),(4,21)],light)
  box(d,(5+stride,22,2,2),'#805b47');box(d,(9-stride,22,2,2),'#634c3c')
  box(d,(3,top+8+stride,2,4),'#b7825e');box(d,(11,top+8-stride,2,4),'#93684c')
+ if not child:
+  box(d,(3,top+8+stride,2,3),base);box(d,(11,top+8-stride,2,3),base)
  polygon(d,[(4,top+1),(6,top-1),(9,top-1),(11,top+1),(12,top+7),(10,top+9),(4,top+8)],'#302f32' if not child else '#4d3e36')
  line(d,[(4,top+2),(5,top),(8,top-1)],'#55504d')
  if row!=3:
@@ -40,7 +42,8 @@ def boy(row,frame,green=False):
  line(d,[(5,14),(5,20)],'#f1dfbd');box(d,(10,15,1,6),'#a59f83')
  for x in (5+s,9-s):box(d,(x,22,2,2),'#805b47')
  box(d,(4,15+s,2,3),'#bc825c');box(d,(11,15-s,2,3),'#905e47')
- d.ellipse((4,6+bob,11,13+bob),fill='#4d3e36')
+ d.ellipse((4,6+bob,11,13+bob),fill='#f1eee5')
+ line(d,[(4,8+bob),(8,7+bob),(11,8+bob)],'#cbc6ba')
  if row!=3:
   box(d,(7 if row in (1,2) else 5,9+bob,5 if row in (1,2) else 6,4),'#bc825c')
   box(d,(9 if row in (1,2) else 6,10+bob,1,1),'#433c37')

@@ -94,8 +94,8 @@ func _run() -> void:
 	await followup("waiting_woman")
 	await followup("fisherman")
 	await followup("sailor")
-	check(ids()==["empty_village","shore_gathering","returned_sailor","waiting_return","missing_crew"],"Discovery order reflects woman's conversation first")
-	await followup("fisherman")
+	check(ids()==["empty_village","shore_gathering","returned_sailor","waiting_return","salem_account"],"Discovery order reflects woman's conversation first")
+	await followup("waiting_woman")
 	check(story.state.entries.size()==5,"Repeatable conversation doesn't duplicate notebook")
 	# Keyboard and touch notebook, scroll gestures and clean modal control restoration.
 	await steps(25)
@@ -184,7 +184,7 @@ func _run() -> void:
 	check(story.event.completed(),"Gathering remains available without house prerequisite")
 	await followup("fisherman")
 	await followup("waiting_woman")
-	check(ids()==["shore_gathering","returned_sailor","missing_crew","waiting_return"],"Opposite follow-up order is preserved")
+	check(ids()==["shore_gathering","returned_sailor","salem_account","waiting_return"],"Opposite follow-up order is preserved")
 	world.queue_free()
 	await steps(4)
 	if failures.is_empty(): print("Red Island checks passed: distinct visits, fallback, arrival, dialogue, dispersal, follow-ups, notebook ordering, multi-touch and recovery.")
@@ -206,8 +206,12 @@ func followup(actor_id: String) -> void:
 	key(KEY_E)
 	await steps(20)
 	check(story.ui.mode=="dialogue","Accessible follow-up interaction")
-	tap(Vector2(170,174))
-	await steps(28)
+	for line in range(story.ui.definition.get("lines", []).size()):
+		await steps(20)
+		if story.ui.dialogue_text.visible_characters >= 0:
+			tap(Vector2(170,174))
+		tap(Vector2(170,174))
+		await steps(28)
 
 func ids() -> Array:
 	var found: Array = []

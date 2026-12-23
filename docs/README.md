@@ -1,5 +1,7 @@
 # Red Island design records
 
+For a compact guide to selecting relevant documents, see the [project index](PROJECT_INDEX.md).
+
 These author documents contain spoilers. The running game is described in the [repository audit](05-production/REPOSITORY_AUDIT.md) and [implemented progression](../PROGRESSION.md). Future material is labelled approved direction, proposed or unresolved; the story and full gameplay design remain subject to decisions and review.
 
 | Area | References |

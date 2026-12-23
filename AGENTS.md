@@ -27,3 +27,13 @@ Whenever implementing a new gameplay mechanic, story event, character state, dis
 Where appropriate, add trigger and reset controls, story checkpoints, coherent state presets, location teleportation, NPC dialogue-state testing, item and discovery configuration, time manipulation, and state inspection. Consider this in every implementation milestone. Every new chapter needs checkpoints so the developer can test new content without replaying the opening. Isolate developer sessions from normal player autosaves and disable the tools for production configurations.
 
 Ordinary play uses one autosave and a confirmed Restart Game action. Use disposable user storage when testing saves, migration or restart. Test different discovery orders, optional branches and reloads for softlocks, chronology and dialogue consistency. Preserve actual in-game discovery times.
+
+## Context Efficiency and Documentation Usage
+
+Before each assignment, read AGENTS.md and the current instructions, select only genuinely relevant documents using [PROJECT_INDEX.md](docs/PROJECT_INDEX.md), and inspect the actual implementation when runtime behavior matters. Do not automatically read every file in `docs/`.
+
+The immediate task is the implementation specification. The latest explicit creative-director instructions override earlier provisional ideas. AGENTS.md holds permanent technical and continuity rules; the decision register records creative status; the story documents are the narrative reference; gameplay and progression documents guide their features. Treat CONFIRMED CANON, APPROVED DESIGN DIRECTION, PROPOSED IDEA, UNRESOLVED, INTENTIONALLY AMBIGUOUS and REJECTED distinctly. Identify contradictions and never invent missing decisions.
+
+Reuse existing systems, IDs and data structures. Avoid unnecessary subagents, duplicate investigations, repeated documentation and full-document summaries unless requested. Update only affected documents after changes, record approved decisions and unresolved questions, and distinguish the implemented game from intended design.
+
+The public repository's Story Bible, True Chronology and character dossiers contain major spoilers. Keep author documents out of player-facing exports and game UI.

@@ -153,7 +153,7 @@ func run() -> void:
 	for point in [Vector2(135,108),Vector2(202,103),Vector2(257,112)]:
 		world.move_player_to(point)
 		story.voyage.interact()
-	check(finish_topic("reckoning") and story.state.has_discovery("pearl_lead"),"Dwelling unlocks lead")
+	check(finish_topic("reckoning") and finish_topic("pearl_purpose") and story.state.has_discovery("pearl_lead"),"Dwelling unlocks lead")
 	foundation.developer.begin()
 	foundation.developer.chapter("Jasmine night")
 	branch.follow_jasmine(17)

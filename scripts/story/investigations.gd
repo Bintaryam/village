@@ -243,7 +243,7 @@ func talk(actor_id: String) -> String:
 		return available_dialogue(["identify_pearl","merchant_clue","salem_coral","salem_expedition","salem_diving_cord","crew_context"])
 	if actor_id == "sailor" and residents.has("sailor"):
 		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning"] if state_after_rescue() else ["rashed_coral","rescue"])
+			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning","pearl_purpose"] if state_after_rescue() else ["rashed_coral","rescue"])
 			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":
@@ -251,7 +251,7 @@ func talk(actor_id: String) -> String:
 	var options: Array = []
 	if residents.has(actor_id): options = residents[actor_id].definition.talk
 	elif actor_id == "waiting_woman":
-		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory", "alya_ordinary"]
+		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory","alya_after_night", "alya_ordinary"]
 	elif actor_id == "sailor": options = ["rashed_coral", "sailor_evidence", "sailor_after_evidence"]
 	var unseen := available_dialogue(options)
 	if unseen != "": return unseen
@@ -270,6 +270,10 @@ func available_dialogue(options: Array) -> String:
 func conversation_prompt(actor_id: String, actor_label: String) -> String:
 	if actor_id in ["sailor", "fisherman", "waiting_woman"]:
 		match talk(actor_id):
+			"reckoning": return "Ask about the two cups"
+			"pearl_purpose": return "Ask why he came back"
+			"rescue": return "Ask about the cut lashings"
+			"coral_truth": return "Ask about the coral"
 			"identify_pearl": return "Show the pearl to Salem"
 			"rashed_pearl": return "Show Rashed the pearl"
 			"salem_coral": return "Show coral to Salem"

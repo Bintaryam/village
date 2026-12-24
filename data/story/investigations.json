@@ -280,7 +280,7 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "I’ve left his cup out. It’s a small thing, but it keeps me busy."
+          "text": "I kept filling his cup. After a while I started leaving it empty."
         }
       ]
     },
@@ -418,11 +418,11 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Rashed and I have known each other since we were boys. We learned our way around boats together."
+          "text": "We learned to tie off a boat on that post. Rashed used to untie mine just to see if I’d notice."
         },
         {
           "actor": "fisherman",
-          "text": "I was meant to sail with that crew. I fell ill before we left, so Rashed went in my place."
+          "text": "I was meant to go with them. Fever kept me in bed. By the time I could stand, Rashed had taken my place."
         }
       ],
       "repeatable": false,
@@ -537,11 +537,7 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "I’ve seen coral washed up here, but it’s usually pale by then."
-        },
-        {
-          "actor": "fisherman",
-          "text": "This still looks fresh. I couldn’t tell you where it came from."
+          "text": "Usually it’s pale by the time it washes up. This looks like it was lifted straight from the water."
         }
       ],
       "repeatable": false,
@@ -560,11 +556,11 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Coral? All sorts of things wash up here."
+          "text": "Where did you find that?"
         },
         {
           "actor": "sailor",
-          "text": "I wouldn’t concern yourself with it."
+          "text": "Leave it in the shade. It’ll dry out."
         }
       ],
       "repeatable": false,
@@ -646,15 +642,15 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "The bindings were red, yes. But I never told you about the cuts. You’ve stood there too."
+          "text": "You saw the cut ends yourself?"
         },
         {
           "actor": "sailor",
-          "text": "I remember more than I said. Someone caught me as I sank."
+          "text": "When I went under, a hand caught my wrist. I held on."
         },
         {
           "actor": "sailor",
-          "text": "Look beneath the blue hatch at the bow. You’ll understand why I came back."
+          "text": "There’s a blue hatch at the bow. Look beneath it."
         }
       ]
     },
@@ -670,46 +666,25 @@
         "reef_coral"
       ],
       "discoveries": [
-        "confession",
-        "pearl_lead"
+        "confession"
       ],
       "repeatable": false,
       "lines": [
         {
           "actor": "sailor",
-          "text": "You saw the two cups? Mine had a chipped rim. She kept it anyway."
+          "text": "The chipped cup was mine. Even after it cracked, she set it beside hers."
         },
         {
           "actor": "sailor",
-          "text": "A mermaid saved me. I feared her at first. Then I found myself waiting for her each time I dived."
+          "text": "She was a mermaid. She brought me up for air that first night. By the time we married, I knew the way back to her with my eyes shut."
         },
         {
           "actor": "sailor",
-          "text": "Alya was my wife. I married again beneath the water. We loved each other."
+          "text": "I cut the lashings. I heard Majid on the rail and I kept cutting."
         },
         {
           "actor": "sailor",
-          "text": "She said I couldn’t live in both worlds. She never asked me to hurt anyone."
-        },
-        {
-          "actor": "sailor",
-          "text": "I destroyed the dhow. I let those men drown because I wanted to stay with her."
-        },
-        {
-          "actor": "sailor",
-          "text": "I became the one sailors call Bu Darya. Other boats suffered by my hand too."
-        },
-        {
-          "actor": "sailor",
-          "text": "Her people banished her for marrying a human. She’s somewhere in the Endless Sea."
-        },
-        {
-          "actor": "sailor",
-          "text": "She taught me about rare clams. Their pearls open a way in. Freeing one soul spends a pearl forever."
-        },
-        {
-          "actor": "sailor",
-          "text": "I came back for her. A pearl from an older voyage was sold here. I don’t know where it is now. Ask Salem."
+          "text": "They could still be here if I’d put down the knife."
         }
       ]
     },
@@ -748,11 +723,11 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "While Rashed was gone I helped Obaid with the donkeys. One would lean her head against my shoulder."
+          "text": "Obaid let me feed the donkeys. One of them used to put her head in my lap."
         },
         {
           "actor": "waiting_woman",
-          "text": "I wanted to do something besides wait. By the time he returned, I’d found a way."
+          "text": "In the evenings I stopped counting the boats. I had somewhere else to be."
         }
       ]
     },
@@ -771,11 +746,15 @@
       "lines": [
         {
           "actor": "keeper",
-          "text": "That one came when Alya called, even in the dark. I’d smell jasmine long before I saw either of them."
+          "text": "The smallest one never came when I called. For Alya, she’d cross the yard before the bucket hit the ground."
         },
         {
           "actor": "keeper",
-          "text": "After dark, look along the shore where the families waited. She takes the path back towards Aisha’s gate."
+          "text": "There was a woman on the lane after dark. I never got a look at her face. There was that smell again, like jasmine after rain."
+        },
+        {
+          "actor": "keeper",
+          "text": "If you’re by the shore tonight, watch which way she goes."
         }
       ]
     },
@@ -794,11 +773,53 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "Before Rashed ever returned, I had another name. Umm Al Duwais."
+          "text": "You followed the scent all this way."
         },
         {
           "actor": "waiting_woman",
-          "text": "I was tired of standing still while everyone else chose where to go."
+          "text": "Did you think I was waiting for him?"
+        }
+      ]
+    },
+    "pearl_purpose": {
+      "requires_discoveries": [
+        "confession"
+      ],
+      "unless_discoveries": [
+        "pearl_lead"
+      ],
+      "discoveries": [
+        "pearl_lead"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "They banished her for marrying me. I can still picture the cup on its side."
+        },
+        {
+          "actor": "sailor",
+          "text": "An old pearl can open the way to her. Spend it and one person comes out. I heard a diver sold one here years ago."
+        },
+        {
+          "actor": "sailor",
+          "text": "Salem might remember who bought it."
+        }
+      ]
+    },
+    "alya_after_night": {
+      "requires_discoveries": [
+        "night_reveal"
+      ],
+      "repeatable": true,
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "You look tired. Did you not sleep well?"
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "You shouldn’t wander around the village so late."
         }
       ]
     }
@@ -857,7 +878,7 @@
     },
     "deck_dream": {
       "title": "A Dream at Sea",
-      "summary": "Rashed described a dream about standing on a deck with sea all around him.",
+      "summary": "Rashed described a deck alone at sea, a split mast bound in red. He called it a dream.",
       "source": "Rashed"
     },
     "three_stones": {
@@ -1019,11 +1040,13 @@
       "title": "One Pearl",
       "summary": "Rashed seeks a pearl to free his wife from the Endless Sea. He says one from an older pearling voyage was sold locally. Ask Salem at the shore about the sale.",
       "kind": "lead",
-      "resolved_by": ["rashed_informed"]
+      "resolved_by": [
+        "rashed_informed"
+      ]
     },
     "confession": {
       "title": "What Rashed Told Me",
-      "summary": "Rashed says he married the mermaid who saved him. He admits destroying the dhow to stay with her and says he became Bu Darya.",
+      "summary": "Rashed recognized the chipped cup. He said he married the woman who saved him. He admitted cutting the lashings while Majid was still on the rail.",
       "kind": "observation",
       "resolved_by": []
     },
@@ -1051,7 +1074,7 @@
     },
     "night_reveal": {
       "title": "The Scent of Jasmine",
-      "summary": "In the alley Alya’s shadow moved ahead of her. I heard her call herself Umm Al Duwais.",
+      "summary": "I followed Alya from the shore. In the lane the jasmine was strong enough to taste. Her shadow reached the wall before she did.",
       "kind": "encounter",
       "resolved_by": []
     },

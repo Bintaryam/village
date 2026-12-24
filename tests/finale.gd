@@ -75,6 +75,7 @@ func reach_lead() -> void:
 	for point in [Vector2(135,108),Vector2(202,103),Vector2(257,112)]: visit(point)
 	world.open_zone("fisher","view")
 	talk("sailor","reckoning")
+	talk("sailor","pearl_purpose")
 	check(story.state.has_discovery("pearl_lead"),"Pearl lead available")
 
 func dig_cache() -> void:

@@ -109,9 +109,12 @@ const {chromium}=require('playwright');
   await page.waitForTimeout(380);await tap(170,174);
  }
  await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_context'));
- await page.waitForTimeout(450);await tap(350,176);await row('cancel');
+ await page.waitForFunction(()=>window.__redIslandQA.interaction_ready);
+ await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel');await row('cancel');
+ await page.waitForFunction(()=>window.__redIslandQA.mode==='');
  assert.ok(!(await state()).entries.includes('final_choice'));
- await page.waitForTimeout(420);await tap(350,176);await row('confirm');
+ await page.waitForFunction(()=>window.__redIslandQA.interaction_ready);
+ await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel');await row('confirm');
  await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_choice') && !window.__redIslandQA.transition);
  await waitForDurableSave(['final_choice']);
  await page.reload();await ready();await page.keyboard.press('0');

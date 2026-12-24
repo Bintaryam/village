@@ -10,7 +10,8 @@ var sounds: Dictionary = {}
 var speech: AudioStreamPlayer
 var speech_samples: Array[AudioStream] = []
 var _stride := 0.0
-var _music_wait := 11.0
+var _music_wait := 24.0
+const WATER_MIX := {"endless_sea":[.46,-27.0],"final_sea":[.40,-29.0],"dhow":[.71,-25.0],"dwelling":[.36,-36.0]}
 var _fade := 1.0
 var _voice_index := 0
 var _step_sample := ""
@@ -63,6 +64,7 @@ func preview(id: String) -> void:
 
 func voice(profile: String) -> void:
 	if not audible or gain("effects") <= 0: return
+	if speech.playing: return
 	var pitch := float({"rough":.78,"man":.94,"elder":.68,"woman":1.13,"child":1.42}.get(profile,1.0))
 	_voice_index = (_voice_index + randi_range(1, speech_samples.size() - 1)) % speech_samples.size()
 	speech.stream = speech_samples[_voice_index]
@@ -81,7 +83,7 @@ func fade_village() -> void:
 func tick(delta: float, world: Node2D, gathering: bool, talking: bool) -> void:
 	if not audible: return
 	var at: Vector2 = world.player.position
-	var sea: bool = world.zone_id in ["endless_sea", "dhow", "dwelling", "final_sea"]
+	var sea := WATER_MIX.has(world.zone_id)
 	if not sea and not world._transitioning:
 		_suspended = false
 		_fade = move_toward(_fade,1.0,delta * 1.1)
@@ -96,13 +98,15 @@ func tick(delta: float, world: Node2D, gathering: bool, talking: bool) -> void:
 				_step_sample = "rug" if Rect2(118,78,152,63).has_point(at) else "stone"
 			elif world.zone.kind == "courtyard" or (world.zone_id == "village" and Rect2(432,352,63,48).has_point(at)): _step_sample = "stone"
 			sounds[_step_sample].pitch_scale = randf_range(.88,1.12)
-			play(_step_sample,randf_range(-24.0,-20.0))
+			play(_step_sample,randf_range(-27.0,-23.0))
 	elif _step_sample != "":
 		sounds[_step_sample].stop()
 		_step_sample = ""
 		_stride = 0.0
 	if sea:
-		sea_air.volume_db = _db(-24.0, gain("ambience"))
+		var mix: Array = WATER_MIX[world.zone_id]
+		sea_air.pitch_scale = mix[0]
+		sea_air.volume_db = _db(mix[1] - (5.0 if talking else 0.0), gain("ambience"))
 		if gain("ambience") > 0 and not sea_air.playing: sea_air.play()
 		if gain("ambience") <= 0: sea_air.stop()
 		sounds.theme.stop()

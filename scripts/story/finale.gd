@@ -159,6 +159,7 @@ func finish_ending() -> void:
 	world.player.movement_enabled = false
 	var had_touch: bool = world._touch.visible
 	world._touch.hide()
+	story.ui.cinematic = true
 	story.ui.quiet_scene = true
 	story.ui.queue_redraw()
 	cinematic = true
@@ -185,6 +186,7 @@ func finish_ending() -> void:
 	await beat(1.1)
 	await world._fade_to(1.0,.38).finished
 	cinematic = false
+	story.ui.cinematic = false
 	story.ui.quiet_scene = false
 	story.state.events.transformation_completed = true
 	story.state.events.game_completed = true

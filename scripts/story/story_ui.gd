@@ -8,6 +8,7 @@ signal babble_requested(actor_id: String)
 signal babble_stopped
 var typewriter := true
 var quiet_scene := false
+var cinematic := false
 var dialogue_text: Label
 var _reveal_wait := 0.0
 var _syllable := 0
@@ -53,7 +54,7 @@ func _ready() -> void:
 
 func notify(text: String) -> void:
 	toast = text
-	toast_time = 5
+	toast_time = 2.4 if text.begins_with("Notebook:") else 4.4
 	queue_redraw()
 
 func start(id: String, content: Dictionary) -> void:
@@ -209,6 +210,9 @@ func _text(at: Vector2, text: String, font_size := 12, width := 340.0, colour :=
 
 func _draw() -> void:
 	if mode in ["panel","storage"]: return
+	if cinematic:
+		_text(Vector2(290,204),"Tap / Space to skip",9,90,Color("fff3d8"))
+		return
 	if quiet_scene:
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		return
@@ -238,5 +242,6 @@ func _draw() -> void:
 		draw_rect(Rect2(319,3,60,26),Color("302f28b8"))
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		if toast_time>0:
-			draw_rect(Rect2(79,33,237,28),Color("302f28d9"))
+			var height := _font.get_multiline_string_size(toast,HORIZONTAL_ALIGNMENT_CENTER,225,10).y
+			draw_rect(Rect2(79,33,237,height+8),Color("302f28d9"))
 			draw_multiline_string(_font,Vector2(85,45),toast,HORIZONTAL_ALIGNMENT_CENTER,225,10,-1,Color("fff3d8"))

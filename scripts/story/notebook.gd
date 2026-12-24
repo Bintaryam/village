@@ -25,8 +25,7 @@ func scroll_by(amount: float) -> void:
 func _draw() -> void:
 	var ink := Color("4d3e36")
 	var y := 14.0-scroll
-	if entries.is_empty():
-		draw_multiline_string(_font,Vector2(5,y+5),"Your observations will be kept here.",HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
+	var drawn := false
 	var known := {}
 	for item: Dictionary in entries: known[item.id] = true
 	for entry: Dictionary in entries:
@@ -36,6 +35,7 @@ func _draw() -> void:
 		for outcome in entry.get("resolved_by",[]):
 			if known.has(outcome): resolved = true
 		if entry.id == "aisha_shovel" and resolved and selected == 0: continue
+		drawn = true
 		draw_string(_font,Vector2(205,y),kind.capitalize()+(" · resolved" if resolved else ""),HORIZONTAL_ALIGNMENT_LEFT,103,10,Color("934c34"))
 		var stamp = entry.get("game_time")
 		var when: String = "Earlier observation | time unrecorded" if stamp==null else CLOCK.format_stamp(stamp)
@@ -52,6 +52,9 @@ func _draw() -> void:
 			y += 16
 		draw_line(Vector2(5,y),Vector2(302,y),Color("b89870"),1)
 		y += 23
+	if not drawn:
+		var empty: String = ["Your observations will be kept here.","No observations yet.","No leads yet.","No encounters yet."][selected]
+		draw_string(_font,Vector2(5,20),empty,HORIZONTAL_ALIGNMENT_LEFT,302,12,ink)
 	content_height = y+scroll
 	if content_height>size.y:
 		var top := scroll/content_height*size.y

@@ -44,10 +44,10 @@ def worker(row, frame, woman=False, shade=0):
             line(d,[(7,8+bob),(9,8+bob)],'#634c3c')
         else: box(d,(5,5+bob,6,4),'#a9977c')
         # Isama, with overlapping bands and a loose side end; no agal.
-        polygon(d,[(4,3+bob),(7,1+bob),(10,2+bob),(12,4+bob),(10,5+bob),(4,5+bob)],'#b89b72')
-        line(d,[(4,3+bob),(9,3+bob),(11,4+bob)],'#e0c79c')
-        line(d,[(6,2+bob),(10,4+bob)],'#806b53')
-        box(d,(11,4+bob,2,5),'#b89b72')
+        polygon(d,[(4,3+bob),(7,1+bob),(10,2+bob),(12,4+bob),(10,5+bob),(4,5+bob)],'#e0ddd2')
+        line(d,[(4,3+bob),(9,3+bob),(11,4+bob)],'#faf2de')
+        line(d,[(6,2+bob),(10,4+bob)],'#aeaaa0')
+        box(d,(11,4+bob,2,5),'#e0ddd2')
     if row==1: im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     return im
 

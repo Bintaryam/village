@@ -17,6 +17,16 @@ func run() -> void:
 	branch = story.investigations
 	world.open_zone("village")
 	check(branch.residents.is_empty() and branch.donkeys.is_empty(), "Empty before the gathering")
+	check(branch.props.has_node("aisha_sign") and branch.props.has_node("fisher_sign") and branch.props.has_node("obaid_sign"), "Entrance labels are present before the gathering")
+	for spot: Dictionary in branch.data.burials:
+		check(branch.props.has_node(spot.id) and story._points.has(spot.id), "Clue exists from the start: " + str(spot.id))
+		var at: Vector2 = story.EVENT.point(spot.at)
+		world.move_player_to(at + Vector2(-18, 0))
+		story._update_nearest()
+		check(story.nearest == spot.id and not story._marker.visible, "Clue is within approach range with no floating marker: " + str(spot.id))
+	world.open_zone("fisher","view")
+	check(branch.props.has_node("shovel") and not branch.has_shovel(), "The shovel is visible from the start")
+	world.open_zone("village")
 	world.move_player_to(Vector2(728,465))
 	world.player.velocity = Vector2.RIGHT * 74
 	branch.sea.tick()
@@ -29,6 +39,7 @@ func run() -> void:
 	story.state.dispersal = 18
 	branch.on_zone()
 	check(branch.residents.has("keeper") and branch.donkeys.size()==6,"Post-gathering village repopulates")
+	check_legacy_save()
 	var geometry: Dictionary = world._read_zone("village")
 	for i in range(61):
 		var point: Vector2 = story.EVENT.path_at(branch.data.sailor.route,float(i)/60.0)
@@ -46,16 +57,17 @@ func run() -> void:
 	check(not story.state.allowed(story.content.dialogues.sailor_evidence),"Evidence reply starts unavailable")
 	branch.interact("sailor_bundle")
 	check(not story.state.has_discovery("sailor_bundle"),"Shovel required")
+	check(story.ui.toast.contains("shovel"), "Approaching loose sand tells the player which tool is needed")
 	world.open_zone("fisher","view")
 	branch.interact("shovel")
 	world.open_zone("village")
 	branch.interact("sailor_bundle")
-	await pause(.8)
+	await pause(1.6)
 	check(story.state.has_discovery("sailor_bundle") and foundation.storage.quantities.is_empty(),"Owned evidence stays separate from collectible storage")
-	branch.interact("loose_button")
-	await pause(.8)
-	branch.interact("loose_button")
-	check(foundation.storage.quantities.get("pewter_button",0)==1,"Unclaimed find goes into storage once")
+	branch.interact("shell_fossil")
+	await pause(1.6)
+	branch.interact("shell_fossil")
+	check(foundation.storage.quantities.get("shell_fossil",0)==1,"Unclaimed find goes into storage once")
 	check(story.state.allowed(story.content.dialogues.sailor_evidence),"Physical evidence unlocks response without clue dialogue")
 	story.state.environment.sailor_rest = 25
 	branch.tick(13,true)
@@ -91,6 +103,7 @@ func run() -> void:
 	check(story.ui.mode=="" and story.state.has_discovery("sailor_evidence"),"Second press advances and records response")
 	check(branch.talk("sailor")=="sailor_after_evidence","Repeat response after evidence")
 	world.open_zone("village")
+	await check_buried_things()
 	world.move_player_to(Vector2(728,465))
 	world.player.velocity = Vector2.RIGHT * 74
 	foundation.clock.frozen = true
@@ -98,13 +111,13 @@ func run() -> void:
 	branch.sea.tick()
 	await pause(1.8)
 	check(world.zone_id=="endless_sea" and world.player.movement_enabled,"Walking into threshold enters controllable dock")
-	check(not story.state.has_discovery("endless_sea"),"Discovery waits for return")
+	check(not story.state.has_discovery("endless_sea_swimmers"),"Discovery waits for return")
 	check(not foundation.stable(),"No persistent save from the liminal scene")
 	check(foundation.clock.minutes==time,"Sea preserves entry time")
 	world.move_player_to(Vector2(114,160))
 	await pause(1.9)
 	check(world.zone_id=="village" and world.player.position.x<725,"Returning lands outside threshold")
-	check(story.state.events.get("endless_sea.completed",false) and story.state.has_discovery("endless_sea"),"One-time dock event is recorded on return")
+	check(story.state.events.get("endless_sea.completed",false) and story.state.has_discovery("endless_sea_swimmers"),"One-time dock event is recorded on return")
 	check(story.state.entries[-1].game_time==foundation.clock.stamp(),"Discovery stamped with the entry time")
 	world.move_player_to(Vector2(728,465))
 	world.player.velocity = Vector2.RIGHT * 74
@@ -112,12 +125,75 @@ func run() -> void:
 	check(not world._transitioning,"Dock remains normally accessible")
 	var snapshot: Dictionary = foundation.capture()
 	check(foundation.apply_snapshot(snapshot),"Round-trip populated village save")
-	check(story.state.environment.shovel and foundation.storage.quantities.pewter_button==1,"Shovel, digs and collection persist")
+	check(story.state.environment.shovel and foundation.storage.quantities.shell_fossil==1,"Shovel, digs and collection persist")
+	check(story.state.environment.get("living_coral",false) and story.state.events.get("alya_savings_returned",false), "Coral and ownership persist")
 	world.queue_free()
 	await process_frame
 	for failure in failures: push_error(failure)
 	if failures.is_empty(): print("Investigations passed: independent branches, evidence, counts, typing, return, time, storage and replay protection.")
 	quit(0 if failures.is_empty() else 1)
+
+func check_legacy_save() -> void:
+	var original: Dictionary = foundation.capture()
+	story.state.environment.loose_button = true
+	story.state.environment.sailor_bundle = true
+	story.state.discover("loose_button")
+	story.state.discover("sailor_bundle")
+	story.state.discover("endless_sea")
+	foundation.storage.add("pewter_button")
+	var legacy: Dictionary = foundation.capture()
+	check(foundation.apply_snapshot(legacy), "An old save with all legacy discoveries still loads")
+	check(story.state.environment.loose_button and story.state.environment.sailor_bundle, "Existing excavation flags survive")
+	check(foundation.storage.quantities.get("pewter_button",0)==1 and not foundation.storage.quantities.has("shell_fossil"), "An owned pewter button remains a pewter button")
+	check(story.state.has_discovery("loose_button") and not story.state.has_discovery("endless_sea_swimmers"), "Earlier witnesses retain their original encounter and collectible history")
+	check(foundation.apply_snapshot(original), "Fresh test state restored")
+
+func check_buried_things() -> void:
+	# Dig before asking either villager. Ownership is documented only on return.
+	branch.interact("alya_savings")
+	await pause(1.6)
+	check(story.state.has_discovery("alya_savings") and not story.state.has_discovery("three_stones"), "Savings can be found before Alya’s lead")
+	check(foundation.storage.quantities.size()==1, "Alya’s gold never goes to the Mandoos")
+	check(finish_topic("woman_waiting") and branch.talk("waiting_woman")=="alya_burial_lead", "Alya’s original follow-up leads naturally into the digging branch")
+	check(finish_topic("alya_burial_lead") and branch.talk("waiting_woman")=="alya_savings_return", "Alya offers the return after an early dig")
+	check(finish_topic("alya_savings_return") and story.state.events.get("alya_savings_returned",false), "Returning the savings records ownership")
+	check(not story.start_dialogue("alya_savings_return"), "Savings return cannot be repeated")
+	world.open_zone("weaver","view")
+	check(branch.talk("woman_question")=="aisha_shovel" and finish_topic("aisha_shovel"), "Borrowing the shovel early does not consume Aisha’s account")
+	world.open_zone("village")
+	branch.interact("living_coral")
+	await pause(1.6)
+	check(story.state.has_discovery("living_coral") and not story.state.events.has("coral_shown_salem"), "Finding coral and showing it are separate")
+	check(foundation.storage.quantities.size()==1 and not foundation.storage.quantities.has("living_coral"), "Coral is retained evidence rather than collectible loot")
+	var found: Dictionary = foundation.capture()
+	for order: Array in [["fisherman","sailor"], ["sailor","fisherman"]]:
+		check(foundation.apply_snapshot(found.duplicate(true)), "Coral discovery survives loading")
+		for actor: String in order:
+			var id := "salem_coral" if actor=="fisherman" else "rashed_coral"
+			if actor=="sailor": world.open_zone("fisher","view")
+			else: world.open_zone("village")
+			check(branch.talk(actor)==id, "Coral topic available in either order: "+id)
+			check(finish_topic(id), "Coral conversation completes: "+id)
+		check(story.state.conversations.salem_coral and story.state.conversations.rashed_coral, "Responses are tracked separately")
+		check(story.state.events.coral_shown_salem and story.state.events.coral_shown_rashed, "Actual sharing is recorded")
+		check(story.state.has_discovery("living_coral") and not story.state.discover("living_coral"), "Showing coral neither consumes nor duplicates it")
+		check(story.state.entries[-1].game_time == foundation.clock.stamp(), "The reaction is stamped in game time")
+	world.open_zone("village")
+	var normal: Dictionary = foundation.capture()
+	foundation.developer.begin()
+	foundation.excavation_testing("reset:living_coral")
+	check(not story.state.has_discovery("living_coral") and not story.state.events.has("coral_shown_salem"), "Debug reset removes linked coral state")
+	foundation.dev_command("exit")
+	check(story.state.entries == normal.entries and story.state.environment == normal.environment, "Debug excavation changes do not leak into the normal playthrough")
+
+func finish_topic(id: String) -> bool:
+	if not story.start_dialogue(id): return false
+	for line: Dictionary in story.content.dialogues[id].lines:
+		if story.ui.dialogue_text.visible_characters >= 0:
+			story.ui.advance()
+		story.ui.wait = 0.0
+		story.ui.advance()
+	return story.ui.mode == ""
 
 func pause(seconds: float) -> void:
 	await create_timer(seconds).timeout

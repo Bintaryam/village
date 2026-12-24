@@ -15,12 +15,12 @@ const {chromium}=require('playwright');
  async function row(id){await page.waitForTimeout(260);for(let i=0;i<12;i++){const q=await state();const index=q.rows.findIndex(r=>r.id===id);assert.ok(index>=0,`Row ${id} exists in ${q.panel_title}`);const y=48+index*39-q.panel_scroll+17;if(y<55){await swipe(-85);continue}if(y>177){await swipe(85);continue}await tap(120,y);await page.waitForTimeout(100);return}throw Error('Could not reach menu row '+id)}
  async function menu(){await page.waitForTimeout(280);await tap(345,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  async function close(){await page.waitForTimeout(280);await tap(340,28);await page.waitForFunction(()=>window.__redIslandQA.mode==='')}
- async function shot(name){await page.screenshot({path:`build/browser-screenshots/v004/${name}.png`,scale:'css'})}
+ async function shot(name){await page.screenshot({path:`build/browser-screenshots/v006/${name}.png`,scale:'css'})}
  async function keyUntil(key,fn){await page.keyboard.down(key);await page.waitForFunction(fn);await page.keyboard.up(key)}
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
- await fs.mkdir('build/browser-screenshots/v004',{recursive:true});
+ await fs.mkdir('build/browser-screenshots/v006',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
- assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.5');await shot('01-home-morning');
+ assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.6');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
  await keyUntil('ArrowRight',()=>window.__redIslandQA.at[0]>=239);
  await page.waitForTimeout(180);assert.equal((await state()).nearest,'mandoos');
@@ -28,6 +28,8 @@ const {chromium}=require('playwright');
  assert.ok((await state()).chest.includes('mandoos_open'));const paused=(await state()).minutes;await page.waitForTimeout(200);assert.equal((await state()).minutes,paused);await shot('02-empty-mandoos');await close();
  await menu();assert.ok(!(await state()).rows.some(r=>r.id==='save'||r.id==='load'));await row('settings');
  await row('typewriter');assert.equal((await state()).typewriter,false);await shot('03-settings');await close();
+ // Enter testing from the open floor so browser frame pacing cannot leave the old save against the chest.
+ await keyUntil('ArrowDown',()=>window.__redIslandQA.at[1]>=114);
  await page.keyboard.press('0');await page.waitForTimeout(300);
  const saved=(await state()).autosave;assert.ok(saved>=420);
  // Enter through the actual mobile gesture, not a test shortcut.
@@ -61,12 +63,60 @@ const {chromium}=require('playwright');
  await page.waitForFunction(()=>!window.__redIslandQA.transition);
  await keyUntil('ArrowLeft',()=>window.__redIslandQA.zone==='village');
  await page.waitForFunction(()=>!window.__redIslandQA.transition);
- assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea'));
+ assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea_swimmers'));
  await page.waitForTimeout(1500);await page.reload();await ready();
- assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea'));
+ assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea_swimmers'));
  await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  assert.deepEqual((await state()).entries,[]);assert.equal((await state()).typewriter,false,'Restart preserves settings');
+ await page.keyboard.press('0');
+ // The positions below are the QA fixture. Borrowing and digging go through the same touch input as normal play.
+ await page.keyboard.press('F2');await page.waitForFunction(()=>window.__redIslandQA.zone==='village');await shot('09-fisher-sign-outside');
+ await page.keyboard.press('F4');await page.waitForFunction(()=>window.__redIslandQA.nearest==='alya_savings');await shot('10-three-stones-before-shovel');
+ await tap(350,176);assert.ok(!(await state()).entries.includes('alya_savings'));
+ await page.keyboard.press('F3');await page.waitForFunction(()=>window.__redIslandQA.zone==='fisher');await shot('11-shovel-from-courtyard-entrance');
+ await keyUntil('ArrowLeft',()=>window.__redIslandQA.nearest==='shovel');await page.waitForTimeout(400);await tap(350,176);
+ await page.waitForFunction(()=>window.__redIslandQA.entries.includes('borrowed_shovel'));
+ for (const [key,id,image] of [['F4','alya_savings','12-three-stones'],['F5','sailor_bundle','13-diving-cord'],['F6','shell_fossil','14-fossil'],['F7','living_coral','15-shoreline-coral']]){
+  await page.keyboard.press(key);await page.waitForFunction(id=>window.__redIslandQA.nearest===id,id);
+  await page.waitForTimeout(400);await shot(image);
+  await tap(350,176);
+  await page.waitForFunction(id=>window.__redIslandQA.entries.includes(id) && window.__redIslandQA.mode==='',id);
+ }
+ const buriedEntries=['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
+ // A Godot file write returns before IndexedDB flushes. Wait for the durable
+ // snapshot before reloading, rather than relying on a fixed browser delay.
+ await page.waitForFunction(async ids=>{
+  const database=(await indexedDB.databases()).find(({name})=>name==='/userfs');
+  if(!database)return false;
+  return new Promise(resolve=>{
+   const open=indexedDB.open(database.name);
+   open.onerror=()=>resolve(false);
+   open.onsuccess=()=>{
+    const db=open.result;
+    const tx=db.transaction('FILE_DATA','readonly');
+    const files=tx.objectStore('FILE_DATA');
+    const keys=files.getAllKeys();
+    keys.onsuccess=()=>{
+     const key=keys.result.find(path=>String(path).endsWith('/red_island_autosave_v4.json'));
+     if(!key){db.close();resolve(false);return;}
+     const request=files.get(key);
+     request.onsuccess=()=>{
+      db.close();
+      try{
+       const save=JSON.parse(new TextDecoder().decode(request.result.contents));
+       resolve(save.version===4 && ids.every(id=>save.entries?.some(entry=>entry.id===id)));
+      }catch{resolve(false);}
+     };
+     request.onerror=()=>{db.close();resolve(false);};
+    };
+    keys.onerror=()=>{db.close();resolve(false);};
+   };
+  });
+ },buriedEntries,{polling:350});
+ await page.reload();await ready();
+ assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
+ await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
  assert.deepEqual(errors,[]);await browser.close();
- console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea reload and return, confirmed restart and portrait HUD.');
+ console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
 })().catch(e=>{console.error(e);process.exit(1)});

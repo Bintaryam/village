@@ -62,6 +62,11 @@
     "fisher_sleep": "Rashed’s room"
   },
   "items": {
+    "shell_fossil": {
+      "name": "Shell Fossil",
+      "description": "A pale stone preserving the curved ribs of a shell.",
+      "icon": "res://assets/investigation/fossil_find.png"
+    },
     "pewter_button": {
       "name": "Pewter button",
       "description": "A plain button found loose in the sand. No mark or name identifies its owner.",

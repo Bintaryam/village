@@ -48,3 +48,7 @@ Native checks cover all original navigation, home-visit exclusion, opening progr
 ## Returned Sailor · v0.0.5
 
 v0.0.5 adds clock-driven rest and separate investigation topics for Rashed and Salem, with timestamped notebook observations, developer controls, clothing refinements and quieter audio.
+
+## v0.0.6 · The Buried Things
+
+Adds four recognizable sand clues to the existing village. Aisha’s shovel is in the middle of the fisher courtyard. The three-stone pouch goes back to Alya, the diving cord and living coral remain evidence, and the shell fossil goes to the Mandoos. Existing pewter-button saves remain valid. The coral’s shore placement is provisional. Salem and Rashed respond independently. Adds entrance plaques, headwear corrections, swimmers in the optional dock encounter, and isolated excavation checkpoints.

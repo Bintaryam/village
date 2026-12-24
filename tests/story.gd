@@ -96,7 +96,10 @@ func _run() -> void:
 	await followup("sailor")
 	check(ids()==["empty_village","shore_gathering","returned_sailor","waiting_return","salem_account"],"Discovery order reflects woman's conversation first")
 	await followup("waiting_woman")
-	check(story.state.entries.size()==5,"Repeatable conversation doesn't duplicate notebook")
+	check(ids().back()=="three_stones","Alya’s new conversation records the burial lead")
+	await followup("waiting_woman")
+	await followup("waiting_woman")
+	check(story.state.entries.size()==6,"Repeatable conversation doesn't duplicate notebook")
 	# Keyboard and touch notebook, scroll gestures and clean modal control restoration.
 	await steps(25)
 	key(KEY_J)

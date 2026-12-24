@@ -35,7 +35,7 @@ func travel(entering: bool) -> void:
 		world._install_zone(world._read_zone("village"), RECOVERY, Vector2.LEFT)
 		story.foundation.clock.minutes = entry_minutes
 		story.state.events["endless_sea.completed"] = true
-		story.state.discover("endless_sea")
+		story.state.discover("endless_sea_swimmers")
 		story.ui.quiet_scene = false
 		world._touch.visible = original_hud or world._touch.visible
 	await world._fade_to(0.0, 0.85).finished

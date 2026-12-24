@@ -11,3 +11,7 @@ Audit evidence appears in the [repository audit](REPOSITORY_AUDIT.md). It separa
 ## Returned Sailor · v0.0.5
 
 Investigation coverage includes refusal, paused game clock, rest snapshot restoration, waking independently of Salem, topic availability and dream deduplication.
+
+## Buried Things · v0.0.6
+
+The investigations suite checks pre-gathering clues and signs, early excavation, legacy button saves, Alya’s handoff, both coral conversation orders, time and ownership persistence, and isolation when resetting evidence. The exported phone emulation captures the fisher entrance, all four sites and swimmers. It uses the real touch interaction to borrow, dig and reload. Inspect captured images for readable signage, foreground clearance and clothing details.

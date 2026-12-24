@@ -200,6 +200,8 @@ func interact() -> void:
 			id = investigations.talk(actor_id)
 			if id == "": id = content.followups.get(actor_id, "")
 		start_dialogue(id)
+	elif nearest == "pearl_agree":
+		foundation.confirm("pearl_agree","Agree to meet Rashed at the dock?")
 	elif nearest == "voyage":
 		voyage.interact()
 	elif nearest in ["bed","mandoos"]:
@@ -226,6 +228,7 @@ func _conversation_finished(id: String) -> void:
 	state.conversations[id] = true
 	for key: String in data.get("events",[]): state.events[key] = true
 	for key: String in data.get("discoveries",[]): state.discover(key)
+	if id == "rashed_pearl": investigations.install_pearl_agreement()
 	_cooldown = .4
 	save_checkpoint()
 

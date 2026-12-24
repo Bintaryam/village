@@ -244,7 +244,15 @@ func command(id: String) -> void:
 	else: execute(id)
 
 func execute(id: String) -> void:
-	if id=="resume": close_panel()
+	if id=="pearl_agree":
+		close_panel()
+		if story.state.has_discovery("rashed_informed") and story.state.has_discovery("pearl_lead"):
+			story.state.events.finale_agreed = true
+			story._points.erase("pearl_agree")
+			story.state.discover("dock_agreement")
+			if story.state.has_discovery("alya_savings") and not story.state.events.get("alya_savings_returned",false):
+				story.ui.notify("Rashed can wait. I can still return Alya’s savings.")
+	elif id=="resume": close_panel()
 	elif id=="pause": pause_menu()
 	elif id=="settings": settings_menu()
 	elif id=="sound":

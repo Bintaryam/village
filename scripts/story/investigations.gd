@@ -7,6 +7,7 @@ const DIG := preload("res://assets/investigation/shovel.png")
 var story: Node2D
 var data: Dictionary
 var sea: RefCounted
+var pearl: Dictionary
 var residents: Dictionary = {}
 var donkeys: Array[Sprite2D] = []
 var props: Node2D
@@ -19,6 +20,10 @@ func setup(owner: Node2D) -> void:
 	story = owner
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/investigations.json"))
 	story.content.dialogues.merge(data.dialogues)
+	var chapter: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/last_pearl.json"))
+	pearl = chapter.cache
+	story.content.dialogues.merge(chapter.dialogues)
+	story.content.discoveries.merge(chapter.discoveries)
 	story.content.discoveries.merge(data.discoveries)
 	sea = SEA.new()
 	sea.story = story
@@ -43,6 +48,11 @@ func on_zone() -> void:
 	refresh_excavation()
 	install_animals()
 	if settled(): populate()
+	install_pearl_agreement()
+
+func install_pearl_agreement() -> void:
+	if story.world.zone_id == data.sailor.home and story.state.has_discovery("rashed_informed") and not story.state.events.get("finale_agreed",false):
+		set_point("pearl_agree",[109,147],"Agree to meet at the dock",false)
 
 func populate() -> void:
 	_populated = true
@@ -211,6 +221,8 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
+	if id == "identify_pearl": story.state.events.pearl_shown_salem = true
+	if id == "rashed_pearl": story.state.events.pearl_shown_rashed = true
 	if id == "coral_truth": story.state.events.coral_shown_rashed = true
 	if id == "sailor_refusal":
 		story.state.events.rashed_visited = true
@@ -228,10 +240,10 @@ func state_after_rescue() -> bool:
 
 func talk(actor_id: String) -> String:
 	if actor_id == "fisherman":
-		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord","crew_context"])
+		return available_dialogue(["identify_pearl","merchant_clue","salem_coral","salem_expedition","salem_diving_cord","crew_context"])
 	if actor_id == "sailor" and residents.has("sailor"):
 		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rescue","coral_truth","reckoning"] if state_after_rescue() else ["rashed_coral","rescue"])
+			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning"] if state_after_rescue() else ["rashed_coral","rescue"])
 			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":
@@ -258,6 +270,8 @@ func available_dialogue(options: Array) -> String:
 func conversation_prompt(actor_id: String, actor_label: String) -> String:
 	if actor_id in ["sailor", "fisherman", "waiting_woman"]:
 		match talk(actor_id):
+			"identify_pearl": return "Show the pearl to Salem"
+			"rashed_pearl": return "Show Rashed the pearl"
 			"salem_coral": return "Show coral to Salem"
 			"rashed_coral": return "Show coral to Rashed"
 			"alya_savings_return": return "Return savings to Alya"
@@ -292,15 +306,32 @@ func refresh_excavation() -> void:
 				label = "Dig · " + label
 			set_point(spot.id, spot.at, label, false)
 
+	if story.world.zone_id == "merchant":
+		var dug: bool = story.state.environment.get(pearl.id,false)
+		add_prop("shell_marker",pearl.at)
+		set_point(pearl.id,pearl.at,"Excavated sand" if dug else ("Dig beside the shell stone" if has_shovel() else pearl.label),false)
+	elif story.world.zone_id == "merchant_store":
+		add_prop("shell_marker",[204,103])
+		set_point("pearl_box",[204,103],"Examine the old pearl box")
+
 func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.name = StringName(id)
-	sprite.texture = load("res://assets/investigation/%s.png" % id)
+	sprite.texture = load("res://assets/investigation/%s.%s" % [id,"svg" if id=="shell_marker" else "png"])
 	sprite.position = EVENT.point(at)
 	props.add_child(sprite)
 	return sprite
 
 func interact(id: String) -> bool:
+	if id == "pearl_box":
+		story.state.discover("shell_cache")
+		story.ui.notify("Empty. The note reads: “My finest pearl rests beneath the shell stone outside.”")
+		return true
+	if id == pearl.id:
+		if story.state.environment.get(id,false): story.ui.notify("I already dug here.")
+		elif not has_shovel(): story.ui.notify(pearl.hint)
+		elif not _digging: dig(pearl)
+		return true
 	if id == "shovel":
 		if not has_shovel():
 			story.state.environment.shovel = true
@@ -345,7 +376,7 @@ func dig(spot: Dictionary) -> void:
 	record_excavation(spot)
 	refresh_excavation()
 	var reveal := Sprite2D.new()
-	reveal.texture = load("res://assets/investigation/%s.png" % spot.find)
+	reveal.texture = load("res://assets/investigation/%s.%s" % [spot.find,"svg" if spot.id==pearl.id else "png"])
 	reveal.position = EVENT.point(spot.at)
 	reveal.z_index = 2
 	world.zone.add_child(reveal)

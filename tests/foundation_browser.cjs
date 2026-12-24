@@ -128,7 +128,7 @@ const {chromium}=require('playwright');
  assert.equal((await state()).entries.filter(id=>id==='last_shore').length,1);
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
  assert.deepEqual(errors,[]);await browser.close();
- console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
+ console.log('Phone-emulated foundation and finale passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
 
  // A Godot file write returns before IndexedDB flushes. Wait for the durable
  // snapshot before reloading, rather than relying on a fixed browser delay.

@@ -5,6 +5,7 @@ const SURFACE := preload("res://scripts/story/sea_surface.gd")
 const DOCK := Vector2(704,465)
 const RASHED_DOCK := Vector2(722,463)
 const SEA_RASHED := Vector2(350,160)
+const HANDOFF := Vector2(334,160)
 const SEA_POINTS := {
 	"final_juma":[157,154], "final_bilal":[216,169], "final_majid":[273,154],
 	"final_handoff":[334,160], "final_exit":[83,160]
@@ -109,7 +110,7 @@ func enter() -> void:
 	unlock()
 
 func request_handoff() -> void:
-	if not active() or story.world.player.position.distance_to(SEA_RASHED)>32: return
+	if not active() or story.world.player.position.distance_to(HANDOFF)>28: return
 	if flag("pearl_spent"):
 		story.ui.notify("The light is gone. The way back is along the dock.")
 		return
@@ -121,7 +122,7 @@ func request_handoff() -> void:
 
 func release() -> void:
 	var world: Node2D = story.world
-	if not active() or world._transitioning or world.player.position.distance_to(SEA_RASHED)>32: return
+	if not active() or world._transitioning or world.player.position.distance_to(HANDOFF)>28: return
 	if not (has_pearl() and flag("final_sea_entered") and story.state.has_discovery("final_context")): return
 	# Persist both flags and the eyewitness entry in the same snapshot.
 	world._transitioning = true

@@ -29,7 +29,7 @@
         },
         {
           "actor": "fisherman",
-          "text": "His courtyard is north of the well, past the lane. The store is the rightmost door across the yard. You can look there."
+          "text": "His courtyard is northeast of the well, past the lane. The store is the rightmost door across the yard. You can look there."
         }
       ]
     },
@@ -108,7 +108,7 @@
   "discoveries": {
     "merchant_clue": {
       "title": "The merchant’s storeroom",
-      "summary": "Salem recalled an unclaimed luminous pearl bought by a merchant. His courtyard is north of the well. The store is the rightmost door across the yard.",
+      "summary": "Salem recalled an unclaimed luminous pearl bought by a merchant. His courtyard is northeast of the well. The store is the rightmost door across the yard.",
       "kind": "lead",
       "resolved_by": [
         "pearl_found"

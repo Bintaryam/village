@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  await fs.mkdir('build/browser-screenshots/v006',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
- assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.7');await shot('01-home-morning');
+ assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.8');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
  await keyUntil('ArrowRight',()=>window.__redIslandQA.at[0]>=239);
  await page.waitForTimeout(180);assert.equal((await state()).nearest,'mandoos');
@@ -87,6 +87,45 @@ const {chromium}=require('playwright');
  await page.reload();await ready();
  assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
  await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
+ await page.keyboard.press('F10');
+ await page.waitForFunction(()=>window.__redIslandQA.nearest==='pearl_cache');
+ await shot('16-shell-cache');
+ await page.keyboard.press('F9');
+ await page.waitForFunction(()=>window.__redIslandQA.nearest==='final_enter');
+ await page.waitForTimeout(350);await tap(350,176);await row('confirm');
+ await page.waitForFunction(()=>window.__redIslandQA.zone==='final_sea' && !window.__redIslandQA.transition);
+ await waitForDurableSave(['final_sea_visit']);
+ await page.reload();await ready();await page.keyboard.press('0');
+ assert.equal((await state()).zone,'final_sea','Final sea has a real reload checkpoint');
+ assert.ok(!(await state()).entries.includes('final_choice'));
+ await shot('17-final-sea');
+ for(const id of ['final_juma','final_bilal','final_majid','final_handoff']){
+  await keyUntil('ArrowRight',()=>window.__redIslandQA.nearest===id || window.__redIslandQA.at[0]>=340);
+  await page.waitForTimeout(400);await tap(350,176);
+ }
+ await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');
+ for(let i=0;i<3;i++){
+  await page.waitForTimeout(380);await tap(170,174);
+ }
+ await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_context'));
+ await page.waitForTimeout(450);await tap(350,176);await row('cancel');
+ assert.ok(!(await state()).entries.includes('final_choice'));
+ await page.waitForTimeout(420);await tap(350,176);await row('confirm');
+ await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_choice') && !window.__redIslandQA.transition);
+ await waitForDurableSave(['final_choice']);
+ await page.reload();await ready();await page.keyboard.press('0');
+ assert.equal((await state()).zone,'final_sea');
+ assert.equal((await state()).entries.filter(id=>id==='final_choice').length,1);
+ await keyUntil('ArrowLeft',()=>window.__redIslandQA.ending_frame || window.__redIslandQA.at[0]<=89);
+ await page.waitForFunction(()=>window.__redIslandQA.ending_frame);
+ await page.waitForTimeout(1150);await shot('18-transformation');
+ await page.keyboard.press('Space');
+ await page.waitForFunction(()=>window.__redIslandQA.panel_title.includes('The Last Pearl'));
+ await shot('19-credits');await waitForDurableSave(['last_shore']);
+ await page.reload();await ready();
+ assert.equal((await state()).zone,'village');
+ assert.equal((await state()).ending_frame,false);
+ assert.equal((await state()).entries.filter(id=>id==='last_shore').length,1);
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
  assert.deepEqual(errors,[]);await browser.close();
  console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');

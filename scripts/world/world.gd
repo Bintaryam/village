@@ -48,7 +48,7 @@ func move_player_to(location: Vector2) -> void:
 
 static func zone_path(id: String) -> String:
 	if id == "endless_sea": return "res://data/story/sea_zone.json"
-	if id in ["dhow","dwelling"]: return "res://data/story/%s.json" % id
+	if id in ["dhow","dwelling","final_sea"]: return "res://data/story/%s.json" % id
 	return "res://data/zones/%s.json" % id
 
 func _read_zone(id: String) -> Dictionary:

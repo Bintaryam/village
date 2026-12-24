@@ -44,6 +44,16 @@ func _input(event_input: InputEvent) -> void:
 			_install_zone(_read_zone("village"),Vector2(716,465))
 		KEY_6:
 			open_zone("merchant_majlis","view")
+		KEY_F9:
+			# Seed the ending in this isolated browser fixture, then test real saves.
+			var developer: RefCounted = story.foundation.developer
+			developer.begin()
+			developer.chapter("Dock ready")
+			story.foundation.saves.debug_session = false
+			developer.active = false
+			story.save_checkpoint()
+		KEY_F10:
+			_install_zone(_read_zone("merchant"),Vector2(265,135))
 		KEY_F2:
 			_install_zone(_read_zone("village"), Vector2(509, 512))
 		KEY_F3:
@@ -57,4 +67,4 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(story) or not is_instance_valid(story.ui): return
 	var ids: Array = []
 	for entry: Dictionary in story.state.entries: ids.append(entry.id)
-	JavaScriptBridge.eval("window.__redIslandQA = "+JSON.stringify({"mode":story.ui.mode,"line":story.ui.line_index,"wait":story.ui.wait,"entries":ids,"at":[player.position.x,player.position.y],"nearest":story.nearest,"scroll":story.ui.book.scroll,"completed":story.event.completed(),"actors":story.event.actors.size(),"pad":_touch.visible,"zone":zone_id,"minutes":story.foundation.clock.minutes,"stamp":story.foundation.clock.stamp(),"dev":story.foundation.developer.active,"rows":story.foundation.panel.rows,"panel_title":story.foundation.panel.title,"panel_scroll":story.foundation.panel.scroll,"chest":story.foundation._chest.texture.resource_path if is_instance_valid(story.foundation._chest) else "","speaker":story.ui.definition.lines[story.ui.line_index].speaker if story.ui.mode=="dialogue" else "","sleep_night":story.state.last_sleep_night,"transition":_transitioning,"reveal":story.ui.dialogue_text.visible_characters,"typewriter":story.ui.typewriter,"sea_done":story.state.events.get("endless_sea.completed",false),"animals":story.investigations.animal_count(),"autosave":story.foundation.saves.read_slot("autosave").get("clock_minutes",-1),"version":story.ui.version}))
+	JavaScriptBridge.eval("window.__redIslandQA = "+JSON.stringify({"mode":story.ui.mode,"line":story.ui.line_index,"wait":story.ui.wait,"entries":ids,"at":[player.position.x,player.position.y],"nearest":story.nearest,"scroll":story.ui.book.scroll,"completed":story.event.completed(),"actors":story.event.actors.size(),"pad":_touch.visible,"zone":zone_id,"minutes":story.foundation.clock.minutes,"stamp":story.foundation.clock.stamp(),"dev":story.foundation.developer.active,"rows":story.foundation.panel.rows,"panel_title":story.foundation.panel.title,"panel_scroll":story.foundation.panel.scroll,"chest":story.foundation._chest.texture.resource_path if is_instance_valid(story.foundation._chest) else "","speaker":story.ui.definition.lines[story.ui.line_index].speaker if story.ui.mode=="dialogue" else "","sleep_night":story.state.last_sleep_night,"transition":_transitioning,"reveal":story.ui.dialogue_text.visible_characters,"typewriter":story.ui.typewriter,"sea_done":story.state.events.get("endless_sea.completed",false),"animals":story.investigations.animal_count(),"autosave":story.foundation.saves.read_slot("autosave").get("clock_minutes",-1),"ending_frame":story.finale.cinematic,"version":story.ui.version}))

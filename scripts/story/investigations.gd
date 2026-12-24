@@ -59,7 +59,7 @@ func populate() -> void:
 	var zone_id: String = story.world.zone_id
 	for person: Dictionary in data.residents:
 		if person.zone == zone_id: add_resident(person)
-	if zone_id == data.sailor.home and progress() >= 1:
+	if zone_id == data.sailor.home and progress() >= 1 and not story.state.events.get("finale_agreed",false):
 		add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 
 func install_animals() -> void:
@@ -123,7 +123,7 @@ func tick(delta: float, walking_time: bool) -> void:
 			if progress() >= 1:
 				environment.home_walk = 0.0 if story.world.zone_id == data.sailor.home else 1.0
 				begin_rest()
-				if story.world.zone_id == data.sailor.home and not residents.has("sailor"):
+				if story.world.zone_id == data.sailor.home and not residents.has("sailor") and not story.state.events.get("finale_agreed",false):
 					add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 				story.save_checkpoint()
 	if not _populated: populate()

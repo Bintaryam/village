@@ -163,7 +163,7 @@ func _process(delta: float) -> void:
 	var active: bool = delta<.5 and focused and not hidden and not _was_hidden and story.ui.mode=="" and not story.world._transitioning
 	_was_hidden = hidden
 	var previous_minutes: float = clock.minutes
-	clock.tick(minf(delta,.1),active and story.world.zone_id != "endless_sea")
+	clock.tick(minf(delta,.1),active and story.world.zone_id not in ["endless_sea","final_sea"])
 	story.investigations.advance_rest(clock.minutes - previous_minutes)
 	if active and story.world.zone_id != "endless_sea":
 		_checkpoint_elapsed += delta
@@ -217,7 +217,14 @@ func pause_menu() -> void:
 	var rows := [row("resume","Resume"), row("settings","Settings","Audio and dialogue"), row("restart","Restart Game","Reset testing only" if developer.active else "Start a new playthrough",story.world.zone_id == "endless_sea")]
 	if developer.enabled() and story.world.zone_id != "endless_sea":
 		rows.append(row("dev","Developer tools","Testing session" if developer.active else "Separate from normal saves"))
+	if story.state.events.get("game_completed",false): rows.append(row("credits","Replay credits"))
 	open_panel("Red Island | "+story.ui.version,rows)
+
+func show_credits() -> void:
+	open_panel("Red Island  |  The Last Pearl",[
+		row("","Creative direction","Bintaryam",true),
+		row("","Inspired by the Emirates’ pearling heritage","Godot Engine",true),
+		row("pause","Continue")])
 
 func settings_menu() -> void:
 	var rows: Array = []
@@ -238,7 +245,11 @@ func command(id: String) -> void:
 		var action := _confirm_action
 		_confirm_action = ""
 		execute(action)
-	elif id=="cancel": pause_menu()
+	elif id=="cancel":
+		if _confirm_action in ["pearl_agree","final_crossing","release_pearl"]:
+			_confirm_action = ""
+			close_panel()
+		else: pause_menu()
 	elif id=="restart": confirm(id,"Restart and reset this playthrough?")
 	elif id=="sleep": confirm("sleep_now","Rest until you wake?")
 	else: execute(id)
@@ -252,6 +263,13 @@ func execute(id: String) -> void:
 			story.state.discover("dock_agreement")
 			if story.state.has_discovery("alya_savings") and not story.state.events.get("alya_savings_returned",false):
 				story.ui.notify("Rashed can wait. I can still return Alya’s savings.")
+	elif id=="final_crossing":
+		close_panel()
+		story.finale.enter()
+	elif id=="release_pearl":
+		close_panel()
+		story.finale.release()
+	elif id=="credits": show_credits()
 	elif id=="resume": close_panel()
 	elif id=="pause": pause_menu()
 	elif id=="settings": settings_menu()
@@ -340,7 +358,13 @@ func dev_command(id: String) -> void:
 		for point: Dictionary in config.checkpoints: rows.append(row("dev:preset:"+point.id,point.name))
 		for label in ["Crew context","Mirror","Dhow signal","After signal","Confrontation","Dwelling","Revelations","Pearl lead","Alya memories","Obaid account","Jasmine night","Midday pen"]:
 			rows.append(row("dev:chapter:"+label,label))
+		rows.append(row("dev:ending","Finale checkpoints"))
 		open_panel("Test checkpoint",rows)
+	elif id=="ending":
+		var rows: Array = []
+		for label: String in DEVELOPER.ENDINGS:
+			rows.append(row("dev:chapter:"+label,label))
+		open_panel("Finale checkpoints",rows)
 	elif id.begins_with("chapter:"):
 		developer.chapter(id.trim_prefix("chapter:"))
 		close_panel()

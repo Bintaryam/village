@@ -113,6 +113,62 @@ func investigate(early: bool) -> void:
 	check(story.state.has_discovery("rashed_informed"),"Rashed sees the pearl")
 	check(not story.state.events.get("finale_agreed",false),"Conversation alone cannot imply consent")
 
+func play_ending() -> void:
+	app.confirm("pearl_agree","Agree to meet at the dock?")
+	app.command("cancel")
+	check(not story.state.events.get("finale_agreed",false),"Cancel dock agreement")
+	app.confirm("pearl_agree","Agree to meet at the dock?")
+	app.command("confirm")
+	check(story.state.events.get("finale_agreed",false),"Explicit dock agreement")
+	world.open_zone("village")
+	world.move_player_to(Vector2(704,465))
+	story._update_nearest()
+	check(story.nearest=="final_enter","Dock interaction is reachable")
+	await create_timer(.5).timeout
+	story.interact()
+	app.command("confirm")
+	await create_timer(1.35).timeout
+	check(world.zone_id=="final_sea" and story.finale.has_pearl(),"Pearl opens the way without being spent")
+	var sea_time: float = app.clock.minutes
+	reload_state()
+	await create_timer(.2).timeout
+	check(is_equal_approx(app.clock.minutes,sea_time),"Clock stays frozen")
+	await story.finale.leave()
+	check(world.zone_id=="village" and story.finale.has_pearl(),"Can leave and postpone")
+	await story.finale.enter()
+	for swimmer in ["final_juma","final_bilal","final_majid"]: story.finale.interact(swimmer)
+	world.move_player_to(Vector2(334,160))
+	story.finale.request_handoff()
+	finish_dialogue()
+	check(story.state.has_discovery("final_context"),"Crew evidence leads to Rashed’s choice")
+	story.finale.request_handoff()
+	app.command("cancel")
+	check(story.finale.has_pearl(),"Cancel preserves pearl")
+	story.finale.request_handoff()
+	app.command("confirm")
+	await create_timer(1.55).timeout
+	check(not story.finale.has_pearl() and story.state.has_discovery("final_choice"),"One release consumes the pearl")
+	reload_state()
+	await story.finale.release()
+	check(not story.finale.has_pearl(),"Reload cannot restore a spent pearl")
+	await story.finale.leave()
+	await process_frame
+	check(story.finale.cinematic,"Returning starts the transformation")
+	var pending: Dictionary = app.capture()
+	check(not story.state.events.get("game_completed",false),"The transformation is resumable")
+	story.finale.skip = true
+	await create_timer(1.1).timeout
+	check(story.state.events.get("game_completed",false) and app.panel.title.contains("Last Pearl"),"Completion opens credits")
+	app.close_panel()
+	reload_state()
+	check(story.state.events.get("game_completed",false) and not story.finale.cinematic,"Completed save does not replay release or transformation")
+	check(app.apply_snapshot(pending),"Restore interrupted shoreline scene")
+	await process_frame
+	check(story.finale.cinematic,"Interrupted shoreline scene resumes safely")
+	story.finale.skip = true
+	await create_timer(1.1).timeout
+	check(story.state.events.get("game_completed",false),"Recovered ending completes")
+
 func run() -> void:
 	world = load("res://scenes/world/world.tscn").instantiate()
 	root.add_child(world)
@@ -130,6 +186,7 @@ func run() -> void:
 	await investigate(true)
 	check(app.apply_snapshot(start),"Rewind for alternate discovery order")
 	await investigate(false)
+	await play_ending()
 	world.queue_free()
 	await process_frame
 	if failures.is_empty(): print("Finale progression passed.")

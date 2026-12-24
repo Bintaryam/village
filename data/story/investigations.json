@@ -236,7 +236,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Forgive me. I need some rest."
+          "text": "Sometimes I still feel the boards moving under my feet."
         }
       ]
     },
@@ -443,7 +443,7 @@
         },
         {
           "actor": "sailor",
-          "text": "There was sea all around me. I remember the deck beneath my feet. That’s all."
+          "text": "Only water around me. Nobody else. The mast had split, and someone had bound it in red cloth."
         }
       ],
       "repeatable": false,
@@ -589,6 +589,66 @@
       "requires_discoveries": [
         "sailor_bundle"
       ]
+    },
+    "crew_context": {
+      "actor": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "salem_account",
+        "salem_cord_reply",
+        "deck_dream"
+      ],
+      "discoveries": [
+        "missing_crew",
+        "crew_room"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "I remember Juma carving teeth into a comb for his daughter. Bilal’s mother kept patching his old cap."
+        },
+        {
+          "actor": "fisherman",
+          "text": "Majid used to tap his copper cup on the rail to wake us. I miss that sound."
+        },
+        {
+          "actor": "fisherman",
+          "text": "We kept our gear southwest of the dock, across Rashed’s courtyard. The middle door. Try there."
+        }
+      ]
+    },
+    "rescue": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "crew_room",
+        "deck_detail",
+        "signal_reply",
+        "crew_goods"
+      ],
+      "discoveries": [
+        "rescue_account"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "The bindings were red, yes. But I never told you about the cuts. You’ve stood there too."
+        },
+        {
+          "actor": "sailor",
+          "text": "I remember more than I said. Someone caught me as I sank."
+        },
+        {
+          "actor": "sailor",
+          "text": "Look beneath the blue hatch at the bow. You’ll understand why I came back."
+        }
+      ]
     }
   },
   "discoveries": {
@@ -732,6 +792,52 @@
       "summary": "For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.",
       "location": "Dock",
       "kind": "encounter"
+    },
+    "deck_visit": {
+      "title": "Through the Glass",
+      "summary": "I stepped through the storeroom mirror onto a deck surrounded by water.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "deck_detail": {
+      "title": "Under the Red Binding",
+      "summary": "Red cloth bound the split mast. Three lashings had clean cuts.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "crew_goods": {
+      "title": "Things Left Behind",
+      "summary": "A carved comb and a patched cap were left on the deck.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "deck_tools": {
+      "title": "Ready to Dive",
+      "summary": "The diver’s stone, line and basket lay ready.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "signal_reply": {
+      "title": "An Answer Below",
+      "summary": "I felt a pull from below. A copper cup came up on the line.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "crew_room": {
+      "title": "The Crew’s Things",
+      "summary": "Salem remembers Juma’s comb, Bilal’s cap and Majid’s cup. He keeps gear in the middle room across Rashed’s yard, southwest of the dock.",
+      "kind": "lead",
+      "resolved_by": [
+        "deck_visit"
+      ]
+    },
+    "rescue_account": {
+      "title": "The Split Mast",
+      "summary": "Rashed described the red binding despite his earlier uncertainty. He says someone saved him. Look beneath the blue hatch at the bow, through the storeroom mirror.",
+      "kind": "lead",
+      "resolved_by": [
+        "dwelling_visit"
+      ]
     }
   },
   "mooring_post": [

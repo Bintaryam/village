@@ -165,10 +165,10 @@ func begin_rest() -> void:
 
 func talk(actor_id: String) -> String:
 	if actor_id == "fisherman":
-		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord"])
+		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord","crew_context"])
 	if actor_id == "sailor" and residents.has("sailor"):
 		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rashed_coral"])
+			var coral := available_dialogue(["rescue","rashed_coral"])
 			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":

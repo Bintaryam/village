@@ -64,7 +64,7 @@ const {chromium}=require('playwright');
  await keyUntil('ArrowLeft',()=>window.__redIslandQA.zone==='village');
  await page.waitForFunction(()=>!window.__redIslandQA.transition);
  assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea_swimmers'));
- await page.waitForTimeout(1500);await page.reload();await ready();
+ await waitForDurableSave(['endless_sea_swimmers']);await page.reload();await ready();
  assert.equal((await state()).sea_done,true);assert.ok((await state()).entries.includes('endless_sea_swimmers'));
  await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  assert.deepEqual((await state()).entries,[]);assert.equal((await state()).typewriter,false,'Restart preserves settings');
@@ -83,9 +83,17 @@ const {chromium}=require('playwright');
   await page.waitForFunction(id=>window.__redIslandQA.entries.includes(id) && window.__redIslandQA.mode==='',id);
  }
  const buriedEntries=['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
+ await waitForDurableSave(buriedEntries);
+ await page.reload();await ready();
+ assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
+ await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
+ assert.deepEqual(errors,[]);await browser.close();
+ console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
+
  // A Godot file write returns before IndexedDB flushes. Wait for the durable
  // snapshot before reloading, rather than relying on a fixed browser delay.
- await page.waitForFunction(async ids=>{
+ function durableSaveContains(ids){return page.evaluate(async ids=>{
   const database=(await indexedDB.databases()).find(({name})=>name==='/userfs');
   if(!database)return false;
   return new Promise(resolve=>{
@@ -112,11 +120,13 @@ const {chromium}=require('playwright');
     keys.onerror=()=>{db.close();resolve(false);};
    };
   });
- },buriedEntries,{polling:350});
- await page.reload();await ready();
- assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
- await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
- await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
- assert.deepEqual(errors,[]);await browser.close();
- console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
+ },ids);}
+ // waitForFunction can resolve on the promise itself before its boolean result.
+ async function waitForDurableSave(ids){
+  const deadline = Date.now() + 15000;
+  while (!(await durableSaveContains(ids))) {
+   assert.ok(Date.now() < deadline,`IndexedDB did not commit discoveries: ${ids.join(', ')}`);
+   await new Promise(resolve=>setTimeout(resolve,200));
+  }
+ }
 })().catch(e=>{console.error(e);process.exit(1)});

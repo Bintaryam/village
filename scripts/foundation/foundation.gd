@@ -303,6 +303,7 @@ func perform_sleep() -> void:
 	story.world.player.movement_enabled = false
 	await story.world._fade_to(1,.5).finished
 	clock.minutes += hours*60
+	story.investigations.advance_rest(hours*60)
 	story.state.last_sleep_night = night
 	await story.world._fade_to(0,.7).finished
 	story.world._transitioning = false
@@ -351,8 +352,10 @@ func dev_command(id: String) -> void:
 		clock.set_hour(float(id.get_slice(":",1)))
 		close_panel()
 	elif id in ["+hour","+day","freeze","sleep"]:
-		if id=="+hour": clock.minutes += 60
-		if id=="+day": clock.minutes += 1440
+		if id in ["+hour","+day"]:
+			var jump := 60 if id=="+hour" else 1440
+			clock.minutes += jump
+			story.investigations.advance_rest(jump)
 		if id=="freeze": clock.frozen = not clock.frozen
 		if id=="sleep": story.state.last_sleep_night = -999
 		dev_command("time")

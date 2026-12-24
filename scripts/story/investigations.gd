@@ -101,6 +101,8 @@ func tick(delta: float, walking_time: bool) -> void:
 		else:
 			animal.flip_h = i%2==1
 	if progress() >= 1: begin_rest()
+	if walking_time and settled():
+		advance_keeper(delta)
 	if sea.active() or not settled(): return
 	if walking_time:
 		active_time += delta
@@ -109,6 +111,7 @@ func tick(delta: float, walking_time: bool) -> void:
 		if environment.sailor_rest >= float(data.sailor.departure_delay) and progress() < 1:
 			environment.sailor_walk = minf(1.0, progress() + delta / 12.0)
 			if progress() >= 1:
+				environment.home_walk = 0.0 if story.world.zone_id == data.sailor.home else 1.0
 				begin_rest()
 				if story.world.zone_id == data.sailor.home and not residents.has("sailor"):
 					add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
@@ -125,9 +128,12 @@ func tick(delta: float, walking_time: bool) -> void:
 			sailor.pose(at, story.world.player.position, delta)
 	for actor: Node2D in residents.values():
 		var at := EVENT.point(actor.definition.at)
+		if actor.actor_id == "sailor":
+			var env: Dictionary = story.state.environment
+			env.home_walk = minf(1.0,float(env.get("home_walk",1.0)) + (delta/4.0 if walking_time else 0.0))
+			at = EVENT.path_at([[228,162],[195,140],[109,133]],env.home_walk)
 		if actor.actor_id == "keeper":
-			advance_keeper(delta if walking_time else 0.0)
-			at = EVENT.path_at([[339,354],[339,380],[285,405],[204,404]],story.state.environment.keeper_walk)
+			at = EVENT.path_at([[339,354],[339,380],[285,405],[204,404]],float(story.state.environment.get("keeper_walk",0)))
 		at.x += sin(active_time * .8 + at.y) * float(actor.definition.get("pace",0))
 		actor.speaking = story.event.speaker == actor.actor_id
 		actor.pose(at, story.world.player.position, delta)
@@ -154,6 +160,8 @@ func follow_jasmine(delta: float) -> void:
 		trail = minf(1,trail+delta/16)
 	actor.pose(at,EVENT.path_at(WALK,trail+.01),delta)
 	if trail<1: return
+	if not state.has_discovery("night_reveal") and not is_instance_valid(shadow):
+		story.ui.notify("The jasmine is stronger here. Her shadow moves on its own.")
 	if not is_instance_valid(shadow):
 		shadow = Polygon2D.new()
 		shadow.polygon = PackedVector2Array([Vector2(-5,0),Vector2(5,0),Vector2(21,-25),Vector2(15,-30)])
@@ -203,6 +211,7 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
+	if id == "coral_truth": story.state.events.coral_shown_rashed = true
 	if id == "sailor_refusal":
 		story.state.events.rashed_visited = true
 		begin_rest()

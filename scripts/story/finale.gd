@@ -132,6 +132,8 @@ func advance(number: int) -> void:
 		story.ui.cinematic = false
 		cinematic = false
 		world._touch.visible = had_pad
+		# A restored cinematic already locked movement before the credits panel.
+		story._touch_was_visible = had_pad
 		story.foundation.show_credits()
 
 func _process(delta: float) -> void:

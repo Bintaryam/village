@@ -116,6 +116,7 @@ const {chromium}=require('playwright');
  assert.equal((await state()).entries.filter(id=>id==='lost_light').length,1);
  await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
+ assert.equal((await state()).pad,true,'Touch controls return after reloading credits and restarting');
  assert.deepEqual(errors,[]);await browser.close();
  console.log('Phone-emulated foundation and finale passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
 

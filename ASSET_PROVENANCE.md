@@ -22,6 +22,10 @@ The same Python 3.12/Pillow generator synthesizes `assets/audio/crowd.wav`: filt
 
 `tools/asset_generation/identity.py` builds original Emirati clothing variants from this project's existing sprite parts and integer-coordinate drawing primitives. It includes adult male age/complexion/wrap variants, five embroidered dress palettes with black shaylas and bronze facial burqa shapes, uncovered child-girl hair/dresses, simple child-boy clothing, and two original mandoos lid states. No copyrighted animation characters, costumes, downloaded reference pixels or external generation service are used. The home marker is an original woven textile in the existing palette. Regenerate with `npcs.py` followed by `identity.py`; existing village geometry and player artwork remain unchanged.
 
+## Dhow and dwelling
+
+`tools/asset_generation/voyage.py` draws the original mirror, dhow deck and dwelling with Python and Pillow, reusing this project's furniture and coral under the same terms. The deck's marked rope sequence is fictional.
+
 ## Version 0.0.4
 
 `identity.py` revises the existing native-resolution sprite sheets with white male clothing, shaded black abayas and shaylas, bronze Emirati facial burqas with visible eyes, and age-appropriate children’s dress. Rashed retains the original maritime sprite. `investigation_art.py` draws three original donkey variants, burial marks, a shovel and button, and a water-only scene using the project's own dock drawing. Both use the existing Python/Pillow art pipeline.

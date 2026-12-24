@@ -46,8 +46,13 @@ func move_player_to(location: Vector2) -> void:
 	_camera.force_update_scroll()
 
 
+static func zone_path(id: String) -> String:
+	if id == "endless_sea": return "res://data/story/sea_zone.json"
+	if id in ["dhow","dwelling"]: return "res://data/story/%s.json" % id
+	return "res://data/zones/%s.json" % id
+
 func _read_zone(id: String) -> Dictionary:
-	var path := "res://data/story/sea_zone.json" if id == "endless_sea" else "res://data/zones/%s.json" % id
+	var path := zone_path(id)
 	if not FileAccess.file_exists(path):
 		push_error("Missing zone data: %s" % path)
 		return {}

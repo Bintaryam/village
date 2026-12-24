@@ -91,7 +91,8 @@ func load_snapshot(data: Dictionary) -> Dictionary:
 		seen[entry.id] = true
 	var id = data.get("zone")
 	var at = data.get("at")
-	if not id is String or not id.is_valid_identifier() or not FileAccess.file_exists("res://data/zones/%s.json" % id): return {}
+	if not id is String or not id.is_valid_identifier() or id == "endless_sea": return {}
+	if not FileAccess.file_exists(preload("res://scripts/world/world.gd").zone_path(id)): return {}
 	if not at is Array or at.size() != 2: return {}
 	for value in at:
 		if not (value is float or value is int) or not is_finite(float(value)): return {}

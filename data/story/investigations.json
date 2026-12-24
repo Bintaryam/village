@@ -625,7 +625,7 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Usually it’s pale by the time it washes up. This looks like it was lifted straight from the water."
+          "text": "I’ve seen coral all my life. By the time it washes up, the colour goes. That looks freshly lifted."
         }
       ],
       "repeatable": false,
@@ -645,7 +645,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Coral? All sorts wash up here. Put it away before it dries."
+          "text": "All sorts wash up. I wouldn’t concern myself with it."
         }
       ],
       "repeatable": false,
@@ -719,15 +719,13 @@
       ]
     },
     "rescue": {
-      "actor": "sailor",
+      "topic": "Ask who stood on deck",
+      "who": "sailor",
       "requires": [
         "shoreline_gathering.completed"
       ],
       "requires_discoveries": [
-        "crew_room",
-        "deck_detail",
-        "signal_reply",
-        "crew_goods"
+        "turned"
       ],
       "discoveries": [
         "rescue_account"
@@ -735,21 +733,26 @@
       "repeatable": false,
       "lines": [
         {
-          "actor": "sailor",
-          "text": "You saw the cut ends yourself?"
+          "speaker": "Me",
+          "text": "I heard the ropes too. The men called for help. Who was there?"
         },
         {
           "actor": "sailor",
-          "text": "When I went under, a hand caught my wrist. I held on."
+          "text": "You heard them? From where?"
+        },
+        {
+          "speaker": "Me",
+          "text": "Who pulled you out?"
         },
         {
           "actor": "sailor",
-          "text": "There’s a blue hatch at the bow. Look beneath it."
+          "text": "Someone caught my wrist. Please. That’s all I can bear today."
         }
       ]
     },
     "reckoning": {
-      "actor": "sailor",
+      "topic": "Ask about the two sleeping places",
+      "who": "sailor",
       "requires": [
         "shoreline_gathering.completed"
       ],
@@ -757,7 +760,8 @@
         "rescue_account",
         "two_places",
         "rashed_mark",
-        "reef_coral"
+        "reef_coral",
+        "pearl_rule"
       ],
       "discoveries": [
         "confession"
@@ -765,40 +769,20 @@
       "repeatable": false,
       "lines": [
         {
-          "actor": "sailor",
-          "text": "The chipped cup was mine. Even after it cracked, she set it beside hers."
+          "speaker": "Me",
+          "text": "I saw your wrap beside hers. She called you husband."
         },
         {
           "actor": "sailor",
-          "text": "She was a mermaid. She brought me up for air that first night. By the time we married, I knew the way back to her with my eyes shut."
+          "text": "I was afraid of her at first. A woman with a fish’s tail, laughing at how fast I swam away from her."
         },
         {
           "actor": "sailor",
-          "text": "I cut the lashings. I heard Majid on the rail and I kept cutting."
+          "text": "I went back. Again and again. We married. She gave me a little branch of living coral."
         },
         {
           "actor": "sailor",
-          "text": "They could still be here if I’d put down the knife."
-        }
-      ]
-    },
-    "coral_truth": {
-      "actor": "sailor",
-      "requires": [
-        "shoreline_gathering.completed"
-      ],
-      "requires_discoveries": [
-        "living_coral",
-        "rescue_account"
-      ],
-      "discoveries": [
-        "coral_ack"
-      ],
-      "repeatable": false,
-      "lines": [
-        {
-          "actor": "sailor",
-          "text": "That branch. I knew its colour at once. It meant a great deal to me."
+          "text": "Her people forbid marriage to a human. They took her away. I want to put things right."
         }
       ]
     },
@@ -822,6 +806,10 @@
         {
           "actor": "waiting_woman",
           "text": "In the evenings I stopped counting the boats. I had somewhere else to be."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "Before he came home I learned I could be the one who walked away."
         }
       ],
       "topic": "Ask how she managed alone"
@@ -841,21 +829,22 @@
       "lines": [
         {
           "actor": "keeper",
-          "text": "The smallest one never came when I called. For Alya, she’d cross the yard before the bucket hit the ground."
+          "text": "She used to sit with that one for hours. Before her husband came back, mind you."
         },
         {
           "actor": "keeper",
-          "text": "There was a woman on the lane after dark. I never got a look at her face. There was that smell again, like jasmine after rain."
+          "text": "One evening I followed a strange perfume down the lane. I saw her at Aisha’s gate. She hadn’t come past me."
         },
         {
           "actor": "keeper",
-          "text": "If you’re by the shore tonight, watch which way she goes."
+          "text": "She still walks up from the beach after dark."
         }
       ],
       "topic": "Ask about Alya"
     },
     "night_voice": {
-      "actor": "waiting_woman",
+      "topic": "Listen",
+      "who": "waiting_woman",
       "requires": [
         "shoreline_gathering.completed"
       ],
@@ -868,38 +857,12 @@
       "repeatable": false,
       "lines": [
         {
-          "actor": "waiting_woman",
-          "text": "You followed the scent all this way."
+          "speaker": "Me",
+          "text": "The perfume again. Her shadow is moving toward me."
         },
         {
           "actor": "waiting_woman",
-          "text": "Did you think I was waiting for him?"
-        }
-      ]
-    },
-    "pearl_purpose": {
-      "requires_discoveries": [
-        "confession"
-      ],
-      "unless_discoveries": [
-        "pearl_lead"
-      ],
-      "discoveries": [
-        "pearl_lead"
-      ],
-      "repeatable": false,
-      "lines": [
-        {
-          "actor": "sailor",
-          "text": "They banished her for marrying me. I can still picture the cup on its side."
-        },
-        {
-          "actor": "sailor",
-          "text": "An old pearl can open the way to her. Spend it and one person comes out. I heard a diver sold one here years ago."
-        },
-        {
-          "actor": "sailor",
-          "text": "Salem might remember who bought it."
+          "text": "You don’t have to wait here any longer."
         }
       ]
     },
@@ -911,11 +874,11 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "You look tired. Did you not sleep well?"
+          "text": "You look tired. You shouldn’t wander so late."
         },
         {
-          "actor": "waiting_woman",
-          "text": "You shouldn’t wander around the village so late."
+          "speaker": "Me",
+          "text": "That same perfume. Just for a moment."
         }
       ],
       "topic": "Ask about last night"
@@ -1238,6 +1201,34 @@
           "text": "Some evenings I hear my father in my own voice."
         }
       ]
+    },
+    "salem_doubt": {
+      "topic": "Describe the figure on deck",
+      "who": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "turned"
+      ],
+      "discoveries": [
+        "doubt"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "speaker": "Me",
+          "text": "Someone stood there as the men called. He turned his back."
+        },
+        {
+          "actor": "fisherman",
+          "text": "I was going to tell you it was grief. Then you described the mat. I was there when she stitched it."
+        },
+        {
+          "actor": "fisherman",
+          "text": "Don’t give Khalfan anything you find. I need to know why my friend came back alone."
+        }
+      ]
     }
   },
   "discoveries": {
@@ -1385,33 +1376,31 @@
       "kind": "encounter"
     },
     "deck_visit": {
-      "title": "Through the Glass",
-      "summary": "I stepped through the storeroom mirror onto a deck surrounded by water.",
-      "kind": "encounter",
-      "resolved_by": []
+      "title": "No Shore in the Glass",
+      "summary": "The mirror in Khalfan’s middle store opened onto the deck he described. Try the sleeping mats, diving gear and open deck.",
+      "kind": "lead",
+      "resolved_by": [
+        "turned"
+      ]
     },
     "deck_detail": {
-      "title": "Under the Red Binding",
-      "summary": "Red cloth bound the split mast. Three lashings had clean cuts.",
+      "title": "No Answer",
+      "summary": "Ropes knocked. A voice called my neighbours by name. The deck was empty.",
       "kind": "observation",
       "resolved_by": []
     },
     "crew_goods": {
-      "title": "Things Left Behind",
-      "summary": "A carved comb and a patched cap were left on the deck.",
-      "kind": "observation",
-      "resolved_by": []
+      "title": "Where the Men Slept",
+      "summary": "A sailcloth patch on a mat. Juma’s cork float rolled out of a fold. Aisha may know whose mat it was.",
+      "kind": "lead",
+      "resolved_by": [
+        "family_news"
+      ]
     },
     "deck_tools": {
-      "title": "Ready to Dive",
-      "summary": "The diver’s stone, line and basket lay ready.",
+      "title": "An Empty Loop",
+      "summary": "A left-handed knot like Bilal’s. A man below begged his tender to pull.",
       "kind": "observation",
-      "resolved_by": []
-    },
-    "signal_reply": {
-      "title": "An Answer Below",
-      "summary": "I felt a pull from below. A copper cup came up on the line.",
-      "kind": "encounter",
       "resolved_by": []
     },
     "crew_room": {
@@ -1423,56 +1412,46 @@
       ]
     },
     "rescue_account": {
-      "title": "The Split Mast",
-      "summary": "Khalfan described the red binding despite his earlier uncertainty. He says someone saved him. Look beneath the blue hatch at the bow, through the storeroom mirror.",
+      "title": "A Hand at Sea",
+      "summary": "Khalfan says someone saved him. Who? Compare the coral at the bow with the branch by the old post just north of the village dock.",
       "kind": "lead",
       "resolved_by": [
-        "dwelling_visit"
+        "confession"
       ]
     },
     "dwelling_visit": {
-      "title": "Beneath the Hatch",
-      "summary": "I found a home beyond the blue hatch.",
-      "kind": "encounter",
-      "resolved_by": []
+      "title": "Beyond the Bow",
+      "summary": "A passage opened beside the coral. Two beds, folded clothes and a coral bowl. Who lived here?",
+      "kind": "lead",
+      "resolved_by": [
+        "confession"
+      ]
     },
     "two_places": {
       "title": "Two Places",
-      "summary": "Two mats, two cups. One cup had tipped over.",
+      "summary": "I heard a promise to stay. Two sleeping places side by side.",
       "kind": "observation",
       "resolved_by": []
     },
     "rashed_mark": {
-      "title": "Clothes Left Behind",
-      "summary": "A striped wizar like Khalfan’s lay beside a white head wrap.",
+      "title": "A Familiar Wrap",
+      "summary": "Khalfan’s striped wizar, the waist cloth he wore home. A voice called him husband.",
       "kind": "observation",
       "resolved_by": []
     },
     "reef_coral": {
-      "title": "A Living Branch",
-      "summary": "Pink coral stirred in a bowl in the still room.",
+      "title": "A Living Gift",
+      "summary": "A pale hand drew a diver up. The coral matches my branch. A voice said to keep it close.",
       "kind": "observation",
       "resolved_by": []
-    },
-    "pearl_lead": {
-      "title": "One Pearl",
-      "summary": "Khalfan seeks a pearl to free his wife from the Endless Sea. He says one from an older pearling voyage was sold locally. Ask Salem at the shore about the sale.",
-      "kind": "lead",
-      "resolved_by": [
-        "rashed_informed"
-      ]
     },
     "confession": {
-      "title": "What Khalfan Told Me",
-      "summary": "Khalfan recognized the chipped cup. He said he married the woman who saved him. He admitted cutting the lashings while Majid was still on the rail.",
-      "kind": "observation",
-      "resolved_by": []
-    },
-    "coral_ack": {
-      "title": "A Familiar Colour",
-      "summary": "Khalfan says he recognized the coral and that it mattered to him.",
-      "kind": "observation",
-      "resolved_by": []
+      "title": "The Other Marriage",
+      "summary": "Khalfan married the woman who saved him. Her people took her away. He wants to put things right. Salem should hear what I saw on the deck and learned about the pearl.",
+      "kind": "lead",
+      "resolved_by": [
+        "merchant_clue"
+      ]
     },
     "alya_animals": {
       "title": "While She Waited",
@@ -1483,16 +1462,16 @@
       ]
     },
     "night_path": {
-      "title": "Jasmine after Dark",
-      "summary": "Obaid remembers Alya and one donkey. After dark, follow her from the gathering beach towards Aisha’s gate east of the pen.",
+      "title": "The Evening Walk",
+      "summary": "Obaid remembers Alya with one animal before Khalfan returned. Follow her from the gathering beach to Aisha’s courtyard after dark.",
       "kind": "lead",
       "resolved_by": [
         "night_reveal"
       ]
     },
     "night_reveal": {
-      "title": "The Scent of Jasmine",
-      "summary": "I followed Alya from the shore. In the lane the jasmine was strong enough to taste. Her shadow reached the wall before she did.",
+      "title": "A Shadow in the Yard",
+      "summary": "I smelled an unfamiliar perfume. Her shadow moved first. When I looked up the courtyard was empty.",
       "kind": "encounter",
       "resolved_by": []
     },
@@ -1571,6 +1550,30 @@
       "summary": "Hamad remembers a story about a woman called Umm Al Duwais and an unfamiliar perfume.",
       "kind": "observation",
       "resolved_by": []
+    },
+    "turned": {
+      "title": "A Turned Back",
+      "summary": "Someone turned away from the men in the water. Tell Salem on the beach and question Khalfan at home. The growth at the bow looks like the branch by the mooring post north of the dock.",
+      "kind": "lead",
+      "resolved_by": [
+        "doubt"
+      ]
+    },
+    "doubt": {
+      "title": "Between Us",
+      "summary": "Salem fears the men were left behind. He warned me to keep my finds private. Look at the growth on the bow with the coral from the damp sand north of the village dock.",
+      "kind": "lead",
+      "resolved_by": [
+        "dwelling_visit"
+      ]
+    },
+    "pearl_rule": {
+      "title": "One Breath to Spare",
+      "summary": "A voice in the dwelling said a rare pearl opens the Endless Sea. One drowned or banished soul can leave. I need to speak with Khalfan at home and Salem on the beach. Could I bring Juma back?",
+      "kind": "lead",
+      "resolved_by": [
+        "merchant_clue"
+      ]
     }
   },
   "mooring_post": [

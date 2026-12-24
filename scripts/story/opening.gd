@@ -182,6 +182,7 @@ func _update_nearest() -> void:
 					available[key] = event.actors[key]
 		for key: String in available:
 			var actor: Node2D = available[key]
+			if not actor.visible: continue
 			var distance: float = world.player.position.distance_to(actor.position)
 			if distance < closest:
 				closest = distance

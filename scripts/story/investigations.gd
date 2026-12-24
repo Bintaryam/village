@@ -36,6 +36,7 @@ func on_zone() -> void:
 	var env: Dictionary = story.state.environment
 	trail = clampf(float(env.get("jasmine_trail",0)),0,1) if clock.is_night() and int(env.get("jasmine_night",-999)) == clock.night_id() else 0.0
 	shadow = null
+	visitor = null
 	residents.clear()
 	donkeys.clear()
 	_populated = false
@@ -145,43 +146,58 @@ func tick(delta: float, walking_time: bool) -> void:
 		actor.speaking = story.event.speaker == actor.actor_id
 		actor.pose(at, story.world.player.position, delta)
 
-const WALK := [[650,621],[647,590],[608,546],[568,517],[532,514],[414,513],[407,382],[339,380]]
+const WALK := [[650,621],[647,590],[608,546],[568,517],[532,514],[414,513],[407,382],[339,380],[339,352]]
 var trail := 0.0
 var shadow: Polygon2D
+var visitor: Node2D
 
 func follow_jasmine(delta: float) -> void:
-	if story.world.zone_id != "village": return
-	var actor: Node2D = story.event.actors.get("waiting_woman")
-	if not is_instance_valid(actor): return
 	var clock: RefCounted = story.foundation.clock
 	var state: RefCounted = story.state
-	if not state.has_discovery("night_path") or not clock.is_night() or state.has_discovery("night_reveal"):
-		trail = move_toward(trail,0,delta/15)
-		state.environment.erase("jasmine_trail")
-		state.environment.erase("jasmine_night")
-		if is_instance_valid(shadow): shadow.hide()
-		if trail>0: actor.pose(EVENT.path_at(WALK,trail),story.world.player.position,delta)
-		return
 	var player: Vector2 = story.world.player.position
+	var eligible: bool = state.has_discovery("night_path") and clock.is_night() and not state.has_discovery("night_reveal")
+	if story.world.zone_id=="weaver":
+		if not eligible or trail<1:
+			if is_instance_valid(visitor): visitor.hide()
+			if is_instance_valid(shadow): shadow.hide()
+			return
+		if not is_instance_valid(visitor):
+			visitor = NPC.instantiate()
+			var profile: Dictionary = story.characters.waiting_woman.duplicate()
+			profile.id = "waiting_woman"
+			profile.label = "Alya"
+			visitor.configure(profile)
+			story.world.zone.get_node("Foreground").add_child(visitor)
+			shadow = Polygon2D.new()
+			shadow.color = Color("291c43cb")
+			story.world.zone.add_child(shadow)
+			story.ui.notify("That perfume. The yard has gone very still.")
+		var at := Vector2(242,121)
+		visitor.pose(at,Vector2.RIGHT+at,delta)
+		shadow.position = at
+		var end := (player-at).limit_length(41)+Vector2(0,sin(active_time*4)*4)
+		shadow.polygon = PackedVector2Array([Vector2(-4,0),Vector2(4,0),end+Vector2(6,-4),end+Vector2(-4,-6)])
+		if player.distance_to(at)<37 and delta>0:
+			state.environment.perfume_night = clock.night_id()
+			story.start_dialogue("night_voice")
+		return
+	if story.world.zone_id!="village": return
+	var actor: Node2D = story.event.actors.get("waiting_woman")
+	if not is_instance_valid(actor): return
+	actor.visible = not (clock.is_night() and state.environment.get("perfume_night",-999)==clock.night_id())
+	if not eligible:
+		trail = 0
+		state.environment.erase("jasmine_trail")
+		return
 	var at := EVENT.path_at(WALK,trail)
-	if player.distance_to(at)<80 and delta>0:
-		if trail==0: story.ui.notify("Jasmine, here by the salt water…")
+	if player.distance_to(at)<80 and delta>0 and trail<1:
+		if trail==0: story.ui.notify("A perfume I don’t know. Alya is walking inland.")
 		trail = minf(1,trail+delta/16)
 		state.environment.jasmine_trail = trail
 		state.environment.jasmine_night = clock.night_id()
+		if trail==1: story.ui.notify("She slipped into Aisha’s courtyard.")
 	actor.pose(at,EVENT.path_at(WALK,trail+.01),delta)
-	if trail<1: return
-	if not state.has_discovery("night_reveal") and not is_instance_valid(shadow):
-		story.ui.notify("Jasmine again. There’s no wind in this lane.")
-	if not is_instance_valid(shadow):
-		shadow = Polygon2D.new()
-		shadow.polygon = PackedVector2Array([Vector2(-5,0),Vector2(5,0),Vector2(21,-25),Vector2(15,-30)])
-		shadow.color = Color("281e40cd")
-		story.world.zone.add_child(shadow)
-		story.play("wood",-10)
-	shadow.show()
-	shadow.position = at+Vector2(sin(active_time*3)*5,0)
-	if player.distance_to(at)<35 and delta>0: story.start_dialogue("night_voice")
+	actor.visible = trail<1
 
 func advance_keeper(delta: float) -> void:
 	var env: Dictionary = story.state.environment
@@ -308,13 +324,12 @@ func refresh_excavation() -> void:
 				label = "Dig · " + label
 			set_point(spot.id, spot.at, label, false)
 
-	if story.world.zone_id == "merchant":
+	if story.world.zone_id == "merchant" and story.state.has_discovery("shell_cache"):
 		var dug: bool = story.state.environment.get(pearl.id,false)
 		add_prop("shell_marker",pearl.at)
 		set_point(pearl.id,pearl.at,"Excavated sand" if dug else ("Dig beside the shell stone" if has_shovel() else pearl.label),false)
 	elif story.world.zone_id == "merchant_store":
-		add_prop("shell_marker",[204,103])
-		set_point("pearl_box",[204,103],"Examine the old pearl box")
+		set_point("pearl_box",[204,95],"Examine the pearl box" if story.state.has_discovery("merchant_clue") else "Storage box",false)
 
 func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -326,10 +341,13 @@ func add_prop(id: String, at: Array) -> Sprite2D:
 
 func interact(id: String) -> bool:
 	if id == "pearl_box":
-		story.state.discover("shell_cache")
-		story.ui.notify("Empty. The note reads: “My finest pearl rests beneath the shell stone outside.”")
+		if story.state.environment.get(pearl.id,false): story.ui.notify("The box is empty.")
+		elif not story.state.has_discovery("merchant_clue"): story.ui.notify("A little box with a faded lining.")
+		else:
+			story.state.discover("shell_cache")
+			story.ui.notify("Sand in the lining. Shell grit too, like the loose patch beside the shell stone just outside.")
 		return true
-	if id == pearl.id:
+	if id == pearl.id and story.state.has_discovery("shell_cache"):
 		if story.state.environment.get(id,false): story.ui.notify("I already dug here.")
 		elif not has_shovel(): story.ui.notify(pearl.hint)
 		elif not _digging: dig(pearl)
@@ -394,6 +412,7 @@ func dig(spot: Dictionary) -> void:
 	story.save_checkpoint()
 
 func record_excavation(spot: Dictionary) -> void:
+	if spot.id==pearl.id and not story.state.has_discovery("shell_cache"): return
 	if story.state.environment.get(spot.id, false): return
 	story.state.environment[spot.id] = true
 	if spot.has("item"): story.foundation.storage.add(spot.item)

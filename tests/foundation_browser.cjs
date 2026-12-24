@@ -85,7 +85,7 @@ const {chromium}=require('playwright');
  const buriedEntries=['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
  // A Godot file write returns before IndexedDB flushes. Wait for the durable
  // snapshot before reloading, rather than relying on a fixed browser delay.
- await page.waitForFunction(async ids=>{
+ const durableSaveContains = ids => page.evaluate(async ids=>{
   const database=(await indexedDB.databases()).find(({name})=>name==='/userfs');
   if(!database)return false;
   return new Promise(resolve=>{
@@ -112,7 +112,13 @@ const {chromium}=require('playwright');
     keys.onerror=()=>{db.close();resolve(false);};
    };
   });
- },buriedEntries,{polling:350});
+ },ids);
+ // waitForFunction can resolve on the promise itself before its boolean result.
+ const saveDeadline = Date.now() + 15000;
+ while (!(await durableSaveContains(buriedEntries))) {
+  assert.ok(Date.now() < saveDeadline,'IndexedDB did not commit all excavation discoveries');
+  await new Promise(resolve=>setTimeout(resolve,200));
+ }
  await page.reload();await ready();
  assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
  await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');

@@ -68,8 +68,10 @@ func setup(owner_world: Node2D) -> void:
 	_marker.points = PackedVector2Array([Vector2(0,-3),Vector2(3,0),Vector2(0,3),Vector2(-3,0),Vector2(0,-3)])
 	add_child(_marker)
 	_hint = Label.new()
-	_hint.position = Vector2(100,7)
-	_hint.size = Vector2(135,22)
+	_hint.position = Vector2(100,2)
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hint.size = Vector2(136,28)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_font_size_override("font_size",10)
 	_hint.add_theme_color_override("font_color",Color("fff3d8"))
@@ -220,13 +222,23 @@ func interact() -> void:
 	elif finale.interact(nearest) or investigations.interact(nearest):
 		return
 	elif _points.has(nearest):
-		ui.notify(_points[nearest].text)
+		ui.notify(inspection_text(_points[nearest]))
 		for id: String in _points[nearest].get("discoveries",[]): state.discover(id)
+
+func inspection_text(point: Dictionary) -> String:
+	if event.started() and not event.completed() and point.has("arrival"): return point.arrival
+	if foundation.clock.is_night() and point.has("night"): return point.night
+	if investigations.settled() and point.has("settled"): return point.settled
+	return point.text
 
 func start_dialogue(id: String) -> bool:
 	if not content.dialogues.has(id) or ui.mode!="": return false
 	var data: Dictionary = content.dialogues[id].duplicate(true)
 	for line: Dictionary in data.lines:
+		if line.has("period_text"):
+			line.text = line.period_text.get(foundation.clock.period(),line.text)
+		if line.has("after_discovery") and state.has_discovery(line.after_discovery):
+			line.text = line.after_text
 		if characters.has(line.get("actor","")): line.speaker = person_name(line.actor)
 	if not state.allowed(data) or (not data.get("repeatable",true) and state.conversations.get(id,false)): return false
 	if id==content.event.conversation: state.discover(content.event.observation_discovery)

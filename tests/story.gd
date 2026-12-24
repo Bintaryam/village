@@ -17,6 +17,11 @@ func _run() -> void:
 	world.open_zone("village")
 	check(not story.state.allowed({"requires_discoveries":["returned_sailor"]}),"Discovery-conditioned dialogue is initially unavailable")
 	check(not story.event.started() and story.event.actors.is_empty(),"Opening is empty")
+	var well: Dictionary = story._points.well
+	check(story.inspection_text(well)==well.text,"Quiet well before the gathering")
+	story.foundation.clock.set_hour(22)
+	check(story.inspection_text(well)==well.night,"Night inspection follows game time")
+	story.foundation.clock.set_hour(7)
 	check(story.prepare(world._read_zone("weaver_family"))==world._read_zone("weaver_family"),"No alternate geometry")
 	# Count actual courtyard enter/exit transitions, including rooms and repeat visits.
 	await travel("merchant","gate")
@@ -36,6 +41,7 @@ func _run() -> void:
 	await travel("village","fisher_gate")
 	await steps(2)
 	check(story.event.started(),"Three distinct completed houses start event")
+	check(story.inspection_text(well)==well.arrival,"Well responds to the distant gathering")
 	check(story.event.actors.size()==10,"Ten authored villagers")
 	check(story.event.boat!=null,"Dhow arrives")
 	var village: Dictionary = world._read_zone("village")

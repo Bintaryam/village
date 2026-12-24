@@ -76,6 +76,10 @@ func _install_zone(data: Dictionary, arrival: Vector2, heading: Vector2 = Vector
 	zone_id = data.id
 	zone = ZONE_SCENE.instantiate()
 	zone.build(story.prepare(data))
+	if zone_id == "village":
+		var life := preload("res://scripts/world/village_life.gd").new()
+		life.world = self
+		zone.add_child(life)
 	zone.door_entered.connect(_on_door_entered)
 	add_child(zone)
 	# Put the body at its landing before it joins the new zone's physics space.

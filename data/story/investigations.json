@@ -291,7 +291,12 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "You’re welcome to use my shovel."
+          "text": "You’re welcome to use my shovel.",
+          "period_text": {
+            "Night": "Mind your toes in the yard. That shovel has a sharp edge."
+          },
+          "after_discovery": "borrowed_shovel",
+          "after_text": "Keep it as long as you need. Shake the sand off before you bring it inside."
         }
       ],
       "repeatable": true
@@ -321,7 +326,12 @@
       "lines": [
         {
           "actor": "man_waiting",
-          "text": "I’ll mend the nets before the light goes."
+          "text": "I’ll mend the nets before the light goes.",
+          "period_text": {
+            "Morning": "If you see a flash of silver by the nets, it’s my needle. Dropped it twice already.",
+            "Night": "I can tie this knot in the dark. Finding the end is another matter.",
+            "Sunset": "Hold that end a moment. There. That’ll keep until morning."
+          }
         }
       ]
     },
@@ -343,7 +353,11 @@
       "lines": [
         {
           "actor": "child_waiting",
-          "text": "I’m seeing how far I can hop without touching a seam."
+          "text": "I’m seeing how far I can hop without touching a seam.",
+          "period_text": {
+            "Midday": "The stones in the shade are safe. The ones in the sun are the sea.",
+            "Night": "I can still play. I know every crack by heart."
+          }
         }
       ]
     },
@@ -354,7 +368,12 @@
       "lines": [
         {
           "actor": "woman_waiting",
-          "text": "We were playing here before everyone went to the shore."
+          "text": "We were playing here before everyone went to the shore.",
+          "period_text": {
+            "Midday": "We’re only allowed to play where the wall casts a shadow.",
+            "Sunset": "First one to the well and back wins. No cutting through the houses!",
+            "Night": "Listen. You can hear the bucket hit the water from here."
+          }
         }
       ]
     },
@@ -365,7 +384,12 @@
       "lines": [
         {
           "actor": "man_older",
-          "text": "Sometimes they come right up to the fence."
+          "text": "Sometimes they come right up to the fence.",
+          "period_text": {
+            "Morning": "If I stand very still, they come and sniff my sleeve.",
+            "Midday": "They won’t come for dates now. I tried twice.",
+            "Night": "You can tell which one is chewing by the sound."
+          }
         }
       ]
     },
@@ -518,10 +542,14 @@
       "lines": [
         {
           "actor": "woman_question",
+          "after_discovery": "borrowed_shovel",
+          "after_text": "You found the shovel, then. Rashed borrowed that very one before he sailed.",
           "text": "I lent it to Rashed. It’s out here in the middle of my courtyard."
         },
         {
           "actor": "woman_question",
+          "after_discovery": "borrowed_shovel",
+          "after_text": "Mind the handle. It gave me a splinter last week.",
           "text": "You’re welcome to borrow it. It should be lying out on the sand."
         }
       ],

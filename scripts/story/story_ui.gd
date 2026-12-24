@@ -38,7 +38,7 @@ func _ready() -> void:
 	book = Control.new()
 	book.set_script(NOTEBOOK)
 	book.position = Vector2(28,53)
-	book.size = Vector2(328,136)
+	book.size = Vector2(328,122)
 	book.clip_contents = true
 	book.visible = false
 	add_child(book)
@@ -178,7 +178,7 @@ func _input(event: InputEvent) -> void:
 	var at := Vector2(-1,-1)
 	if event is InputEventScreenTouch and event.pressed and not event.canceled:
 		at = event.position
-		if mode=="notebook" and Rect2(16,45,352,148).has_point(at): _touch_scroll = event.index
+		if mode=="notebook" and Rect2(16,45,352,130).has_point(at): _touch_scroll = event.index
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: at = event.position
 	if at.x<0: return
 	if mode in ["panel","storage","digging"]: return
@@ -186,7 +186,11 @@ func _input(event: InputEvent) -> void:
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
 	elif mode=="notebook":
-		if Rect2(22,14,280,30).has_point(at):
+		if Rect2(15,176,98,28).has_point(at):
+			book.scroll_by(-book.content_height)
+		elif Rect2(271,176,98,28).has_point(at):
+			book.scroll_by(book.content_height)
+		elif Rect2(22,14,280,30).has_point(at):
 			book.select_filter(int((at.x-22)/70))
 			queue_redraw()
 		elif Rect2(305,12,65,34).has_point(at) and _cooldown<=0: close()
@@ -230,7 +234,10 @@ func _draw() -> void:
 		draw_rect(Rect2(24+70*book.selected,39,60,2),Color("934c34"))
 		_text(Vector2(309,34),"Close x",11,60)
 		draw_line(Vector2(28,44),Vector2(355,44),Color("a37d60"),1)
-		_text(Vector2(28,199),"Oldest first  |  Swipe to read",10,280)
+		draw_line(Vector2(28,177),Vector2(355,177),Color("a37d60"),1)
+		_text(Vector2(28,194),"< Earliest",11,83,Color("823d29"))
+		_text(Vector2(149,194),"Swipe to read",10,100,Color("775238"))
+		_text(Vector2(299,194),"Latest >",11,61,Color("823d29"))
 	else:
 		if clock!=null:
 			var stamp: Dictionary = clock.stamp()

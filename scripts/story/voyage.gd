@@ -34,6 +34,8 @@ var target := Vector2.ZERO
 var focus := ""
 var pulls := 0
 var phase := 0.0
+var tug := 0.0
+var line_x := 0
 
 func setup(owner_story: Node2D) -> void:
 	story = owner_story
@@ -41,6 +43,7 @@ func setup(owner_story: Node2D) -> void:
 
 func on_zone() -> void:
 	pulls = 0
+	tug = 0
 	focus = ""
 	if story.world.zone_id == "fisher_store":
 		var glass := Sprite2D.new()
@@ -83,7 +86,10 @@ func signal_line(length: String) -> void:
 	if story.state.has_discovery("signal_reply"):
 		story.ui.notify("The line hangs slack now. The cup is still here.")
 		return
-	story.play("wood_step",-13)
+	line_x = 178 if length == "short" else 219
+	tug = .32 if length == "short" else .72
+	story.audio.sounds.wood_step.pitch_scale = 1.12 if length == "short" else .68
+	story.play("wood_step",-16)
 	if length != PATTERN[pulls]:
 		pulls = 0
 		story.ui.notify("Slack. The cuts between the lines read short, long, short.")
@@ -118,10 +124,17 @@ func travel(id: String, marker: String, memory := "") -> void:
 func _process(delta: float) -> void:
 	if story.world.zone_id == "dhow":
 		phase += delta
+		tug = maxf(0,tug-delta)
 		queue_redraw()
 
 func _draw() -> void:
 	if story.world.zone_id != "dhow": return
+	if tug > 0:
+		var progress := 1.0-tug/(.32 if line_x==178 else .72)
+		var lift := roundf(sin(progress*PI)*9)
+		draw_rect(Rect2(line_x,146-lift,2,38+lift),Color("ebc591"))
+		for side in [-1,1]:
+			draw_rect(Rect2(line_x+side*roundf(progress*11)-3,185,7,1),Color(.8,1,1,1-progress))
 	for i in 32:
 		var pos := Vector2(floor(fposmod(41*i+phase*4,384)),6+i*19%29+(171 if i%2 else 0))
 		draw_rect(Rect2(pos,Vector2(8,1)),Color("93c4c44d"))

@@ -82,10 +82,41 @@ const {chromium}=require('playwright');
   await tap(350,176);
   await page.waitForFunction(id=>window.__redIslandQA.entries.includes(id) && window.__redIslandQA.mode==='',id);
  }
- await page.waitForTimeout(1500);await page.reload();await ready();
- for (const id of ['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'])assert.ok((await state()).entries.includes(id));
+ const buriedEntries=['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
+ // A Godot file write returns before IndexedDB flushes. Wait for the durable
+ // snapshot before reloading, rather than relying on a fixed browser delay.
+ await page.waitForFunction(async ids=>{
+  const database=(await indexedDB.databases()).find(({name})=>name==='/userfs');
+  if(!database)return false;
+  return new Promise(resolve=>{
+   const open=indexedDB.open(database.name);
+   open.onerror=()=>resolve(false);
+   open.onsuccess=()=>{
+    const db=open.result;
+    const tx=db.transaction('FILE_DATA','readonly');
+    const files=tx.objectStore('FILE_DATA');
+    const keys=files.getAllKeys();
+    keys.onsuccess=()=>{
+     const key=keys.result.find(path=>String(path).endsWith('/red_island_autosave_v4.json'));
+     if(!key){db.close();resolve(false);return;}
+     const request=files.get(key);
+     request.onsuccess=()=>{
+      db.close();
+      try{
+       const save=JSON.parse(new TextDecoder().decode(request.result.contents));
+       resolve(save.version===4 && ids.every(id=>save.entries?.some(entry=>entry.id===id)));
+      }catch{resolve(false);}
+     };
+     request.onerror=()=>{db.close();resolve(false);};
+    };
+    keys.onerror=()=>{db.close();resolve(false);};
+   };
+  });
+ },buriedEntries,{polling:350});
+ await page.reload();await ready();
+ assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
  await menu();await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
  assert.deepEqual(errors,[]);await browser.close();
- console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea reload and return, confirmed restart and portrait HUD.');
+ console.log('Phone-emulated foundation passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');
 })().catch(e=>{console.error(e);process.exit(1)});

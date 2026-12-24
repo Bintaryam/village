@@ -16,7 +16,7 @@ const {chromium}=require('playwright');
  async function menu(){await page.waitForTimeout(280);await tap(345,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  async function close(){await page.waitForTimeout(280);await tap(340,28);await page.waitForFunction(()=>window.__redIslandQA.mode==='')}
  async function shot(name){await page.screenshot({path:`build/browser-screenshots/v006/${name}.png`,scale:'css'})}
- async function keyUntil(key,fn){await page.keyboard.down(key);await page.waitForFunction(fn);await page.keyboard.up(key)}
+ async function keyUntil(key,fn,arg){await page.keyboard.down(key);try{await page.waitForFunction(fn,arg)}finally{await page.keyboard.up(key)}}
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  await fs.mkdir('build/browser-screenshots/v006',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
@@ -90,6 +90,7 @@ const {chromium}=require('playwright');
  await page.keyboard.press('F10');
  await page.waitForFunction(()=>window.__redIslandQA.nearest==='pearl_cache');
  await shot('16-shell-cache');
+ await page.keyboard.press('0');
  await page.keyboard.press('F9');
  await page.waitForFunction(()=>window.__redIslandQA.nearest==='final_enter');
  await page.waitForTimeout(350);await tap(350,176);await row('confirm');
@@ -100,7 +101,7 @@ const {chromium}=require('playwright');
  assert.ok(!(await state()).entries.includes('final_choice'));
  await shot('17-final-sea');
  for(const id of ['final_juma','final_bilal','final_majid','final_handoff']){
-  await keyUntil('ArrowRight',()=>window.__redIslandQA.nearest===id || window.__redIslandQA.at[0]>=340);
+  await keyUntil('ArrowRight',target=>window.__redIslandQA.nearest===target || window.__redIslandQA.at[0]>=340,id);
   await page.waitForTimeout(400);await tap(350,176);
  }
  await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');

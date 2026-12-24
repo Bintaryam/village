@@ -86,6 +86,10 @@ func _run() -> void:
 	var before: Vector2 = story.event.actors.man_waiting.position
 	await steps(75)
 	check(story.event.actors.man_waiting.position.distance_to(before)>5,"Crowd disperses gradually")
+	var dispersal_save: Dictionary = story.foundation.capture()
+	var halfway: Vector2 = story.event.actors.man_waiting.position
+	check(story.foundation.apply_snapshot(dispersal_save), "Dispersal snapshot restores")
+	check(story.event.actors.man_waiting.position.distance_to(halfway)<2, "Dispersal reload retains walking progress")
 	story.state.dispersal = 18
 	await steps(2)
 	check(story.event.actors.size()==3,"Three relevant villagers remain")

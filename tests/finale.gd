@@ -46,6 +46,14 @@ func reach_lead() -> void:
 	finish_dialogue()
 	story.event.tick(18.0,true)
 	branch.tick(30.0,true)
+	if not branch.has_shovel():
+		talk("waiting_woman","woman_waiting")
+		talk("waiting_woman","alya_burial_lead")
+		world.open_zone("weaver","view")
+		talk("woman_question","aisha_shovel")
+		branch.interact("shovel")
+		check(story.state.has_discovery("aisha_shovel") and branch.has_shovel(),"Shovel can be borrowed after hearing the clue")
+		world.open_zone("village")
 	talk("fisherman","salem_expedition")
 	branch.interact("sailor_bundle")
 	await create_timer(1.6).timeout
@@ -75,6 +83,7 @@ func reach_lead() -> void:
 	for point in [Vector2(135,108),Vector2(202,103),Vector2(257,112)]: visit(point)
 	world.open_zone("fisher","view")
 	talk("sailor","reckoning")
+	talk("sailor","pearl_purpose")
 	check(story.state.has_discovery("pearl_lead"),"Pearl lead available")
 
 func dig_cache() -> void:
@@ -130,7 +139,9 @@ func play_ending() -> void:
 	await create_timer(1.35).timeout
 	check(world.zone_id=="final_sea" and story.finale.has_pearl(),"Pearl opens the way without being spent")
 	var sea_time: float = app.clock.minutes
+	world.move_player_to(Vector2(216,172))
 	reload_state()
+	check(world.player.position==Vector2(216,172),"Legal position at the rail survives reload")
 	await create_timer(.2).timeout
 	check(is_equal_approx(app.clock.minutes,sea_time),"Clock stays frozen")
 	await story.finale.leave()
@@ -151,6 +162,7 @@ func play_ending() -> void:
 	reload_state()
 	await story.finale.release()
 	check(not story.finale.has_pearl(),"Reload cannot restore a spent pearl")
+	world._touch.show()
 	await story.finale.leave()
 	await process_frame
 	check(story.finale.cinematic,"Returning starts the transformation")
@@ -160,6 +172,7 @@ func play_ending() -> void:
 	await create_timer(1.1).timeout
 	check(story.state.events.get("game_completed",false) and app.panel.title.contains("Last Pearl"),"Completion opens credits")
 	app.close_panel()
+	check(world._touch.visible,"Credits restore the touch controls")
 	reload_state()
 	check(story.state.events.get("game_completed",false) and not story.finale.cinematic,"Completed save does not replay release or transformation")
 	check(app.apply_snapshot(pending),"Restore interrupted shoreline scene")
@@ -180,9 +193,9 @@ func run() -> void:
 	world.open_zone("merchant","view")
 	branch.interact("pearl_cache")
 	check(not story.state.has_discovery("pearl_found"),"Requires shovel")
+	var start: Dictionary = app.capture()
 	world.open_zone("weaver","view")
 	branch.interact("shovel")
-	var start: Dictionary = app.capture()
 	await investigate(true)
 	check(app.apply_snapshot(start),"Rewind for alternate discovery order")
 	await investigate(false)

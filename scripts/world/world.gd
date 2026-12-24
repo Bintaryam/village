@@ -21,6 +21,7 @@ func _ready() -> void:
 	story.setup(self)
 	if not story.restore():
 		open_zone(story.foundation.config.home_room,"view")
+		if story.foundation.saves.error == "": story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
 
 func _process(_delta: float) -> void:

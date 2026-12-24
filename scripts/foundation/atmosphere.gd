@@ -2,6 +2,9 @@ extends Node2D
 var clock: RefCounted
 var world: Node2D
 var modulation: CanvasModulate
+const OTHERWORLD := {"endless_sea":"ffffff","final_sea":"dae7eb","dhow":"e9e2d2","dwelling":"e4dce6"}
+var last_zone := ""
+var last_beams := false
 
 func _ready() -> void:
 	modulation = CanvasModulate.new()
@@ -10,8 +13,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if clock==null or not is_instance_valid(world.zone): return
-	if world.zone_id == "endless_sea":
-		modulation.color = Color.WHITE
+	var beams: bool = clock.is_night() and world.zone.kind=="room" and not OTHERWORLD.has(world.zone_id)
+	if world.zone_id != last_zone or beams != last_beams:
+		last_zone = world.zone_id
+		last_beams = beams
+		queue_redraw()
+	if OTHERWORLD.has(world.zone_id):
+		modulation.color = Color(OTHERWORLD[world.zone_id])
 		return
 	var keys: Array = clock.config.get("lighting",clock.config.periods)
 	var hour := fmod(clock.minutes,1440)/60.0
@@ -29,10 +37,9 @@ func _process(_delta: float) -> void:
 	# Domestic rooms retain warm readable walls rather than sharing the outdoor tint.
 	if world.zone.kind=="room": tint = Color("ffe9ca").lerp(tint,.38)
 	modulation.color = tint
-	queue_redraw()
 
 func _draw() -> void:
 	if clock==null or not is_instance_valid(world.zone) or world.zone.kind!="room": return
-	if clock.is_night():
+	if last_beams:
 		for x in [137,240]:
 			draw_colored_polygon(PackedVector2Array([Vector2(x,67),Vector2(x+7,67),Vector2(x+24,102),Vector2(x+8,102)]),Color("e7b57230"))

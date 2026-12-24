@@ -90,7 +90,6 @@ func setup(owner_world: Node2D) -> void:
 	finale = preload("res://scripts/story/finale.gd").new()
 	finale.story = self
 	add_child(finale)
-	if foundation.saves.error == "": ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
 func person_name(id: String) -> String:
 	var person: Dictionary = characters.get(id,{})
@@ -105,14 +104,19 @@ func install_checkpoint(checkpoint: Dictionary) -> void:
 	ui.entries = state.entries
 	var data: Dictionary = world._read_zone(checkpoint.zone)
 	var at: Vector2 = checkpoint.at
-	var safe := Rect2(8,8,data.size[0]-16,data.size[1]-16).has_point(at)
+	var safe := Rect2(0,0,data.size[0],data.size[1]).has_point(at)
+	var feet := Rect2(at - Vector2(3,5),Vector2(6,5))
 	for solid: Array in data.solids:
-		if Rect2(solid[0]-4,solid[1]-4,solid[2]+8,solid[3]+8).has_point(at): safe = false
+		if Rect2(solid[0],solid[1],solid[2],solid[3]).intersects(feet): safe = false
 	for door: Dictionary in data.doors:
 		if Rect2(door.rect[0]-5,door.rect[1]-5,door.rect[2]+10,door.rect[3]+10).has_point(at): safe = false
 	if not safe:
-		data = world._read_zone("village")
-		at = Vector2(584,470)
+		var fallback: Array = data.markers.get("arrival",data.markers.get("view",[]))
+		if fallback.size()==2:
+			at = EVENT.point(fallback)
+		else:
+			data = world._read_zone("village")
+			at = Vector2(584,470)
 	world._install_zone(data,at)
 
 func prepare(data: Dictionary) -> Dictionary:
@@ -128,6 +132,7 @@ func prepare(data: Dictionary) -> Dictionary:
 
 func on_zone() -> void:
 	_points.clear()
+	ui.toast_below_scene = world.zone_id in ["dhow","dwelling","fisher_store"]
 	for data: Dictionary in content.inspections.get(world.zone_id,[]): _points[data.id] = data
 	nearest = ""
 	_hint.text = ""
@@ -192,7 +197,7 @@ func _update_nearest() -> void:
 	_hint.text = title
 	_hint.visible = ui.mode==""
 	control.available = nearest!=""
-	control.visible = ui.mode=="" and not investigations.sea.active()
+	control.visible = ui.mode=="" and not investigations.sea.active() and not finale.cinematic
 	control.queue_redraw()
 	if ui.mode!="": world._touch.visible = false
 

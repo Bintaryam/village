@@ -112,7 +112,7 @@ func travel(id: String, marker: String, memory := "") -> void:
 	if memory != "": story.state.discover(memory)
 	await world._fade_to(0.0,.35).finished
 	world._transitioning = false
-	world.player.movement_enabled = true
+	world.player.movement_enabled = story.ui.mode == ""
 	story.save_checkpoint()
 
 func _process(delta: float) -> void:

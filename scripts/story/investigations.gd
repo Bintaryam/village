@@ -32,7 +32,9 @@ func settled() -> bool:
 	return story.event.completed() and story.state.dispersal >= float(story.content.event.dispersal_seconds)
 
 func on_zone() -> void:
-	trail = 0
+	var clock: RefCounted = story.foundation.clock
+	var env: Dictionary = story.state.environment
+	trail = clampf(float(env.get("jasmine_trail",0)),0,1) if clock.is_night() and int(env.get("jasmine_night",-999)) == clock.night_id() else 0.0
 	shadow = null
 	residents.clear()
 	donkeys.clear()
@@ -160,6 +162,8 @@ func follow_jasmine(delta: float) -> void:
 	var state: RefCounted = story.state
 	if not state.has_discovery("night_path") or not clock.is_night() or state.has_discovery("night_reveal"):
 		trail = move_toward(trail,0,delta/15)
+		state.environment.erase("jasmine_trail")
+		state.environment.erase("jasmine_night")
 		if is_instance_valid(shadow): shadow.hide()
 		if trail>0: actor.pose(EVENT.path_at(WALK,trail),story.world.player.position,delta)
 		return
@@ -168,10 +172,12 @@ func follow_jasmine(delta: float) -> void:
 	if player.distance_to(at)<80 and delta>0:
 		if trail==0: story.ui.notify("Jasmine, here by the salt water…")
 		trail = minf(1,trail+delta/16)
+		state.environment.jasmine_trail = trail
+		state.environment.jasmine_night = clock.night_id()
 	actor.pose(at,EVENT.path_at(WALK,trail+.01),delta)
 	if trail<1: return
 	if not state.has_discovery("night_reveal") and not is_instance_valid(shadow):
-		story.ui.notify("The jasmine is stronger here. Her shadow moves on its own.")
+		story.ui.notify("Jasmine again. There’s no wind in this lane.")
 	if not is_instance_valid(shadow):
 		shadow = Polygon2D.new()
 		shadow.polygon = PackedVector2Array([Vector2(-5,0),Vector2(5,0),Vector2(21,-25),Vector2(15,-30)])
@@ -239,11 +245,12 @@ func state_after_rescue() -> bool:
 	return story.state.has_discovery("rescue_account")
 
 func talk(actor_id: String) -> String:
+	if actor_id == "waiting_woman" and story.state.has_discovery("night_reveal"): return "alya_after_night"
 	if actor_id == "fisherman":
 		return available_dialogue(["identify_pearl","merchant_clue","salem_coral","salem_expedition","salem_diving_cord","crew_context"])
 	if actor_id == "sailor" and residents.has("sailor"):
 		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning"] if state_after_rescue() else ["rashed_coral","rescue"])
+			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning","pearl_purpose"] if state_after_rescue() else ["rashed_coral","rescue"])
 			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":
@@ -251,7 +258,7 @@ func talk(actor_id: String) -> String:
 	var options: Array = []
 	if residents.has(actor_id): options = residents[actor_id].definition.talk
 	elif actor_id == "waiting_woman":
-		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory", "alya_ordinary"]
+		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory","alya_after_night", "alya_ordinary"]
 	elif actor_id == "sailor": options = ["rashed_coral", "sailor_evidence", "sailor_after_evidence"]
 	var unseen := available_dialogue(options)
 	if unseen != "": return unseen
@@ -270,6 +277,14 @@ func available_dialogue(options: Array) -> String:
 func conversation_prompt(actor_id: String, actor_label: String) -> String:
 	if actor_id in ["sailor", "fisherman", "waiting_woman"]:
 		match talk(actor_id):
+			"crew_context": return "Tell Salem about the dream"
+			"salem_diving_cord": return "Show Salem the diving cord"
+			"sailor_dream": return "Ask what Rashed remembers"
+			"merchant_clue": return "Ask about the old pearl"
+			"reckoning": return "Ask about the two cups"
+			"pearl_purpose": return "Ask why he came back"
+			"rescue": return "Ask about the cut lashings"
+			"coral_truth": return "Ask about the coral"
 			"identify_pearl": return "Show the pearl to Salem"
 			"rashed_pearl": return "Show Rashed the pearl"
 			"salem_coral": return "Show coral to Salem"

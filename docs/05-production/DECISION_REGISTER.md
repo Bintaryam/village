@@ -89,3 +89,7 @@ APPROVED DESIGN DIRECTION · Milestone 1: Rashed’s recovery is independent of 
 ## Milestones 09–10
 
 **APPROVED DESIGN DIRECTION** · Salem recalls an older merchant buying the pearl. The unclaimed cache lies beside the shell-marked stone in the existing merchant courtyard. Identification and agreement are separate from possession. Crossing retains the pearl. Rashed uses it once to free his wife and leaves the crew in the water. Her later fate remains **INTENTIONALLY AMBIGUOUS**. The ending is fixed, and the optional sea visit and Alya and donkey investigations remain independent.
+
+## Milestone 11
+
+**APPROVED DESIGN DIRECTION** · Physical evidence and testimony carry the revelations. Rashed identifies his role in the crew’s deaths through the cut lashings. His supernatural form is shown at the shoreline. Alya’s experience and the scent link her to the nighttime encounter. **INTENTIONALLY AMBIGUOUS** · The terms and motives of Alya’s transformation, the cause of the old disappearances, and the released wife’s later fate.

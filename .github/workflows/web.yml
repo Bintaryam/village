@@ -79,6 +79,9 @@ jobs:
       - name: Validate investigations and dock recovery
         run: godot --headless --path . --fixed-fps 60 --script tests/investigations.gd
 
+      - name: Validate pearl progression and ending recovery
+        run: godot --headless --path . --fixed-fps 60 --script tests/finale.gd
+
       - name: Export the Web build
         run: tools/export_web.sh
 

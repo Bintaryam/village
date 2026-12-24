@@ -1,5 +1,9 @@
 # Asset provenance
 
+## The last crossing
+
+`tools/asset_generation/final_sea.py` uses the existing Pillow pipeline and original sailor and swimmer pixels to draw three foreground swimmers, a distant reflection and six transformation poses. The dock and water are the original sea ground. These project assets share the existing permission terms.
+
 The character, village, materials, furnishings, landmarks, boats, and environmental animations were created for this prototype. The in-game artwork uses original drawn pixels and authored patterns. Heritage references informed materials and building types. No reference photographs, commercial game art, downloaded sprites, generation-model images, or audio samples are embedded.
 
 The generator uses **Python 3.12.14** and **Pillow 13.0.0**. Run `python3 tools/asset_generation/build_art.py` at the project root with that dependency installed. The renderer uses Pillow's integer-coordinate drawing primitives. Fixed seed `410271` and local deterministic seeds vary pixel clusters on materials. Authored geometry determines village routes, compound plans, scenery placement, and every doorway. Generated textures and zone records are checked in so Godot and the Web workflow can build directly from source.
@@ -31,3 +35,7 @@ The same Python 3.12/Pillow generator synthesizes `assets/audio/crowd.wav`: filt
 `identity.py` revises the existing native-resolution sprite sheets with white male clothing, shaded black abayas and shaylas, bronze Emirati facial burqas with visible eyes, and age-appropriate children’s dress. Rashed retains the original maritime sprite. `investigation_art.py` draws three original donkey variants, burial marks, a shovel and button, and a water-only scene using the project's own dock drawing. Both use the existing Python/Pillow art pipeline.
 
 `village_audio.py` synthesizes an original oud-inspired plucked theme, three brief wordless vowel-like samples, and four foot-contact sounds plus a digging scrape. The theme uses original phrases and rests. Dialogue changes each sample’s pitch and timing through character profiles. Assets use the project’s existing permission terms. No third-party recordings or sampled game audio are included.
+
+## The forgotten pearl
+
+The shell-marked stone and luminous pearl are original native-resolution vector drawings using integer pixel geometry and the project palette. The finale reuses existing coastal audio and adds no audio recordings.

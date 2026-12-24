@@ -81,7 +81,7 @@ func fade_village() -> void:
 func tick(delta: float, world: Node2D, gathering: bool, talking: bool) -> void:
 	if not audible: return
 	var at: Vector2 = world.player.position
-	var sea: bool = world.zone_id in ["endless_sea", "dhow", "dwelling"]
+	var sea: bool = world.zone_id in ["endless_sea", "dhow", "dwelling", "final_sea"]
 	if not sea and not world._transitioning:
 		_suspended = false
 		_fade = move_toward(_fade,1.0,delta * 1.1)

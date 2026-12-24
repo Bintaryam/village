@@ -709,7 +709,7 @@
         },
         {
           "actor": "sailor",
-          "text": "I came back for her. I think a diver brought one here years ago. Salem may remember who traded the old catches."
+          "text": "I came back for her. A pearl from an older voyage was sold here. I don’t know where it is now. Ask Salem."
         }
       ]
     },
@@ -1017,9 +1017,9 @@
     },
     "pearl_lead": {
       "title": "One Pearl",
-      "summary": "Rashed seeks a pearl to free his wife from the Endless Sea. He believes one came ashore with an old catch. Ask Salem at the shore about unusual finds and traders.",
+      "summary": "Rashed seeks a pearl to free his wife from the Endless Sea. He says one from an older pearling voyage was sold locally. Ask Salem at the shore about the sale.",
       "kind": "lead",
-      "resolved_by": []
+      "resolved_by": ["rashed_informed"]
     },
     "confession": {
       "title": "What Rashed Told Me",

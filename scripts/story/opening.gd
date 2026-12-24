@@ -17,6 +17,7 @@ var characters: Dictionary
 var foundation: Node2D
 var investigations: Node2D
 var voyage: Node2D
+var finale: Node2D
 var nearest := ""
 var _points: Dictionary = {}
 var _marker: Line2D
@@ -86,6 +87,9 @@ func setup(owner_world: Node2D) -> void:
 	voyage = preload("res://scripts/story/voyage.gd").new()
 	add_child(voyage)
 	voyage.setup(self)
+	finale = preload("res://scripts/story/finale.gd").new()
+	finale.story = self
+	add_child(finale)
 	if foundation.saves.error == "": ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
 func person_name(id: String) -> String:
@@ -132,6 +136,7 @@ func on_zone() -> void:
 	foundation.on_zone()
 	investigations.on_zone()
 	voyage.on_zone()
+	finale.on_zone()
 
 func on_travel(from: String, to: String) -> void:
 	event.transition(from,to)
@@ -140,11 +145,12 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(world.player): return
 	_cooldown = maxf(0,_cooldown-delta)
 	var active: bool = delta < .5 and foundation.focused and not foundation._was_hidden and ui.mode == "" and not world._transitioning
-	if not investigations.sea.active():
+	if not investigations.sea.active() and not finale.active():
 		if event.tick(minf(delta,.1),active):
 			ui.notify(content.event.arrival_notice)
 			save_checkpoint()
-	investigations.tick(minf(delta,.1),active)
+	if not finale.active(): investigations.tick(minf(delta,.1),active)
+	finale.tick()
 	audio.tick(delta,world,event.started() and not event.completed(),ui.mode=="dialogue")
 	_update_nearest()
 
@@ -200,11 +206,13 @@ func interact() -> void:
 			id = investigations.talk(actor_id)
 			if id == "": id = content.followups.get(actor_id, "")
 		start_dialogue(id)
+	elif nearest == "pearl_agree":
+		foundation.confirm("pearl_agree","Agree to meet Rashed at the dock?")
 	elif nearest == "voyage":
 		voyage.interact()
 	elif nearest in ["bed","mandoos"]:
 		foundation.execute(nearest)
-	elif investigations.interact(nearest):
+	elif finale.interact(nearest) or investigations.interact(nearest):
 		return
 	elif _points.has(nearest):
 		ui.notify(_points[nearest].text)
@@ -226,6 +234,7 @@ func _conversation_finished(id: String) -> void:
 	state.conversations[id] = true
 	for key: String in data.get("events",[]): state.events[key] = true
 	for key: String in data.get("discoveries",[]): state.discover(key)
+	if id == "rashed_pearl": investigations.install_pearl_agreement()
 	_cooldown = .4
 	save_checkpoint()
 

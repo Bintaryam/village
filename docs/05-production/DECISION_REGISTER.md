@@ -85,3 +85,7 @@ APPROVED DESIGN DIRECTION · Milestone 1: Rashed’s recovery is independent of 
 **APPROVED DESIGN DIRECTION** · The three stones now mark Alya’s savings. A separate site holds a pearl-diving cord without an assigned owner. A shell fossil replaces the button for future digs. Existing button entries, excavation flags and Mandoos contents stay valid. Aisha lends the tool from her existing home and keeps it in the centre of the fisher courtyard. House plaques identify both places before entry. Boys and ordinary men wear white ghitras and black agals. The initial Endless Sea now depicts swimmers without making the encounter mandatory.
 
 **PROPOSED IDEA** · The coral site beside an old mooring post just north of the dock is provisional. **UNRESOLVED** · Its route from Rashed’s possessions to that location is unknown to the player and undecided in the chronology.
+
+## Milestones 09–10
+
+**APPROVED DESIGN DIRECTION** · Salem recalls an older merchant buying the pearl. The unclaimed cache lies beside the shell-marked stone in the existing merchant courtyard. Identification and agreement are separate from possession. Crossing retains the pearl. Rashed uses it once to free his wife and leaves the crew in the water. Her later fate remains **INTENTIONALLY AMBIGUOUS**. The ending is fixed, and the optional sea visit and Alya and donkey investigations remain independent.

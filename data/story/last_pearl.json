@@ -1,0 +1,196 @@
+{
+  "cache": {
+    "id": "pearl_cache",
+    "at": [
+      281,
+      135
+    ],
+    "art": "shell_marker",
+    "find": "last_pearl",
+    "memory": "pearl_found",
+    "label": "Sand beside the shell stone",
+    "hint": "Loose sand beside a carved shell. A shovel might help.",
+    "feedback": "A pale pearl. Even in shadow it holds a little light."
+  },
+  "dialogues": {
+    "merchant_clue": {
+      "requires_discoveries": [
+        "pearl_lead"
+      ],
+      "discoveries": [
+        "merchant_clue"
+      ],
+      "events": [],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "An old merchant bought a pearl that kept its light even in a dark room. He died years ago. No one ever claimed what he left."
+        },
+        {
+          "actor": "fisherman",
+          "text": "His courtyard is northeast of the well, past the lane. The store is the rightmost door across the yard. You can look there."
+        }
+      ]
+    },
+    "identify_pearl": {
+      "requires_discoveries": [
+        "pearl_lead",
+        "merchant_clue",
+        "pearl_found"
+      ],
+      "discoveries": [
+        "pearl_identified"
+      ],
+      "events": [
+        "pearl_identified"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "That light in the shade. I remember it. You found the merchant’s pearl."
+        },
+        {
+          "actor": "fisherman",
+          "text": "I can tell you what it is. Rashed can tell you what he wants with it."
+        }
+      ]
+    },
+    "rashed_pearl": {
+      "requires_discoveries": [
+        "pearl_lead",
+        "pearl_identified"
+      ],
+      "discoveries": [
+        "rashed_informed"
+      ],
+      "events": [],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "You found it. It can bring her out. Only one person."
+        },
+        {
+          "actor": "sailor",
+          "text": "Will you come with me to the dock? Keep it with you for now."
+        }
+      ]
+    },
+    "sea_context": {
+      "requires_discoveries": [
+        "final_sea_visit",
+        "final_juma",
+        "final_bilal"
+      ],
+      "discoveries": [
+        "final_context"
+      ],
+      "events": [],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "That’s her, where the coral catches the light."
+        },
+        {
+          "actor": "sailor",
+          "text": "Juma, Bilal, Majid. They sailed with me. I caused their deaths. They’re still here."
+        },
+        {
+          "actor": "sailor",
+          "text": "One pearl, one person. If I use it for her, they stay."
+        }
+      ]
+    }
+  },
+  "discoveries": {
+    "merchant_clue": {
+      "title": "The merchant’s storeroom",
+      "summary": "Salem recalled an unclaimed luminous pearl bought by a merchant. His courtyard is northeast of the well. The store is the rightmost door across the yard.",
+      "kind": "lead",
+      "resolved_by": [
+        "pearl_found"
+      ]
+    },
+    "shell_cache": {
+      "title": "The shell-marked stone",
+      "summary": "The old pearl box was empty. A note says the finest pearl lies beneath the shell stone in the loose sand outside the store.",
+      "kind": "lead",
+      "resolved_by": [
+        "pearl_found"
+      ]
+    },
+    "pearl_found": {
+      "title": "A light in the sand",
+      "summary": "A pale pearl came out of the sand beside the carved shell. Its light held even in shadow.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "pearl_identified": {
+      "title": "The merchant’s pearl",
+      "summary": "Salem recognized the pearl by its light. Rashed may know more about what it can do.",
+      "kind": "lead",
+      "resolved_by": [
+        "rashed_informed"
+      ]
+    },
+    "rashed_informed": {
+      "title": "Rashed has seen the pearl",
+      "summary": "Rashed recognized its purpose. He asked me to accompany him to the dock.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "dock_agreement": {
+      "title": "Meet Rashed on the dock",
+      "summary": "I agreed to meet Rashed on the wooden dock. I still hold the pearl.",
+      "kind": "lead",
+      "resolved_by": [
+        "final_sea_visit"
+      ]
+    },
+    "final_sea_visit": {
+      "title": "Back on the still water",
+      "summary": "The pearl opened a way across. It still held its light.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "final_juma": {
+      "title": "Juma in the water",
+      "summary": "Rashed recognized Juma and remembered the comb he carved for his daughter.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "final_bilal": {
+      "title": "Bilal in the water",
+      "summary": "Rashed recognized Bilal by the cap his mother kept patching.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "final_majid": {
+      "title": "Majid in the water",
+      "summary": "Rashed recognized Majid and remembered the copper cup he tapped on the rail.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "final_context": {
+      "title": "One light, one passage",
+      "summary": "Rashed recognized his wife beyond the coral. He said that freeing her would leave his companions behind.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "final_choice": {
+      "title": "The last pearl",
+      "summary": "I gave Rashed the pearl. He used it to free his wife. The light went out, and the sailors remained in the water.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "last_shore": {
+      "title": "Rashed’s last shore",
+      "summary": "I saw Rashed change at the water’s edge and enter the sea.",
+      "kind": "encounter",
+      "resolved_by": []
+    }
+  }
+}

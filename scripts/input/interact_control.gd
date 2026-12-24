@@ -4,6 +4,13 @@ signal activated
 var available := false
 var _finger := -1
 
+func _ready() -> void:
+	visibility_changed.connect(clear_hidden_touch)
+
+func clear_hidden_touch() -> void:
+	# A modal can take ownership of touch-up after this button opens it.
+	if not is_visible_in_tree(): _finger = -1
+
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		_finger = -1

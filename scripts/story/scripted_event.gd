@@ -79,7 +79,7 @@ func pose(delta: float) -> void:
 			points.append_array(data.after)
 			var amount := clampf((state.dispersal-float(posmod(hash(id),5)))/maxf(1,float(config.dispersal_seconds)-4),0,1)
 			at = path_at(points,amount)
-			if amount>=1 and not data.get("stay",false):
+			if state.dispersal>=float(config.dispersal_seconds) and not data.get("stay",false):
 				actor.queue_free()
 				remaining.append(id)
 				continue

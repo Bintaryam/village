@@ -6,8 +6,16 @@ var scroll := 0.0
 var content_height := 0.0
 var _font: Font = ThemeDB.fallback_font
 
+var selected := 0
+
+func select_filter(index: int) -> void:
+	selected = index
+	scroll = 0
+	queue_redraw()
+
 func refresh(observations: Array) -> void:
 	entries = observations
+	select_filter(0)
 	queue_redraw()
 
 func scroll_by(amount: float) -> void:
@@ -19,7 +27,16 @@ func _draw() -> void:
 	var y := 14.0-scroll
 	if entries.is_empty():
 		draw_multiline_string(_font,Vector2(5,y+5),"Your observations will be kept here.",HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
+	var known := {}
+	for item: Dictionary in entries: known[item.id] = true
 	for entry: Dictionary in entries:
+		var kind: String = entry.get("kind","observation")
+		if selected and kind != ["","observation","lead","encounter"][selected]: continue
+		var resolved := false
+		for outcome in entry.get("resolved_by",[]):
+			if known.has(outcome): resolved = true
+		if entry.id == "aisha_shovel" and resolved and selected == 0: continue
+		draw_string(_font,Vector2(205,y),kind.capitalize()+(" · resolved" if resolved else ""),HORIZONTAL_ALIGNMENT_LEFT,103,10,Color("934c34"))
 		var stamp = entry.get("game_time")
 		var when: String = "Earlier observation | time unrecorded" if stamp==null else CLOCK.format_stamp(stamp)
 		draw_string(_font,Vector2(5,y),when,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))

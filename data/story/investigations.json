@@ -101,7 +101,7 @@
       "zone": "village",
       "at": [
         273,
-        400
+        405
       ],
       "pace": 5,
       "talk": [
@@ -159,7 +159,7 @@
     ]
   ],
   "shovel": {
-    "zone": "fisher",
+    "zone": "weaver",
     "at": [
       203,
       143
@@ -290,7 +290,7 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "If you’re looking for the shovel, I left it in the middle of the fisher courtyard."
+          "text": "You’re welcome to use my shovel."
         }
       ],
       "repeatable": true
@@ -467,6 +467,10 @@
         {
           "actor": "waiting_woman",
           "text": "I keep thinking I ought to bring them home. If you find them, would you bring them to me?"
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "Aisha lives just east of the donkey pen. Look in the middle of her yard."
         }
       ],
       "repeatable": false,
@@ -506,7 +510,7 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "Yes, I lent Rashed my shovel. I left it in the middle of the open yard at the Fisher’s House."
+          "text": "I lent it to Rashed. It’s out here in the middle of my courtyard."
         },
         {
           "actor": "woman_question",
@@ -597,7 +601,10 @@
       "title": "The Diving Cord",
       "summary": "I uncovered a braided pearl-diving cord with a working loop. I can keep it as evidence and ask a diver or fisherman about it.",
       "location": "South of the Fisher’s House",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "salem_cord_reply"
+      ]
     },
     "loose_button": {
       "title": "A Loose Pewter Button",
@@ -643,29 +650,38 @@
     },
     "three_stones": {
       "title": "Three Stones",
-      "summary": "Alya says her husband buried their household savings before leaving for the expedition. Three pale stones mark the spot south of the clay house. Aisha lent him a shovel. I could ask her at her courtyard.",
+      "summary": "Alya says her husband buried their household savings before leaving for the expedition. Three pale stones mark the spot south of the clay house. Aisha lent him a shovel. I could ask her at her courtyard. Her shovel lies in the open yard east of the donkeys.",
       "location": "Village",
       "kind": "lead",
-      "source": "Alya"
+      "source": "Alya",
+      "resolved_by": [
+        "alya_savings"
+      ]
     },
     "aisha_shovel": {
       "title": "Aisha’s Shovel",
-      "summary": "Aisha left her shovel in the middle of the open yard at the Fisher’s House. She said I can borrow it.",
-      "location": "Fisher courtyard",
+      "summary": "Aisha lent Rashed her shovel. She keeps it in the middle of her courtyard east of the donkeys.",
+      "location": "Aisha’s courtyard",
       "kind": "lead",
-      "source": "Aisha"
+      "source": "Aisha",
+      "resolved_by": [
+        "borrowed_shovel"
+      ]
     },
     "borrowed_shovel": {
       "title": "Borrowed Shovel",
-      "summary": "I took the shovel from the middle of the fisher courtyard. I can use it where the sand looks disturbed.",
-      "location": "Fisher courtyard",
+      "summary": "I borrowed the shovel in Aisha’s courtyard east of the donkeys. I can dig in disturbed sand.",
+      "location": "Aisha’s courtyard",
       "kind": "observation"
     },
     "alya_savings": {
       "title": "A Pouch under Three Stones",
       "summary": "I unearthed a tied pouch with gold beneath the three pale stones. I should show it to Alya.",
       "location": "South of the clay house",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "savings_returned"
+      ]
     },
     "savings_returned": {
       "title": "Alya’s Buried Savings",
@@ -691,7 +707,11 @@
       "title": "Living Coral",
       "summary": "I found a colourful piece of coral in damp sand by the old mooring post, just north of the dock. It looks unusually fresh. I could show it to someone who knows the sea.",
       "location": "Shoreline",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "salem_coral_reply",
+        "rashed_coral_reply"
+      ]
     },
     "salem_coral_reply": {
       "title": "Salem and the Coral",
@@ -714,39 +734,6 @@
       "kind": "encounter"
     }
   },
-  "signs": [
-    {
-      "id": "aisha_sign",
-      "at": [
-        281,
-        343
-      ],
-      "lines": [
-        "Aisha’s Courtyard"
-      ]
-    },
-    {
-      "id": "fisher_sign",
-      "at": [
-        454,
-        474
-      ],
-      "lines": [
-        "Fisher’s House",
-        "Rashed’s House"
-      ]
-    },
-    {
-      "id": "obaid_sign",
-      "at": [
-        221,
-        387
-      ],
-      "lines": [
-        "Obaid’s Courtyard"
-      ]
-    }
-  ],
   "mooring_post": [
     666,
     447

@@ -184,7 +184,10 @@ func _input(event: InputEvent) -> void:
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
 	elif mode=="notebook":
-		if Rect2(305,12,65,34).has_point(at) and _cooldown<=0: close()
+		if Rect2(22,14,280,30).has_point(at):
+			book.select_filter(int((at.x-22)/70))
+			queue_redraw()
+		elif Rect2(305,12,65,34).has_point(at) and _cooldown<=0: close()
 		get_viewport().set_input_as_handled()
 	elif _cooldown<=0:
 		if Rect2(6,3,91,28).has_point(at):
@@ -217,7 +220,9 @@ func _draw() -> void:
 		_text(Vector2(228,198),"Tap to show line" if dialogue_text.visible_characters>=0 else ("Listen..." if wait>0 else "Tap / E / Space  >"),10,132)
 	elif mode=="notebook":
 		_paper(Rect2(14,12,356,193))
-		_text(Vector2(28,36),"Notebook",15)
+		for i in range(4):
+			_text(Vector2(24+70*i,34),["All","Observations","Leads","Encounters"][i],10,69)
+		draw_rect(Rect2(24+70*book.selected,39,60,2),Color("934c34"))
 		_text(Vector2(309,34),"Close x",11,60)
 		draw_line(Vector2(28,44),Vector2(355,44),Color("a37d60"),1)
 		_text(Vector2(28,199),"Oldest first  |  Swipe to read",10,280)

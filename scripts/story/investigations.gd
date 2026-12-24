@@ -39,6 +39,7 @@ func on_zone() -> void:
 		props.set_script(SURFACE)
 		return
 	refresh_excavation()
+	install_animals()
 	if settled(): populate()
 
 func populate() -> void:
@@ -48,7 +49,9 @@ func populate() -> void:
 		if person.zone == zone_id: add_resident(person)
 	if zone_id == data.sailor.home and progress() >= 1:
 		add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
-	if zone_id == "village":
+
+func install_animals() -> void:
+	if story.world.zone_id == "village":
 		set_point("donkey_count", [220,403], "Count the donkeys")
 		for i in range(data.donkeys.size()):
 			var sprite := Sprite2D.new()
@@ -74,6 +77,12 @@ func progress() -> float:
 
 func tick(delta: float, walking_time: bool) -> void:
 	sea.tick()
+	for i in range(donkeys.size()):
+		var animal := donkeys[i]
+		var origin := EVENT.point(data.donkeys[i])
+		animal.position = origin + Vector2(round(sin(story.state.elapsed * .22 + i) * 3.0), 0)
+		animal.visible = i < animal_count()
+	if progress() >= 1: begin_rest()
 	if sea.active() or not settled(): return
 	if walking_time:
 		active_time += delta
@@ -82,6 +91,7 @@ func tick(delta: float, walking_time: bool) -> void:
 		if environment.sailor_rest >= float(data.sailor.departure_delay) and progress() < 1:
 			environment.sailor_walk = minf(1.0, progress() + delta / 12.0)
 			if progress() >= 1:
+				begin_rest()
 				if story.world.zone_id == data.sailor.home and not residents.has("sailor"):
 					add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 				story.save_checkpoint()
@@ -96,13 +106,16 @@ func tick(delta: float, walking_time: bool) -> void:
 			sailor.pose(at, story.world.player.position, delta)
 	for actor: Node2D in residents.values():
 		var at := EVENT.point(actor.definition.at)
+		if actor.actor_id == "keeper":
+			advance_keeper(delta if walking_time else 0.0)
+			at = EVENT.path_at([[339,354],[339,380],[285,405],[204,404]],story.state.environment.keeper_walk)
 		at.x += sin(active_time * .8 + at.y) * float(actor.definition.get("pace",0))
 		actor.speaking = story.event.speaker == actor.actor_id
 		actor.pose(at, story.world.player.position, delta)
-	for i in range(donkeys.size()):
-		var donkey := donkeys[i]
-		donkey.position = EVENT.point(data.donkeys[i]) + Vector2(round(sin(active_time * .22 + i) * 3.0), 0)
-		donkey.visible = i < animal_count()
+
+func advance_keeper(delta: float) -> void:
+	var env: Dictionary = story.state.environment
+	env.keeper_walk = minf(1.0,float(env.get("keeper_walk",0.0))+delta/5.0)
 
 func animal_count() -> int:
 	return 5 if story.foundation.clock.period() == "Midday" else 6
@@ -123,7 +136,7 @@ func advance_rest(game_minutes: float) -> void:
 
 func home_conversation() -> String:
 	var state: RefCounted = story.state
-	if not state.conversations.get("sailor_refusal", false):
+	if not state.events.get("rashed_awake",false) and not state.conversations.get("sailor_refusal", false):
 		return "sailor_refusal"
 	if not state.events.get("rashed_awake", false):
 		return "sailor_resting"
@@ -139,12 +152,16 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
-	if id != "sailor_refusal" or story.state.events.get("rashed_visited", false):
-		return
-	story.state.events.rashed_visited = true
+	if id == "sailor_refusal":
+		story.state.events.rashed_visited = true
+		begin_rest()
+
+func begin_rest() -> void:
+	if story.state.events.get("rashed_awake",false) or story.state.events.get("rashed_resting",false): return
 	story.state.events.rashed_resting = true
 	story.state.environment.rashed_rest_started = story.foundation.clock.minutes
 	story.state.environment.rashed_rest_elapsed = 0.0
+	story.state.environment.rashed_deadline = story.foundation.clock.minutes + rest_remaining()
 
 func talk(actor_id: String) -> String:
 	if actor_id == "fisherman":
@@ -201,8 +218,6 @@ func refresh_excavation() -> void:
 			set_point("shovel", data.shovel.at, "Borrow Aisha’s shovel", false)
 	if story.world.zone_id == "village":
 		add_prop("mooring_post", data.mooring_post)
-		for sign: Dictionary in data.signs:
-			add_sign(sign)
 		for spot: Dictionary in data.burials:
 			var dug: bool = story.state.environment.get(spot.id, false)
 			var sprite := add_prop("excavated" if dug else str(spot.art), spot.at)
@@ -213,28 +228,6 @@ func refresh_excavation() -> void:
 			elif has_shovel():
 				label = "Dig · " + label
 			set_point(spot.id, spot.at, label, false)
-
-func add_sign(sign: Dictionary) -> void:
-	var plaque := PanelContainer.new()
-	plaque.name = StringName(sign.id)
-	plaque.z_index = 2
-	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var wood := StyleBoxFlat.new()
-	wood.bg_color = Color("644633")
-	wood.border_color = Color("aa8058")
-	wood.set_border_width_all(1)
-	wood.content_margin_left = 4
-	wood.content_margin_right = 4
-	var label := Label.new()
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.text = "\n".join(sign.lines)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("fff1ce"))
-	plaque.add_theme_stylebox_override("panel", wood)
-	plaque.add_child(label)
-	props.add_child(plaque)
-	plaque.position = (EVENT.point(sign.at) - plaque.get_combined_minimum_size() / 2.0).round()
 
 func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()

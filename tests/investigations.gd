@@ -16,15 +16,15 @@ func run() -> void:
 	foundation = story.foundation
 	branch = story.investigations
 	world.open_zone("village")
-	check(branch.residents.is_empty() and branch.donkeys.is_empty(), "Empty before the gathering")
-	check(branch.props.has_node("aisha_sign") and branch.props.has_node("fisher_sign") and branch.props.has_node("obaid_sign"), "Entrance labels are present before the gathering")
+	check(branch.residents.is_empty() and branch.donkeys.size()==6, "Empty before the gathering")
+	check(not branch.props.has_node("aisha_sign"), "No permanent plaques")
 	for spot: Dictionary in branch.data.burials:
 		check(branch.props.has_node(spot.id) and story._points.has(spot.id), "Clue exists from the start: " + str(spot.id))
 		var at: Vector2 = story.EVENT.point(spot.at)
 		world.move_player_to(at + Vector2(-18, 0))
 		story._update_nearest()
 		check(story.nearest == spot.id and not story._marker.visible, "Clue is within approach range with no floating marker: " + str(spot.id))
-	world.open_zone("fisher","view")
+	world.open_zone("weaver","view")
 	check(branch.props.has_node("shovel") and not branch.has_shovel(), "The shovel is visible from the start")
 	world.open_zone("village")
 	world.move_player_to(Vector2(728,465))
@@ -58,7 +58,7 @@ func run() -> void:
 	branch.interact("sailor_bundle")
 	check(not story.state.has_discovery("sailor_bundle"),"Shovel required")
 	check(story.ui.toast.contains("shovel"), "Approaching loose sand tells the player which tool is needed")
-	world.open_zone("fisher","view")
+	world.open_zone("weaver","view")
 	branch.interact("shovel")
 	world.open_zone("village")
 	branch.interact("sailor_bundle")

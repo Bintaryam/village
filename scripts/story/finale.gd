@@ -205,7 +205,7 @@ func beat(seconds: float) -> void:
 
 func unlock() -> void:
 	story.world._transitioning = false
-	story.world.player.movement_enabled = true
+	story.world.player.movement_enabled = story.ui.mode == ""
 	story.save_checkpoint()
 
 func _input(input: InputEvent) -> void:

@@ -156,10 +156,23 @@ func run() -> void:
 	check(finish_topic("reckoning") and finish_topic("pearl_purpose") and story.state.has_discovery("pearl_lead"),"Dwelling unlocks lead")
 	foundation.developer.begin()
 	foundation.developer.chapter("Jasmine night")
+	check(world.player.position == Vector2(650,612),"Night checkpoint begins on walkable beach")
+	foundation.clock.set_hour(10)
+	branch.follow_jasmine(.1)
+	check(not story.state.has_discovery("night_reveal"),"Missed night does not mark encounter witnessed")
+	foundation.clock.minutes += 1440
+	foundation.clock.set_hour(21)
+	branch.follow_jasmine(1.0)
+	var night_snapshot: Dictionary = foundation.capture()
+	var night_trail: float = branch.trail
+	check(night_trail>0 and foundation.apply_snapshot(night_snapshot) and is_equal_approx(branch.trail,night_trail),"Following Alya survives a reload on the same night")
 	branch.follow_jasmine(17)
 	world.move_player_to(Vector2(339,382))
 	branch.follow_jasmine(.1)
 	check(story.ui.mode=="dialogue","Independent night encounter")
+	story.ui.close()
+	story._conversation_finished("night_voice")
+	check(branch.talk("waiting_woman")=="alya_after_night","Alya has an ordinary conversation after the encounter")
 	world.queue_free()
 	await process_frame
 	for failure in failures: push_error(failure)

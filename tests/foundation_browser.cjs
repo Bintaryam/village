@@ -15,10 +15,10 @@ const {chromium}=require('playwright');
  async function row(id){await page.waitForTimeout(260);for(let i=0;i<12;i++){const q=await state();const index=q.rows.findIndex(r=>r.id===id);assert.ok(index>=0,`Row ${id} exists in ${q.panel_title}`);const y=48+index*39-q.panel_scroll+17;if(y<55){await swipe(-85);continue}if(y>177){await swipe(85);continue}await tap(120,y);await page.waitForTimeout(100);return}throw Error('Could not reach menu row '+id)}
  async function menu(){await page.waitForTimeout(280);await tap(345,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  async function close(){await page.waitForTimeout(280);await tap(340,28);await page.waitForFunction(()=>window.__redIslandQA.mode==='')}
- async function shot(name){await page.screenshot({path:`build/browser-screenshots/v006/${name}.png`,scale:'css'})}
+ async function shot(name){await page.screenshot({path:`build/browser-screenshots/v009/${name}.png`,scale:'css'})}
  async function keyUntil(key,fn,arg){await page.keyboard.down(key);try{await page.waitForFunction(fn,arg)}finally{await page.keyboard.up(key)}}
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
- await fs.mkdir('build/browser-screenshots/v006',{recursive:true});
+ await fs.mkdir('build/browser-screenshots/v009',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
  assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.9');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
@@ -125,7 +125,9 @@ const {chromium}=require('playwright');
  await page.waitForTimeout(1150);await shot('18-transformation');
  await page.keyboard.press('Space');
  await page.waitForFunction(()=>window.__redIslandQA.panel_title.includes('The Last Pearl'));
- await shot('19-credits');await waitForDurableSave(['last_shore']);
+ await shot('19-credits');await close();
+ await page.waitForFunction(()=>window.__redIslandQA.pad);
+ await waitForDurableSave(['last_shore']);
  await page.reload();await ready();
  assert.equal((await state()).zone,'village');
  assert.equal((await state()).ending_frame,false);

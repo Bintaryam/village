@@ -18,7 +18,7 @@ class Body extends Control:
 	func _draw() -> void:
 		var y: float = 17.0-panel.scroll
 		for row: Dictionary in panel.rows:
-			var colour := Color("4d3e36") if not row.get("disabled",false) else Color("947b60")
+			var colour := Color("4d3e36") if not row.get("disabled",false) or row.id=="" else Color("947b60")
 			var x := 5.0
 			if panel.icons.has(row.get("icon","")):
 				draw_texture_rect(panel.icons[row.icon],Rect2(5,y-12,16,16),false)

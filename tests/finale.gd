@@ -131,7 +131,9 @@ func play_ending() -> void:
 	await create_timer(1.35).timeout
 	check(world.zone_id=="final_sea" and story.finale.has_pearl(),"Pearl opens the way without being spent")
 	var sea_time: float = app.clock.minutes
+	world.move_player_to(Vector2(216,172))
 	reload_state()
+	check(world.player.position==Vector2(216,172),"Legal position at the rail survives reload")
 	await create_timer(.2).timeout
 	check(is_equal_approx(app.clock.minutes,sea_time),"Clock stays frozen")
 	await story.finale.leave()
@@ -152,6 +154,7 @@ func play_ending() -> void:
 	reload_state()
 	await story.finale.release()
 	check(not story.finale.has_pearl(),"Reload cannot restore a spent pearl")
+	world._touch.show()
 	await story.finale.leave()
 	await process_frame
 	check(story.finale.cinematic,"Returning starts the transformation")
@@ -161,6 +164,7 @@ func play_ending() -> void:
 	await create_timer(1.1).timeout
 	check(story.state.events.get("game_completed",false) and app.panel.title.contains("Last Pearl"),"Completion opens credits")
 	app.close_panel()
+	check(world._touch.visible,"Credits restore the touch controls")
 	reload_state()
 	check(story.state.events.get("game_completed",false) and not story.finale.cinematic,"Completed save does not replay release or transformation")
 	check(app.apply_snapshot(pending),"Restore interrupted shoreline scene")

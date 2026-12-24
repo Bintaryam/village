@@ -124,10 +124,14 @@ func tick(delta: float, world: Node2D, gathering: bool, talking: bool) -> void:
 	var period: String = world.story.foundation.clock.period()
 	var shore_level := -11.0 if period in ["Midday","Night"] else -7.0
 	shore.volume_db = _db(shore_level,ambience)
-	crowd.volume_db = _db(-30.0 if talking else (-12.0 if gathering else -29.0),ambience)
+	# Once the beach empties, the murmur follows the families by the well.
+	var crowd_level := -12.0 if gathering else (-35.0 if period == "Midday" else -26.0)
+	crowd.position = Vector2(673,607) if gathering else Vector2(343,389)
+	crowd.max_distance = 950 if gathering else 260
+	crowd.volume_db = _db(crowd_level - (10 if talking else 0),ambience)
 	if world.zone_id == "village" and ambience > .01:
 		if not shore.playing: shore.play()
-		if gathering or world.story.investigations.settled():
+		if gathering or (world.story.investigations.settled() and period != "Night"):
 			if not crowd.playing: crowd.play()
 		else: crowd.stop()
 	else:

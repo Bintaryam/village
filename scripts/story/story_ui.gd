@@ -38,7 +38,7 @@ func _ready() -> void:
 	book = Control.new()
 	book.set_script(NOTEBOOK)
 	book.position = Vector2(28,53)
-	book.size = Vector2(328,136)
+	book.size = Vector2(328,122)
 	book.clip_contents = true
 	book.visible = false
 	add_child(book)
@@ -178,7 +178,7 @@ func _input(event: InputEvent) -> void:
 	var at := Vector2(-1,-1)
 	if event is InputEventScreenTouch and event.pressed and not event.canceled:
 		at = event.position
-		if mode=="notebook" and Rect2(16,45,352,148).has_point(at): _touch_scroll = event.index
+		if mode=="notebook" and Rect2(16,45,352,130).has_point(at): _touch_scroll = event.index
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: at = event.position
 	if at.x<0: return
 	if mode in ["panel","storage","digging"]: return
@@ -186,7 +186,11 @@ func _input(event: InputEvent) -> void:
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
 	elif mode=="notebook":
-		if Rect2(22,14,280,30).has_point(at):
+		if Rect2(15,176,98,28).has_point(at):
+			book.scroll_by(-book.content_height)
+		elif Rect2(271,176,98,28).has_point(at):
+			book.scroll_by(book.content_height)
+		elif Rect2(22,14,280,30).has_point(at):
 			book.select_filter(int((at.x-22)/70))
 			queue_redraw()
 		elif Rect2(305,12,65,34).has_point(at) and _cooldown<=0: close()
@@ -230,16 +234,30 @@ func _draw() -> void:
 		draw_rect(Rect2(24+70*book.selected,39,60,2),Color("934c34"))
 		_text(Vector2(309,34),"Close x",11,60)
 		draw_line(Vector2(28,44),Vector2(355,44),Color("a37d60"),1)
-		_text(Vector2(28,199),"Oldest first  |  Swipe to read",10,280)
+		draw_line(Vector2(28,177),Vector2(355,177),Color("a37d60"),1)
+		_text(Vector2(28,194),"< Earliest",11,83,Color("823d29"))
+		_text(Vector2(149,194),"Swipe to read",10,100,Color("775238"))
+		_text(Vector2(299,194),"Latest >",11,61,Color("823d29"))
 	else:
 		if clock!=null:
 			var stamp: Dictionary = clock.stamp()
 			draw_rect(Rect2(240,3,74,28),Color("302f28b8"))
+			if clock.is_night():
+				draw_circle(Vector2(303,11),4,Color("f9dfaf"))
+				draw_circle(Vector2(305,10),3,Color("4f4a42"))
+			else:
+				draw_circle(Vector2(303,11),3,Color("ffd488"))
+				for direction in [Vector2.UP,Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT]:
+					draw_rect(Rect2(Vector2(303,11)+direction*5,Vector2.ONE),Color("ffd488"))
 			_text(Vector2(245,14),"Day "+str(stamp.day),10,69,Color("fff3d8"))
 			_text(Vector2(245,26),clock.format_time(stamp),10,69,Color("fff3d8"))
 		_text(Vector2(147,213),("TEST | " if testing else "")+"v"+version+(" "+build_id if build_id!="" else ""),9,160,Color("fff3d8"))
 		draw_rect(Rect2(6,3,91,26),Color("302f28b8"))
-		_text(Vector2(12,20),"Notebook",11,83,Color("fff3d8"))
+		draw_rect(Rect2(14,9,11,14),Color("e5bd81"))
+		draw_rect(Rect2(16,9,1,14),Color("884831"))
+		draw_rect(Rect2(18,18,7,3),Color("fff0cf"))
+		draw_rect(Rect2(21,18,2,6),Color("a14b36"))
+		_text(Vector2(31,20),"Notebook",11,65,Color("fff3d8"))
 		draw_rect(Rect2(319,3,60,26),Color("302f28b8"))
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		if toast_time>0:

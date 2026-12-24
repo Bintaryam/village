@@ -50,6 +50,8 @@ const url = process.argv[2] || 'http://127.0.0.1:4173/story-qa/';
  const entries=(await state()).entries;
  assert.deepEqual(entries,['shore_gathering','returned_sailor','salem_account','waiting_return']);
  await tap(45,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='notebook');await page.waitForTimeout(300);await shot('05-notebook');
+ await tap(325,190);await page.waitForTimeout(150);assert.ok((await state()).scroll>100,'Jump to latest memory');
+ await tap(54,190);await page.waitForTimeout(150);assert.equal((await state()).scroll,0,'Jump to earliest memory');
  const stopped=(await state()).at;await page.keyboard.down('ArrowLeft');await page.waitForTimeout(200);await page.keyboard.up('ArrowLeft');assert.deepEqual((await state()).at,stopped);
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[await point(170,170)]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[await point(170,90)]});

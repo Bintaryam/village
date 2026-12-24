@@ -34,6 +34,8 @@ var target := Vector2.ZERO
 var focus := ""
 var pulls := 0
 var phase := 0.0
+var tug := 0.0
+var line_x := 0
 
 func setup(owner_story: Node2D) -> void:
 	story = owner_story
@@ -41,6 +43,7 @@ func setup(owner_story: Node2D) -> void:
 
 func on_zone() -> void:
 	pulls = 0
+	tug = 0
 	focus = ""
 	if story.world.zone_id == "fisher_store":
 		var glass := Sprite2D.new()
@@ -83,7 +86,10 @@ func signal_line(length: String) -> void:
 	if story.state.has_discovery("signal_reply"):
 		story.ui.notify("The line hangs slack now. The cup is still here.")
 		return
-	story.play("wood_step",-13)
+	line_x = 178 if length == "short" else 219
+	tug = .32 if length == "short" else .72
+	story.audio.sounds.wood_step.pitch_scale = 1.12 if length == "short" else .68
+	story.play("wood_step",-16)
 	if length != PATTERN[pulls]:
 		pulls = 0
 		story.ui.notify("Slack. The cuts between the lines read short, long, short.")
@@ -116,12 +122,42 @@ func travel(id: String, marker: String, memory := "") -> void:
 	story.save_checkpoint()
 
 func _process(delta: float) -> void:
-	if story.world.zone_id == "dhow":
+	if story.world.zone_id in ["dhow","dwelling","fisher_store"]:
 		phase += delta
+		tug = maxf(0,tug-delta)
 		queue_redraw()
 
 func _draw() -> void:
+	if story.world.zone_id == "dwelling":
+		# The bars on the three high windows break the light into slow ripples.
+		for x in [103,181,259]:
+			for pane in 4:
+				var start := Vector2(x+pane*6,61)
+				var offset := Vector2(14+round(sin(phase*.64+pane)*3),62)
+				draw_colored_polygon(PackedVector2Array([start,start+Vector2(5,0),
+					start+offset+Vector2(8,0),start+offset]),Color("a8e9e915"))
+				for row in 3:
+					var y := 15+row*15+roundf(sin(phase+pane*.5+row)*3)
+					draw_rect(Rect2(start+Vector2(roundf(offset.x*y/62),y),Vector2(6,1)),Color("cbf3ea35"))
+		var reach := clampf(1.0-story.world.player.position.distance_to(POINTS.dwelling.reef_coral)/75.0,0,1)
+		for i in 3:
+			var tip := Vector2(252+i*4,87+roundf(sin(phase*2+i)*2))
+			draw_line(Vector2(257,94),tip,Color("d86b57",reach))
+			draw_rect(Rect2(tip,Vector2(2,2)),Color("ffcd96",reach))
+		return
+	if story.world.zone_id == "fisher_store":
+		var reflection := int(phase*8)%56
+		if reflection < 17:
+			draw_rect(Rect2(180,49+reflection,15,1),Color("b3eff34a"))
+			draw_rect(Rect2(180,51+reflection,9,1),Color("b3eff327"))
+		return
 	if story.world.zone_id != "dhow": return
+	if tug > 0:
+		var progress := 1.0-tug/(.32 if line_x==178 else .72)
+		var lift := roundf(sin(progress*PI)*9)
+		draw_rect(Rect2(line_x,146-lift,2,38+lift),Color("ebc591"))
+		for side in [-1,1]:
+			draw_rect(Rect2(line_x+side*roundf(progress*11)-3,185,7,1),Color(.8,1,1,1-progress))
 	for i in 32:
 		var pos := Vector2(floor(fposmod(41*i+phase*4,384)),6+i*19%29+(171 if i%2 else 0))
 		draw_rect(Rect2(pos,Vector2(8,1)),Color("93c4c44d"))

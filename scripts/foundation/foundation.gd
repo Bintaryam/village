@@ -262,7 +262,7 @@ func execute(id: String) -> void:
 			story._points.erase("pearl_agree")
 			story.state.discover("dock_agreement")
 			if story.state.has_discovery("alya_savings") and not story.state.events.get("alya_savings_returned",false):
-				story.ui.notify("Rashed can wait. I can still return Alya’s savings.")
+				story.ui.notify("Khalfan can wait. I can still return Alya’s savings.")
 	elif id=="final_crossing":
 		close_panel()
 		story.finale.enter()
@@ -412,8 +412,8 @@ func branch_tools(id: String) -> void:
 	var branch: Node2D = story.investigations
 	if id=="investigate":
 		open_panel("Investigation testing",[
-			row("dev:branch:populated","Populated village"), row("dev:branch:home","Rashed’s courtyard"),
-			row("dev:branch:default","Rashed: resting"), row("dev:branch:evidence","Rashed: evidence response"),
+			row("dev:branch:populated","Populated village"), row("dev:branch:home","Khalfan’s courtyard"),
+			row("dev:branch:default","Khalfan: resting"), row("dev:branch:evidence","Khalfan: evidence response"),
 			row("dev:branch:rest_info","Rest: %.1f minutes left" % branch.rest_remaining()),
 			row("dev:branch:rest_duration","Toggle test duration (30 / 90 min)"),
 			row("dev:branch:rest_skip","Advance rest clock"),
@@ -527,7 +527,7 @@ func excavation_testing(action: String) -> void:
 			row(PATH+"toggle", "Grant or remove shovel"),
 			row(PATH+"play:alya_savings_return", "Return the savings"),
 			row(PATH+"play:salem_coral", "Show coral to Salem"),
-			row(PATH+"play:rashed_coral", "Show coral to Rashed"),
+			row(PATH+"play:rashed_coral", "Show coral to Khalfan"),
 			row(PATH+"both", "Checkpoint: both coral responses heard"),
 			row(PATH+"complete", "Checkpoint: all sites excavated"),
 			row(PATH+"inspect", "Inspect evidence and Mandoos"),

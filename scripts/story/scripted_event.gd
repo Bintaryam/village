@@ -41,7 +41,14 @@ func tick(delta: float, active: bool) -> bool:
 	return newly_started
 
 func install() -> void:
+	for actor: Node2D in actors.values():
+		if is_instance_valid(actor):
+			actor.hide()
+			actor.queue_free()
 	actors.clear()
+	if is_instance_valid(boat):
+		boat.hide()
+		boat.queue_free()
 	boat = null
 	if world.zone_id!="village" or not started(): return
 	boat = AnimatedSprite2D.new()

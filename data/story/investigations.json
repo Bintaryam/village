@@ -611,8 +611,12 @@
       "repeatable": false,
       "lines": [
         {
+          "speaker": "You",
+          "text": "Rashed dreamed of a split mast bound with red cloth. Do you remember it?"
+        },
+        {
           "actor": "fisherman",
-          "text": "I remember Juma carving teeth into a comb for his daughter. Bilal’s mother kept patching his old cap."
+          "text": "We bound that split before they sailed. Juma cut the strip from his own cloth. He carved a comb for his daughter with the same knife."
         },
         {
           "actor": "fisherman",
@@ -878,8 +882,12 @@
     },
     "deck_dream": {
       "title": "A Dream at Sea",
-      "summary": "Rashed described a deck alone at sea, a split mast bound in red. He called it a dream.",
-      "source": "Rashed"
+      "summary": "Rashed described a deck alone at sea, a split mast bound in red. He called it a dream. Salem knew their dhow. He might recognize the mast.",
+      "source": "Rashed",
+      "kind": "lead",
+      "resolved_by": [
+        "crew_room"
+      ]
     },
     "three_stones": {
       "title": "Three Stones",
@@ -925,7 +933,7 @@
     },
     "salem_cord_reply": {
       "title": "A Line to the Dhow",
-      "summary": "Salem says pearl divers signaled to the person tending their line. He could not tell who used this cord.",
+      "summary": "Salem says pearl divers signaled to the person tending their line. He could not tell who used this cord. If Rashed remembers the deck, tell Salem what he says.",
       "location": "Shoreline",
       "kind": "observation",
       "source": "Salem"

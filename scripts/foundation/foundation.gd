@@ -405,7 +405,8 @@ func dev_command(id: String) -> void:
 	elif id=="investigate" or id.begins_with("branch:"):
 		branch_tools(id.trim_prefix("branch:"))
 	elif id=="summary":
-		open_panel("Test state",[row("","Completed: "+str(story.event.completed()),"Gathering started: "+str(story.event.started()),true),row("","Visits: %d | Memories: %d" % [story.state.houses.size(),story.state.entries.size()],CLOCK.format_stamp(clock.stamp()),true),row("dev","Back")])
+		open_panel("Test state",[row("","Completed: "+str(story.event.completed()),"Gathering started: "+str(story.event.started()),true),row("","Visits: %d | Memories: %d" % [story.state.houses.size(),story.state.entries.size()],CLOCK.format_stamp(clock.stamp()),true),row("","Pearl: "+("spent" if story.finale.flag("pearl_spent") else ("held" if story.finale.has_pearl() else "not held")),"Identified: %s | Agreed: %s" % [story.finale.flag("pearl_identified"),story.finale.flag("finale_agreed")],true),
+			row("","Ending complete: "+str(story.finale.flag("game_completed")),"Crew context heard: "+str(story.state.has_discovery("final_context")),true),row("dev","Back")])
 
 func branch_tools(id: String) -> void:
 	var branch: Node2D = story.investigations

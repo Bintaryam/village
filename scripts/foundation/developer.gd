@@ -22,6 +22,7 @@ func exit_session() -> void:
 	if not active: return
 	active = false
 	app._save_pending = false
+	app.story.investigations.rest_override = 0.0
 	app.saves.debug_session = false
 	app.saves.protected_autosave = normal_protected
 	app.apply_snapshot(normal_snapshot)
@@ -43,7 +44,6 @@ func preset(definition: Dictionary) -> void:
 		app.clock.minutes = observation.minutes
 		app.story.state.discover(observation.id)
 	app.clock.minutes = definition.get("minutes",420)
-	app.story.event.install()
 	app.story.save_checkpoint()
 
 func chapter(label: String) -> void:
@@ -68,7 +68,7 @@ func chapter(label: String) -> void:
 			state.events.alya_savings_returned = true
 			memories = ["borrowed_shovel","three_stones","alya_savings","savings_returned"]
 			if label != "Alya memories": memories.append("alya_animals")
-			if label != "Obaid account": at = Vector2(650,635)
+			if label != "Obaid account": at = Vector2(650,612)
 			if label == "Jasmine night":
 				memories.append("night_path")
 				app.clock.set_hour(21)

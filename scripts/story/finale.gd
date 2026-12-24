@@ -157,6 +157,7 @@ func finish_ending() -> void:
 	if world._transitioning or world.zone_id != "village" or not flag("pearl_spent") or flag("transformation_completed"): return
 	world._transitioning = true
 	world.player.movement_enabled = false
+	var had_touch: bool = world._touch.visible
 	world._touch.hide()
 	story.ui.quiet_scene = true
 	story.ui.queue_redraw()
@@ -190,6 +191,7 @@ func finish_ending() -> void:
 	story.state.discover("last_shore")
 	story.foundation.save_at("village",DOCK)
 	unlock()
+	world._touch.visible = had_touch
 	story.foundation.show_credits()
 	# The fade remains behind the credits, then lifts on the village.
 	await world._fade_to(0.0,.5).finished

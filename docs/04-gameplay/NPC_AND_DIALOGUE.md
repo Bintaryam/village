@@ -1,5 +1,7 @@
 # NPC and dialogue design
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 Extend the existing data-driven dialogue and stable actor IDs. Use authored, short lines, speaker names already known to the player, skippable typewriter and mobile controls. Background villagers need ordinary greetings, not schedules or biographies. There are no live AI conversations or elaborate choice trees. The original gathering and dispersal are preserved.
 
 Each meaningful response checks event availability, player knowledge and whether that knowledge was actually shared. Maintain separate evidence-discovered and response-seen flags. If several topics are available, keep each available after another has been heard; short repeat responses prevent conversational spam without consuming undiscovered topics. On an early find, later introductions acknowledge what has already happened. Do not let NPCs know another character's testimony or a private discovery automatically. [Knowledge graph](../03-progression/KNOWLEDGE_GRAPH.md) defines the states and order examples.

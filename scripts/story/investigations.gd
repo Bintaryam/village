@@ -228,6 +228,18 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
+	if id in ["basket","sort","well_story"]:
+		var prop := Sprite2D.new()
+		prop.texture = load("res://assets/furniture/"+{"basket":"basket","sort":"rope","well_story":"jar_glaze"}[id]+".png")
+		prop.position = story.world.player.position+Vector2(9,-6)
+		prop.z_index = 2
+		story.world.zone.add_child(prop)
+		var lift := prop.create_tween()
+		lift.tween_property(prop,"position:y",prop.position.y-6,.35)
+		lift.tween_property(prop,"rotation",.25,.25)
+		lift.tween_property(prop,"rotation",0,.3)
+		story.ui.conversation_finished.connect(func(_key):
+			if is_instance_valid(prop): prop.queue_free(),CONNECT_ONE_SHOT)
 	if id == "identify_pearl": story.state.events.pearl_shown_salem = true
 	if id == "sailor_refusal":
 		story.state.events.rashed_visited = true
@@ -251,6 +263,7 @@ const TOPICS := {
 
 func topics(actor: String) -> Array:
 	var state: RefCounted = story.state
+	if actor=="waiting_woman" and state.has_discovery("night_reveal"): return ["alya_after_night"]
 	if actor=="sailor":
 		if not residents.has(actor): return ["sailor_rest"]
 		if not state.events.get("rashed_awake",false):

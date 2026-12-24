@@ -56,3 +56,7 @@ Adds four recognizable sand clues to the existing village. Aisha’s shovel is i
 ## v0.0.10 · Village polish
 
 Eleven more rooms reward inspection. Street details respond to distance, time and the gathering. Existing conversations support period-specific lines and recognition of earlier discoveries. The notebook jumps to either end of the active filter. The signal lines, mirror and dwelling have new visual feedback. No new story gates or save fields. Use the existing village, time, Mirror, Dhow signal and Dwelling checkpoints to compare.
+
+## v0.0.11 · Narrative reconstruction
+
+The revised investigation, conditional testimony and final sequence supersede earlier milestone descriptions. See [the author-only tracker](docs/05-production/RECONSTRUCTION.md) for save migration and testing.

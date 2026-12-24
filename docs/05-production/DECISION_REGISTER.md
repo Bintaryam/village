@@ -1,5 +1,13 @@
 # Decision register
 
+## Milestone 13 · supersedes earlier conflicts
+
+**CONFIRMED CANON** · The returned diver is Khalfan. Juma taught the protagonist to fish. Khalfan sinks the dhow by choice. Love, a prohibited human marriage in the mermaid’s community, and banishment motivate the search. Khalfan steals the pearl, frees his wife, transforms and destroys the dock. The protagonist remains trapped. Three later vessels show the cost. This is fictional mythology.
+
+**APPROVED DESIGN DIRECTION** · [Current scene contract](RECONSTRUCTION.md). Aisha must offer the shovel. No early mirror or pearl. Optional folklore remains independent.
+
+**REJECTED** · Old voluntary transfer, village return, marked mast, pull sequence, cup reward and instructions from the survivor. **INTENTIONALLY AMBIGUOUS** · Alya’s bargain, loss of children and the released wife’s future. **UNRESOLVED** · How the beach coral came ashore.
+
 **Baseline.** Prompt 01 records author decisions alongside v0.0.4 as deployed at `9574c7f`. Dates below use milestone references. Secret story information belongs here and in author documents until a player-facing reveal is approved.
 
 | Status | Source | Decision |

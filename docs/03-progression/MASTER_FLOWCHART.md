@@ -1,5 +1,7 @@
 # Master progression blueprint
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author spoilers · Prompt 03.** The original v0.0.4 investigation network is mapped in [PROGRESSION.md](../../PROGRESSION.md). This document combines implemented nodes (I), approved direction (A) and proposed connections (P); P requires creative approval. Names like `D01` below are planning IDs, not migrations or claims about existing runtime IDs. See [knowledge](KNOWLEDGE_GRAPH.md), [discoveries](DISCOVERY_MAP.md), [puzzles](../04-gameplay/PUZZLES_AND_INTERACTIONS.md) and [roadmap](../05-production/DEVELOPMENT_ROADMAP.md). The washed-ashore account and visible dhow staging remain unresolved; preserve the existing scene.
 
 Legend: solid arrows describe intended progression; dotted arrows offer optional or conditional connections. `M` indicates a provisional main-path node, `O` optional, `C` conditional, `X` one-time optional encounter. No one-time content is required for completion. The design deliberately leaves final gates undecided rather than inventing canon.

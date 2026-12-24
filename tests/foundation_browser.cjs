@@ -15,12 +15,12 @@ const {chromium}=require('playwright');
  async function row(id){await page.waitForTimeout(260);for(let i=0;i<12;i++){const q=await state();const index=q.rows.findIndex(r=>r.id===id);assert.ok(index>=0,`Row ${id} exists in ${q.panel_title}`);const y=48+index*39-q.panel_scroll+17;if(y<55){await swipe(-85);continue}if(y>177){await swipe(85);continue}await tap(120,y);await page.waitForTimeout(100);return}throw Error('Could not reach menu row '+id)}
  async function menu(){await page.waitForTimeout(280);await tap(345,16);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  async function close(){await page.waitForTimeout(280);await tap(340,28);await page.waitForFunction(()=>window.__redIslandQA.mode==='')}
- async function shot(name){await page.screenshot({path:`build/browser-screenshots/v0010/${name}.png`,scale:'css'})}
+ async function shot(name){await page.screenshot({path:`build/browser-screenshots/v0011/${name}.png`,scale:'css'})}
  async function keyUntil(key,fn,arg){await page.keyboard.down(key);try{await page.waitForFunction(fn,arg)}finally{await page.keyboard.up(key)}}
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
- await fs.mkdir('build/browser-screenshots/v0010',{recursive:true});
+ await fs.mkdir('build/browser-screenshots/v0011',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
- assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.10');await shot('01-home-morning');
+ assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.11');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
  await keyUntil('ArrowRight',()=>window.__redIslandQA.at[0]>=239);
  await page.waitForTimeout(180);assert.equal((await state()).nearest,'mandoos');
@@ -38,8 +38,8 @@ const {chromium}=require('playwright');
  await row('dev:checkpoints');await row('dev:preset:gathering');await page.waitForFunction(()=>window.__redIslandQA.dev && window.__redIslandQA.mode==='');
  await shot('04-named-cast');
  await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');assert.equal((await state()).speaker,'Aisha');
- const speakers=['Aisha','Rashed (Pearl diver)','Salem (Fisherman)','Rashed (Pearl diver)','Saeed','Rashed (Pearl diver)','Hamad (Elder)'];
- for(let i=0;i<7;i++){assert.equal((await state()).speaker,speakers[i]);await page.waitForFunction(()=>window.__redIslandQA.wait===0);if(i===1)await shot('05-rashed-dialogue');await tap(170,174);await page.waitForTimeout(70)}
+ const speakers=['Aisha','Khalfan (Pearl diver)','Salem (Fisherman)','Khalfan (Pearl diver)','Saeed','Khalfan (Pearl diver)','Hamad (Elder)'];
+ for(let i=0;i<7;i++){assert.equal((await state()).speaker,speakers[i]);await page.waitForFunction(()=>window.__redIslandQA.wait===0);if(i===1)await shot('05-khalfan-dialogue');await tap(170,174);await page.waitForTimeout(70)}
  await page.waitForFunction(()=>window.__redIslandQA.mode==='');await devMenu();await row('dev:time');await row('dev:hour:20');await page.waitForFunction(()=>window.__redIslandQA.mode==='');await shot('06-night-shore');
  await devMenu();await row('dev:travel');await row('dev:go:dates_sleep');await page.waitForFunction(()=>window.__redIslandQA.mode==='');await shot('07-home-night');
  await keyUntil('ArrowLeft',()=>window.__redIslandQA.at[0]<=145);await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=111);
@@ -82,7 +82,7 @@ const {chromium}=require('playwright');
   await tap(350,176);
   await page.waitForFunction(id=>window.__redIslandQA.entries.includes(id) && window.__redIslandQA.mode==='',id);
  }
- const buriedEntries=['borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
+ const buriedEntries=['aisha_shovel','borrowed_shovel','alya_savings','sailor_bundle','shell_fossil','living_coral'];
  await waitForDurableSave(buriedEntries);
  await page.reload();await ready();
  assert.deepEqual((await state()).entries,buriedEntries,'Excavation memories survive a real browser reload in order');
@@ -98,40 +98,23 @@ const {chromium}=require('playwright');
  await waitForDurableSave(['final_sea_visit']);
  await page.reload();await ready();await page.keyboard.press('0');
  assert.equal((await state()).zone,'final_sea','Final sea has a real reload checkpoint');
- assert.ok(!(await state()).entries.includes('final_choice'));
+ assert.ok(!(await state()).entries.includes('lost_light'));
  await shot('17-final-sea');
- for(const id of ['final_juma','final_bilal','final_majid','final_handoff']){
+ for(const id of ['final_juma','final_bilal','final_majid','rescue_point']){
   await keyUntil('ArrowRight',target=>window.__redIslandQA.nearest===target || window.__redIslandQA.at[0]>=340,id);
   await page.waitForTimeout(400);await tap(350,176);
  }
- await page.waitForFunction(()=>window.__redIslandQA.mode==='dialogue');
- for(let i=0;i<3;i++){
-  await page.waitForTimeout(380);await tap(170,174);
- }
- await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_context'));
- await page.waitForFunction(()=>window.__redIslandQA.interaction_ready);
- await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel');await row('cancel');
- await page.waitForFunction(()=>window.__redIslandQA.mode==='');
- assert.ok(!(await state()).entries.includes('final_choice'));
- await page.waitForFunction(()=>window.__redIslandQA.interaction_ready);
- await tap(350,176);await page.waitForFunction(()=>window.__redIslandQA.mode==='panel');await row('confirm');
- await page.waitForFunction(()=>window.__redIslandQA.entries.includes('final_choice') && !window.__redIslandQA.transition);
- await waitForDurableSave(['final_choice']);
- await page.reload();await ready();await page.keyboard.press('0');
- assert.equal((await state()).zone,'final_sea');
- assert.equal((await state()).entries.filter(id=>id==='final_choice').length,1);
- await keyUntil('ArrowLeft',()=>window.__redIslandQA.ending_frame || window.__redIslandQA.at[0]<=89);
- await page.waitForFunction(()=>window.__redIslandQA.ending_frame);
- await page.waitForTimeout(1150);await shot('18-transformation');
- await page.keyboard.press('Space');
- await page.waitForFunction(()=>window.__redIslandQA.panel_title.includes('The Last Pearl'));
- await shot('19-credits');await close();
- await page.waitForFunction(()=>window.__redIslandQA.pad);
- await waitForDurableSave(['last_shore']);
- await page.reload();await ready();
- assert.equal((await state()).zone,'village');
- assert.equal((await state()).ending_frame,false);
- assert.equal((await state()).entries.filter(id=>id==='last_shore').length,1);
+ await page.waitForFunction(()=>window.__redIslandQA.beat===2);
+ await shot('18-theft');
+ await page.waitForFunction(()=>window.__redIslandQA.beat===4);await page.waitForTimeout(1900);await shot('18-transformation');
+ await waitForDurableSave(['lost_light']);
+ await page.waitForFunction(()=>window.__redIslandQA.beat===6);await shot('18-swimming');
+ for(const beat of [7,8,9]){await page.waitForFunction(b=>window.__redIslandQA.beat===b,beat);await page.waitForTimeout(2900);await shot('18-boat-'+beat)}
+ await page.waitForFunction(()=>window.__redIslandQA.beat===12);
+ await shot('19-credits');await page.waitForTimeout(2000);await page.reload();await ready();
+ assert.equal((await state()).beat,12);
+ assert.equal((await state()).entries.filter(id=>id==='lost_light').length,1);
+ await row('restart');await row('confirm');await page.waitForFunction(()=>window.__redIslandQA.zone==='dates_sleep');
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(350);await shot('08-portrait-clock');
  assert.deepEqual(errors,[]);await browser.close();
  console.log('Phone-emulated foundation and finale passed: home, mandoos, named cast, clock pause, night lighting, sleep, mobile developer gesture, isolated checkpoints, autosave, settings, Endless Sea recovery, excavation and reload, confirmed restart and portrait HUD.');

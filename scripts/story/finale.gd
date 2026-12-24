@@ -1,7 +1,7 @@
 extends Node2D
 ## Save the current beat and its consequence together. Reload replays only its visuals.
 const SURFACE := preload("res://scripts/story/sea_surface.gd")
-const WATER := preload("res://assets/investigation/sea.png")
+const WATER := preload("res://assets/investigation/open_water.png")
 const PERSON := preload("res://assets/investigation/presence.png")
 const CHANGE := preload("res://assets/investigation/transformation.png")
 const BOAT := preload("res://assets/environment/dhow_0.png")
@@ -118,6 +118,7 @@ func advance(number: int) -> void:
 	world._camera.offset = Vector2.ZERO
 	world._touch.visible = had_pad and stage==6
 	world.player.visible = stage<6
+	if stage>=6: world.zone.get_node("Ground").texture = WATER
 	story.state.environment.last_beat = stage
 	story.state.events[FLAGS[stage]] = true
 	if stage==3: story.state.discover("lost_light")
@@ -158,7 +159,7 @@ func swimmer(at: Vector2, hero := false) -> void:
 
 func incident(index: int, t: float) -> void:
 	var shade: Color = [Color("ebb480"),Color("8493be"),Color("bddee0")][index]
-	draw_texture_rect_region(WATER,Rect2(118,30,404,260),Rect2(0,0,404,135),shade)
+	draw_texture_rect_region(WATER,Rect2(118,30,404,260),Rect2(0,0,404,260),shade)
 	var boat := Vector2(314+index*5,131+round(sin(t*24)*(2+7*t)))
 	if index==0: boat.y += 111*smoothstep(.39,.81,t)
 	draw_texture_rect(BOAT,Rect2(boat-Vector2(106,79),Vector2(212,158)),false,shade)
@@ -169,12 +170,12 @@ func incident(index: int, t: float) -> void:
 		draw_texture_rect_region(CHANGE,Rect2(398-70*t,176,32,32),Rect2(160,0,32,32),shade)
 	for i in 53:
 		var y := 194+i%13*5-roundi(t*67) if index==0 else 193+i%13*5
-		draw_rect(Rect2(128+(i*51+int(t*166))%384,y+round(6*sin(i+t*22)),38,3),Color("78a6a6"))
+		draw_rect(Rect2(128+(i*51+int(t*166))%384,y+round(6*sin(i+t*22)),8+i%21,1+i%2),Color("8db7b7b8"))
 	if index==1:
 		for i in 88:
 			var drop := Vector2(132+i*57%380,50+fmod(i*41+t*512,220))
 			draw_line(drop,drop+Vector2(-3,7),Color("c8e6ea80"))
-	if index==0 and t>.47: draw_texture_rect_region(WATER,Rect2(128,202-70*t,384,140),Rect2(0,0,384,130),shade)
+	if index==0 and t>.47: draw_texture_rect_region(WATER,Rect2(128,202-70*t,384,140),Rect2(0,165,384,140),shade)
 	caption(["Later, at dusk   ·   “Someone’s calling! Over there!”","Another voyage   ·   “Stay back. It could be Bu Darya.”","“I know that voice. Bu Darya!”"][index])
 	draw_rect(Rect2(112,20,430,290),Color(0,0,0,maxf(1-t*9,smoothstep(.71,.82,t))))
 
@@ -192,13 +193,13 @@ func _draw() -> void:
 		var at := Vector2(365,129)
 		if stage==1:
 			at += Vector2(9,36)*(1-smoothstep(.0,.46,t))
-			caption("Khalfan   ·   “I saw you digging. I know the way. Give it here.”")
+			caption("Khalfan   ·   “I heard you went to the merchant’s.”" if t<.48 else "“I know how to reach him. Give me the pearl.”")
 		if stage==2:
-			at.x -= 23*sin(PI*t)
-			caption("“No!”   His fingers wrench mine apart.")
-		if stage==3: caption("“My love. Come up.”")
-		if stage==4: caption("Juma   ·   “He cut us loose. He heard every one of us.”")
-		if stage==5: at+=Vector2(76*t,19*t)
+			at.x -= 34*sin(PI*t)
+			caption("“No, Khalfan. I can do it.”" if t<.47 else "“Let go of my hand!”")
+		if stage==3: caption("“My love. Come up.”" if t<.6 else "Juma   ·   “He’s leaving us again.”")
+		if stage==4: caption("Juma   ·   “He sank our dhow. He heard us calling.”")
+		if stage==5: at+=Vector2(86*t,-22*t+sin(PI*t)*18)
 		var frame := clampi(int(t*6),0,5) if stage==4 else (5 if stage==5 else 0)
 		draw_texture_rect_region(CHANGE,Rect2(at.round(),Vector2(32,32)),Rect2(frame*32,0,32,32),Color(1,1,1,1-t if stage==5 else 1.0))
 		if stage<=3:
@@ -210,7 +211,7 @@ func _draw() -> void:
 			draw_texture(PERSON,Vector2(406+65*freed,104-22*freed),Color(1,1,1,.84*(1-freed)))
 	if stage>=5:
 		var edge := roundf(388-270*t) if stage==5 else 108.0
-		draw_texture_rect_region(WATER,Rect2(edge,142,512-edge,45),Rect2(edge,30,512-edge,45))
+		if stage==5: draw_texture_rect_region(WATER,Rect2(edge,142,512-edge,48),Rect2(edge,142,512-edge,48))
 		if stage==5:
 			for i in 10:
 				draw_rect(Rect2(edge+i*5,145+i*7%33,4,8),Color("b38758"))
@@ -220,5 +221,6 @@ func _draw() -> void:
 		else:
 			swimmer(Vector2(331,164)+drift.round(),true)
 			for i in maxi(0,mini(3,stage-6))*3:
-				swimmer(Vector2(183+i*32,130+i*23%81))
+				var arrival := 12*(1-smoothstep(.82,.95,t)) if stage<=9 and i/3==stage-7 else 0.0
+				swimmer(Vector2(183+i*32,130+i*23%81+arrival))
 			if stage==10: draw_rect(Rect2(112,20,430,290),Color(.04,.12,.16,smoothstep(.4,1,t)))

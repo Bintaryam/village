@@ -6,7 +6,7 @@ const POINTS := {
 		"crew_goods":Vector2(112,137),"deck_tools":Vector2(234,82),
 		"turned":Vector2(195,145),"passage":Vector2(297,103)},
 	"dwelling":{"stairs":Vector2(192,152),"two_places":Vector2(135,95),
-		"rashed_mark":Vector2(202,88),"reef_coral":Vector2(257,99),"pearl_rule":Vector2(191,62)}
+		"rashed_mark":Vector2(202,88),"reef_coral":Vector2(257,99),"pearl_rule":Vector2(187,65)}
 }
 const TITLES := {
 	"mirror":"Look into the mirror","return":"Return through glass",

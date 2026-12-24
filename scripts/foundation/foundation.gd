@@ -352,7 +352,7 @@ func dev_command(id: String) -> void:
 	elif id=="checkpoints":
 		var rows: Array = []
 		for point: Dictionary in config.checkpoints: rows.append(row("dev:preset:"+point.id,point.name))
-		for label in ["Crew context","Mirror","Dhow signal","After signal","Confrontation","Dwelling","Revelations","Pearl lead","Alya memories","Obaid account","Jasmine night","Midday pen"]:
+		for label in DEVELOPER.CHAPTERS:
 			rows.append(row("dev:chapter:"+label,label))
 		rows.append(row("dev:ending","Finale checkpoints"))
 		open_panel("Test checkpoint",rows)
@@ -362,8 +362,8 @@ func dev_command(id: String) -> void:
 			rows.append(row("dev:chapter:"+label,label))
 		open_panel("Finale checkpoints",rows)
 	elif id.begins_with("chapter:"):
-		developer.chapter(id.trim_prefix("chapter:"))
 		close_panel()
+		developer.chapter(id.trim_prefix("chapter:"))
 	elif id.begins_with("preset:"):
 		for point: Dictionary in config.checkpoints:
 			if point.id==id.trim_prefix("preset:"): developer.preset(point)
@@ -401,8 +401,12 @@ func dev_command(id: String) -> void:
 	elif id=="investigate" or id.begins_with("branch:"):
 		branch_tools(id.trim_prefix("branch:"))
 	elif id=="summary":
-		open_panel("Test state",[row("","Completed: "+str(story.event.completed()),"Gathering started: "+str(story.event.started()),true),row("","Visits: %d | Memories: %d" % [story.state.houses.size(),story.state.entries.size()],CLOCK.format_stamp(clock.stamp()),true),row("","Pearl: "+("spent" if story.finale.flag("pearl_spent") else ("held" if story.finale.has_pearl() else "not held")),"Identified: %s | Agreed: %s" % [story.finale.flag("pearl_identified"),story.finale.flag("finale_agreed")],true),
-			row("","Ending complete: "+str(story.finale.flag("game_completed")),"Crew context heard: "+str(story.state.has_discovery("final_context")),true),row("dev","Back")])
+		var rows := [row("dev","Back"),row("","Ending beat "+str(story.finale.stage),"Pearl held: "+str(story.finale.has_pearl()),true)]
+		for actor in story.investigations.TOPICS:
+			for topic in story.investigations.topics(actor): rows.append(row("",story.person_name(actor),topic,true))
+		for key in story.state.events: rows.append(row("",key,str(story.state.events[key]),true))
+		for key in story.state.conversations: rows.append(row("",key,"Spoken",true))
+		open_panel("Knowledge and topics",rows)
 
 func branch_tools(id: String) -> void:
 	var branch: Node2D = story.investigations
@@ -456,7 +460,7 @@ func branch_tools(id: String) -> void:
 		return
 	if id == "audio":
 		var rows: Array = []
-		for sample in ["theme","sand","stone","wood_step","rug","dig"]:
+		for sample in ["theme","night","undertow","cry","collapse","sand","stone","wood_step","rug","dig"]:
 			rows.append(row("dev:branch:play:"+sample,sample.replace("_"," ").capitalize()))
 		open_panel("Audio previews",rows)
 		return
@@ -597,6 +601,7 @@ func excavation_testing(action: String) -> void:
 		var dialogue: Dictionary = story.content.dialogues[target]
 		for spot: Dictionary in branch.data.burials:
 			if spot.memory in dialogue.get("requires_discoveries",[]): branch.record_excavation(spot)
+		for prerequisite in dialogue.get("requires_discoveries",[]): story.state.discover(prerequisite)
 		match target:
 			"aisha_shovel": story.world.open_zone("weaver","view")
 			"rashed_coral":

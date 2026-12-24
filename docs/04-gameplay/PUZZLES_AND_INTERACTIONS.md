@@ -1,5 +1,7 @@
 # Puzzles and interactions
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Catalogue.** P01 and P02 are implemented. Proposed later spaces and solutions require approval. Visual cues must accompany essential sound. Clues should be available without a particular optional encounter, support discovery before dialogue, and preserve a safe way out. Each test is an isolated developer preset, not a normal save modification. Refer to [items](ITEMS_AND_ABILITIES.md) and [nodes](../03-progression/MASTER_FLOWCHART.md).
 
 | ID / place | Motivation, clues and requirements | Proposed solution and alternatives | Reward, story, notebook, class | Developer testing |

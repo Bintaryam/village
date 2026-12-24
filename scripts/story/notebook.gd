@@ -34,16 +34,15 @@ func _draw() -> void:
 		var resolved := false
 		for outcome in entry.get("resolved_by",[]):
 			if known.has(outcome): resolved = true
-		if entry.id == "aisha_shovel" and resolved and selected == 0: continue
 		drawn = true
 		draw_string(_font,Vector2(205,y),kind.capitalize()+(" · resolved" if resolved else ""),HORIZONTAL_ALIGNMENT_LEFT,103,10,Color("934c34"))
 		var stamp = entry.get("game_time")
 		var when: String = "Earlier observation | time unrecorded" if stamp==null else CLOCK.format_stamp(stamp)
 		draw_string(_font,Vector2(5,y),when,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))
 		y += 18
-		var title := "%02d   %s" % [int(entry.sequence),entry.title]
-		draw_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_LEFT,302,12,ink)
-		y += 19
+		var title: String = entry.title
+		draw_multiline_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_CENTER,310,12,-1,ink)
+		y += _font.get_multiline_string_size(title,HORIZONTAL_ALIGNMENT_CENTER,310,12).y+5
 		var summary: String = entry.summary
 		draw_multiline_string(_font,Vector2(5,y),summary,HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
 		y += _font.get_multiline_string_size(summary,HORIZONTAL_ALIGNMENT_LEFT,302,12).y+10

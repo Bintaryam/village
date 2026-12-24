@@ -20,6 +20,7 @@ def sea():
     for _ in range(1200):
         x,y = rng.randrange(512),rng.randrange(320)
         line(draw, [(x,y),(x+rng.randrange(2,14),y)], rng.choice(('#507577','#42676e','#5c8080','#4a7277')))
+    image.save(OUT/"open_water.png")
     dock = Image.new('RGBA',(896,656))
     pier(ImageDraw.Draw(dock))
     cropped = dock.crop((631,448,750,495))

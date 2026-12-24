@@ -1,5 +1,7 @@
 # Red Island game design
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Design blueprint · Prompt 03 · author spoilers.** Preserve the existing village, player controller, gatherings, mobile interaction, journal, time, saves, Web export and deployment. [Repository audit](../05-production/REPOSITORY_AUDIT.md) identifies what is implemented; this document describes approved direction and proposals, not completed gameplay. Existing root [opening design](../../GAME_DESIGN.md) remains historical reference.
 
 ## Core loop and systems

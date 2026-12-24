@@ -180,7 +180,7 @@
       "memory": "alya_savings",
       "ownership": "Held for the household",
       "hint": "Three pale stones mark loose sand. A shovel would help.",
-      "feedback": "More than I expected. What else is buried around the village?"
+      "feedback": "Household gold. What else lies under the sand?"
     },
     {
       "id": "sailor_bundle",
@@ -276,31 +276,6 @@
       "requires_discoveries": [
         "sailor_evidence"
       ]
-    },
-    "alya_ordinary": {
-      "requires": [
-        "shoreline_gathering.completed"
-      ],
-      "lines": [
-        {
-          "actor": "waiting_woman",
-          "text": "I kept filling his cup. After a while I started leaving it empty."
-        }
-      ]
-    },
-    "aisha_repeat": {
-      "requires": [
-        "shoreline_gathering.completed"
-      ],
-      "lines": [
-        {
-          "actor": "woman_question",
-          "text": "You’re welcome to use my shovel.",
-          "after_discovery": "borrowed_shovel",
-          "after_text": "Keep it as long as you need."
-        }
-      ],
-      "repeatable": true
     },
     "hamad_greeting": {
       "requires": [
@@ -421,7 +396,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Forgive me. I’m exhausted. I need some rest. Perhaps we can speak later."
+          "text": "Forgive me. I need to lie down. Will you check on Alya by the shore?"
         }
       ],
       "repeatable": false
@@ -430,7 +405,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Come back in a little while."
+          "text": "A little longer, please. Salem should still be down by the boats."
         }
       ],
       "repeatable": true
@@ -449,7 +424,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "You’ve grown. Juma used to say you could catch a fish in a dry bucket."
+          "text": "You came back. Juma used to say you could catch a fish in a dry bucket."
         },
         {
           "speaker": "Me",
@@ -476,11 +451,11 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Khalfan and I grew up on that jetty. He’d stay out till dark. Said he missed the sea even standing here."
+          "text": "Khalfan and I grew up on that jetty. Even standing there he’d say he missed the sea."
         },
         {
           "actor": "fisherman",
-          "text": "Fever kept me ashore. He sailed in my place. He’d have done anything for me."
+          "text": "Fever kept me ashore. He sailed in my place. He’d have done anything for me. Lend a hand with this gear?"
         }
       ]
     },
@@ -625,7 +600,7 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "I’ve seen coral all my life. By the time it washes up, the colour goes. That looks freshly lifted."
+          "text": "I’ve seen coral all my life. That looks freshly lifted. I couldn’t tell you from where."
         }
       ],
       "repeatable": false,
@@ -683,7 +658,7 @@
         },
         {
           "actor": "fisherman",
-          "text": "I wouldn’t put a name to this one. Did Khalfan remember anything after he slept?"
+          "text": "I can’t name its owner. Has Khalfan said anything about Juma yet? Ask at the house southwest of here."
         }
       ]
     },
@@ -714,7 +689,7 @@
         },
         {
           "actor": "fisherman",
-          "text": "We kept his spare gear across Khalfan’s yard, southwest of the dock. Middle door. See what’s still there."
+          "text": "His spare gear was by the mirror across Khalfan’s yard, southwest of the dock. Middle door. See what’s still there."
         }
       ]
     },
@@ -779,6 +754,10 @@
         {
           "actor": "sailor",
           "text": "I went back. Again and again. We married. She gave me a little branch of living coral."
+        },
+        {
+          "actor": "sailor",
+          "text": "She never asked me to give anything up. I was the one who couldn’t bear to leave."
         },
         {
           "actor": "sailor",
@@ -908,6 +887,10 @@
         {
           "actor": "sailor",
           "text": "Juma always left that long tail so you could undo it with wet hands. His whole fishing line fits on a little cork float."
+        },
+        {
+          "actor": "sailor",
+          "text": "I heard his voice again in my sleep."
         }
       ]
     },
@@ -927,7 +910,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "His float? He threw it back on deck to free his hands when he went under."
+          "text": "Juma threw his cork float onto the deck to free his hands when he went under."
         },
         {
           "speaker": "Me",
@@ -955,6 +938,9 @@
           "actor": "sailor",
           "text": "She used to count those coins out twice, just to hear them ring. Thank you for looking in on her."
         }
+      ],
+      "unless_discoveries": [
+        "rescue_account"
       ]
     },
     "sort": {
@@ -973,11 +959,15 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Leave the floats out to dry. Hand me that heavy line. Yes, the one that goes down with the diver."
+          "text": "Leave the floats out to dry. Hand me the thick line. Yes, that one. Feel how the fibres swell?"
         },
         {
           "actor": "fisherman",
           "text": "Bilal tied his with his left hand. His family still sets his place. I’ve been looking for a loose diving cord south of Khalfan’s gate."
+        },
+        {
+          "actor": "fisherman",
+          "text": "I used to laugh at Hamad’s stories about cries out at sea. Lately I keep thinking of one."
         }
       ]
     },
@@ -1059,7 +1049,7 @@
         }
       ]
     },
-    "father": {
+    "boy": {
       "topic": "Ask about his father",
       "who": "child_question",
       "requires": [
@@ -1075,7 +1065,8 @@
           "actor": "child_question",
           "text": "If you find Juma, tell him I can bait my own hook now. Did he have his float with him?"
         }
-      ]
+      ],
+      "unless_discoveries": []
     },
     "reply": {
       "topic": "Tell Saeed about the float",
@@ -1101,7 +1092,7 @@
       ]
     },
     "well_story": {
-      "topic": "Offer Hamad a drink",
+      "topic": "Offer Hamad water from the well",
       "who": "villager_space",
       "requires": [
         "shoreline_gathering.completed"
@@ -1174,7 +1165,7 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Keep what you find close. I wish I’d listened to you sooner."
+          "text": "Keep what you find close. I wish I’d listened sooner."
         }
       ]
     },
@@ -1218,17 +1209,42 @@
       "lines": [
         {
           "speaker": "Me",
-          "text": "Someone stood there as the men called. He turned his back."
+          "text": "I saw the patched mat. Someone stood on deck as the men called. He turned his back."
         },
         {
           "actor": "fisherman",
-          "text": "I was going to tell you it was grief. Then you described the mat. I was there when she stitched it."
+          "text": "I was going to call it grief. Then you described the patch on the mat. I was there when she stitched it."
         },
         {
           "actor": "fisherman",
           "text": "Don’t give Khalfan anything you find. I need to know why my friend came back alone."
         }
       ]
+    },
+    "alya_ordinary": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "Some mornings I still wake before the boats come in."
+        }
+      ]
+    },
+    "aisha_repeat": {
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "lines": [
+        {
+          "actor": "woman_question",
+          "text": "You’re welcome to use my shovel.",
+          "after_discovery": "borrowed_shovel",
+          "after_text": "Keep the shovel as long as you need."
+        }
+      ],
+      "repeatable": true
     }
   },
   "discoveries": {
@@ -1334,7 +1350,7 @@
     },
     "salem_cord_reply": {
       "title": "A Line to the Dhow",
-      "summary": "Salem says pearl divers signaled to the person tending their line. He could not tell who used this cord. If Khalfan remembers the deck, tell Salem what he says.",
+      "summary": "Salem explained how a tender on the dhow holds the diver’s line. I should compare Khalfan’s memories of the deck with Salem’s.",
       "location": "Shoreline",
       "kind": "observation",
       "source": "Salem"
@@ -1399,13 +1415,13 @@
     },
     "deck_tools": {
       "title": "An Empty Loop",
-      "summary": "A left-handed knot like Bilal’s. A man below begged his tender to pull.",
+      "summary": "The line was looped left-handed. I heard someone beg the man on deck to pull.",
       "kind": "observation",
       "resolved_by": []
     },
     "crew_room": {
       "title": "What Juma Took",
-      "summary": "Salem wonders why Juma took a fishing float diving. Check the gear in the middle storeroom across Khalfan’s courtyard, southwest of the dock.",
+      "summary": "Salem wonders why Juma took a fishing float diving. Check the gear by the mirror in the middle storeroom across Khalfan’s courtyard, southwest of the dock.",
       "kind": "lead",
       "resolved_by": [
         "deck_visit"

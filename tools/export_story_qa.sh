@@ -19,4 +19,6 @@ source = p.read_text()
 assert source.count('res://scripts/world/world.gd') == 1
 p.write_text(source.replace('res://scripts/world/world.gd', 'res://scripts/story/visual_fixture.gd'))
 PY
+# Register the transient script UID before the scene is packed.
+"${GODOT_BIN:-godot}" --headless --path . --editor --import
 "${GODOT_BIN:-godot}" --headless --path . --export-release Web build/story-qa/index.html

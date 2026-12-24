@@ -1,5 +1,7 @@
 # Discovery and notebook map
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Design proposal, author spoilers.** Existing notebook entries are timestamped and ordered, with stable IDs; entry kinds and structured leads are future work. Retain their original timestamps and runtime IDs on migration. Use [knowledge IDs](KNOWLEDGE_GRAPH.md) to distinguish observation, attributed testimony, inference and verification.
 
 Observation records a meaningful fact personally noticed or learned. Lead records an actionable clue with its source and context. Encounter records a significant experience. Not every strange detail is a Lead. Store stable discovery ID, title, type, source/speaker, full relevant context, names, location, object, time/environmental condition when meaningful, open question, in-game day and time at discovery, monotonically increasing sequence, related knowledge IDs and unresolved/discovered status. Preserve old timestamps; update a lead's status without rewriting its discovery time. Show chronological memories, not progress percentages or a quest checklist.

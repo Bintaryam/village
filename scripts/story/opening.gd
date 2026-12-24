@@ -202,7 +202,7 @@ func _update_nearest() -> void:
 	control.available = nearest!=""
 	control.visible = ui.mode=="" and not investigations.sea.active() and not finale.cinematic
 	control.queue_redraw()
-	if ui.mode!="": world._touch.visible = false
+	if ui.mode!="" and finale.stage!=6: world._touch.visible = false
 
 func interact() -> void:
 	if _cooldown>0 or ui.mode!="" or world._transitioning: return

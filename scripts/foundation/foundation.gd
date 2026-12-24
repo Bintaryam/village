@@ -246,7 +246,7 @@ func command(id: String) -> void:
 		_confirm_action = ""
 		execute(action)
 	elif id=="cancel":
-		if _confirm_action in ["pearl_agree","final_crossing","release_pearl"]:
+		if _confirm_action in ["final_crossing"]:
 			_confirm_action = ""
 			close_panel()
 		else: pause_menu()
@@ -255,20 +255,12 @@ func command(id: String) -> void:
 	else: execute(id)
 
 func execute(id: String) -> void:
-	if id=="pearl_agree":
+	if id.begins_with("topic:"):
 		close_panel()
-		if story.state.has_discovery("rashed_informed") and story.state.has_discovery("pearl_lead"):
-			story.state.events.finale_agreed = true
-			story._points.erase("pearl_agree")
-			story.state.discover("dock_agreement")
-			if story.state.has_discovery("alya_savings") and not story.state.events.get("alya_savings_returned",false):
-				story.ui.notify("Khalfan can wait. I can still return Alya’s savings.")
+		story.start_dialogue(id.trim_prefix("topic:"))
 	elif id=="final_crossing":
 		close_panel()
 		story.finale.enter()
-	elif id=="release_pearl":
-		close_panel()
-		story.finale.release()
 	elif id=="credits": show_credits()
 	elif id=="resume": close_panel()
 	elif id=="pause": pause_menu()

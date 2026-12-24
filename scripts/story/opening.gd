@@ -208,13 +208,8 @@ func interact() -> void:
 	_cooldown = .35
 	if nearest.begins_with("npc:"):
 		var actor_id := nearest.trim_prefix("npc:")
-		var id: String = content.event.conversation
-		if event.completed():
-			id = investigations.talk(actor_id)
-			if id == "": id = content.followups.get(actor_id, "")
-		start_dialogue(id)
-	elif nearest == "pearl_agree":
-		foundation.confirm("pearl_agree","Agree to meet Rashed at the dock?")
+		if event.completed(): investigations.converse(actor_id)
+		else: start_dialogue(content.event.conversation)
 	elif nearest == "voyage":
 		voyage.interact()
 	elif nearest in ["bed","mandoos"]:
@@ -235,6 +230,9 @@ func start_dialogue(id: String) -> bool:
 	if not content.dialogues.has(id) or ui.mode!="": return false
 	var data: Dictionary = content.dialogues[id].duplicate(true)
 	for line: Dictionary in data.lines:
+		if line.has("presence"):
+			var index := 3 if finale.flag("final_sea_entered") else (0 if investigations.progress()<1 else (2 if finale.flag("rashed_awake") else 1))
+			line.text = line.presence[index]+" Before the voyage my husband buried our savings."
 		if line.has("period_text"):
 			line.text = line.period_text.get(foundation.clock.period(),line.text)
 		if line.has("after_discovery") and state.has_discovery(line.after_discovery):
@@ -251,7 +249,7 @@ func _conversation_finished(id: String) -> void:
 	state.conversations[id] = true
 	for key: String in data.get("events",[]): state.events[key] = true
 	for key: String in data.get("discoveries",[]): state.discover(key)
-	if id == "rashed_pearl": investigations.install_pearl_agreement()
+	if id == "aisha_shovel": investigations.refresh_excavation()
 	_cooldown = .4
 	save_checkpoint()
 

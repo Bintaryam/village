@@ -580,7 +580,7 @@
         {
           "speaker": "Waiting Woman",
           "actor": "waiting_woman",
-          "text": "We waited every evening. I thought today would finally be different."
+          "text": "Every evening I used to stand here and imagine that walk home together."
         }
       ],
       "discoveries": [
@@ -609,7 +609,11 @@
       "summary": "A man has returned from a missing pearling expedition. The other sailors are still unaccounted for. He claims he cannot remember what happened.",
       "location": "Shoreline",
       "name_id": "sailor",
-      "named_summary": "Khalfan has returned from the missing pearling expedition. The rest of the crew remain unaccounted for. He claims he cannot remember what happened."
+      "named_summary": "Khalfan came back alone. My neighbour Juma taught me to fish. I owe his family more than silence. Salem and Alya are still on the beach. Khalfan lives southwest of the dock.",
+      "kind": "lead",
+      "resolved_by": [
+        "crew_room"
+      ]
     },
     "missing_crew": {
       "title": "The Missing Crew",
@@ -792,18 +796,6 @@
         ],
         "label": "Coffee pot",
         "text": "The handle is wrapped in line. The same tight turns as a net repair.",
-        "marker": false
-      }
-    ],
-    "weaver_store": [
-      {
-        "id": "weaver_store_detail",
-        "at": [
-          162,
-          87
-        ],
-        "label": "Thread chest",
-        "text": "A red thread caught under the lid unwinds all the way to my sandal.",
         "marker": false
       }
     ],

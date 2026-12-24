@@ -128,6 +128,7 @@
         404
       ],
       "talk": [
+        "obaid_memory",
         "keeper_hello"
       ]
     }
@@ -303,7 +304,14 @@
         {
           "actor": "villager_space",
           "text": "The shade is good by the well this time of day."
+        },
+        {
+          "actor": "villager_space",
+          "text": "Years ago children went out in the midday heat and never came home. My father warned us even before that."
         }
+      ],
+      "discoveries": [
+        "old_warning"
       ]
     },
     "khalfan_greeting": {
@@ -649,6 +657,150 @@
           "text": "Look beneath the blue hatch at the bow. You’ll understand why I came back."
         }
       ]
+    },
+    "reckoning": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "rescue_account",
+        "two_places",
+        "rashed_mark",
+        "reef_coral"
+      ],
+      "discoveries": [
+        "confession",
+        "pearl_lead"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "You saw the two cups? Mine had a chipped rim. She kept it anyway."
+        },
+        {
+          "actor": "sailor",
+          "text": "A mermaid saved me. I feared her at first. Then I found myself waiting for her each time I dived."
+        },
+        {
+          "actor": "sailor",
+          "text": "Alya was my wife. I married again beneath the water. We loved each other."
+        },
+        {
+          "actor": "sailor",
+          "text": "She said I couldn’t live in both worlds. She never asked me to hurt anyone."
+        },
+        {
+          "actor": "sailor",
+          "text": "I destroyed the dhow. I let those men drown because I wanted to stay with her."
+        },
+        {
+          "actor": "sailor",
+          "text": "I became the one sailors call Bu Darya. Other boats suffered by my hand too."
+        },
+        {
+          "actor": "sailor",
+          "text": "Her people banished her for marrying a human. She’s somewhere in the Endless Sea."
+        },
+        {
+          "actor": "sailor",
+          "text": "She taught me about rare clams. Their pearls open a way in. Freeing one soul spends a pearl forever."
+        },
+        {
+          "actor": "sailor",
+          "text": "I came back for her. I think a diver brought one here years ago. Salem may remember who traded the old catches."
+        }
+      ]
+    },
+    "coral_truth": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "living_coral",
+        "rescue_account"
+      ],
+      "discoveries": [
+        "coral_ack"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "That branch. I knew its colour at once. It meant a great deal to me."
+        }
+      ]
+    },
+    "alya_memory": {
+      "actor": "waiting_woman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "savings_returned"
+      ],
+      "discoveries": [
+        "alya_animals"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "While Rashed was gone I helped Obaid with the donkeys. One would lean her head against my shoulder."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I wanted to do something besides wait. By the time he returned, I’d found a way."
+        }
+      ]
+    },
+    "obaid_memory": {
+      "actor": "keeper",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "alya_animals"
+      ],
+      "discoveries": [
+        "night_path"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "keeper",
+          "text": "That one came when Alya called, even in the dark. I’d smell jasmine long before I saw either of them."
+        },
+        {
+          "actor": "keeper",
+          "text": "After dark, look along the shore where the families waited. She takes the path back towards Aisha’s gate."
+        }
+      ]
+    },
+    "night_voice": {
+      "actor": "waiting_woman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "night_path"
+      ],
+      "discoveries": [
+        "night_reveal"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "Before Rashed ever returned, I had another name. Umm Al Duwais."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I was tired of standing still while everyone else chose where to go."
+        }
+      ]
     }
   },
   "discoveries": {
@@ -838,6 +990,76 @@
       "resolved_by": [
         "dwelling_visit"
       ]
+    },
+    "dwelling_visit": {
+      "title": "Beneath the Hatch",
+      "summary": "I found a home beyond the blue hatch.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "two_places": {
+      "title": "Two Places",
+      "summary": "Two mats, two cups. One cup had tipped over.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "rashed_mark": {
+      "title": "Clothes Left Behind",
+      "summary": "A striped wizar like Rashed’s lay beside a white head wrap.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "reef_coral": {
+      "title": "A Living Branch",
+      "summary": "Pink coral stirred in a bowl in the still room.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "pearl_lead": {
+      "title": "One Pearl",
+      "summary": "Rashed seeks a pearl to free his wife from the Endless Sea. He believes one came ashore with an old catch. Ask Salem at the shore about unusual finds and traders.",
+      "kind": "lead",
+      "resolved_by": []
+    },
+    "confession": {
+      "title": "What Rashed Told Me",
+      "summary": "Rashed says he married the mermaid who saved him. He admits destroying the dhow to stay with her and says he became Bu Darya.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "coral_ack": {
+      "title": "A Familiar Colour",
+      "summary": "Rashed says he recognized the coral and that it mattered to him.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "alya_animals": {
+      "title": "While She Waited",
+      "summary": "Alya cared for one particular donkey. Obaid is by the pen west of Aisha’s gate.",
+      "kind": "lead",
+      "resolved_by": [
+        "night_path"
+      ]
+    },
+    "night_path": {
+      "title": "Jasmine after Dark",
+      "summary": "Obaid remembers Alya and one donkey. After dark, follow her from the gathering beach towards Aisha’s gate east of the pen.",
+      "kind": "lead",
+      "resolved_by": [
+        "night_reveal"
+      ]
+    },
+    "night_reveal": {
+      "title": "The Scent of Jasmine",
+      "summary": "In the alley Alya’s shadow moved ahead of her. I heard her call herself Umm Al Duwais.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "old_warning": {
+      "title": "The Midday Warning",
+      "summary": "Hamad remembers children who went missing years ago in the heat of midday.",
+      "kind": "observation",
+      "resolved_by": []
     }
   },
   "mooring_post": [

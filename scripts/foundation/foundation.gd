@@ -329,7 +329,12 @@ func dev_command(id: String) -> void:
 	elif id=="checkpoints":
 		var rows: Array = []
 		for point: Dictionary in config.checkpoints: rows.append(row("dev:preset:"+point.id,point.name))
+		for label in ["Crew context","Mirror","Dhow signal","After signal","Confrontation","Dwelling","Revelations","Pearl lead","Alya memories","Obaid account","Jasmine night","Midday pen"]:
+			rows.append(row("dev:chapter:"+label,label))
 		open_panel("Test checkpoint",rows)
+	elif id.begins_with("chapter:"):
+		developer.chapter(id.trim_prefix("chapter:"))
+		close_panel()
 	elif id.begins_with("preset:"):
 		for point: Dictionary in config.checkpoints:
 			if point.id==id.trim_prefix("preset:"): developer.preset(point)

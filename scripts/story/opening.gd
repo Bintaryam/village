@@ -132,6 +132,7 @@ func prepare(data: Dictionary) -> Dictionary:
 
 func on_zone() -> void:
 	_points.clear()
+	ui.toast_below_scene = world.zone_id in ["dhow","dwelling","fisher_store"]
 	for data: Dictionary in content.inspections.get(world.zone_id,[]): _points[data.id] = data
 	nearest = ""
 	_hint.text = ""

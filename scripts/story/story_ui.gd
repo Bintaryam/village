@@ -9,6 +9,7 @@ signal babble_stopped
 var typewriter := true
 var quiet_scene := false
 var cinematic := false
+var toast_below_scene := false
 var dialogue_text: Label
 var _reveal_wait := 0.0
 var _syllable := 0
@@ -243,5 +244,6 @@ func _draw() -> void:
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		if toast_time>0:
 			var height := _font.get_multiline_string_size(toast,HORIZONTAL_ALIGNMENT_CENTER,225,10).y
-			draw_rect(Rect2(79,33,237,height+8),Color("302f28d9"))
-			draw_multiline_string(_font,Vector2(85,45),toast,HORIZONTAL_ALIGNMENT_CENTER,225,10,-1,Color("fff3d8"))
+			var top := minf(171,202-height) if toast_below_scene else 33.0
+			draw_rect(Rect2(79,top,237,height+8),Color("302f28d9"))
+			draw_multiline_string(_font,Vector2(85,top+12),toast,HORIZONTAL_ALIGNMENT_CENTER,225,10,-1,Color("fff3d8"))

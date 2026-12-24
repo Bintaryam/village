@@ -27,6 +27,8 @@ func settled() -> bool:
 	return story.event.completed() and story.state.dispersal >= float(story.content.event.dispersal_seconds)
 
 func on_zone() -> void:
+	trail = 0
+	shadow = null
 	residents.clear()
 	donkeys.clear()
 	_populated = false
@@ -39,6 +41,7 @@ func on_zone() -> void:
 		props.set_script(SURFACE)
 		return
 	refresh_excavation()
+	install_animals()
 	if settled(): populate()
 
 func populate() -> void:
@@ -48,7 +51,16 @@ func populate() -> void:
 		if person.zone == zone_id: add_resident(person)
 	if zone_id == data.sailor.home and progress() >= 1:
 		add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
-	if zone_id == "village":
+
+func install_animals() -> void:
+	if story.world.zone_id == "village":
+		var tracks := Node2D.new()
+		story.world.zone.add_child(tracks)
+		tracks.draw.connect(func():
+			for i in 7:
+				tracks.draw_arc(Vector2(178+i*6,389+i%2*4),2,0,PI,6,Color("a47a55"))
+			tracks.draw_rect(Rect2(175,391,4,7),Color("774627"))
+			tracks.draw_rect(Rect2(175,393,4,2),Color("d9a976")))
 		set_point("donkey_count", [220,403], "Count the donkeys")
 		for i in range(data.donkeys.size()):
 			var sprite := Sprite2D.new()
@@ -74,6 +86,23 @@ func progress() -> float:
 
 func tick(delta: float, walking_time: bool) -> void:
 	sea.tick()
+	for i in range(donkeys.size()):
+		var animal := donkeys[i]
+		var origin := EVENT.point(data.donkeys[i])
+		animal.position = origin + Vector2(round(sin(story.state.elapsed * .22 + i) * 3.0), 0)
+		if i == 5:
+			var fraction := 1.0 if animal_count()==6 else 0.0
+			if delta>0: fraction = move_toward(animal.modulate.a,fraction,delta*.7)
+			animal.modulate.a = fraction
+			animal.position.y -= round((1-fraction)*38)
+			animal.visible = fraction>0
+		elif animal_count()==5:
+			animal.flip_h = i%2==0
+		else:
+			animal.flip_h = i%2==1
+	if progress() >= 1: begin_rest()
+	if walking_time and settled():
+		advance_keeper(delta)
 	if sea.active() or not settled(): return
 	if walking_time:
 		active_time += delta
@@ -82,10 +111,13 @@ func tick(delta: float, walking_time: bool) -> void:
 		if environment.sailor_rest >= float(data.sailor.departure_delay) and progress() < 1:
 			environment.sailor_walk = minf(1.0, progress() + delta / 12.0)
 			if progress() >= 1:
+				environment.home_walk = 0.0 if story.world.zone_id == data.sailor.home else 1.0
+				begin_rest()
 				if story.world.zone_id == data.sailor.home and not residents.has("sailor"):
 					add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 				story.save_checkpoint()
 	if not _populated: populate()
+	follow_jasmine(delta if walking_time else 0.0)
 	var sailor: Node2D = story.event.actors.get("sailor")
 	if is_instance_valid(sailor) and progress() > 0:
 		if progress() >= 1:
@@ -96,13 +128,53 @@ func tick(delta: float, walking_time: bool) -> void:
 			sailor.pose(at, story.world.player.position, delta)
 	for actor: Node2D in residents.values():
 		var at := EVENT.point(actor.definition.at)
+		if actor.actor_id == "sailor":
+			var env: Dictionary = story.state.environment
+			env.home_walk = minf(1.0,float(env.get("home_walk",1.0)) + (delta/4.0 if walking_time else 0.0))
+			at = EVENT.path_at([[228,162],[195,140],[109,133]],env.home_walk)
+		if actor.actor_id == "keeper":
+			at = EVENT.path_at([[339,354],[339,380],[285,405],[204,404]],float(story.state.environment.get("keeper_walk",0)))
 		at.x += sin(active_time * .8 + at.y) * float(actor.definition.get("pace",0))
 		actor.speaking = story.event.speaker == actor.actor_id
 		actor.pose(at, story.world.player.position, delta)
-	for i in range(donkeys.size()):
-		var donkey := donkeys[i]
-		donkey.position = EVENT.point(data.donkeys[i]) + Vector2(round(sin(active_time * .22 + i) * 3.0), 0)
-		donkey.visible = i < animal_count()
+
+const WALK := [[650,621],[647,590],[608,546],[568,517],[532,514],[414,513],[407,382],[339,380]]
+var trail := 0.0
+var shadow: Polygon2D
+
+func follow_jasmine(delta: float) -> void:
+	if story.world.zone_id != "village": return
+	var actor: Node2D = story.event.actors.get("waiting_woman")
+	if not is_instance_valid(actor): return
+	var clock: RefCounted = story.foundation.clock
+	var state: RefCounted = story.state
+	if not state.has_discovery("night_path") or not clock.is_night() or state.has_discovery("night_reveal"):
+		trail = move_toward(trail,0,delta/15)
+		if is_instance_valid(shadow): shadow.hide()
+		if trail>0: actor.pose(EVENT.path_at(WALK,trail),story.world.player.position,delta)
+		return
+	var player: Vector2 = story.world.player.position
+	var at := EVENT.path_at(WALK,trail)
+	if player.distance_to(at)<80 and delta>0:
+		if trail==0: story.ui.notify("Jasmine, here by the salt water…")
+		trail = minf(1,trail+delta/16)
+	actor.pose(at,EVENT.path_at(WALK,trail+.01),delta)
+	if trail<1: return
+	if not state.has_discovery("night_reveal") and not is_instance_valid(shadow):
+		story.ui.notify("The jasmine is stronger here. Her shadow moves on its own.")
+	if not is_instance_valid(shadow):
+		shadow = Polygon2D.new()
+		shadow.polygon = PackedVector2Array([Vector2(-5,0),Vector2(5,0),Vector2(21,-25),Vector2(15,-30)])
+		shadow.color = Color("281e40cd")
+		story.world.zone.add_child(shadow)
+		story.play("wood",-10)
+	shadow.show()
+	shadow.position = at+Vector2(sin(active_time*3)*5,0)
+	if player.distance_to(at)<35 and delta>0: story.start_dialogue("night_voice")
+
+func advance_keeper(delta: float) -> void:
+	var env: Dictionary = story.state.environment
+	env.keeper_walk = minf(1.0,float(env.get("keeper_walk",0.0))+delta/5.0)
 
 func animal_count() -> int:
 	return 5 if story.foundation.clock.period() == "Midday" else 6
@@ -123,7 +195,7 @@ func advance_rest(game_minutes: float) -> void:
 
 func home_conversation() -> String:
 	var state: RefCounted = story.state
-	if not state.conversations.get("sailor_refusal", false):
+	if not state.events.get("rashed_awake",false) and not state.conversations.get("sailor_refusal", false):
 		return "sailor_refusal"
 	if not state.events.get("rashed_awake", false):
 		return "sailor_resting"
@@ -139,19 +211,27 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
-	if id != "sailor_refusal" or story.state.events.get("rashed_visited", false):
-		return
-	story.state.events.rashed_visited = true
+	if id == "coral_truth": story.state.events.coral_shown_rashed = true
+	if id == "sailor_refusal":
+		story.state.events.rashed_visited = true
+		begin_rest()
+
+func begin_rest() -> void:
+	if story.state.events.get("rashed_awake",false) or story.state.events.get("rashed_resting",false): return
 	story.state.events.rashed_resting = true
 	story.state.environment.rashed_rest_started = story.foundation.clock.minutes
 	story.state.environment.rashed_rest_elapsed = 0.0
+	story.state.environment.rashed_deadline = story.foundation.clock.minutes + rest_remaining()
+
+func state_after_rescue() -> bool:
+	return story.state.has_discovery("rescue_account")
 
 func talk(actor_id: String) -> String:
 	if actor_id == "fisherman":
-		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord"])
+		return available_dialogue(["salem_coral", "salem_expedition", "salem_diving_cord","crew_context"])
 	if actor_id == "sailor" and residents.has("sailor"):
 		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rashed_coral"])
+			var coral := available_dialogue(["rescue","coral_truth","reckoning"] if state_after_rescue() else ["rashed_coral","rescue"])
 			if coral != "": return coral
 		var topic := home_conversation()
 		if topic != "":
@@ -159,7 +239,7 @@ func talk(actor_id: String) -> String:
 	var options: Array = []
 	if residents.has(actor_id): options = residents[actor_id].definition.talk
 	elif actor_id == "waiting_woman":
-		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_ordinary"]
+		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory", "alya_ordinary"]
 	elif actor_id == "sailor": options = ["rashed_coral", "sailor_evidence", "sailor_after_evidence"]
 	var unseen := available_dialogue(options)
 	if unseen != "": return unseen
@@ -201,8 +281,6 @@ func refresh_excavation() -> void:
 			set_point("shovel", data.shovel.at, "Borrow Aisha’s shovel", false)
 	if story.world.zone_id == "village":
 		add_prop("mooring_post", data.mooring_post)
-		for sign: Dictionary in data.signs:
-			add_sign(sign)
 		for spot: Dictionary in data.burials:
 			var dug: bool = story.state.environment.get(spot.id, false)
 			var sprite := add_prop("excavated" if dug else str(spot.art), spot.at)
@@ -213,28 +291,6 @@ func refresh_excavation() -> void:
 			elif has_shovel():
 				label = "Dig · " + label
 			set_point(spot.id, spot.at, label, false)
-
-func add_sign(sign: Dictionary) -> void:
-	var plaque := PanelContainer.new()
-	plaque.name = StringName(sign.id)
-	plaque.z_index = 2
-	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var wood := StyleBoxFlat.new()
-	wood.bg_color = Color("644633")
-	wood.border_color = Color("aa8058")
-	wood.set_border_width_all(1)
-	wood.content_margin_left = 4
-	wood.content_margin_right = 4
-	var label := Label.new()
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.text = "\n".join(sign.lines)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color("fff1ce"))
-	plaque.add_theme_stylebox_override("panel", wood)
-	plaque.add_child(label)
-	props.add_child(plaque)
-	plaque.position = (EVENT.point(sign.at) - plaque.get_combined_minimum_size() / 2.0).round()
 
 func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -257,7 +313,7 @@ func interact(id: String) -> bool:
 	if id == "donkey_count":
 		var count := animal_count()
 		if count == 6: story.state.discover("count_six")
-		elif story.state.has_discovery("count_six") or story.state.has_discovery("keeper_five"):
+		else:
 			story.state.discover("count_midday")
 		story.ui.notify("I count %d donkeys." % count)
 		return true

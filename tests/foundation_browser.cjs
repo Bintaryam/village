@@ -20,7 +20,7 @@ const {chromium}=require('playwright');
  async function devMenu(){await page.keyboard.press('F8');await page.waitForFunction(()=>window.__redIslandQA.mode==='panel')}
  await fs.mkdir('build/browser-screenshots/v006',{recursive:true});
  await page.goto('http://127.0.0.1:4173/story-qa/');await ready();await page.keyboard.press('0');await page.waitForTimeout(200);
- assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.6');await shot('01-home-morning');
+ assert.equal((await state()).zone,'dates_sleep');assert.equal((await state()).version,'0.0.7');await shot('01-home-morning');
  await keyUntil('ArrowUp',()=>window.__redIslandQA.at[1]<=95);
  await keyUntil('ArrowRight',()=>window.__redIslandQA.at[0]>=239);
  await page.waitForTimeout(180);assert.equal((await state()).nearest,'mandoos');
@@ -73,7 +73,7 @@ const {chromium}=require('playwright');
  await page.keyboard.press('F2');await page.waitForFunction(()=>window.__redIslandQA.zone==='village');await shot('09-fisher-sign-outside');
  await page.keyboard.press('F4');await page.waitForFunction(()=>window.__redIslandQA.nearest==='alya_savings');await shot('10-three-stones-before-shovel');
  await tap(350,176);assert.ok(!(await state()).entries.includes('alya_savings'));
- await page.keyboard.press('F3');await page.waitForFunction(()=>window.__redIslandQA.zone==='fisher');await shot('11-shovel-from-courtyard-entrance');
+ await page.keyboard.press('F3');await page.waitForFunction(()=>window.__redIslandQA.zone==='weaver');await shot('11-shovel-from-courtyard-entrance');
  await keyUntil('ArrowLeft',()=>window.__redIslandQA.nearest==='shovel');await page.waitForTimeout(400);await tap(350,176);
  await page.waitForFunction(()=>window.__redIslandQA.entries.includes('borrowed_shovel'));
  for (const [key,id,image] of [['F4','alya_savings','12-three-stones'],['F5','sailor_bundle','13-diving-cord'],['F6','shell_fossil','14-fossil'],['F7','living_coral','15-shoreline-coral']]){

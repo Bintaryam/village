@@ -16,6 +16,7 @@ var content: Dictionary
 var characters: Dictionary
 var foundation: Node2D
 var investigations: Node2D
+var voyage: Node2D
 var nearest := ""
 var _points: Dictionary = {}
 var _marker: Line2D
@@ -82,6 +83,9 @@ func setup(owner_world: Node2D) -> void:
 	investigations = INVESTIGATIONS.new()
 	add_child(investigations)
 	investigations.setup(self)
+	voyage = preload("res://scripts/story/voyage.gd").new()
+	add_child(voyage)
+	voyage.setup(self)
 	if foundation.saves.error == "": ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 
 func person_name(id: String) -> String:
@@ -127,6 +131,7 @@ func on_zone() -> void:
 	event.install()
 	foundation.on_zone()
 	investigations.on_zone()
+	voyage.on_zone()
 
 func on_travel(from: String, to: String) -> void:
 	event.transition(from,to)
@@ -171,6 +176,11 @@ func _update_nearest() -> void:
 				at = actor.position
 				title = investigations.conversation_prompt(key, actor.label) if event.completed() else "Listen to the gathering"
 
+		var prompt: String = voyage.nearest()
+		if prompt != "":
+			nearest = "voyage"
+			title = prompt
+			at = voyage.target
 	_marker.visible = nearest != "" and _points.get(nearest, {}).get("marker", true)
 	_marker.position = at-Vector2(0,31)
 	_hint.text = title
@@ -190,6 +200,8 @@ func interact() -> void:
 			id = investigations.talk(actor_id)
 			if id == "": id = content.followups.get(actor_id, "")
 		start_dialogue(id)
+	elif nearest == "voyage":
+		voyage.interact()
 	elif nearest in ["bed","mandoos"]:
 		foundation.execute(nearest)
 	elif investigations.interact(nearest):

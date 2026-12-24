@@ -47,7 +47,7 @@ func _input(event_input: InputEvent) -> void:
 		KEY_F2:
 			_install_zone(_read_zone("village"), Vector2(509, 512))
 		KEY_F3:
-			_install_zone(_read_zone("fisher"), Vector2(228, 162))
+			_install_zone(_read_zone("weaver"), Vector2(228, 162))
 		KEY_F4, KEY_F5, KEY_F6, KEY_F7:
 			var spot: Dictionary = story.investigations.data.burials[event_input.keycode - KEY_F4]
 			_install_zone(_read_zone("village"), story.EVENT.point(spot.at) + Vector2(-19, 7))

@@ -101,7 +101,7 @@
       "zone": "village",
       "at": [
         273,
-        400
+        405
       ],
       "pace": 5,
       "talk": [
@@ -128,6 +128,7 @@
         404
       ],
       "talk": [
+        "obaid_memory",
         "keeper_hello"
       ]
     }
@@ -159,7 +160,7 @@
     ]
   ],
   "shovel": {
-    "zone": "fisher",
+    "zone": "weaver",
     "at": [
       203,
       143
@@ -236,7 +237,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Forgive me. I need some rest."
+          "text": "Sometimes I still feel the boards moving under my feet."
         }
       ]
     },
@@ -290,7 +291,7 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "If you’re looking for the shovel, I left it in the middle of the fisher courtyard."
+          "text": "You’re welcome to use my shovel."
         }
       ],
       "repeatable": true
@@ -303,7 +304,14 @@
         {
           "actor": "villager_space",
           "text": "The shade is good by the well this time of day."
+        },
+        {
+          "actor": "villager_space",
+          "text": "Years ago children went out in the midday heat and never came home. My father warned us even before that."
         }
+      ],
+      "discoveries": [
+        "old_warning"
       ]
     },
     "khalfan_greeting": {
@@ -443,7 +451,7 @@
         },
         {
           "actor": "sailor",
-          "text": "There was sea all around me. I remember the deck beneath my feet. That’s all."
+          "text": "Only water around me. Nobody else. The mast had split, and someone had bound it in red cloth."
         }
       ],
       "repeatable": false,
@@ -467,6 +475,10 @@
         {
           "actor": "waiting_woman",
           "text": "I keep thinking I ought to bring them home. If you find them, would you bring them to me?"
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "Aisha lives just east of the donkey pen. Look in the middle of her yard."
         }
       ],
       "repeatable": false,
@@ -506,7 +518,7 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "Yes, I lent Rashed my shovel. I left it in the middle of the open yard at the Fisher’s House."
+          "text": "I lent it to Rashed. It’s out here in the middle of my courtyard."
         },
         {
           "actor": "woman_question",
@@ -585,6 +597,210 @@
       "requires_discoveries": [
         "sailor_bundle"
       ]
+    },
+    "crew_context": {
+      "actor": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "salem_account",
+        "salem_cord_reply",
+        "deck_dream"
+      ],
+      "discoveries": [
+        "missing_crew",
+        "crew_room"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "I remember Juma carving teeth into a comb for his daughter. Bilal’s mother kept patching his old cap."
+        },
+        {
+          "actor": "fisherman",
+          "text": "Majid used to tap his copper cup on the rail to wake us. I miss that sound."
+        },
+        {
+          "actor": "fisherman",
+          "text": "We kept our gear southwest of the dock, across Rashed’s courtyard. The middle door. Try there."
+        }
+      ]
+    },
+    "rescue": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "crew_room",
+        "deck_detail",
+        "signal_reply",
+        "crew_goods"
+      ],
+      "discoveries": [
+        "rescue_account"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "The bindings were red, yes. But I never told you about the cuts. You’ve stood there too."
+        },
+        {
+          "actor": "sailor",
+          "text": "I remember more than I said. Someone caught me as I sank."
+        },
+        {
+          "actor": "sailor",
+          "text": "Look beneath the blue hatch at the bow. You’ll understand why I came back."
+        }
+      ]
+    },
+    "reckoning": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "rescue_account",
+        "two_places",
+        "rashed_mark",
+        "reef_coral"
+      ],
+      "discoveries": [
+        "confession",
+        "pearl_lead"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "You saw the two cups? Mine had a chipped rim. She kept it anyway."
+        },
+        {
+          "actor": "sailor",
+          "text": "A mermaid saved me. I feared her at first. Then I found myself waiting for her each time I dived."
+        },
+        {
+          "actor": "sailor",
+          "text": "Alya was my wife. I married again beneath the water. We loved each other."
+        },
+        {
+          "actor": "sailor",
+          "text": "She said I couldn’t live in both worlds. She never asked me to hurt anyone."
+        },
+        {
+          "actor": "sailor",
+          "text": "I destroyed the dhow. I let those men drown because I wanted to stay with her."
+        },
+        {
+          "actor": "sailor",
+          "text": "I became the one sailors call Bu Darya. Other boats suffered by my hand too."
+        },
+        {
+          "actor": "sailor",
+          "text": "Her people banished her for marrying a human. She’s somewhere in the Endless Sea."
+        },
+        {
+          "actor": "sailor",
+          "text": "She taught me about rare clams. Their pearls open a way in. Freeing one soul spends a pearl forever."
+        },
+        {
+          "actor": "sailor",
+          "text": "I came back for her. I think a diver brought one here years ago. Salem may remember who traded the old catches."
+        }
+      ]
+    },
+    "coral_truth": {
+      "actor": "sailor",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "living_coral",
+        "rescue_account"
+      ],
+      "discoveries": [
+        "coral_ack"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "sailor",
+          "text": "That branch. I knew its colour at once. It meant a great deal to me."
+        }
+      ]
+    },
+    "alya_memory": {
+      "actor": "waiting_woman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "savings_returned"
+      ],
+      "discoveries": [
+        "alya_animals"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "While Rashed was gone I helped Obaid with the donkeys. One would lean her head against my shoulder."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I wanted to do something besides wait. By the time he returned, I’d found a way."
+        }
+      ]
+    },
+    "obaid_memory": {
+      "actor": "keeper",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "alya_animals"
+      ],
+      "discoveries": [
+        "night_path"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "keeper",
+          "text": "That one came when Alya called, even in the dark. I’d smell jasmine long before I saw either of them."
+        },
+        {
+          "actor": "keeper",
+          "text": "After dark, look along the shore where the families waited. She takes the path back towards Aisha’s gate."
+        }
+      ]
+    },
+    "night_voice": {
+      "actor": "waiting_woman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "requires_discoveries": [
+        "night_path"
+      ],
+      "discoveries": [
+        "night_reveal"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "waiting_woman",
+          "text": "Before Rashed ever returned, I had another name. Umm Al Duwais."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "I was tired of standing still while everyone else chose where to go."
+        }
+      ]
     }
   },
   "discoveries": {
@@ -597,7 +813,10 @@
       "title": "The Diving Cord",
       "summary": "I uncovered a braided pearl-diving cord with a working loop. I can keep it as evidence and ask a diver or fisherman about it.",
       "location": "South of the Fisher’s House",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "salem_cord_reply"
+      ]
     },
     "loose_button": {
       "title": "A Loose Pewter Button",
@@ -643,29 +862,38 @@
     },
     "three_stones": {
       "title": "Three Stones",
-      "summary": "Alya says her husband buried their household savings before leaving for the expedition. Three pale stones mark the spot south of the clay house. Aisha lent him a shovel. I could ask her at her courtyard.",
+      "summary": "Alya says her husband buried their household savings before leaving for the expedition. Three pale stones mark the spot south of the clay house. Aisha lent him a shovel. I could ask her at her courtyard. Her shovel lies in the open yard east of the donkeys.",
       "location": "Village",
       "kind": "lead",
-      "source": "Alya"
+      "source": "Alya",
+      "resolved_by": [
+        "alya_savings"
+      ]
     },
     "aisha_shovel": {
       "title": "Aisha’s Shovel",
-      "summary": "Aisha left her shovel in the middle of the open yard at the Fisher’s House. She said I can borrow it.",
-      "location": "Fisher courtyard",
+      "summary": "Aisha lent Rashed her shovel. She keeps it in the middle of her courtyard east of the donkeys.",
+      "location": "Aisha’s courtyard",
       "kind": "lead",
-      "source": "Aisha"
+      "source": "Aisha",
+      "resolved_by": [
+        "borrowed_shovel"
+      ]
     },
     "borrowed_shovel": {
       "title": "Borrowed Shovel",
-      "summary": "I took the shovel from the middle of the fisher courtyard. I can use it where the sand looks disturbed.",
-      "location": "Fisher courtyard",
+      "summary": "I borrowed the shovel in Aisha’s courtyard east of the donkeys. I can dig in disturbed sand.",
+      "location": "Aisha’s courtyard",
       "kind": "observation"
     },
     "alya_savings": {
       "title": "A Pouch under Three Stones",
       "summary": "I unearthed a tied pouch with gold beneath the three pale stones. I should show it to Alya.",
       "location": "South of the clay house",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "savings_returned"
+      ]
     },
     "savings_returned": {
       "title": "Alya’s Buried Savings",
@@ -691,7 +919,11 @@
       "title": "Living Coral",
       "summary": "I found a colourful piece of coral in damp sand by the old mooring post, just north of the dock. It looks unusually fresh. I could show it to someone who knows the sea.",
       "location": "Shoreline",
-      "kind": "lead"
+      "kind": "lead",
+      "resolved_by": [
+        "salem_coral_reply",
+        "rashed_coral_reply"
+      ]
     },
     "salem_coral_reply": {
       "title": "Salem and the Coral",
@@ -712,41 +944,124 @@
       "summary": "For a moment, I thought the village had disappeared. There was nothing but water in every direction. There were people everywhere, swimming, although none of them seemed to be going anywhere. Perhaps I was daydreaming.",
       "location": "Dock",
       "kind": "encounter"
+    },
+    "deck_visit": {
+      "title": "Through the Glass",
+      "summary": "I stepped through the storeroom mirror onto a deck surrounded by water.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "deck_detail": {
+      "title": "Under the Red Binding",
+      "summary": "Red cloth bound the split mast. Three lashings had clean cuts.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "crew_goods": {
+      "title": "Things Left Behind",
+      "summary": "A carved comb and a patched cap were left on the deck.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "deck_tools": {
+      "title": "Ready to Dive",
+      "summary": "The diver’s stone, line and basket lay ready.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "signal_reply": {
+      "title": "An Answer Below",
+      "summary": "I felt a pull from below. A copper cup came up on the line.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "crew_room": {
+      "title": "The Crew’s Things",
+      "summary": "Salem remembers Juma’s comb, Bilal’s cap and Majid’s cup. He keeps gear in the middle room across Rashed’s yard, southwest of the dock.",
+      "kind": "lead",
+      "resolved_by": [
+        "deck_visit"
+      ]
+    },
+    "rescue_account": {
+      "title": "The Split Mast",
+      "summary": "Rashed described the red binding despite his earlier uncertainty. He says someone saved him. Look beneath the blue hatch at the bow, through the storeroom mirror.",
+      "kind": "lead",
+      "resolved_by": [
+        "dwelling_visit"
+      ]
+    },
+    "dwelling_visit": {
+      "title": "Beneath the Hatch",
+      "summary": "I found a home beyond the blue hatch.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "two_places": {
+      "title": "Two Places",
+      "summary": "Two mats, two cups. One cup had tipped over.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "rashed_mark": {
+      "title": "Clothes Left Behind",
+      "summary": "A striped wizar like Rashed’s lay beside a white head wrap.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "reef_coral": {
+      "title": "A Living Branch",
+      "summary": "Pink coral stirred in a bowl in the still room.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "pearl_lead": {
+      "title": "One Pearl",
+      "summary": "Rashed seeks a pearl to free his wife from the Endless Sea. He believes one came ashore with an old catch. Ask Salem at the shore about unusual finds and traders.",
+      "kind": "lead",
+      "resolved_by": []
+    },
+    "confession": {
+      "title": "What Rashed Told Me",
+      "summary": "Rashed says he married the mermaid who saved him. He admits destroying the dhow to stay with her and says he became Bu Darya.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "coral_ack": {
+      "title": "A Familiar Colour",
+      "summary": "Rashed says he recognized the coral and that it mattered to him.",
+      "kind": "observation",
+      "resolved_by": []
+    },
+    "alya_animals": {
+      "title": "While She Waited",
+      "summary": "Alya cared for one particular donkey. Obaid is by the pen west of Aisha’s gate.",
+      "kind": "lead",
+      "resolved_by": [
+        "night_path"
+      ]
+    },
+    "night_path": {
+      "title": "Jasmine after Dark",
+      "summary": "Obaid remembers Alya and one donkey. After dark, follow her from the gathering beach towards Aisha’s gate east of the pen.",
+      "kind": "lead",
+      "resolved_by": [
+        "night_reveal"
+      ]
+    },
+    "night_reveal": {
+      "title": "The Scent of Jasmine",
+      "summary": "In the alley Alya’s shadow moved ahead of her. I heard her call herself Umm Al Duwais.",
+      "kind": "encounter",
+      "resolved_by": []
+    },
+    "old_warning": {
+      "title": "The Midday Warning",
+      "summary": "Hamad remembers children who went missing years ago in the heat of midday.",
+      "kind": "observation",
+      "resolved_by": []
     }
   },
-  "signs": [
-    {
-      "id": "aisha_sign",
-      "at": [
-        281,
-        343
-      ],
-      "lines": [
-        "Aisha’s Courtyard"
-      ]
-    },
-    {
-      "id": "fisher_sign",
-      "at": [
-        454,
-        474
-      ],
-      "lines": [
-        "Fisher’s House",
-        "Rashed’s House"
-      ]
-    },
-    {
-      "id": "obaid_sign",
-      "at": [
-        221,
-        387
-      ],
-      "lines": [
-        "Obaid’s Courtyard"
-      ]
-    }
-  ],
   "mooring_post": [
     666,
     447

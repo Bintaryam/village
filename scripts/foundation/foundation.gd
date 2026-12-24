@@ -206,6 +206,9 @@ func open_panel(title: String, rows: Array, mode := "panel") -> void:
 	panel.show_list(title,rows)
 
 func close_panel() -> void:
+	if story.finale.stage==12 and story.state.events.get("game_completed",false) and not developer.active:
+		show_credits()
+		return
 	panel.visible = false
 	story.ui.close()
 
@@ -224,7 +227,7 @@ func show_credits() -> void:
 	open_panel("Red Island  |  The Last Pearl",[
 		row("","Creative direction","Bintaryam",true),
 		row("","Inspired by the Emirates’ pearling heritage","Godot Engine",true),
-		row("pause","Continue")])
+		row("restart","Restart Game"),row("dev:exit","Exit testing") if developer.active else row("","", "",true)])
 
 func settings_menu() -> void:
 	var rows: Array = []
@@ -249,6 +252,7 @@ func command(id: String) -> void:
 		if _confirm_action in ["final_crossing"]:
 			_confirm_action = ""
 			close_panel()
+		elif story.finale.stage==12: show_credits()
 		else: pause_menu()
 	elif id=="restart": confirm(id,"Restart and reset this playthrough?")
 	elif id=="sleep": confirm("sleep_now","Rest until you wake?")

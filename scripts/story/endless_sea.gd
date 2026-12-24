@@ -14,7 +14,7 @@ func tick() -> void:
 	if world._transitioning or story.ui.mode != "": return
 	if active():
 		if world.player.position.x < 116: travel(false)
-	elif world.zone_id == "village" and story.event.completed() and not story.state.events.get("endless_sea.completed", false) and not story.state.events.get("finale_agreed",false):
+	elif world.zone_id == "village" and story.event.completed() and not story.state.events.get("endless_sea.completed", false) and not world.story.finale.ready_to_cross():
 		if THRESHOLD.has_point(world.player.position) and world.player.velocity.x > 0: travel(true)
 
 func travel(entering: bool) -> void:

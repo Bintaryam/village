@@ -1,215 +1,224 @@
 extends Node2D
-## The optional dock visit has its own zone and recovery rules.
-const NPC := preload("res://scenes/npc/npc.tscn")
+## Save the current beat and its consequence together. Reload replays only its visuals.
 const SURFACE := preload("res://scripts/story/sea_surface.gd")
-const DOCK := Vector2(704,465)
-const RASHED_DOCK := Vector2(722,463)
-const SEA_RASHED := Vector2(350,160)
-const HANDOFF := Vector2(334,160)
-const SEA_POINTS := {
-	"final_juma":[157,154], "final_bilal":[216,169], "final_majid":[273,154],
-	"final_handoff":[334,160], "final_exit":[83,160]
-}
-const MEMORIES := {
-	"final_juma":"Rashed: That’s Juma. He carved a comb for his daughter.",
-	"final_bilal":"Rashed: Bilal. His mother kept patching that cap.",
-	"final_majid":"Rashed: Majid. He used to wake us by tapping his cup on the rail."
-}
-const PRESENCE := preload("res://assets/investigation/presence.png")
-const TRANSFORMATION := preload("res://assets/investigation/transformation.png")
+const WATER := preload("res://assets/investigation/sea.png")
+const PERSON := preload("res://assets/investigation/presence.png")
+const CHANGE := preload("res://assets/investigation/transformation.png")
+const BOAT := preload("res://assets/environment/dhow_0.png")
+const CREW := [preload("res://assets/npc/diver_1.png"),preload("res://assets/npc/diver_2.png"),preload("res://assets/npc/diver_3.png")]
+const POINTS := {"final_juma":[157,154],"final_bilal":[216,169],"final_majid":[273,154],"rescue_point":[334,160],"final_exit":[83,160]}
+const TIMES := [0,4.5,3.4,4.6,3.4,3.0,6.0,8.0,8.0,8.0,5.0,3.2]
+const FLAGS := ["","followed","theft","pearl_spent","transformation_completed","collapse","trapped","incident_one","incident_two","incident_three","last_image","title","game_completed"]
 var story: Node2D
-var departure: Node2D
-var presence: Sprite2D
-var pearl_light: Sprite2D
 var cinematic := false
-var skip := false
+var stage := 0
+var elapsed := 0.0
+var drift := Vector2.ZERO
+var had_pad := false
 
 func active() -> bool:
-	return story.world.zone_id == "final_sea"
-
-func has_pearl() -> bool:
-	return story.state.environment.get("pearl_cache",false) and not flag("pearl_spent")
+	return story.world.zone_id=="final_sea"
 
 func flag(id: String) -> bool:
 	return story.state.events.get(id,false)
 
+func has_pearl() -> bool:
+	return story.state.environment.get("pearl_cache",false) and not flag("theft") and not flag("pearl_spent")
+
+func ready_to_cross() -> bool:
+	return has_pearl() and story.state.has_discovery("merchant_clue")
+
 func on_zone() -> void:
-	departure = null
-	presence = null
-	pearl_light = null
 	var world: Node2D = story.world
+	stage = 0
+	cinematic = false
+	story.ui.cinematic = false
+	world.player.show()
+	world._camera.offset = Vector2.ZERO
+	z_index = 6
+	queue_redraw()
 	if active():
-		var water := Node2D.new()
-		water.set_script(SURFACE)
+		var water := SURFACE.new()
 		water.z_index = -1
 		world.zone.add_child(water)
-		add_rashed(SEA_RASHED)
-		if not flag("pearl_spent"):
-			presence = Sprite2D.new()
-			presence.texture = PRESENCE
-			presence.position = Vector2(438,150)
-			world.zone.add_child(presence)
-			pearl_light = Sprite2D.new()
-			pearl_light.texture = preload("res://assets/investigation/last_pearl.svg")
-			pearl_light.position = SEA_RASHED + Vector2(9,-14)
-			pearl_light.scale = Vector2(.55,.55)
-			world.zone.add_child(pearl_light)
-		for id: String in SEA_POINTS:
-			var label: String = {"final_juma":"Look over the rail","final_bilal":"Look into the water","final_majid":"Look over the rail","final_handoff":"Speak to Rashed","final_exit":"Return to the village"}[id]
-			story.investigations.set_point(id,SEA_POINTS[id],label,false)
-	elif world.zone_id == "village" and flag("finale_agreed") and not flag("transformation_completed"):
-		add_rashed(RASHED_DOCK)
-		if flag("pearl_spent"):
-			finish_ending.call_deferred()
-		elif has_pearl():
-			story.investigations.set_point("final_enter",[722,463],"Open the crossing with Rashed",false)
-
-func add_rashed(at: Vector2) -> void:
-	departure = NPC.instantiate()
-	var profile: Dictionary = story.characters.sailor.duplicate(true)
-	profile.id = "sailor"
-	profile.label = story.person_name("sailor")
-	departure.configure(profile)
-	story.world.zone.get_node("Foreground").add_child(departure)
-	departure.pose(at,at+Vector2.RIGHT,0)
+		for id: String in POINTS:
+			var label := "Call over the rail"
+			if id=="rescue_point": label = "Reach for Juma"
+			if id=="final_exit": label = "Return to the village"
+			story.investigations.set_point(id,POINTS[id],label,false)
+		var saved := clampi(int(story.state.environment.get("last_beat",0)),0,12)
+		if saved>0: begin(saved)
+	elif world.zone_id=="village" and ready_to_cross():
+		story.investigations.set_point("final_enter",[722,463],"Call Juma with the pearl",false)
 
 func tick() -> void:
-	if not active() or story.world._transitioning or story.ui.mode != "": return
-	if story.world.player.position.x < 90: leave()
+	if active() and not stage and not story.world._transitioning and story.ui.mode=="" and story.world.player.position.x<90: leave()
 
 func interact(id: String) -> bool:
-	if id in MEMORIES and active():
-		story.state.discover(id)
-		story.ui.notify(MEMORIES[id])
+	if id=="final_enter" and ready_to_cross():
+		story.foundation.confirm("final_crossing","Enter the water to find Juma?")
 		return true
-	match id:
-		"final_enter":
-			story.foundation.confirm("final_crossing","Cross with Rashed?")
-		"final_handoff":
-			request_handoff()
-		"final_exit":
-			leave()
-		_:
-			return false
+	if not active() or stage: return false
+	if id=="final_exit": leave()
+	elif id=="rescue_point":
+		if not story.state.has_discovery("final_juma"): story.ui.notify("That whistle again. Near the first pair of posts, back along the rail.")
+		else: begin(1)
+	elif id in POINTS:
+		story.state.discover(id)
+		story.ui.notify(story.state.definitions[id].summary)
+	else: return false
 	return true
 
 func enter() -> void:
 	var world: Node2D = story.world
-	if world._transitioning or world.zone_id != "village" or world.player.position.distance_to(RASHED_DOCK)>28:
-		return
-	if not (flag("finale_agreed") and flag("pearl_identified") and has_pearl()): return
+	if world._transitioning or not ready_to_cross() or world.zone_id!="village" or world.player.position.distance_to(Vector2(722,463))>28: return
 	world._transitioning = true
 	world.player.movement_enabled = false
 	story.audio.fade_village()
-	await world._fade_to(1.0,.55).finished
+	await world._fade_to(1,.45).finished
 	world.open_zone("final_sea")
 	world.player.movement_enabled = false
 	story.state.events.final_sea_entered = true
 	story.state.discover("final_sea_visit")
-	await world._fade_to(0.0,.62).finished
-	unlock()
-
-func request_handoff() -> void:
-	if not active() or story.world.player.position.distance_to(HANDOFF)>28: return
-	if flag("pearl_spent"):
-		story.ui.notify("The light is gone. The way back is along the dock.")
-		return
-	if not story.state.has_discovery("final_context"):
-		if not story.start_dialogue("sea_context"):
-			story.ui.notify("Look over the rails. Rashed recognizes the people in the water.")
-		return
-	story.foundation.confirm("release_pearl","Hand over the pearl? Only one can leave.")
-
-func release() -> void:
-	var world: Node2D = story.world
-	if not active() or world._transitioning or world.player.position.distance_to(HANDOFF)>28: return
-	if not (has_pearl() and flag("final_sea_entered") and story.state.has_discovery("final_context")): return
-	# Persist both flags and the eyewitness entry in the same snapshot.
-	world._transitioning = true
-	world.player.movement_enabled = false
-	story.state.events.pearl_handoff = true
-	story.state.events.pearl_spent = true
-	story.state.discover("final_choice")
-	story.foundation.save_at("final_sea",Vector2(334,160))
-	story.ui.notify("Rashed turns toward her. The light goes out. The others keep swimming.")
-	var extinguish := create_tween().set_parallel(true)
-	for sprite in [presence,pearl_light]:
-		if is_instance_valid(sprite):
-			extinguish.tween_property(sprite,"modulate:a",0.0,1.4)
-	if extinguish.is_running(): await extinguish.finished
-	unlock()
+	await world._fade_to(0,.5).finished
+	world._transitioning = false
+	world.player.movement_enabled = true
+	story.save_checkpoint()
 
 func leave() -> void:
 	var world: Node2D = story.world
-	if not active() or world._transitioning: return
+	if not active() or stage or world._transitioning: return
 	world._transitioning = true
 	world.player.movement_enabled = false
-	await world._fade_to(1.0,.52).finished
-	world._install_zone(world._read_zone("village"),DOCK,Vector2.RIGHT)
+	await world._fade_to(1,.35).finished
+	world._install_zone(world._read_zone("village"),Vector2(704,465))
 	world.player.movement_enabled = false
-	story.foundation.save_at("village",DOCK)
-	await world._fade_to(0.0,.6).finished
-	unlock()
-	if flag("pearl_spent"): finish_ending()
-
-func finish_ending() -> void:
-	var world: Node2D = story.world
-	if world._transitioning or world.zone_id != "village" or not flag("pearl_spent") or flag("transformation_completed"): return
-	world._transitioning = true
-	world.player.movement_enabled = false
-	var had_touch: bool = world._touch.visible
-	world._touch.hide()
-	story.ui.cinematic = true
-	story.ui.quiet_scene = true
-	story.ui.queue_redraw()
-	cinematic = true
-	skip = false
-	if is_instance_valid(departure): departure.hide()
-	var figure := Sprite2D.new()
-	figure.texture = TRANSFORMATION
-	figure.hframes = 6
-	figure.position = RASHED_DOCK + Vector2(0,-16)
-	figure.z_index = 5
-	world.zone.add_child(figure)
-	await beat(.85)
-	for frame in range(1,6):
-		if skip: break
-		figure.frame = frame
-		if frame >= 4: figure.position.x += 8
-		await beat(.26)
-	if not skip:
-		var sink := create_tween().set_parallel(true)
-		sink.tween_property(figure,"position",figure.position+Vector2(21,7),.65)
-		sink.tween_property(figure,"modulate:a",0.0,.65)
-		await beat(.65)
-	figure.queue_free()
-	await beat(1.1)
-	await world._fade_to(1.0,.38).finished
-	cinematic = false
-	story.ui.cinematic = false
-	story.ui.quiet_scene = false
-	story.state.events.transformation_completed = true
-	story.state.events.game_completed = true
-	story.state.discover("last_shore")
-	story.foundation.save_at("village",DOCK)
-	unlock()
-	world._touch.visible = had_touch
-	story.foundation.show_credits()
-	# The fade remains behind the credits, then lifts on the village.
-	await world._fade_to(0.0,.5).finished
-
-func beat(seconds: float) -> void:
-	var until := Time.get_ticks_msec()+roundi(seconds*1000)
-	while not skip and Time.get_ticks_msec()<until:
-		await get_tree().process_frame
-
-func unlock() -> void:
-	story.world._transitioning = false
-	story.world.player.movement_enabled = story.ui.mode == ""
+	await world._fade_to(0,.35).finished
+	world._transitioning = false
+	world.player.movement_enabled = true
 	story.save_checkpoint()
 
-func _input(input: InputEvent) -> void:
-	if not cinematic: return
-	if (input is InputEventKey and input.pressed and not input.echo and input.keycode in [KEY_SPACE,KEY_E,KEY_ESCAPE]) or (input is InputEventScreenTouch and input.pressed) or (input is InputEventMouseButton and input.pressed):
-		skip = true
-		get_viewport().set_input_as_handled()
+func begin(number: int) -> void:
+	if stage or not active(): return
+	had_pad = story.world._touch.visible
+	story.world._transitioning = true
+	story.world.player.movement_enabled = false
+	story.world.player.position = Vector2(331,161)
+	story.ui.toast_time = 0
+	story.ui.mode = "ending"
+	story.ui.cinematic = true
+	cinematic = true
+	advance(number)
+
+func advance(number: int) -> void:
+	var world: Node2D = story.world
+	stage = number
+	elapsed = 0
+	drift = Vector2.ZERO
+	world._camera.offset = Vector2.ZERO
+	world._touch.visible = had_pad and stage==6
+	world.player.visible = stage<6
+	story.state.environment.last_beat = stage
+	story.state.events[FLAGS[stage]] = true
+	if stage==3: story.state.discover("lost_light")
+	if stage==5: story.play("collapse",-10)
+	if stage in [1,7,8,9]: story.play("cry",-16)
+	story.foundation.save_at("final_sea",Vector2(331,161))
+	queue_redraw()
+	if stage==12:
+		story.ui.mode = ""
+		world._transitioning = false
+		story.ui.cinematic = false
+		cinematic = false
+		world._touch.visible = had_pad
+		story.foundation.show_credits()
+
+func _process(delta: float) -> void:
+	if not cinematic or not story.foundation.focused: return
+	elapsed += minf(.1,delta)
+	if stage==6:
+		var direction: Vector2 = story.world.player.movement_input.read_direction()
+		drift = (drift+direction*delta*45).move_toward(Vector2.ZERO,delta*16).limit_length(20)
+		story.world._camera.offset = (drift*.45).round()
+	if elapsed>=TIMES[stage]: advance(stage+1)
+	queue_redraw()
+
+func caption(words: String) -> void:
+	draw_rect(Rect2(139,65,362,25),Color("10242cde"))
+	draw_string(ThemeDB.fallback_font,Vector2(143,82),words,HORIZONTAL_ALIGNMENT_CENTER,354,11,Color("fff1d9"))
+
+func swimmer(at: Vector2, hero := false) -> void:
+	var bob := roundf(sin(elapsed*2+at.x)*1.4)
+	at.y += bob
+	if hero:
+		draw_texture_rect_region(story.world.player.appearance.sprite.texture,Rect2(at-Vector2(8,12),Vector2(16,13)),Rect2(0,0,16,13))
+	else:
+		draw_texture(SURFACE.SWIMMERS[int(elapsed*2+at.x)%3],at-Vector2(8,8))
+	draw_rect(Rect2(at.x-10,at.y,20,1),Color("95c4bb"))
+
+func incident(index: int, t: float) -> void:
+	var shade: Color = [Color("ebb480"),Color("8493be"),Color("bddee0")][index]
+	draw_texture_rect_region(WATER,Rect2(118,30,404,260),Rect2(0,0,404,135),shade)
+	var boat := Vector2(314+index*5,131+round(sin(t*24)*(2+7*t)))
+	if index==0: boat.y += 111*smoothstep(.39,.81,t)
+	draw_texture_rect(BOAT,Rect2(boat-Vector2(106,79),Vector2(212,158)),false,shade)
+	for i in 3:
+		var x := boat.x-40+i*38
+		draw_texture_rect_region(CREW[(index+i)%3],Rect2(x,boat.y+19,16,24),Rect2(0,24*((i+index)%3),16,24),shade)
+	if index>0 and t>.35:
+		draw_texture_rect_region(CHANGE,Rect2(398-70*t,176,32,32),Rect2(160,0,32,32),shade)
+	for i in 53:
+		var y := 194+i%13*5-roundi(t*67) if index==0 else 193+i%13*5
+		draw_rect(Rect2(128+(i*51+int(t*166))%384,y+round(6*sin(i+t*22)),38,3),Color("78a6a6"))
+	if index==1:
+		for i in 88:
+			var drop := Vector2(132+i*57%380,50+fmod(i*41+t*512,220))
+			draw_line(drop,drop+Vector2(-3,7),Color("c8e6ea80"))
+	if index==0 and t>.47: draw_texture_rect_region(WATER,Rect2(128,202-70*t,384,140),Rect2(0,0,384,130),shade)
+	caption(["Later, at dusk   ·   “Someone’s calling! Over there!”","Another voyage   ·   “Stay back. It could be Bu Darya.”","“I know that voice. Bu Darya!”"][index])
+	draw_rect(Rect2(112,20,430,290),Color(0,0,0,maxf(1-t*9,smoothstep(.71,.82,t))))
+
+func _draw() -> void:
+	if not stage: return
+	if stage>=11:
+		draw_rect(Rect2(112,20,430,290),Color("0c2029"))
+		draw_string(ThemeDB.fallback_font,Vector2(128,161),"R E D   I S L A N D",HORIZONTAL_ALIGNMENT_CENTER,384,19,Color("f1d4a0",minf(1,elapsed)))
+		return
+	var t: float = elapsed/TIMES[stage]
+	if stage in [7,8,9] and t<.82:
+		incident(stage-7,t)
+		return
+	if stage<=5:
+		var at := Vector2(365,129)
+		if stage==1:
+			at += Vector2(9,36)*(1-smoothstep(.0,.46,t))
+			caption("Khalfan   ·   “I saw you digging. I know the way. Give it here.”")
+		if stage==2:
+			at.x -= 23*sin(PI*t)
+			caption("“No!”   His fingers wrench mine apart.")
+		if stage==3: caption("“My love. Come up.”")
+		if stage==4: caption("Juma   ·   “He cut us loose. He heard every one of us.”")
+		if stage==5: at+=Vector2(76*t,19*t)
+		var frame := clampi(int(t*6),0,5) if stage==4 else (5 if stage==5 else 0)
+		draw_texture_rect_region(CHANGE,Rect2(at.round(),Vector2(32,32)),Rect2(frame*32,0,32,32),Color(1,1,1,1-t if stage==5 else 1.0))
+		if stage<=3:
+			var pearl := Vector2(338,151)
+			if stage==2: pearl.x+=37*smoothstep(.48,.95,t)
+			if stage==3: pearl = Vector2(375,151).lerp(Vector2(420,121),smoothstep(.0,.5,t))
+			if stage<3 or t<.53: draw_circle(pearl,3,Color("ffe9bb"))
+			var freed := smoothstep(.42,1,t) if stage==3 else 0.0
+			draw_texture(PERSON,Vector2(406+65*freed,104-22*freed),Color(1,1,1,.84*(1-freed)))
+	if stage>=5:
+		var edge := roundf(388-270*t) if stage==5 else 108.0
+		draw_texture_rect_region(WATER,Rect2(edge,142,512-edge,45),Rect2(edge,30,512-edge,45))
+		if stage==5:
+			for i in 10:
+				draw_rect(Rect2(edge+i*5,145+i*7%33,4,8),Color("b38758"))
+			if edge<331:
+				story.world.player.hide()
+				swimmer(Vector2(331,167),true)
+		else:
+			swimmer(Vector2(331,164)+drift.round(),true)
+			for i in maxi(0,mini(3,stage-6))*3:
+				swimmer(Vector2(183+i*32,130+i*23%81))
+			if stage==10: draw_rect(Rect2(112,20,430,290),Color(.04,.12,.16,smoothstep(.4,1,t)))

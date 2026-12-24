@@ -52,3 +52,7 @@ v0.0.5 adds clock-driven rest and separate investigation topics for Rashed and S
 ## v0.0.6 · The Buried Things
 
 Adds four recognizable sand clues to the existing village. Aisha’s shovel is in the middle of the fisher courtyard. The three-stone pouch goes back to Alya, the diving cord and living coral remain evidence, and the shell fossil goes to the Mandoos. Existing pewter-button saves remain valid. The coral’s shore placement is provisional. Salem and Rashed respond independently. Adds entrance plaques, headwear corrections, swimmers in the optional dock encounter, and isolated excavation checkpoints.
+
+## v0.0.10 · Village polish
+
+Eleven more rooms reward inspection. Street details respond to distance, time and the gathering. Existing conversations support period-specific lines and recognition of earlier discoveries. The notebook jumps to either end of the active filter. The signal lines, mirror and dwelling have new visual feedback. No new story gates or save fields. Use the existing village, time, Mirror, Dhow signal and Dwelling checkpoints to compare.

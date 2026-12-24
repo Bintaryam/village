@@ -242,11 +242,22 @@ func _draw() -> void:
 		if clock!=null:
 			var stamp: Dictionary = clock.stamp()
 			draw_rect(Rect2(240,3,74,28),Color("302f28b8"))
+			if clock.is_night():
+				draw_circle(Vector2(303,11),4,Color("f9dfaf"))
+				draw_circle(Vector2(305,10),3,Color("4f4a42"))
+			else:
+				draw_circle(Vector2(303,11),3,Color("ffd488"))
+				for direction in [Vector2.UP,Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT]:
+					draw_rect(Rect2(Vector2(303,11)+direction*5,Vector2.ONE),Color("ffd488"))
 			_text(Vector2(245,14),"Day "+str(stamp.day),10,69,Color("fff3d8"))
 			_text(Vector2(245,26),clock.format_time(stamp),10,69,Color("fff3d8"))
 		_text(Vector2(147,213),("TEST | " if testing else "")+"v"+version+(" "+build_id if build_id!="" else ""),9,160,Color("fff3d8"))
 		draw_rect(Rect2(6,3,91,26),Color("302f28b8"))
-		_text(Vector2(12,20),"Notebook",11,83,Color("fff3d8"))
+		draw_rect(Rect2(14,9,11,14),Color("e5bd81"))
+		draw_rect(Rect2(16,9,1,14),Color("884831"))
+		draw_rect(Rect2(18,18,7,3),Color("fff0cf"))
+		draw_rect(Rect2(21,18,2,6),Color("a14b36"))
+		_text(Vector2(31,20),"Notebook",11,65,Color("fff3d8"))
 		draw_rect(Rect2(319,3,60,26),Color("302f28b8"))
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		if toast_time>0:

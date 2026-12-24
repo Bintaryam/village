@@ -122,12 +122,35 @@ func travel(id: String, marker: String, memory := "") -> void:
 	story.save_checkpoint()
 
 func _process(delta: float) -> void:
-	if story.world.zone_id == "dhow":
+	if story.world.zone_id in ["dhow","dwelling","fisher_store"]:
 		phase += delta
 		tug = maxf(0,tug-delta)
 		queue_redraw()
 
 func _draw() -> void:
+	if story.world.zone_id == "dwelling":
+		# The bars on the three high windows break the light into slow ripples.
+		for x in [103,181,259]:
+			for pane in 4:
+				var start := Vector2(x+pane*6,61)
+				var offset := Vector2(14+round(sin(phase*.64+pane)*3),62)
+				draw_colored_polygon(PackedVector2Array([start,start+Vector2(5,0),
+					start+offset+Vector2(8,0),start+offset]),Color("a8e9e915"))
+				for row in 3:
+					var y := 15+row*15+roundf(sin(phase+pane*.5+row)*3)
+					draw_rect(Rect2(start+Vector2(roundf(offset.x*y/62),y),Vector2(6,1)),Color("cbf3ea35"))
+		var reach := clampf(1.0-story.world.player.position.distance_to(POINTS.dwelling.reef_coral)/75.0,0,1)
+		for i in 3:
+			var tip := Vector2(252+i*4,87+roundf(sin(phase*2+i)*2))
+			draw_line(Vector2(257,94),tip,Color("d86b57",reach))
+			draw_rect(Rect2(tip,Vector2(2,2)),Color("ffcd96",reach))
+		return
+	if story.world.zone_id == "fisher_store":
+		var reflection := int(phase*8)%56
+		if reflection < 17:
+			draw_rect(Rect2(180,49+reflection,15,1),Color("b3eff34a"))
+			draw_rect(Rect2(180,51+reflection,9,1),Color("b3eff327"))
+		return
 	if story.world.zone_id != "dhow": return
 	if tug > 0:
 		var progress := 1.0-tug/(.32 if line_x==178 else .72)

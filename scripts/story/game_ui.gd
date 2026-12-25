@@ -4,9 +4,9 @@ signal advanced
 signal picked(index: int)
 signal menu_requested
 signal babble(actor: String)
-const FONT := preload("res://assets/fonts/pixel.tres")
-const BODY := 16
-const SMALL := 13
+const FONT := preload("res://assets/fonts/red_island_17.fnt")
+const BODY := 17
+const SMALL := 17
 const INK := Color("3d2f28")
 const PAPER := Color("e7cd9d")
 const EDGE := Color("6d4a39")
@@ -14,7 +14,7 @@ const NIGHT := Color("10222a")
 const CREAM := Color("fff3d8")
 const GOLD := Color("ebce9a")
 const BOX := Rect2(6,144,372,68)
-const NOTE_BUTTON := Rect2(4,3,78,24)
+const NOTE_BUTTON := Rect2(4,3,88,24)
 const MENU_BUTTON := Rect2(326,3,54,24)
 var story: Node
 var mode := ""
@@ -56,13 +56,13 @@ func _ready() -> void:
 	words.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	words.add_theme_font_override("font",FONT)
 	words.add_theme_font_size_override("font_size",BODY)
-	words.add_theme_constant_override("line_spacing",-3)
+	words.add_theme_constant_override("line_spacing",-1)
 	words.mouse_filter = MOUSE_FILTER_IGNORE
 	words.hide()
 	add_child(words)
 
 static func set_type(text: String) -> String:
-	return text.replace("'","’").replace("...","…")
+	return (" "+text).replace(" '"," ‘").replace("('","(‘").trim_prefix(" ").replace("'","’").replace("...","…")
 
 func say(id: String, title: String, face: Texture2D, text: String) -> void:
 	mode = "say"
@@ -340,15 +340,15 @@ func _draw() -> void:
 		"": _draw_hud()
 	if card_time>0:
 		var alpha := minf(1,minf(card_time*1.4,(3.4-card_time)*2.2 if card_time>2.9 else 1.0))
-		draw_rect(Rect2(0,82,384,50),Color(NIGHT,.72*alpha))
-		_text(Vector2(0,107),card,Color(GOLD,alpha),384,26,HORIZONTAL_ALIGNMENT_CENTER)
-		_text(Vector2(0,124),card_detail,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+		draw_rect(Rect2(0,76,384,58),Color(NIGHT,.72*alpha))
+		_text(Vector2(0,109),card,Color(GOLD,alpha),384,34,HORIZONTAL_ALIGNMENT_CENTER)
+		_text(Vector2(0,127),card_detail,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 	if toast_time>0 and mode in ["","say","narrate"]:
 		var alpha := minf(1,toast_time*2)
 		var width := FONT.get_string_size(toast,HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+16
-		var y := 32.0 if not top or mode=="" else 80.0
-		draw_rect(Rect2(192-width/2,y,width,16),Color(NIGHT,.8*alpha))
-		_text(Vector2(0,y+12),toast,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+		var y := 32.0 if mode=="" else (13.0 if not top else 80.0)
+		draw_rect(Rect2(192-width/2,y,width,19),Color(NIGHT,.8*alpha))
+		_text(Vector2(0,y+14),toast,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_words() -> void:
 	if not words.visible: return
@@ -370,7 +370,7 @@ func _draw_words() -> void:
 			var row := choice_box(i)
 			draw_rect(row,GOLD if i==selected else Color(NIGHT,.92))
 			draw_rect(row,Color("8d7350"),false,1)
-			_text(row.position+Vector2(10,14),options[i],NIGHT if i==selected else CREAM,264,BODY)
+			_text(row.position+Vector2(10,15),options[i],NIGHT if i==selected else CREAM,264,BODY)
 
 func _draw_hud() -> void:
 	if story.busy or story.dive.active or story.line.active or story.title.visible: return
@@ -379,20 +379,20 @@ func _draw_hud() -> void:
 	draw_rect(Rect2(12,8,1,14),Color("884831"))
 	draw_rect(Rect2(14,12,5,1),EDGE)
 	draw_rect(Rect2(14,15,4,1),EDGE)
-	_text(Vector2(26,19),"Notebook",CREAM)
+	_text(Vector2(27,20),"Notebook",CREAM)
 	draw_rect(MENU_BUTTON,Color(NIGHT,.62))
-	_text(Vector2(326,19),"Menu",CREAM,54,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+	_text(Vector2(326,20),"Menu",CREAM,54,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 	if story.settings.values.guidance:
 		var aim: String = story.objective_text()
 		if aim!="" and card_time<=0:
-			var wide := minf(236,FONT.get_string_size(tr(aim),HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+12)
-			draw_rect(Rect2(204-wide/2,3,wide,16),Color(NIGHT,.55))
-			_text(Vector2(86,15),aim,CREAM,236,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+			var wide := minf(228,FONT.get_string_size(tr(aim),HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+12)
+			draw_rect(Rect2(209-wide/2,3,wide,19),Color(NIGHT,.55))
+			_text(Vector2(95,17),aim,CREAM,228,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 		for pip: Dictionary in story.pips(): _pip(pip)
 	if prompt!="":
 		var width := FONT.get_string_size(set_type(tr(prompt)),HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+12
-		var at := prompt_at.clamp(Vector2(width/2+4,38),Vector2(380-width/2,200))
-		draw_rect(Rect2((at-Vector2(width/2,14)).round(),Vector2(width,16)),Color(NIGHT,.82))
+		var at := prompt_at.clamp(Vector2(width/2+4,42),Vector2(380-width/2,200))
+		draw_rect(Rect2((at-Vector2(width/2,16)).round(),Vector2(width,18)),Color(NIGHT,.82))
 		draw_rect(Rect2((at+Vector2(-2,2)).round(),Vector2(4,1)),Color(NIGHT,.82))
 		_text(at-Vector2(width/2-6,2),prompt,GOLD)
 
@@ -415,14 +415,14 @@ func _draw_title_rows() -> void:
 		if i==selected:
 			draw_rect(box,Color(NIGHT,.7))
 			draw_rect(Rect2(box.position,Vector2(2,19)),GOLD)
-		_text(box.position+Vector2(0,14),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
+		_text(box.position+Vector2(0,15),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
 		if rows[i].get("detail","")!="" and i==selected: _text(Vector2(0,212),rows[i].detail,Color(CREAM,.8),378,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _draw_menu() -> void:
 	draw_rect(Rect2(0,0,384,216),Color(NIGHT,.6))
 	_paper(Rect2(14,8,356,202))
-	_text(Vector2(52,34),menu_title,Color("8a3f2c"),250,20)
-	if cancel.is_valid(): _text(Vector2(300,31),"Back",Color("8a3f2c"),58,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(52,34),menu_title,Color("8a3f2c"),250,17)
+	if cancel.is_valid(): _text(Vector2(300,34),"Back",Color("8a3f2c"),58,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in range(menu_scroll,mini(rows.size(),menu_scroll+6)):
 		var row: Dictionary = rows[i]
 		var box := menu_box(i)
@@ -430,8 +430,8 @@ func _draw_menu() -> void:
 		if i==selected and live: draw_rect(box,Color("d0a56b"))
 		draw_rect(Rect2(box.position+Vector2(0,24),Vector2(280,1)),Color("c5a271"))
 		var quiet: String = row.get("detail","")
-		_text(box.position+Vector2(8,16),row.label,INK if live else Color("856b52"),264,BODY if live else SMALL)
-		if quiet!="": _text(box.position+Vector2(8,16),quiet,Color("856b52"),264,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(box.position+Vector2(8,17),row.label,INK if live else Color("856b52"),264,BODY if live else SMALL)
+		if quiet!="": _text(box.position+Vector2(8,17),quiet,Color("856b52"),264,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 	if menu_scroll>0: draw_colored_polygon(PackedVector2Array([Vector2(346,66),Vector2(354,66),Vector2(350,60)]),EDGE)
 	if rows.size()>menu_scroll+6: draw_colored_polygon(PackedVector2Array([Vector2(346,186),Vector2(354,186),Vector2(350,192)]),EDGE)
 
@@ -451,11 +451,11 @@ func _draw_book() -> void:
 		var text := set_type(tr(entry.text))
 		var inset := 56.0 if face!=null else 0.0
 		var height := FONT.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,BODY).y
-		var block := maxf(height+20,60.0 if face!=null else 0.0)
+		var block := maxf(height+22,60.0 if face!=null else 0.0)
 		if y+block>clip.position.y-40 and y<clip.end.y:
 			if face!=null and y>clip.position.y-4 and y+52<clip.end.y: draw_texture(face,Vector2(left,y))
-			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+9),entry.title,Color("8a3f2c"),310-inset)
-			_lines(text,Vector2(left+inset,y+24),318-inset,clip)
+			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c"),310-inset)
+			_lines(text,Vector2(left+inset,y+29),318-inset,clip)
 		y += block+8
 	book_height = y+book_scroll-clip.position.y
 	if book_height>clip.size.y:
@@ -466,7 +466,7 @@ func _lines(text: String, at: Vector2, width: float, clip: Rect2) -> void:
 	var paragraph := TextParagraph.new()
 	paragraph.width = width
 	paragraph.add_string(text,FONT,BODY)
-	var step := FONT.get_height(BODY)-3
+	var step := FONT.get_height(BODY)-1
 	for i in paragraph.get_line_count():
 		var y := at.y+i*step
 		if y>clip.position.y+8 and y<clip.end.y: paragraph.draw_line(get_canvas_item(),Vector2(at.x,roundf(y-FONT.get_ascent(BODY))),i,INK)

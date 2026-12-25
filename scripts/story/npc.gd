@@ -3,7 +3,7 @@ extends Node2D
 signal arrived
 var actor_id := ""
 var speaking := false
-var ghost := false
+var lying := false
 var heading := Vector2.DOWN
 var watch: Node2D
 var _sprite: Sprite2D
@@ -29,8 +29,15 @@ func go(points: Array, pace := 46.0) -> void:
 func walking() -> bool:
 	return not _route.is_empty()
 
+func lie() -> void:
+	lying = true
+	_sprite.rotation = -PI/2
+	_sprite.position = Vector2(0,-4)
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	_clock += delta
+	if lying: return
 	if _route.is_empty():
 		if is_instance_valid(watch) and watch.position.distance_to(position)<46: _turn(watch.position-position)
 		_show(false)
@@ -48,6 +55,7 @@ func look(direction: Vector2) -> void:
 	_show(false)
 
 func _turn(direction: Vector2) -> void:
+	if lying: return
 	if direction.length()<.1: return
 	heading = Vector2(signf(direction.x),0) if absf(direction.x)>absf(direction.y) else Vector2(0,signf(direction.y))
 
@@ -57,5 +65,5 @@ func _show(moving: bool) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if ghost: return
+	if lying: return
 	draw_rect(Rect2(-5,-2,11,3),Color("5e453a66"))

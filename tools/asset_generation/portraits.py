@@ -178,7 +178,9 @@ def build():
     S = SKIN
     # Thani: young, slight moustache, white ghutra thrown back without a cord.
     im, d = base("land"); kandura(d); head(d, S["tan"]); face(d, S["tan"], mood="calm")
-    d.line((20, 31, 27, 31), fill="#6b4436"); ghutra(d, agal=False); out["thani"] = im
+    d.line((20, 31, 27, 31), fill="#6b4436"); ghutra(d); out["thani"] = im
+    im, d = base("sea"); work_shirt(d, ("#c48a63", "#a06a4c", "#7d4e3b")); head(d, S["tan"]); face(d, S["tan"], mood="sad")
+    d.line((20, 31, 27, 31), fill="#6b4436"); hair_child(d, "#241c20"); out["thani_sea"] = im
     # Saeed
     im, d = base("land"); kandura(d, ("#e9e0c8", "#c4b897", "#9d9275")); head(d, S["brown"], True); hair_child(d, "#2d2322")
     face(d, S["brown"], young=True, mood="sad"); out["saeed"] = im

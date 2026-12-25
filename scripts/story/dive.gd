@@ -3,7 +3,7 @@ extends Node2D
 signal used(id: String)
 signal hauled
 signal tugged_out
-const FONT := preload("res://assets/fonts/pixel.tres")
+const FONT := preload("res://assets/fonts/red_island_17.fnt")
 const DEEP := "res://assets/deep/"
 const BREATH := 28.0
 const MEN := 58
@@ -50,6 +50,8 @@ var fish: Array = []
 var men: Array = []
 var tint := 0.0
 var closing := 0.0
+var near_up := false
+var _close := 0.0
 var clock := 0.0
 var shake := 0.0
 var juma := Vector2(566,1010)
@@ -94,6 +96,10 @@ func start(which: String, options := {}) -> void:
 	breathing = true
 	breath = 1
 	closing = 0
+	near_up = false
+	_close = 0
+	scale = Vector2.ONE
+	position = Vector2.ZERO
 	tint = 0
 	night = options.get("night",0.0)
 	holder = "sailor"
@@ -175,6 +181,13 @@ func _process(delta: float) -> void:
 	_rope(delta)
 	_life(delta)
 	view = view.lerp(_aim(),1-exp(-follow*delta))
+	if kind=="deep" and tint>0 and not loose: anchor = Vector2(lerpf(anchor.x,pos.x-34,delta),view.y-30)
+	# Conversations come in close, above the words.
+	_close = move_toward(_close,1.0 if near_up else 0.0,delta*1.6)
+	var size_now := 1+smoothstep(0,1,_close)
+	scale = Vector2(size_now,size_now)
+	var subject := (pos+Vector2(face*12,0) if look==null else look as Vector2)-view
+	position = (Vector2(192,82)-subject*size_now).clamp(Vector2(384,216)*(1-size_now),Vector2.ZERO) if size_now>1 else Vector2.ZERO
 	queue_redraw()
 
 func _swim(delta: float) -> void:
@@ -472,9 +485,9 @@ func _hud(o: Vector2) -> void:
 		for x in range(0,int(length),6):
 			draw_rect(Rect2(114+x,9,minf(6,length-x),4),Color("c39a63") if breath>.3 else Color("c4694e"))
 			draw_rect(Rect2(114+x+3,9,1,4),Color("8d673f"))
-		draw_string(FONT,Vector2(112,27),tr("The song"),HORIZONTAL_ALIGNMENT_CENTER,160,13,Color("fff3d8"))
+		draw_string(FONT,Vector2(112,30),tr("The song"),HORIZONTAL_ALIGNMENT_CENTER,160,17,Color("fff3d8"))
 		draw_texture(tex.oyster,Vector2(300,8))
-		draw_string(FONT,Vector2(316,17),str(found),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("fff3d8"))
+		draw_string(FONT,Vector2(316,17),str(found),HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("fff3d8"))
 	var key := near()
 	var text := ""
 	if key=="oyster": text = "Prise it loose"
@@ -484,9 +497,9 @@ func _hud(o: Vector2) -> void:
 	elif allow_haul and (kind!="bay" or found>0 or breath<.6): text = "Tug the line"
 	if text!="":
 		var at := (pos+o+Vector2(0,-20)).round()
-		var width := FONT.get_string_size(tr(text),HORIZONTAL_ALIGNMENT_LEFT,-1,13).x+12
+		var width := FONT.get_string_size(tr(text),HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+12
 		at.x = clampf(at.x,width/2+4,380-width/2)
-		draw_rect(Rect2(at-Vector2(width/2,12),Vector2(width,16)),Color("10222ad0"))
-		draw_string(FONT,at-Vector2(width/2-6,0),tr(text),HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("ebce9a"))
+		draw_rect(Rect2(at-Vector2(width/2,14),Vector2(width,18)),Color("10222ad0"))
+		draw_string(FONT,at-Vector2(width/2-6,0),tr(text),HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color("ebce9a"))
 		if text=="Tug the line":
 			for i in 3: draw_rect(Rect2(at+Vector2(-9+i*7,6),Vector2(4,3)),Color("ebce9a") if i<pull_count else Color("5c6d6d"))

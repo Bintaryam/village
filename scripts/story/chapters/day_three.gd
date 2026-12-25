@@ -119,7 +119,7 @@ func daybreak() -> void:
 	await wait(1.4)
 	remove("saeed")
 	await tell("The sun came up a little more. It didn't make any difference to the sea.")
-	await read(["thani|Alive?","khalfan|Not the word I'd use. Not the wrong word either.","khalfan|There's a place under this water that isn't the bottom of it. The ones the sea takes don't stop there. They swim. At night they find the top of it, and they call.","khalfan|And everyone up here has been taught not to answer."])
+	await read(["thani|Alive?","khalfan|Not the word I'd use. Not the wrong word either.","khalfan|There's a place under this water that isn't the bottom of it. The ones the sea takes go through.","khalfan|They swim. At night they find the top of it, and they call.","khalfan|And everyone up here has been taught not to answer."])
 	if await ask(["How do you know this?","What did you do?"])==0: await say("khalfan","Because I lived there. And I was happy.")
 	else: await say("khalfan","I'll tell you. I'd like to tell somebody.")
 	await _confession()
@@ -159,7 +159,7 @@ func _confession() -> void:
 	prop("furniture/sack",at(296,107))
 	place("khalfan",at(168,104),Vector2.DOWN)
 	var lying := [["bilal",130,122],["majid",200,122],["juma",232,120]]
-	for one: Array in lying: place(one[0],at(one[1],one[2]),Vector2.UP)
+	for one: Array in lying: place(one[0],at(one[1],one[2]),Vector2.UP).lie()
 	cam(at(178,112),1.6)
 	s.world.snap_camera()
 	music("dread")

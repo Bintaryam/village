@@ -1,23 +1,210 @@
 {
-"thani":{"name":"Thani","voice":"man","art":"man_white"},
-"juma":{"name":"Juma","voice":"rough","art":"man_sand","known":[{"text":"He taught me to fish, tie knots and lie to my mother. He sings the hauling song and never finishes it."},{"when":"his_name","text":"He's calling me."}]},
-"juma_sea":{"name":"Juma","voice":"rough","art":"man_sand"},
-"saeed":{"name":"Saeed","voice":"child","art":"boy_cream","known":[{"text":"Juma's son. Nine. He's slept at our house since the boats left, and rolls up his mat like a guest."},{"when":"the_float","text":"I've got his float."}]},
-"khalfan":{"name":"Khalfan","voice":"man","art":"sailor","known":[{"when":"one_man","text":"The one who came back. Kind, and good with his hands."},{"when":"supper","text":"He winds his headscarf left over right. He's told everybody something different, and each time it was the gentlest thing he could think of."},{"when":"khalfan_truth","replace":true,"text":"He sank the boat to be with somebody he loved. He folds things when he's sorry."}]},
-"alya":{"name":"Alya","voice":"woman","art":"woman_indigo","known":[{"when":"one_man","text":"Khalfan's wife. She stood at the back, on the beach."},{"when":"khalfan_coffee","text":"Out at midday, every midday."},{"when":"alya_line","text":"People have a name for her. She prefers Alya."}]},
-"salem":{"name":"Salem","voice":"man","art":"man_olive","known":[{"when":"salem_fever","text":"He held Khalfan's line for eleven years. A fever kept him ashore this summer, and he hasn't forgiven it."},{"when":"salem_ready","text":"He'll hold mine."}]},
-"maryam":{"name":"Maryam","voice":"woman","art":"woman_red","known":[{"when":"one_man","text":"Bilal's wife, Fatima's mother. She still puts out three bowls."},{"when":"three_stories","text":"She was told he was asleep."}]},
-"umm_majid":{"name":"Umm Majid","voice":"elder","art":"woman_brown","known":[{"when":"one_man","text":"Majid's mother. She sews red thread into everything he owns. She's deaf to shouting."},{"when":"three_stories","text":"She was told he was at prayer."}]},
-"hamad":{"name":"Hamad","voice":"elder","art":"man_elder","known":[{"when":"bu_darya","text":"The oldest of us. He tells the stories, and he decides where they stop."},{"when":"it_trades","text":"He had a brother."}]},
-"obaid":{"name":"Obaid","voice":"rough","art":"man_sand","known":[{"when":"one_man","text":"Six donkeys and an opinion about each."}]},
-"yousef":{"name":"Yousef","voice":"man","art":"man_white","known":[{"when":"one_man","text":"Sells salt fish and other people's news."}]},
-"fatima":{"name":"Fatima","voice":"child","art":"girl_orange","known":[]},
-"noura":{"name":"Noura","voice":"child","art":"girl_purple","face":"fatima"},
-"mohammed":{"name":"Mohammed","voice":"child","art":"boy_green"},
-"majid":{"name":"Majid","voice":"man","art":"diver_2"},
-"bilal":{"name":"Bilal","voice":"man","art":"diver_1"},
-"captain":{"name":"The captain","voice":"elder","art":"man_elder"},
-"stranger":{"name":"An old man","voice":"sea","art":"man_elder"},
-"sailor_boat":{"name":"A young sailor","voice":"man","art":"diver_3","face":"none"},
-"sailor_old":{"name":"An old sailor","voice":"elder","art":"man_olive","face":"none"}
+ "thani": {
+  "name": "Thani",
+  "voice": "man",
+  "art": "man_white"
+ },
+ "juma": {
+  "name": "Juma",
+  "voice": "rough",
+  "art": "juma",
+  "known": [
+   {
+    "text": "He taught me to fish, tie knots and lie to my mother. He sings the hauling song and never finishes it."
+   },
+   {
+    "when": "his_name",
+    "text": "He's calling me."
+   }
+  ]
+ },
+ "juma_sea": {
+  "name": "Juma",
+  "voice": "rough",
+  "art": "juma"
+ },
+ "saeed": {
+  "name": "Saeed",
+  "voice": "child",
+  "art": "saeed",
+  "known": [
+   {
+    "text": "Juma's son. Nine. He's slept at our house since the boats left, and rolls up his mat like a guest."
+   },
+   {
+    "when": "the_float",
+    "text": "I've got his float."
+   }
+  ]
+ },
+ "khalfan": {
+  "name": "Khalfan",
+  "voice": "man",
+  "art": "sailor",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "The one who came back. Kind, and good with his hands."
+   },
+   {
+    "when": "supper",
+    "text": "He winds his headscarf left over right. He's told everybody something different, and each time it was the gentlest thing he could think of."
+   },
+   {
+    "when": "khalfan_truth",
+    "replace": true,
+    "text": "He sank the boat to be with somebody he loved. He folds things when he's sorry."
+   }
+  ]
+ },
+ "alya": {
+  "name": "Alya",
+  "voice": "woman",
+  "art": "woman_indigo",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "Khalfan's wife. She stood at the back, on the beach."
+   },
+   {
+    "when": "khalfan_coffee",
+    "text": "Out at midday, every midday."
+   },
+   {
+    "when": "alya_line",
+    "text": "People have a name for her. She prefers Alya."
+   }
+  ]
+ },
+ "salem": {
+  "name": "Salem",
+  "voice": "man",
+  "art": "diver_2",
+  "known": [
+   {
+    "when": "salem_fever",
+    "text": "He held Khalfan's line for eleven years. A fever kept him ashore this summer, and he hasn't forgiven it."
+   },
+   {
+    "when": "salem_ready",
+    "text": "He'll hold mine."
+   }
+  ]
+ },
+ "maryam": {
+  "name": "Maryam",
+  "voice": "woman",
+  "art": "woman_brown",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "Bilal's wife, Fatima's mother. She still puts out three bowls."
+   },
+   {
+    "when": "three_stories",
+    "text": "She was told he was asleep."
+   }
+  ]
+ },
+ "umm_majid": {
+  "name": "Umm Majid",
+  "voice": "elder",
+  "art": "woman_red",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "Majid's mother. She sews red thread into everything he owns. She's deaf to shouting."
+   },
+   {
+    "when": "three_stories",
+    "text": "She was told he was at prayer."
+   }
+  ]
+ },
+ "hamad": {
+  "name": "Hamad",
+  "voice": "elder",
+  "art": "man_elder",
+  "known": [
+   {
+    "when": "bu_darya",
+    "text": "The oldest of us. He tells the stories, and he decides where they stop."
+   },
+   {
+    "when": "it_trades",
+    "text": "He had a brother."
+   }
+  ]
+ },
+ "obaid": {
+  "name": "Obaid",
+  "voice": "rough",
+  "art": "obaid",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "Six donkeys and an opinion about each."
+   }
+  ]
+ },
+ "yousef": {
+  "name": "Yousef",
+  "voice": "man",
+  "art": "yousef",
+  "known": [
+   {
+    "when": "one_man",
+    "text": "Sells salt fish and other people's news."
+   }
+  ]
+ },
+ "fatima": {
+  "name": "Fatima",
+  "voice": "child",
+  "art": "girl_orange",
+  "known": []
+ },
+ "noura": {
+  "name": "Noura",
+  "voice": "child",
+  "art": "girl_purple",
+  "face": "fatima"
+ },
+ "mohammed": {
+  "name": "Mohammed",
+  "voice": "child",
+  "art": "mohammed"
+ },
+ "majid": {
+  "name": "Majid",
+  "voice": "man",
+  "art": "diver_3"
+ },
+ "bilal": {
+  "name": "Bilal",
+  "voice": "man",
+  "art": "diver_1"
+ },
+ "captain": {
+  "name": "The captain",
+  "voice": "elder",
+  "art": "man_elder"
+ },
+ "stranger": {
+  "name": "An old man",
+  "voice": "sea",
+  "art": "man_elder"
+ },
+ "sailor_boat": {
+  "name": "A young sailor",
+  "voice": "man",
+  "art": "diver_3",
+  "face": "none"
+ },
+ "sailor_old": {
+  "name": "An old sailor",
+  "voice": "elder",
+  "art": "man_olive",
+  "face": "none"
+ }
 }

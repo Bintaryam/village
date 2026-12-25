@@ -169,6 +169,8 @@ func step() -> void:
 			fail("Nothing happened for a long time in "+story.state.phase)
 		return
 	idle = 0
+	var aim: String = story.objective_text()
+	if story.ui.FONT.get_string_size(aim,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x>226: fail("Objective too long: "+aim)
 	await roam()
 
 func check_words() -> void:
@@ -273,7 +275,7 @@ func optional() -> Array:
 	match story.state.phase:
 		"d1_after": return [{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
 		"d2_food": return [{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
-		"d2_night": return [{"key":"alya","zone":"village","at":Vector2(458,392)}]
+		"d2_night": return [{"key":"alya","zone":"village","at":Vector2(444,386)}]
 		"d3_line": return [{"key":"maryam","zone":"weaver","at":Vector2(155,146)},{"key":"umm3","zone":"guest","at":Vector2(171,142)},{"key":"hamad","zone":"village","at":Vector2(403,380)},{"key":"alya3","zone":"fisher","at":Vector2(301,134)}]
 		"d3_dusk": return [{"key":"salem","zone":"pearl_family","at":Vector2(180,128)},{"key":"post","zone":"village","at":Vector2(666,450)}]
 	return []
@@ -286,7 +288,7 @@ func path(zone: Dictionary, a: Vector2, b: Vector2, radius: float, through: Stri
 		grid.cell_size = Vector2(4,4)
 		grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 		grid.update()
-		var walls: Array = zone.solids.map(func(s): return Rect2(s[0]-4,s[1]-1,s[2]+8,s[3]+7))
+		var walls: Array = zone.solids.map(func(s): return Rect2(s[0]-5,s[1]-1,s[2]+10,s[3]+8))
 		for door: Dictionary in zone.doors:
 			if door.id!=through: walls.append(Rect2(door.rect[0]-5,door.rect[1]-1,door.rect[2]+10,door.rect[3]+8))
 		var edge := Rect2(5,7,zone.size[0]-10,zone.size[1]-9)

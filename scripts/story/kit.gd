@@ -83,8 +83,8 @@ func prop(texture: String, spot: Vector2, lift := 0) -> Sprite2D:
 	s.world.zone.get_node("Foreground").add_child(sprite)
 	return sprite
 
-func person(id: String, x: float, y: float, talk: Callable, important := false, direction := Vector2.DOWN) -> Dictionary:
-	return {"id":id,"at":Vector2(x,y),"talk":talk,"mark":important,"dir":direction}
+func person(id: String, x: float, y: float, talk: Callable, important := false, direction := Vector2.DOWN, lying := false) -> Dictionary:
+	return {"id":id,"at":Vector2(x,y),"talk":talk,"mark":important,"dir":direction,"lying":lying}
 
 func spot(id: String, x: float, y: float, label: String, act: Callable, important := false) -> Dictionary:
 	return {"id":id,"at":Vector2(x,y),"label":label,"act":act,"mark":important}

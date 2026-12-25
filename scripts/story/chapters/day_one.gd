@@ -19,11 +19,11 @@ func note_all(ids: Array) -> void:
 # ---------------------------------------------------------------- prologue
 
 func prologue() -> void:
-	s.go("village",at(712,466),Vector2.RIGHT)
+	s.go("village",at(709,468),Vector2.RIGHT)
 	s.world._curtain.modulate.a = 1
 	music("land")
-	place("juma",at(728,462),Vector2.LEFT)
-	place("saeed",at(700,470),Vector2.RIGHT)
+	place("juma",at(730,463),Vector2.LEFT)
+	place("saeed",at(695,472),Vector2.RIGHT)
 	cam(at(716,462))
 	s.world.snap_camera()
 	await wait(.6)
@@ -32,7 +32,7 @@ func prologue() -> void:
 	await read(["saeed|It went straight down!","juma|A float that sinks. Only my son could own one.","saeed|You made it!","juma|Then only your father could have made it."])
 	face("juma","thani")
 	await read(["juma|Thani. Come here. Hold this.","thani|Your line? You never let anyone hold your line.","juma|You're not anyone. You eat my fish."])
-	await walk("thani",[at(721,466)],40)
+	await walk("thani",[at(715,468)],40)
 	await read(["juma|Listen. A man down there can't shout. The rope is all the voice he's got.","juma|One tug, give me more rope. Two, leave me be, I'm working. Three...","thani|Bring you up.","juma|Three, you bring me up. You don't finish your tea. You don't stop to think."])
 	quiet()
 	sfx("splash")
@@ -43,7 +43,7 @@ func prologue() -> void:
 	await s.line.play({"tugs":[1,2,1,3],"lesson":true,"haul":8,"intro":"Feel for him."})
 	rope.queue_free()
 	sfx("splash")
-	place("juma",at(728,462),Vector2.LEFT)
+	place("juma",at(730,463),Vector2.LEFT)
 	cam(at(716,462))
 	await wait(.8)
 	await read(["juma|There. One bad float.","saeed|Baba!","juma|Show me your hands, Thani. Burned?","thani|A little."])
@@ -112,7 +112,7 @@ func cast(zone: String) -> Array:
 			if zone=="weaver": out.append(person("maryam",155,146,chat("maryam")))
 			if zone=="guest": out.append(person("umm_majid",171,142,chat("umm_majid")))
 		"d1_night":
-			if zone=="dates_family": out.append(person("saeed",180,128,saeed_awake if not flag("saeed_night1") else chat("saeed"),not flag("saeed_night1")))
+			if zone=="dates_family": out.append(person("saeed",180,128,saeed_awake if not flag("saeed_night1") else chat("saeed"),not flag("saeed_night1"),Vector2.DOWN,flag("saeed_night1")))
 	return out
 
 func spots(zone: String) -> Array:
@@ -129,6 +129,7 @@ func spots(zone: String) -> Array:
 		out.append(thing("jars",102,166,"Water jars","Half full. Saeed fills them without being asked. He's been doing everything without being asked."))
 	if zone=="village":
 		out.append_array(landmarks())
+		if phase=="d1_fire": flames()
 		if phase=="d1_after":
 			if flag("alya_asked") and not flag("savings"): _stones(out)
 			if not flag("gear_sorted"):
@@ -378,6 +379,13 @@ func saeed_dock() -> void:
 	else: await say("saeed","When it's dark. He might not have a lamp.")
 
 # ---------------------------------------------------------------- the fire
+
+func flames() -> void:
+	var fire_light := Node2D.new()
+	fire_light.position = at(388,372)
+	fire_light.add_to_group("dressing")
+	fire_light.set_script(preload("res://scripts/story/flames.gd"))
+	s.world.zone.get_node("Foreground").add_child(fire_light)
 
 func evening() -> void:
 	await fade(1,.7)

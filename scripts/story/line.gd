@@ -2,7 +2,7 @@ extends Control
 ## The rope. One tug asks for more line, two mean leave me be, three mean bring me up.
 ## It is the only sentence a man underwater can say, so the game keeps returning to it.
 signal finished(mistakes: int)
-const FONT := preload("res://assets/fonts/pixel.tres")
+const FONT := preload("res://assets/fonts/red_island_17.fnt")
 const LEFT := Rect2(14,150,104,54)
 const RIGHT := Rect2(266,150,104,54)
 var story: Node
@@ -169,7 +169,7 @@ func _button(box: Rect2, text: String, kind: String, glow: bool) -> void:
 	var down := press_time>0 and pressed==kind
 	draw_rect(box,Color("d9b98a") if down else (Color("6b5140") if glow else Color("33454a")))
 	draw_rect(box,Color("ebce9a"),false,1)
-	draw_string(FONT,box.position+Vector2(0,33),tr(text),HORIZONTAL_ALIGNMENT_CENTER,box.size.x,16,Color("10222a") if down else Color("fff3d8"))
+	draw_string(FONT,box.position+Vector2(0,33),tr(text),HORIZONTAL_ALIGNMENT_CENTER,box.size.x,17,Color("10222a") if down else Color("fff3d8"))
 
 func _centre(text: String, y: float, colour: Color) -> void:
-	draw_string(FONT,Vector2(118,y),tr(text).replace("'","’"),HORIZONTAL_ALIGNMENT_CENTER,148,13,colour)
+	draw_string(FONT,Vector2(96,y),tr(text).replace("'","’"),HORIZONTAL_ALIGNMENT_CENTER,192,17,colour)

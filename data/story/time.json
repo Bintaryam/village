@@ -24,7 +24,7 @@
   {
    "id": "Night",
    "hour": 20,
-   "tint": "8294bf"
+   "tint": "6f88cc"
   }
  ],
  "night_start": 20,
@@ -33,7 +33,7 @@
   {
    "id": "Night",
    "hour": 5,
-   "tint": "8294bf"
+   "tint": "6f88cc"
   },
   {
    "id": "Morning",
@@ -58,7 +58,7 @@
   {
    "id": "Night",
    "hour": 20,
-   "tint": "8294bf"
+   "tint": "6f88cc"
   }
  ]
 }

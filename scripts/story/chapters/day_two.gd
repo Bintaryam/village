@@ -52,7 +52,7 @@ func cast(zone: String) -> Array:
 		"d2_search":
 			if zone=="clay_family": out.append(person("saeed",222,132,chat("saeed"),false,Vector2.LEFT))
 		"d2_night":
-			if zone=="village" and not flag("alya_line"): out.append(person("alya",458,392,night_walk,false,Vector2.RIGHT))
+			if zone=="village" and not flag("alya_line"): out.append(person("alya",444,386,night_walk,false,Vector2.RIGHT))
 			if zone=="dates_family": out.append(person("saeed",180,128,chat("saeed")))
 	return out
 
@@ -84,7 +84,7 @@ func objective() -> String:
 			if not flag("heard_maryam"): left.append("Maryam")
 			if not flag("heard_umm"): left.append("Umm Majid")
 			if not flag("heard_saeed"): left.append("Saeed")
-			return "Take the food round: "+", ".join(left)
+			return "Food for: "+", ".join(left)
 		"d2_supper": return "Supper at Khalfan and Alya's"
 		"d2_search": return "Look around Juma's house" if _left()>0 else "Take Saeed home"
 		"d2_night": return "Go home and sleep"
@@ -165,8 +165,8 @@ func learn_to_dive() -> void:
 	await _surface()
 	var first: int = s.dive.found
 	if first==0: await read(["khalfan|Nothing? Everyone's first dive is nothing. Juma's was a sandal.","khalfan|They're on the bottom, out past the posts. Swim to one and prise it off."])
-	elif first<4: await read(["khalfan|%d. You see? You're a rich man already." % first,"khalfan|The big ones are further out. Once more, while the light's good."])
-	else: await read(["khalfan|%d! And you're still pink. Juma said you had a chest like a goat." % first,"khalfan|Once more. The big ones are further out."])
+	elif first<4: await read(["khalfan|%s. You see? You're a rich man already." % ["","One","Two","Three"][first],"khalfan|The big ones are further out. Once more, while the light's good."])
+	else: await read(["khalfan|Look at that! And you're still talking. Juma said you had a chest like a goat.","khalfan|Once more. The big ones are further out."])
 	await _second_dive(first)
 	await _opened()
 
@@ -216,7 +216,7 @@ func _second_dive(first: int) -> void:
 	var swim := create_tween()
 	swim.tween_property(s.dive,"ally",goal,2.1).set_trans(Tween.TRANS_SINE)
 	await swim.finished
-	await tell("Khalfan was beside me. He hadn't taken a breath to hurry with. He looked at the rope the way you'd look at a shoelace.")
+	await tell("Khalfan was beside me. He wasn't in any hurry. He looked at the rope the way you'd look at a child's knot.")
 	quiet()
 	sfx("slack",-8)
 	await wait(.5)
@@ -340,13 +340,13 @@ func khalfan_noon() -> void:
 func supper() -> void:
 	await fade(1,.5)
 	place("khalfan",at(150,146),Vector2.RIGHT)
-	place("alya",at(172,140),Vector2.DOWN)
-	s.world.player.position = at(172,160)
+	place("alya",at(204,140),Vector2.LEFT)
+	s.world.player.position = at(178,158)
 	face("thani","khalfan")
-	cam(at(162,146))
+	cam(at(178,146))
 	s.world.snap_camera()
 	prop("furniture/dates_plate",at(160,154))
-	prop("furniture/brazier",at(190,154))
+	prop("furniture/brazier",at(222,158))
 	await fade(0,.6)
 	await tell("Fish and rice from one dish. Alya tore the best of it off the bone and pushed it to my side without looking.")
 	await read(["khalfan|I used to burn the rice, Alya tells me.","alya|You used to complain that I did."])
@@ -404,17 +404,17 @@ func tidy() -> void:
 
 func night_walk() -> void:
 	cam(["alya","thani"])
-	await read(["alya|You're supposed to run, you know.","thani|From you?","alya|A woman alone at night, smelling this good? Your grandmother must have told you."])
-	if await ask(["Umm Al Duwais. She has sickles for hands.","You're Alya. You give me the best of the fish."])==0: await read(["alya|Hands like sickles. Yes. And donkey's feet. They do go on about the feet.","alya|She only ever hurt men who followed her home. Nobody asks why they were following."])
+	await read(["alya:night|You're supposed to run, you know.","thani|From you?","alya:night|A woman alone at night, smelling this good? Your grandmother must have told you."])
+	if await ask(["Umm Al Duwais. She has sickles for hands.","You're Alya. You give me the best of the fish."])==0: await read(["alya:night|Hands like sickles. Yes. And donkey's feet. They do go on about the feet.","alya:night|She only ever hurt men who followed her home. Nobody asks why they were following."])
 	else:
 		await wait(.6)
-		await say("alya","That's a better answer than I'm used to.")
-	await read(["alya|Khalfan never ran. The first one. He said good evening and asked if I was lost.","alya|I've been looking after that house for eleven years because a man asked if I was lost."])
-	await walk("alya",[at(474,394)],24)
+		await say("alya:night","That's a better answer than I'm used to.")
+	await read(["alya:night|Khalfan never ran. The first one. He said good evening and asked if I was lost.","alya:night|I've been looking after that house for eleven years because a man asked if I was lost."])
+	await walk("alya",[at(462,386)],24)
 	face("alya","thani")
-	await read(["alya|He went aboard, and I felt it, here. As if I'd had hold of a rope.","alya|One night it went tight. Then I felt him decide something. And I opened my hand.","thani|You let go?","alya|I was angry. He'd promised me the summer. I thought, then go."])
+	await read(["alya:night|He went aboard, and I felt it, here. As if I'd had hold of a rope.","alya:night|One night it went tight. Then I felt him decide something. And I opened my hand.","thani|You let go?","alya:night|I was angry. He'd promised me the summer. I thought, then go."])
 	await wait(1.2)
-	await read(["alya|What came back has his face, and it's gentle, and it doesn't know where we keep the lamp.","alya|Listen. You're going to do something brave, because Juma raised you.","alya|If your line ever goes slack, say my name. Quietly. I don't come for shouting.","alya|I won't open my hand twice."])
+	await read(["alya:night|What came back has his face, and it's gentle, and it doesn't know where we keep the lamp.","alya:night|Listen. You're going to do something brave, because Juma raised you.","alya:night|If your line ever goes slack, say my name. Quietly. I don't come for shouting.","alya:night|I won't open my hand twice."])
 	mark("alya_line")
 	note("alya_line")
 	await fade(1,.6)

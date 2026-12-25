@@ -1,6 +1,6 @@
 extends Control
 ## The title is a promise: a dock at dusk, a lamp, and a rope that goes down further than the light.
-const FONT := preload("res://assets/fonts/pixel.tres")
+const FONT := preload("res://assets/fonts/red_island_17.fnt")
 const MAN := preload("res://assets/npc/sailor.png")
 var story: Node
 var clock := 0.0
@@ -49,9 +49,9 @@ func _draw() -> void:
 	draw_line(tip+Vector2(5,-2),tip+Vector2(-7,0),Color("e0bf85"),1)
 	for i in 3: draw_circle(Vector2(292,68),3+i*6+sin(clock*3)*.7,Color(1,.78,.42,.13))
 	draw_rect(Rect2(290,66,4,6),Color("ffd98c"))
-	_centre("T H E",34,13,Color("f6ddb0"))
-	_centre("RED ISLAND",64,40,Color("2a1c24"),1.5)
-	_centre("RED ISLAND",62,40,Color("fff0cf"))
+	_centre("T H E",30,17,Color("f6ddb0"))
+	_centre("RED ISLAND",66,51,Color("2a1c24"),1.5)
+	_centre("RED ISLAND",64,51,Color("fff0cf"))
 	if shade>0: draw_rect(Rect2(0,0,384,216),Color(.04,.09,.12,shade))
 
 func _centre(text: String, y: float, font_size: int, colour: Color, dx := 0.0) -> void:

@@ -10,7 +10,7 @@ func cast(zone: String) -> Array:
 	var out := []
 	if s.state.phase!="d3_dusk": return out
 	if zone=="village": out.append(person("khalfan",704,466,the_offer,true,Vector2.LEFT))
-	if zone=="pearl_family": out.append(person("salem",180,128,fever,false,Vector2.DOWN))
+	if zone=="pearl_family": out.append(person("salem",180,128,fever,false,Vector2.DOWN,true))
 	return out
 
 func spots(zone: String) -> Array:
@@ -124,8 +124,16 @@ func _descent() -> void:
 		s.dive.control = false
 		if id=="juma": break
 		met[id] = true
+		s.dive.look = PLACES[id][0]+at(8,0)
+		s.dive.near_up = true
+		_slide_to(PLACES[id][0]+at(22,6),.7)
+		s.dive.face = -1
+		await wait(.8)
 		await _meet(id)
 		quiet()
+		s.dive.look = null
+		s.dive.near_up = false
+		await wait(.5)
 		_people()
 	await _juma()
 
@@ -182,7 +190,8 @@ func _juma() -> void:
 	s.audio.silence()
 	s.dive.points = []
 	s.dive.vel = Vector2.ZERO
-	s.dive.look = at(548,1006)
+	s.dive.look = at(552,1006)
+	s.dive.near_up = true
 	_slide_to(at(538,1012),1.6)
 	await wait(1.8)
 	s.dive.face = 1
@@ -208,12 +217,14 @@ func _juma() -> void:
 	await wait(2.2)
 	sfx("slack",-1)
 	s.dive.shake = 1
+	s.dive.near_up = false
 	s.dive.loose = true
 	s.dive.rope_rest = 13
 	await wait(3.2)
 	await tell("It came down past us in loops, quite slowly. All of it. It took a long time to finish arriving.")
 	await tell("The end wasn't cut. It had been untied, by somebody careful, and folded over so it wouldn't fray.")
 	quiet()
+	s.dive.near_up = true
 	s.dive.wife = at(690,1130)
 	s.dive.wife_on = true
 	music("dread")
@@ -303,7 +314,8 @@ func _back_below() -> void:
 	s.dive.show_rope = true
 	s.dive.loose = true
 	s.dive.rope_rest = 10
-	s.dive.look = at(548,1006)
+	s.dive.look = at(552,1006)
+	s.dive.near_up = true
 	for i in s.dive.rope.size():
 		s.dive.rope[i] = at(538-(21-i)*5,1012+(21-i)*6+sin(i)*8)
 		s.dive.past[i] = s.dive.rope[i]
@@ -418,6 +430,7 @@ func _alya() -> void:
 	quiet()
 	sfx("creak",-1)
 	s.dive.loose = false
+	s.dive.near_up = false
 	s.dive.anchor = at(538,700)
 	s.dive._string()
 	s.dive.shake = 1

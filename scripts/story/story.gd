@@ -4,7 +4,7 @@ const STATE := preload("res://scripts/story/state.gd")
 const NPC := preload("res://scenes/npc/npc.tscn")
 const CLOCK := preload("res://scripts/foundation/clock.gd")
 const PHASES := ["prologue","d1_wake","d1_after","d1_fire","d1_night","d2_wake","d2_food","d2_supper","d2_search","d2_night","d3_wake","d3_pearl","d3_line","d3_dusk","end"]
-const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":18.6,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":6.1,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
+const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.4,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":6.1,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
 const HOME := "dates_sleep"
 static var boot := "title"
 var world: Node2D
@@ -244,7 +244,7 @@ func speak(who: String, text: String) -> void:
 		ui.narrate(text)
 	else:
 		var id := who.get_slice(":",0)
-		var face := who.replace(":","_")
+		var face := who.replace(":","_") if who!="thani" or not dive.active else "thani_sea"
 		var info: Dictionary = people.get(id,{})
 		var path := "res://assets/portraits/%s.png" % (face if info.get("face","")=="" or face!=id else info.face)
 		var body: Node2D = world.player if id=="thani" else npcs.get(id)
@@ -303,6 +303,7 @@ func walk_player(points: Array, pace := 60.0) -> void:
 	player.appearance.show_motion(player.facing,false,0)
 
 func go(zone: String, spot: Vector2, direction := Vector2.DOWN) -> void:
+	cam_active = false
 	var data: Dictionary = world._read_zone(zone)
 	if zone=="village" or graph.has(zone):
 		# A changed wall must never trap an old save.
@@ -360,6 +361,7 @@ func refresh() -> void:
 	for entry: Dictionary in chapter().cast(world.zone_id):
 		var body := place(entry.id,entry.at,entry.dir)
 		body.watch = world.player
+		if entry.get("lying",false): body.lie()
 	spots = chapter().spots(world.zone_id)
 	for entry: Dictionary in chapter().cast(world.zone_id):
 		spots.append({"id":"npc:"+entry.id,"at":entry.at,"label":people[entry.id].name,"act":entry.talk,"mark":entry.mark,"body":npcs[entry.id]})
@@ -400,6 +402,20 @@ func _find_nearest() -> void:
 			ui.prompt_at = world.get_viewport_transform()*(where)+Vector2(0,-30 if entry.has("body") else -14)
 	ui.prompt = nearest.get("label","")
 
+## Nobody holds a conversation standing inside somebody else.
+func _step_back(body: Node2D) -> void:
+	if world.player.position.distance_to(body.position)>=15: return
+	var solids: Array = world._read_zone(world.zone_id).solids.map(func(s): return Rect2(s[0],s[1],s[2],s[3]))
+	var best := Vector2.INF
+	for side in [Vector2(-17,2),Vector2(17,2),Vector2(-13,13),Vector2(13,13),Vector2(0,17)]:
+		var goal: Vector2 = body.position+side
+		var feet := Rect2(goal-Vector2(4,6),Vector2(8,7))
+		if solids.any(func(wall): return wall.intersects(feet)): continue
+		if goal.distance_to(world.player.position)<best.distance_to(world.player.position): best = goal
+	if best!=Vector2.INF: await walk_player([best],90)
+	world.player.turn(body.position-world.player.position)
+	if not body.lying: body.look(world.player.position-body.position)
+
 func interact() -> void:
 	if busy or _cool>0 or ui.mode!="" or nearest.is_empty() or world._transitioning or title.visible: return
 	_cool = .3
@@ -407,6 +423,7 @@ func interact() -> void:
 	if entry.has("body"):
 		world.player.turn(entry.body.position-world.player.position)
 		run(func():
+			await _step_back(entry.body)
 			focus([entry.body.actor_id,"thani"])
 			await entry.act.call())
 	else: run(entry.act)

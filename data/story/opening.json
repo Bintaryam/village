@@ -2,7 +2,7 @@
   "event": {
     "id": "shoreline_gathering",
     "houses": 3,
-    "fallback_seconds": 120,
+    "fallback_seconds": 90,
     "arrival_seconds": 12,
     "dispersal_seconds": 18,
     "observation_at": [
@@ -10,7 +10,7 @@
       607
     ],
     "observation_radius": 112,
-    "arrival_notice": "Voices carry from the shore.",
+    "arrival_notice": "Voices carry from the beach southeast of the village.",
     "boat": {
       "from": [
         970,

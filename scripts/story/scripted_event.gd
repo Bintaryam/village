@@ -6,7 +6,7 @@ var state: RefCounted
 var world: Node2D
 var actors: Dictionary = {}
 var boat: AnimatedSprite2D
-var entered_notice := false
+var notice_pending := false
 var speaker := ""
 
 func started() -> bool:
@@ -24,21 +24,23 @@ func transition(from: String, to: String) -> void:
 		if state.houses.size()==1 and not started(): state.discover(config.first_house_discovery)
 
 func tick(delta: float, active: bool) -> bool:
-	var newly_started := false
 	if active:
 		state.elapsed += delta
 		if not started() and (state.houses.size()>=int(config.houses) or state.elapsed>=float(config.fallback_seconds)):
 			state.events[config.id+".started"] = true
-			newly_started = true
+			notice_pending = true
 			if world.zone_id=="village": install()
 		if started() and not completed(): state.arrival = minf(float(config.arrival_seconds),state.arrival+delta)
 		if completed(): state.dispersal = minf(float(config.dispersal_seconds),state.dispersal+delta)
 	if world.zone_id=="village" and started():
 		pose(delta)
 		var center := point(config.observation_at)
-		if state.arrival>=float(config.arrival_seconds) and world.player.position.distance_to(center)<float(config.observation_radius):
+		if active and state.arrival>=float(config.arrival_seconds) and world.player.position.distance_to(center)<float(config.observation_radius):
 			state.discover(config.observation_discovery)
-	return newly_started
+		if active and notice_pending:
+			notice_pending = false
+			return not state.has_discovery(config.observation_discovery)
+	return false
 
 func install() -> void:
 	for actor: Node2D in actors.values():
@@ -51,6 +53,8 @@ func install() -> void:
 		boat.queue_free()
 	boat = null
 	if world.zone_id!="village" or not started(): return
+	if not completed() and not state.has_discovery(config.observation_discovery):
+		notice_pending = true
 	boat = AnimatedSprite2D.new()
 	var frames := SpriteFrames.new()
 	for i in range(4): frames.add_frame("default",load("res://assets/environment/dhow_%d.png" % i))

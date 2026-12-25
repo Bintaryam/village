@@ -366,7 +366,7 @@ func interact(id: String) -> bool:
 	if id == "well" and settled():
 		story.play("pour",-20)
 		state.events.tawi_drawn = true
-		story.ui.notify("The bucket comes up cold. Hamad could use a drink.")
+		story.ui.notify("The worn rope slips through my hands. The water is cold.")
 		story.save_checkpoint()
 		return true
 	if id in ["falcon_scene","basket_scene"]:

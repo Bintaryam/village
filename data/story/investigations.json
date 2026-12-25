@@ -405,7 +405,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "A little longer, please. Salem should still be down by the boats."
+          "text": "“What has passed is dead.” That’s what I tell myself when I can’t sleep. Forgive me. Give me a little longer."
         }
       ],
       "repeatable": true
@@ -424,6 +424,12 @@
       "lines": [
         {
           "actor": "sailor",
+          "text": "Sit a moment. The Gahwa is still warm. A little coffee before we talk.",
+          "after_event": "gahwa_shared",
+          "after_text": "Come sit. There is still Gahwa in the pot."
+        },
+        {
+          "actor": "sailor",
           "text": "You came back. Juma used to say you could catch a fish in a dry bucket."
         },
         {
@@ -435,7 +441,10 @@
           "text": "He told me you never noticed! Here, let me see that loose handle on your basket."
         }
       ],
-      "requires_talk": []
+      "requires_talk": [],
+      "events": [
+        "gahwa_shared"
+      ]
     },
     "salem_expedition": {
       "topic": "Ask about the voyage",
@@ -455,7 +464,11 @@
         },
         {
           "actor": "fisherman",
-          "text": "Fever kept me ashore. He sailed in my place. He’d have done anything for me. Lend a hand with this gear?"
+          "text": "The Nokhatha needed a diver. Fever kept me ashore, so Khalfan sailed in my place. Lend a hand with this gear?"
+        },
+        {
+          "actor": "fisherman",
+          "text": "My mother said, “Every delay carries a blessing.” I would have traded my bed for that deck."
         }
       ]
     },
@@ -536,6 +549,10 @@
         {
           "actor": "waiting_woman",
           "text": "Three pale stones south of the clay house. He borrowed a shovel from Aisha, just east of the donkey pen."
+        },
+        {
+          "actor": "waiting_woman",
+          "text": "“Stretch your legs only as far as your blanket reaches,” my mother always said. I kept a little aside each time we sold fish."
         },
         {
           "actor": "waiting_woman",
@@ -878,7 +895,7 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Keep a finger on the loop. I’ll pull the tail through. There. Try it."
+          "text": "Aisha wove these palm strips so tightly you can carry Ratab without bruising the soft dates. The Khoos isn’t the trouble. Hold that loose handle steady."
         },
         {
           "speaker": "Me",
@@ -959,7 +976,7 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Leave the floats out to dry. Hand me the thick line. Yes, that one. Feel how the fibres swell?"
+          "text": "Leave the cork floats in the sun. The diver wore this clip on his nose. Feel how the thick line swells when it’s wet?"
         },
         {
           "actor": "fisherman",
@@ -1014,7 +1031,7 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "I lay a mat for Bilal every day. I dread the day somebody tells me to put it away."
+          "text": "I break a piece of Regag for Bilal with the evening broth. The bread goes soft before I remember he isn’t coming in."
         },
         {
           "actor": "woman_question",
@@ -1095,7 +1112,8 @@
       "topic": "Offer Hamad water from the well",
       "who": "villager_space",
       "requires": [
-        "shoreline_gathering.completed"
+        "shoreline_gathering.completed",
+        "tawi_drawn"
       ],
       "requires_discoveries": [],
       "discoveries": [
@@ -1106,6 +1124,10 @@
         {
           "actor": "villager_space",
           "text": "May your hands be blessed. Sit a moment. Have you heard how Bu Darya calls out for a rope?"
+        },
+        {
+          "actor": "villager_space",
+          "text": "Juma once hauled two jars up from this Tawi and carried both home for me. “He who leaves his home loses his standing.” Try telling a young man that when the boats are leaving."
         },
         {
           "actor": "villager_space",
@@ -1228,7 +1250,7 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "Some mornings I still wake before the boats come in."
+          "text": "There’s Maleh soaking in the kitchen. Salt fish keeps us fed when there’s nothing fresh. I always soak too much."
         }
       ]
     },
@@ -1245,6 +1267,130 @@
         }
       ],
       "repeatable": true
+    },
+    "work_song": {
+      "topic": "Listen to Salem’s tune",
+      "who": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "fisherman",
+          "text": "Juma was our Alnaham. He sang when we hauled the line, and the rest of us pulled on his breath. Listen."
+        },
+        {
+          "actor": "fisherman",
+          "text": "That bit of Alnahma could get even Bilal to pull at the right moment."
+        }
+      ],
+      "requires_talk": [
+        "salem_expedition"
+      ],
+      "unless_discoveries": [
+        "doubt",
+        "confession"
+      ],
+      "events": [
+        "work_song_heard"
+      ]
+    },
+    "donkey_feed": {
+      "topic": "Help with the feed",
+      "who": "keeper",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "keeper",
+          "text": "Put the basket down by the rail. If you hold it, the grey one will try to eat the Khoos too."
+        },
+        {
+          "actor": "keeper",
+          "text": "There. That’s better. I don’t mind the midday quiet. Even an old man ought to sit down sometimes.",
+          "period_text": {
+            "Midday": "Leave it in the shade. The others will eat when the heat lets up."
+          }
+        }
+      ],
+      "requires_talk": [
+        "keeper_hello"
+      ]
+    },
+    "basket_joke": {
+      "topic": "Hand Aisha the basket",
+      "who": "woman_question",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "woman_question",
+          "text": "Khalfan! Did you find the dates?"
+        },
+        {
+          "actor": "man_waiting",
+          "text": "I’ve looked in every room."
+        },
+        {
+          "actor": "woman_question",
+          "text": "As tall as a palm tree, with the mind of a young goat. Look at the basket on your arm!"
+        },
+        {
+          "actor": "man_waiting",
+          "text": "I was saving the last ones for you."
+        }
+      ],
+      "unless": [
+        "theft"
+      ]
+    },
+    "falcon_joke": {
+      "topic": "Look at the bird by the brazier",
+      "who": "villager_space",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "villager_space",
+          "text": "Don’t put that on the brazier! He who doesn’t know the falcon grills it."
+        },
+        {
+          "actor": "man_waiting",
+          "text": "That’s my oven mitt. The falcon is on the wall."
+        },
+        {
+          "actor": "villager_space",
+          "text": "Well, take the mitt off the fire too."
+        }
+      ]
+    },
+    "trade_story": {
+      "topic": "Ask about weighing pearls",
+      "who": "villager_space",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
+      "repeatable": false,
+      "lines": [
+        {
+          "actor": "villager_space",
+          "text": "The Altawash brings his little scales out after the boats come in. A good pearl can pay for flour through the lean weeks."
+        },
+        {
+          "actor": "villager_space",
+          "text": "I once watched Bilal carry an oyster basket all the way to the trader. He’d forgotten to open a single shell."
+        }
+      ],
+      "unless_discoveries": [
+        "merchant_clue"
+      ]
     }
   },
   "discoveries": {

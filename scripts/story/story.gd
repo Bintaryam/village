@@ -408,6 +408,7 @@ func _find_nearest() -> void:
 			nearest = entry
 			ui.prompt_at = world.get_viewport().canvas_transform*(where)+Vector2(0,-30 if entry.has("body") else -14)
 	ui.prompt = nearest.get("label","")
+	if ui.prompt!="" and not touch(): ui.prompt = "E: "+tr(ui.prompt)
 
 ## Nobody holds a conversation standing inside somebody else.
 func _step_back(body: Node2D) -> void:
@@ -422,6 +423,14 @@ func _step_back(body: Node2D) -> void:
 	if best!=Vector2.INF: await walk_player([best],90)
 	world.player.turn(body.position-world.player.position)
 	if not body.lying: body.look(world.player.position-body.position)
+
+## Keys and clicks belong here, not to the round button, which desktop browsers hide.
+func _input(event: InputEvent) -> void:
+	if busy or nearest.is_empty() or ui.mode!="" or title.visible or get_viewport().is_input_handled(): return
+	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and not touch() and event.position.distance_to(ui.prompt_at+Vector2(0,10))<30
+	if event.is_action_pressed("interact") or clicked:
+		get_viewport().set_input_as_handled()
+		interact()
 
 func interact() -> void:
 	if busy or _cool>0 or ui.mode!="" or nearest.is_empty() or world._transitioning or title.visible: return

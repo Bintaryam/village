@@ -4,6 +4,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const game = new URL(process.argv[2] || "http://127.0.0.1:4173/web/");
+const testAddress = new URL("?test", game).href;
 const screenshots = process.env.BROWSER_SCREENSHOTS || "build/browser-screenshots";
 const width = 384;
 const height = 216;
@@ -15,7 +16,7 @@ async function openGame(page) {
     if (message.type() === "error") errors.push(message.text());
   });
   const wasmResponse = page.waitForResponse(new URL("index.wasm", game).href, { timeout: 60_000 });
-  await page.goto(game.href);
+  await page.goto(testAddress);
   const wasm = await wasmResponse;
   assert.ok(wasm.ok(), "The game loads its WASM from the repository subdirectory");
   assert.match(wasm.headers()["content-type"] || "", /application\/wasm/);
@@ -23,16 +24,24 @@ async function openGame(page) {
   assert.equal(await page.evaluate(() => window.crossOriginIsolated), false);
   const canvas = page.locator("#canvas");
   await canvas.focus();
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(screenshots, "start-menu.png"), scale: "css" });
-  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
-    const bounds = await canvas.boundingBox();
-    await page.touchscreen.tap(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 65 / 216);
-  } else {
-    await page.keyboard.press("Enter");
-  }
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(2600);
   return { canvas, errors };
+}
+
+// Points are given on the 384 x 216 art grid.
+async function press(page, canvas, x, y) {
+  const bounds = await canvas.boundingBox();
+  const at = [bounds.x + bounds.width * x / width, bounds.y + bounds.height * y / height];
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) await page.touchscreen.tap(...at);
+  else await page.mouse.click(...at);
+  await page.waitForTimeout(450);
+}
+
+// A test address offers chapters from the title; the first free walk is Day One at home.
+async function walkFreely(page, canvas) {
+  await press(page, canvas, 132, 166);
+  await press(page, canvas, 150, 88);
+  await page.waitForTimeout(3800);
 }
 
 async function checkCanvas(page, canvas) {
@@ -54,7 +63,7 @@ async function checkCanvas(page, canvas) {
 
 async function frame(page, canvas) {
   const bounds = await canvas.boundingBox();
-  // Compare the bedroom around the player's feet, below the opening message.
+  // Compare the bedroom around the player's feet, between the top bar and the controls.
   return page.screenshot({
     scale: "css",
     clip: {
@@ -110,6 +119,8 @@ async function checkDesktop(browser) {
   try {
     const { canvas, errors } = await openGame(page);
     await checkCanvas(page, canvas);
+    await page.screenshot({ path: path.join(screenshots, "title.png") });
+    await walkFreely(page, canvas);
     await page.screenshot({ path: path.join(screenshots, "desktop.png") });
     await checkMotion(
       page, canvas,
@@ -137,6 +148,14 @@ async function checkMobile(browser) {
     const page = await context.newPage();
     const { canvas, errors } = await openGame(page);
     await checkCanvas(page, canvas);
+    await press(page, canvas, 132, 103);
+    await page.waitForTimeout(3500);
+    for (let tap = 0; tap < 9; tap++) await press(page, canvas, 190, 180);
+    await page.screenshot({ path: path.join(screenshots, "mobile-prologue.png"), scale: "css" });
+    await page.reload();
+    await page.locator("#status[hidden]").waitFor({ state: "attached", timeout: 90_000 });
+    await page.waitForTimeout(2600);
+    await walkFreely(page, canvas);
     await page.screenshot({ path: path.join(screenshots, "mobile-landscape.png"), scale: "css" });
     const bounds = await canvas.boundingBox();
     const left = {

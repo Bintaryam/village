@@ -355,7 +355,7 @@ func _slack_line() -> void:
 	await tell("I don't know how many nights it took. There's a boat, sometimes. They have a lamp.")
 	quiet()
 	var drift := create_tween()
-	drift.tween_property(s.dive,"ship",at(430,12),7.0)
+	drift.tween_property(s.dive,"ship",at(400,12),7.0)
 	await wait(2.0)
 	await ask(["HELP ME!"])
 	sfx("cry",-6)
@@ -471,7 +471,7 @@ func _fathers_hand() -> void:
 	s.state.minutes = 6.2*60+4320
 	s.clock.minutes = s.state.minutes
 	place("juma",at(722,466),Vector2.RIGHT)
-	place("alya",at(702,464),Vector2.RIGHT)
+	place("alya",at(684,462),Vector2.RIGHT)
 	cam(at(714,464))
 	s.world.snap_camera()
 	await wait(.6)
@@ -480,8 +480,8 @@ func _fathers_hand() -> void:
 	place("saeed",at(664,466),Vector2.RIGHT)
 	cam(at(704,464),1.5)
 	await wait(.6)
-	await walk("saeed",[at(706,470)],96)
-	cam(at(714,464))
+	await walk("saeed",[at(707,469)],96)
+	cam(at(706,464))
 	await say("saeed","You're late.")
 	await wait(1.4)
 	await say("juma","I dropped something.")
@@ -509,7 +509,7 @@ func _whole_song(text: String) -> void:
 	s.state.minutes = 18.8*60+4320
 	s.clock.minutes = s.state.minutes
 	place("juma",at(728,462),Vector2.RIGHT)
-	place("saeed",at(722,472),Vector2.RIGHT)
+	place("saeed",at(712,470),Vector2.RIGHT)
 	remove("alya")
 	await fade(0,1.4)
 	music("homeward")
@@ -537,6 +537,7 @@ func _came_home() -> void:
 	s.dive.stop()
 	s.dive.follow = 5.0
 	s.go("village",at(728,612),Vector2.LEFT)
+	s.world.player.show()
 	s.state.minutes = 6.6*60+4320
 	s.clock.minutes = s.state.minutes
 	for one: Array in s.chapters[0].CROWD:

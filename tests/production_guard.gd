@@ -1,9 +1,12 @@
 extends SceneTree
+## The production feature must hide the test chapters even when the address asks for them.
 func _initialize() -> void:
-	var dev = load("res://scripts/foundation/developer.gd").new()
-	if dev.enabled() or not OS.has_feature("production"):
-		push_error("Production exposes developer tools")
+	var story: Node = load("res://scripts/story/story.gd").new()
+	var exposed: bool = story.test_build()
+	story.free()
+	if exposed or not OS.has_feature("production"):
+		push_error("Production exposes test chapters")
 		quit(1)
 	else:
-		print("Production feature flag disables developer controls.")
+		print("Production build hides the test chapters.")
 		quit(0)

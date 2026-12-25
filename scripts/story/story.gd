@@ -4,7 +4,7 @@ const STATE := preload("res://scripts/story/state.gd")
 const NPC := preload("res://scenes/npc/npc.tscn")
 const CLOCK := preload("res://scripts/foundation/clock.gd")
 const PHASES := ["prologue","d1_wake","d1_after","d1_fire","d1_night","d2_wake","d2_food","d2_supper","d2_search","d2_night","d3_wake","d3_pearl","d3_line","d3_dusk","end"]
-const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.4,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":6.1,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
+const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.4,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":5.35,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
 const HOME := "dates_sleep"
 static var boot := "title"
 var world: Node2D
@@ -138,7 +138,11 @@ func begin() -> void:
 	show_title()
 
 func _fresh() -> void:
-	state.flags = {}
+	var kept := {}
+	if state.read(PHASES):
+		for key: String in state.flags:
+			if key.begins_with("ending_") or key=="finished": kept[key] = state.flags[key]
+	state.flags = kept
 	state.journal = []
 	state.phase = "prologue"
 	state.minutes = HOURS.prologue*60
@@ -381,7 +385,9 @@ func _process(delta: float) -> void:
 		if ui.mode!="":
 			world._touch.visible = false
 			world.player.movement_enabled = false
-		elif not world._transitioning and not world.player.movement_enabled: _free()
+		elif not world._transitioning:
+			world._touch.visible = touch()
+			if not world.player.movement_enabled: _free()
 	if busy or ui.mode!="" or title.visible or world._transitioning: return
 	_find_nearest()
 	chapter().tick(world.zone_id,world.player.position)
@@ -399,7 +405,7 @@ func _find_nearest() -> void:
 		if distance<best:
 			best = distance
 			nearest = entry
-			ui.prompt_at = world.get_viewport_transform()*(where)+Vector2(0,-30 if entry.has("body") else -14)
+			ui.prompt_at = world.get_viewport().canvas_transform*(where)+Vector2(0,-30 if entry.has("body") else -14)
 	ui.prompt = nearest.get("label","")
 
 ## Nobody holds a conversation standing inside somebody else.
@@ -407,7 +413,7 @@ func _step_back(body: Node2D) -> void:
 	if world.player.position.distance_to(body.position)>=15: return
 	var solids: Array = world._read_zone(world.zone_id).solids.map(func(s): return Rect2(s[0],s[1],s[2],s[3]))
 	var best := Vector2.INF
-	for side in [Vector2(-17,2),Vector2(17,2),Vector2(-13,13),Vector2(13,13),Vector2(0,17)]:
+	for side in [Vector2(-17,2),Vector2(17,2),Vector2(-13,13),Vector2(13,13)]:
 		var goal: Vector2 = body.position+side
 		var feet := Rect2(goal-Vector2(4,6),Vector2(8,7))
 		if solids.any(func(wall): return wall.intersects(feet)): continue
@@ -438,7 +444,7 @@ func pips() -> Array:
 	for goal: Dictionary in _pips:
 		var spot: Variant = _toward(goal)
 		if spot==null: continue
-		var at: Vector2 = world.get_viewport_transform()*(spot as Vector2)+Vector2(0,-32 if goal.zone==world.zone_id else -24)
+		var at: Vector2 = world.get_viewport().canvas_transform*(spot as Vector2)+Vector2(0,-32 if goal.zone==world.zone_id else -24)
 		var inner := Rect2(14,42,356,150)
 		if inner.has_point(at): out.append({"at":at,"edge":false})
 		else:

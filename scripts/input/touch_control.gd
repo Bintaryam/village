@@ -47,7 +47,8 @@ func _input(event: InputEvent) -> void:
 		elif (not event.pressed or event.canceled) and _fingers.erase(event.index):
 			_update_direction()
 			get_viewport().set_input_as_handled()
-	elif event is InputEventScreenDrag and _fingers.has(event.index):
+	elif event is InputEventScreenDrag and (_fingers.has(event.index) or _in_pad(_local_point(event.position))):
+		# A thumb that stayed down through a scene picks the pad up again.
 		_fingers[event.index] = _local_point(event.position)
 		_update_direction()
 		get_viewport().set_input_as_handled()

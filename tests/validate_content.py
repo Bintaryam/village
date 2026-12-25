@@ -165,6 +165,32 @@ def load_zones():
     return zones, door_lookup
 
 
+def validate_story():
+    """Every speaker, note and picture the chapters name must exist."""
+    story = ROOT / "data/story"
+    people = json.loads((story / "people.json").read_text(encoding="utf-8"))
+    notes = json.loads((story / "journal.json").read_text(encoding="utf-8"))
+    talk = json.loads((story / "small_talk.json").read_text(encoding="utf-8"))
+    for person, info in people.items():
+        require((ROOT / f"assets/npc/{info['art']}.png").exists(), f"{person} has no walking sprite")
+        face = info.get("face") or person
+        require(face == "none" or (ROOT / f"assets/portraits/{face}.png").exists(), f"{person} has no portrait")
+    scripts = "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "scripts/story/chapters").glob("*.gd")))
+    spoken = set(re.findall(r'"([a-z_]+)(?::[a-z]+)?\|', scripts)) | set(re.findall(r'say\("([a-z_]+)', scripts))
+    for phase in talk.values():
+        for entries in phase.values():
+            spoken |= {line.split("|")[0].split(":")[0] for lines in entries for line in lines}
+    spoken.discard("")
+    require(spoken <= set(people), f"Unknown speakers: {sorted(spoken - set(people))}")
+    for mood in set(re.findall(r'"([a-z_]+:[a-z]+)["|]', scripts)):
+        if mood.split(':')[0] in people:
+            require((ROOT / f"assets/portraits/{mood.replace(':', '_')}.png").exists(), f"No portrait for {mood}")
+    used = set(re.findall(r'note\("([a-z_]+)"\)', scripts))
+    require(used <= set(notes), f"Unknown notes: {sorted(used - set(notes))}")
+    require(set(notes) <= used | set(re.findall(r'"([a-z_]+)"', scripts)), "A notebook entry can never be written")
+    print(f"Validated {len(spoken)} speakers and {len(notes)} notebook entries.")
+
+
 def main():
     zones, doors = load_zones()
     require(
@@ -190,6 +216,7 @@ def main():
             if destination not in reached:
                 reached.add(destination)
                 frontier.append(destination)
+    validate_story()
     require(reached == set(zones), f"Unreachable zones: {', '.join(sorted(set(zones) - reached))}")
     print(
         f"Validated {len(zones)} connected zones, {kinds['courtyard']} courtyards, "

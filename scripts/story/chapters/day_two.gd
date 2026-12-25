@@ -427,8 +427,6 @@ func sleep_two() -> void:
 	s.audio.silence()
 	await wait(.8)
 	travel("dhow",at(82,108),Vector2.RIGHT)
-	prop("furniture/chest",at(68,99))
-	prop("furniture/sack",at(296,107))
 	place("khalfan",at(236,108),Vector2.RIGHT)
 	cam_off()
 	s.world.snap_camera()

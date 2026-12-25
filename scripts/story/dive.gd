@@ -71,6 +71,7 @@ func _ready() -> void:
 	for id in ["thani_swim","khalfan_swim","thani_up","man_0","man_1","man_2","juma_up","wife","oyster","oyster_big","coral_0","coral_1","coral_2","fish_0","fish_1","fish_2","hull","pearl","float"]:
 		tex[id] = load(DEEP+id+".png")
 	tex.sailor = load("res://assets/npc/sailor.png")
+	for i in 3: tex["diver_%d" % (i+1)] = load("res://assets/npc/diver_%d.png" % (i+1))
 	tex.boat = load("res://assets/environment/dhow_0.png")
 	var ramp := Gradient.new()
 	ramp.set_color(0,Color(0,0,0,0))
@@ -401,7 +402,7 @@ func _sky(o: Vector2) -> void:
 		var t := clampf(y/maxf(line,1),0,1)
 		draw_rect(Rect2(0,y,384,minf(4,line-y)),(top[int(n)] as Color).lerp(low[int(n)],t*t))
 	if kind=="surface":
-		for i in 40: draw_rect(Rect2((i*97)%384,(i*53)%int(maxf(line-10,1)),1,1),Color(1,1,.9,.35+.35*sin(clock+i)))
+		for i in 40: draw_rect(Rect2(hash(i*7919)%384,hash(i*104729+5)%int(maxf(line-10,1)),1,1),Color(1,1,.9,.35+.35*sin(clock+i)))
 		draw_circle(Vector2(306,line-74),11,Color("f4e6bd"))
 		draw_circle(Vector2(301,line-77),10,Color("1c2842"))
 	for i in 26:
@@ -470,10 +471,10 @@ func _draw_rope(o: Vector2) -> void:
 func _bob(o: Vector2) -> void:
 	if ship_on:
 		var at := (ship+o).round()+Vector2(0,roundf(sin(clock*.8)*1.5))
+		for i in 3: draw_texture_rect_region(tex["diver_%d" % (i+1)],Rect2(at+Vector2(-62+i*26,-45),Vector2(16,24)),Rect2(0,24,16,24),Color("9aa4c2"))
 		draw_texture_rect(tex.boat,Rect2(at-Vector2(106,140),Vector2(212,158)),false,Color("8a95b4"))
-		for i in 3: draw_texture_rect_region(load("res://assets/npc/diver_%d.png" % (i+1)),Rect2(at+Vector2(-40+i*34,-22),Vector2(16,20)),Rect2(0,24,16,20),Color("9aa4c2"))
-		for i in 4: draw_circle(at+Vector2(66,-20),2+i*7,Color(1,.78,.4,.13))
-		draw_rect(Rect2(at+Vector2(64,-23),Vector2(4,5)),Color("ffd98c"))
+		for i in 4: draw_circle(at+Vector2(-66,-36),2+i*7,Color(1,.78,.4,.13))
+		draw_rect(Rect2(at+Vector2(-68,-39),Vector2(4,5)),Color("ffd98c"))
 	var me := (pos+o).round()+Vector2(0,roundf(sin(clock*1.3)*2))
 	draw_texture_rect_region(tex.thani_up,Rect2(me-Vector2(9,7),Vector2(18,14)),Rect2(int(clock*3)%4*18,0,18,14))
 	draw_rect(Rect2(me+Vector2(-11,6),Vector2(22,1)),Color("a9d3c8"))

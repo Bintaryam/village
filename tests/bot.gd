@@ -18,6 +18,7 @@ var transcript: Array[String] = []
 var cache := {}
 var seen := {}
 var shot_index := 0
+var skip := 0
 var idle := 0
 var reached := false
 var extras := {}
@@ -31,6 +32,7 @@ func _initialize() -> void:
 		if word.begins_with("route="): route = word.trim_prefix("route=")
 		elif word.begins_with("from="): from = word.trim_prefix("from=")
 		elif word.begins_with("shots="): shots = word.trim_prefix("shots=")
+		elif word.begins_with("skip="): skip = int(word.trim_prefix("skip="))
 		elif word=="reload": reload = true
 	play.call_deferred()
 
@@ -63,9 +65,10 @@ func fail(text: String) -> void:
 
 func snap(label: String) -> void:
 	if shots=="": return
+	shot_index += 1
+	if shot_index<skip: return
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("%s/%s_%03d_%s.png" % [shots,route,shot_index,label.validate_filename()])
-	shot_index += 1
 
 func attach() -> void:
 	world = current_scene
@@ -74,6 +77,7 @@ func attach() -> void:
 func play() -> void:
 	Engine.time_scale = 1.0
 
+	if shots=="": root.size = Vector2i(1152,648)
 	if from!="": load("res://scripts/story/story.gd").boot = "test:"+from
 	change_scene_to_file("res://scenes/world/world.tscn")
 	await process_frame
@@ -134,7 +138,7 @@ func step() -> void:
 				check_words()
 				await wait_frames(3)
 				if shots!="":
-					await wait_frames(22)
+					if shot_index+1>=skip: await wait_frames(16)
 					await snap(story.state.phase+"_"+story.ui.actor)
 			await wait_frames(2)
 			await tap(KEY_E)
@@ -179,6 +183,7 @@ func check_words() -> void:
 	var room := 3 if story.ui.speaker!="" else 3
 	if lines>room: fail("Line does not fit (%d): %s" % [lines,story.ui.words.text])
 	var id: String = story.ui.actor
+	if id=="thani" and not story.dive.active and not world.player.visible: fail("Thani speaks but is hidden: "+story.ui.words.text)
 	if id!="" and not story.dive.active and id!="thani" and not id.begins_with("sailor_"):
 		var body: Node2D = story.npcs.get(id)
 		if body==null: fail("%s speaks but is not here: %s" % [id,story.ui.words.text])
@@ -261,6 +266,11 @@ func roam() -> void:
 	if not await walk(goal.at,18): return
 	if story.busy: return
 	await wait_frames(8)
+	if not story.nearest.is_empty() and not story.busy and not world._settling:
+		# The window is larger than the art, as it is on every real screen.
+		var where: Vector2 = story.nearest.body.position if story.nearest.has("body") else story.nearest.at
+		var feet: Vector2 = world.player.get_global_transform_with_canvas().origin+where-world.player.position
+		if story.ui.prompt_at.distance_to(feet)>34: fail("Prompt for %s is misplaced: %s, not near %s" % [story.nearest.id,story.ui.prompt_at,feet])
 	if story.nearest.is_empty():
 		fail("Nothing to do at %s in %s" % [goal,phase])
 		await wait_frames(120)

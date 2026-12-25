@@ -118,6 +118,7 @@ func daybreak() -> void:
 	await read(["khalfan|It isn't Bu Darya.","khalfan|There's no such thing. Or there is, and he's never once called for help.","khalfan:soft|It's them. It's always been them."])
 	await wait(1.4)
 	remove("saeed")
+	s.state.minutes += 65
 	await tell("The sun came up a little more. It didn't make any difference to the sea.")
 	await read(["thani|Alive?","khalfan|Not the word I'd use. Not the wrong word either.","khalfan|There's a place under this water that isn't the bottom of it. The ones the sea takes go through.","khalfan|They swim. At night they find the top of it, and they call.","khalfan|And everyone up here has been taught not to answer."])
 	if await ask(["How do you know this?","What did you do?"])==0: await say("khalfan","Because I lived there. And I was happy.")
@@ -155,8 +156,6 @@ func _confession() -> void:
 	remove("khalfan")
 	travel("dhow",at(82,108),Vector2.RIGHT)
 	s.world.player.hide()
-	prop("furniture/chest",at(68,99))
-	prop("furniture/sack",at(296,107))
 	place("khalfan",at(168,104),Vector2.DOWN)
 	var lying := [["bilal",130,122],["majid",200,122],["juma",232,120]]
 	for one: Array in lying: place(one[0],at(one[1],one[2]),Vector2.UP).lie()

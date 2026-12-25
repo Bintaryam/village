@@ -19,12 +19,12 @@
   {
    "id": "Sunset",
    "hour": 18,
-   "tint": "e8ac8b"
+   "tint": "efb898"
   },
   {
    "id": "Night",
    "hour": 20,
-   "tint": "6f88cc"
+   "tint": "6480cf"
   }
  ],
  "night_start": 20,
@@ -33,7 +33,7 @@
   {
    "id": "Night",
    "hour": 5,
-   "tint": "6f88cc"
+   "tint": "6480cf"
   },
   {
    "id": "Morning",
@@ -53,12 +53,12 @@
   {
    "id": "Sunset",
    "hour": 18,
-   "tint": "e8ac8b"
+   "tint": "efb898"
   },
   {
    "id": "Night",
    "hour": 20,
-   "tint": "6f88cc"
+   "tint": "6480cf"
   }
  ]
 }

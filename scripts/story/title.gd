@@ -23,7 +23,7 @@ func _draw() -> void:
 		var t := y/86.0*3
 		var i := mini(int(t),2)
 		draw_rect(Rect2(0,y,384,3),(sky[i] as Color).lerp(sky[i+1],t-i))
-	for i in 24: draw_rect(Rect2((i*83)%384,(i*29)%34,1,1),Color(1,1,.9,.25+.3*sin(clock+i*2)))
+	for i in 24: draw_rect(Rect2(hash(i*7919)%384,hash(i*104729+5)%40,1,1),Color(1,1,.9,.25+.3*sin(clock+i*2)))
 	draw_circle(Vector2(92,78),13,Color("f7d79a"))
 	for y in range(84,216,3):
 		var t := (y-84)/132.0
@@ -49,7 +49,7 @@ func _draw() -> void:
 	draw_line(tip+Vector2(5,-2),tip+Vector2(-7,0),Color("e0bf85"),1)
 	for i in 3: draw_circle(Vector2(292,68),3+i*6+sin(clock*3)*.7,Color(1,.78,.42,.13))
 	draw_rect(Rect2(290,66,4,6),Color("ffd98c"))
-	_centre("T H E",30,17,Color("f6ddb0"))
+	_centre("T H E",25,17,Color("f6ddb0"))
 	_centre("RED ISLAND",66,51,Color("2a1c24"),1.5)
 	_centre("RED ISLAND",64,51,Color("fff0cf"))
 	if shade>0: draw_rect(Rect2(0,0,384,216),Color(.04,.09,.12,shade))

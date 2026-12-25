@@ -54,13 +54,14 @@ async function checkCanvas(page, canvas) {
 
 async function frame(page, canvas) {
   const bounds = await canvas.boundingBox();
+  // Compare the bedroom around the player's feet, below the opening message.
   return page.screenshot({
     scale: "css",
     clip: {
       x: Math.ceil(bounds.x + 0.22 * bounds.width),
-      y: Math.ceil(bounds.y + 0.34 * bounds.height),
+      y: Math.ceil(bounds.y + 0.46 * bounds.height),
       width: Math.floor(bounds.width * 0.63),
-      height: Math.floor(bounds.height * 0.41),
+      height: Math.floor(bounds.height * 0.29),
     },
   });
 }

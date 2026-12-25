@@ -1,5 +1,8 @@
 extends "res://scripts/world/world.gd"
 ## Explicit developer QA export only; production excludes tests and this copied fixture.
+func show_start_menu() -> bool:
+	return false
+
 func _ready() -> void:
 	super._ready()
 	story.state.storage_enabled = false

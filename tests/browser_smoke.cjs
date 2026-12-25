@@ -23,7 +23,15 @@ async function openGame(page) {
   assert.equal(await page.evaluate(() => window.crossOriginIsolated), false);
   const canvas = page.locator("#canvas");
   await canvas.focus();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(screenshots, "start-menu.png"), scale: "css" });
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
+    const bounds = await canvas.boundingBox();
+    await page.touchscreen.tap(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 65 / 216);
+  } else {
+    await page.keyboard.press("Enter");
+  }
+  await page.waitForTimeout(250);
   return { canvas, errors };
 }
 

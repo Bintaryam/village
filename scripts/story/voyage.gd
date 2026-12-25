@@ -94,14 +94,24 @@ func interact() -> void:
 			story.state.discover(memory)
 			story.play("cry" if memory=="turned" else "wood_step",-22)
 			var hint := ""
-			if memory in DECK and available("turned"): hint = " A sound at the rail…"
-			if memory in HOME and available("pearl_rule"): hint = " A whisper at the window…"
+			if memory in DECK:
+				if available("turned"):
+					hint = " The cries are coming from the near rail."
+				else:
+					var remaining := []
+					for key: String in DECK:
+						if not story.state.has_discovery(key):
+							remaining.append({"deck_detail":"the bare boards","deck_tools":"the diving line to the right","crew_goods":"the mat to the left"}[key])
+					hint = " Still to look at: "+ " and ".join(remaining)+"."
+			if memory=="turned": hint = " Tell Salem on the beach. Look at the coral at the bow."
+			if memory in HOME and available("pearl_rule"): hint = " A voice is coming from the window."
+			if memory=="pearl_rule": hint = " Speak to Khalfan at home and Salem on the beach."
 			var impression: String = VOICES[memory]
 			if memory=="crew_goods":
 				story.play("motif",-27)
 				impression = ("Juma’s hauling tune. The last note hangs in the air. " if story.state.events.get("work_song_heard",false) else "A few notes rise from the empty deck. ")+impression
 			story.ui.notify(impression+hint)
-			story.ui.toast_time = 7
+			story.ui.toast_time = clampf((impression.length()+hint.length()) / 17.0, 7.0, 16.0)
 			story.save_checkpoint()
 
 func travel(id: String, marker: String, memory := "") -> void:

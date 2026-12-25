@@ -65,12 +65,12 @@ func play(id: String, volume := -10.0) -> void:
 	_sounds[id].play()
 
 func voice(profile: String, key: String) -> void:
-	if not audible or gain("effects")<=0: return
+	if not audible or gain("voices")<=0: return
 	var pitch: float = {"rough":.80,"man":.95,"elder":.70,"woman":1.16,"child":1.38,"sea":.62}.get(profile,1.0)
 	pitch *= 1+(hash(key)%9-4)*.012
 	_voice.stream = _voices[randi()%_voices.size()]
 	_voice.pitch_scale = pitch*randf_range(.95,1.06)
-	_voice.volume_db = level(-17,gain("effects"))
+	_voice.volume_db = level(-17,gain("voices"))
 	_voice.play()
 
 func force(id: String) -> void:

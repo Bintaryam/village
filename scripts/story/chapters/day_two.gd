@@ -486,7 +486,7 @@ func sleep_two() -> void:
 	s.world.snap_camera()
 	music("dread")
 	await fade(0,2.0)
-	await tell("The deck was wet, and there was no wind at all. The sail hung like washing.")
+	await tell("The deck was wet, and there was no wind at all.")
 	await tell("Every rope on the rail was tight. Every one had a man on the end of it.")
 	await walk("thani",[at(210,112)],36)
 	await tell("Somebody was standing at the rail with his back to me, holding all of them.")

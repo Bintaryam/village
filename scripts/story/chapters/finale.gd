@@ -152,6 +152,9 @@ func _people() -> void:
 	s.dive.points = []
 	for id: String in PLACES:
 		if not met.has(id): s.dive.points.append({"id":id,"at":PLACES[id][0],"label":PLACES[id][1]})
+	_bodies()
+
+func _bodies() -> void:
 	# Give each of them a body near where they speak.
 	var kinds := {"stranger":2,"captain":1,"bilal":0,"majid":0}
 	s.dive.men = s.dive.men.filter(func(man): return not man.has("name"))
@@ -278,6 +281,12 @@ func _on_the_dock() -> void:
 	await read(["khalfan:soft|I'm sorry, Thani.","khalfan:soft|I know what it is to call up, and have no one answer."])
 	quiet()
 	await wait(.8)
+	if s.chapters[2].whole():
+		face("khalfan",at(640,466))
+		await tell("Behind him, on the beach, somebody had lit a lamp. Then somebody else had.")
+		await fade(1,1.0)
+		await _back_below()
+		return
 	face("khalfan",at(760,466))
 	var change := Sprite2D.new()
 	change.texture = load("res://assets/investigation/transformation.png")
@@ -529,6 +538,7 @@ func _whole() -> void:
 	quiet()
 	s.dive.look = null
 	s.dive.points = []
+	_bodies()
 	s.dive.allow_haul = false
 	var left := ["bilal","majid","captain","stranger"]
 	for id: String in left: s.dive.points.append({"id":id,"at":PLACES[id][0],"label":"Give him the rope"})
@@ -542,7 +552,9 @@ func _whole() -> void:
 		sfx("tug",-3)
 		s.dive.look = PLACES[id][0]
 		s.dive.near_up = true
-		await wait(.6)
+		_slide_to(PLACES[id][0]+at(22,6),.5)
+		s.dive.face = -1
+		await wait(.8)
 		match id:
 			"bilal": await say("bilal","That's our good rope. She said it was too good to use.")
 			"majid": await read(["majid|She's going to be furious.","majid|...Which way is up?"])
@@ -557,7 +569,9 @@ func _whole() -> void:
 	s.dive.control = false
 	s.dive.look = at(552,1006)
 	s.dive.near_up = true
-	await wait(.6)
+	_slide_to(at(538,1012),.6)
+	s.dive.face = 1
+	await wait(.8)
 	await read(["juma_sea|Who taught them to do that?","thani|You did. You all did. Somebody just told them to stop."])
 	await wait(.7)
 	await read(["juma_sea|We won't be stopping up there. You know that. You can't un-ring it.","thani|I know.","juma_sea|...Is my boy on one of these?","thani|That one. It pulls to the left."])
@@ -585,19 +599,19 @@ func _everybody_hauls() -> void:
 	s.clock.minutes = s.state.minutes
 	var row := [["saeed",728,470],["khalfan",716,462],["umm_majid",708,472],["maryam",698,462],["hamad",688,472],["yousef",676,462],["obaid",664,472],["alya",654,462],["fatima",644,472],["noura",634,464]]
 	for one: Array in row: place(one[0],at(one[1],one[2]),Vector2.RIGHT)
-	cam(at(704,462),1.5)
+	cam(at(704,488),1.5)
 	s.world.snap_camera()
 	s.audio.silence()
 	await fade(0,1.4)
 	await wait(.8)
 	cam(["umm_majid","khalfan"])
-	await tell("I heard about this part afterwards. Khalfan was already standing there, with nothing in his hands.")
+	await tell("I heard about this part afterwards. Khalfan was still standing there, with nothing in his hands.")
 	await tell("The whole village walked up the dock towards him. Umm Majid got there first. She looked at him for a long time.")
 	await say("umm_majid","You're tall. Pull.")
 	quiet()
 	await wait(1.2)
 	await tell("She put a rope in his hands. And he pulled. He pulled harder than anybody.")
-	cam(at(704,462),1.5)
+	cam(at(704,488),1.5)
 	quiet()
 	sfx("three",-4)
 	await wait(1.6)
@@ -613,15 +627,15 @@ func _everybody_hauls() -> void:
 	for pair: Array in [["umm_majid","majid"],["maryam","bilal"],["fatima","bilal"],["saeed","juma"],["hamad","rashid"]]:
 		face(pair[0],pair[1])
 		face(pair[1],pair[0])
-	cam(at(676,602),1.0)
+	cam(at(676,628),1.5)
 	s.world.snap_camera()
 	await fade(0,2.2)
 	music("homeward")
 	await tell("They came up out of the shallows the way men come home from work. Cold, and tired, and looking for one face.")
 	cam(["umm_majid","majid"])
-	await read(["umm_majid|YOU'RE THIN.","majid|Yes, Mother.","umm_majid|(quietly) I heard you. Every night. I told them I couldn't. I heard you."])
+	await read(["umm_majid|YOU'RE THIN.","majid:land|Yes, Mother.","umm_majid|(quietly) I heard you. Every night. I told them I couldn't. I heard you."])
 	cam(["maryam","bilal"])
-	await read(["bilal|He told you I was asleep.","maryam|I know you weren't."])
+	await read(["bilal:land|He told you I was asleep.","maryam|I know you weren't."])
 	await wait(.7)
 	await tell("She'd brought the third bowl.")
 	cam(["hamad","rashid"])
@@ -645,7 +659,7 @@ func _everybody_hauls() -> void:
 	for id in ["majid","bilal","captain","juma","rashid"]: remove(id)
 	s.state.minutes = 6.6*60+5760
 	s.clock.minutes = s.state.minutes
-	cam(at(676,606),1.0)
+	cam(at(660,622),1.5)
 	var steps := preload("res://scripts/story/footprints.gd").new()
 	s.world.zone.add_child(steps)
 	await fade(0,2.2)

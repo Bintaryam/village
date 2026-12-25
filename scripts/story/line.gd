@@ -52,6 +52,7 @@ func play(options: Dictionary) -> int:
 	early = 0
 	message = options.get("intro","")
 	active = true
+	story.ui.hide_words()
 	show()
 	_quiet(1.4)
 	if crew:
@@ -199,17 +200,18 @@ func _draw() -> void:
 		draw_rect(Rect2(px,py-2,13,5),Color("c39a63"))
 		draw_line(Vector2(px+2,py+2),Vector2(px+9,py-2),Color("8d673f"),2)
 		draw_line(Vector2(px,py-2),Vector2(px+13,py-2),Color("e3c591"),1)
-	if message!="": _centre(message,146+10,Color("fff3d8"))
+	if message!="": _centre(message,146+10,Color("fff3d8"),Vector2(6,254) if crew else Vector2(96,192))
 	if lesson and stage in ["tugging","answer"]:
 		for i in tugs: draw_circle(Vector2(192-(tugs-1)*7+i*14,182),3,Color("ebce9a") if i<shown else Color("5c6d6d"))
+	var shift := 59 if crew else 0
 	if stage=="hauling":
-		draw_rect(Rect2(142,190,100,3),Color("5c6d6d"))
-		if not dead: draw_rect(Rect2(142,190,100.0*hauled/haul_needed,3),Color("ebce9a"))
+		draw_rect(Rect2(142-shift,196,100,3),Color("5c6d6d"))
+		if not dead: draw_rect(Rect2(142-shift,196,100.0*hauled/haul_needed,3),Color("ebce9a"))
 	if crew:
 		var near := clampf(beat/BEAT,0,1)
-		draw_arc(Vector2(192,177),7,0,TAU,20,Color("ebce9a"),1)
-		draw_arc(Vector2(192,177),7+(1-near)*18,0,TAU,28,Color(.92,.81,.6,.25+.6*near),1)
-		if on_beat(): draw_circle(Vector2(192,177),5,Color("ebce9a"))
+		draw_arc(Vector2(133,177),7,0,TAU,20,Color("ebce9a"),1)
+		draw_arc(Vector2(133,177),7+(1-near)*18,0,TAU,28,Color(.92,.81,.6,.25+.6*near),1)
+		if on_beat(): draw_circle(Vector2(133,177),5,Color("ebce9a"))
 	if stage!="hauling": _button(LEFT,"Give rope","give",lesson and expected=="give")
 	_button(RIGHT,"Haul","haul",(lesson and expected=="haul") or stage=="hauling")
 
@@ -219,5 +221,5 @@ func _button(box: Rect2, text: String, kind: String, glow: bool) -> void:
 	draw_rect(box,Color("ebce9a"),false,1)
 	draw_string(FONT,box.position+Vector2(0,33),tr(text),HORIZONTAL_ALIGNMENT_CENTER,box.size.x,17,Color("10222a") if down else Color("fff3d8"))
 
-func _centre(text: String, y: float, colour: Color) -> void:
-	draw_string(FONT,Vector2(96,y),tr(text).replace("'","’"),HORIZONTAL_ALIGNMENT_CENTER,192,17,colour)
+func _centre(text: String, y: float, colour: Color, span := Vector2(96,192)) -> void:
+	draw_string(FONT,Vector2(span.x,y),tr(text).replace("'","’"),HORIZONTAL_ALIGNMENT_CENTER,span.y,17,colour)

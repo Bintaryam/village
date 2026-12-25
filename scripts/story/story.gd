@@ -595,7 +595,7 @@ func test_menu() -> void:
 
 func settings_menu() -> void:
 	var rows := []
-	for pair in [["music","Music"],["ambience","Sea and wind"],["effects","Voices and effects"]]:
+	for pair in [["music","Music"],["ambience","Sea and wind"],["voices","Voices"],["effects","Footsteps and effects"]]:
 		rows.append({"label":pair[1],"detail":"%d%%" % roundi(settings.values[pair[0]]*100),"run":func():
 			var next := snappedf(settings.values[pair[0]]+.25,.25)
 			_change(pair[0],0.0 if next>1 else next)})

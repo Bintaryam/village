@@ -360,7 +360,7 @@ func _draw() -> void:
 		draw_rect(Rect2((bubble.at+o).round(),Vector2(bubble.r,bubble.r)),Color("cfeee6aa"))
 	if light_on:
 		var glow := light+o
-		for i in 4: draw_circle(glow,3+i*(7+sin(clock*3)*1.5),Color(1,.93,.72,.17))
+		for i in 4: draw_circle(glow,3+i*(7+sin(clock*3)*1.5),Color(1,.93,.72,.11))
 		draw_texture(tex.pearl,(glow-Vector2(7,7)).round())
 	var squeeze := closing
 	if kind=="bay": squeeze = maxf(squeeze,(1-smoothstep(0,.32,breath))*.85)

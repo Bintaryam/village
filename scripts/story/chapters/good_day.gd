@@ -17,7 +17,7 @@ func cast(zone: String) -> Array:
 		out.append(person("alya",606,580,chat("alya"),false,Vector2.RIGHT))
 	else:
 		for one: Array in [["hamad",388,358],["obaid",364,374],["yousef",362,392],["salem",412,370],["maryam",420,388],["umm_majid",436,378],["fatima",380,402],["mohammed",394,406],["saeed",408,402]]: out.append(person(one[0],one[1],one[2],chat(one[0]),false,at(388-one[1],374-one[2])))
-		out.append(person("alya",470,396,chat("alya"),false,Vector2.LEFT))
+		out.append(person("alya",446,386,chat("alya"),false,Vector2.LEFT))
 		out.append(person("khalfan",722,468,the_dock,not flag("dock_talk"),Vector2.RIGHT))
 	return out
 
@@ -61,7 +61,7 @@ func the_net() -> void:
 	s.world.zone.add_child(net)
 	_line_up()
 	s.audio.silence()
-	cam(at(700,634),1.0)
+	cam(at(706,650),2.0)
 	s.world.snap_camera()
 	await fade(0,.6)
 	await say("hamad","Hand over hand. Not before the drum, Yousef.")
@@ -69,7 +69,7 @@ func the_net() -> void:
 	quiet()
 	await s.line.play({"crew":true,"haul":14,"words":["Hand over hand, the night is long.","Hold to the end, the rope is strong.","Who's in the water? Sing him along."]})
 	await wait(.5)
-	await tell("And there the song stopped. Twenty people with a rope in their hands, and nobody would sing the last line.")
+	await tell("And there the song stopped. Everyone I knew had a rope in their hands, and nobody would sing the last line.")
 	await wait(1.6)
 	await say("umm_majid","WELL? Is it a net or a WASHING LINE? PULL!")
 	quiet()
@@ -102,10 +102,10 @@ func the_net() -> void:
 func _line_up() -> void:
 	var x := 712
 	for id in ["saeed","khalfan","salem","thani","yousef","obaid","maryam","hamad","fatima","umm_majid","mohammed","noura"]:
-		var spot := at(x,612+(3 if (x/8)%2 else -2))
+		var spot := at(x,586+(3 if (x/8)%2 else -2))
 		if id=="thani": s.world.player.position = spot
 		else: place(id,spot,Vector2.RIGHT)
-		face(id,at(790,614))
+		face(id,at(790,588))
 		x -= 9
 
 # ---------------------------------------------------------------- the dock, after

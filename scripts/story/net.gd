@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var middle := Vector2(lerpf(800,738,_in),616)
+	var middle := Vector2(lerpf(800,738,_in),592)
 	var reach := Vector2(lerpf(76,18,_in),lerpf(58,15,_in))
 	for i in 25:
 		var a := lerpf(-PI*.62,PI*.62,i/24.0)
@@ -25,10 +25,10 @@ func _draw() -> void:
 	var top := middle+Vector2(cos(PI*.62)*reach.x,-sin(PI*.62)*reach.y)
 	var low := middle+Vector2(cos(PI*.62)*reach.x,sin(PI*.62)*reach.y)
 	for end: Vector2 in [top,low]:
-		draw_line(end,Vector2(722,606),Color("6e5132"),2)
-		draw_line(end,Vector2(722,606),Color("dcb983"),1)
-	draw_line(Vector2(722,606),Vector2(604,606),Color("6e5132"),2)
-	draw_line(Vector2(722,606),Vector2(604,606),Color("dcb983"),1)
+		draw_line(end,Vector2(722,582),Color("6e5132"),2)
+		draw_line(end,Vector2(722,582),Color("dcb983"),1)
+	draw_line(Vector2(722,582),Vector2(604,582),Color("6e5132"),2)
+	draw_line(Vector2(722,582),Vector2(604,582),Color("dcb983"),1)
 	# Fish show more and more as the ring closes.
 	for i in int(6+_in*26):
 		var turn := _clock*(1+_in*2.4)+i*2.4

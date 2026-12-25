@@ -180,7 +180,7 @@ func _confession() -> void:
 	await ask(["Let me go."])
 	await read(["juma|Never.","juma|You think I'd let go of you? I've got the scars. Go to sleep, you idiot. We've got you."])
 	await ask(["Please. Let go of the rope."])
-	await say("majid","He's dreaming. Khalfan, you're home. You're all right.")
+	await say("majid:land","He's dreaming. Khalfan, you're home. You're all right.")
 	quiet()
 	for one: Array in lying: face(one[0],at(one[1],one[2]-20))
 	await wait(1.0)

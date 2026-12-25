@@ -13,7 +13,7 @@ const EDGE := Color("6d4a39")
 const NIGHT := Color("10222a")
 const CREAM := Color("fff3d8")
 const GOLD := Color("ebce9a")
-const BOX := Rect2(6,144,372,68)
+const BOX := Rect2(6,140,372,72)
 const NOTE_BUTTON := Rect2(4,3,88,24)
 const MENU_BUTTON := Rect2(326,3,54,24)
 var story: Node
@@ -73,9 +73,9 @@ func say(id: String, title: String, face: Texture2D, text: String) -> void:
 	actor = id
 	speaker = title
 	portrait = face
-	var box := BOX if not top else Rect2(6,6,372,68)
+	var box := BOX if not top else Rect2(6,4,372,72)
 	var left := 64.0 if face!=null else 14.0
-	words.position = box.position+Vector2(left,15 if title!="" else 8)
+	words.position = box.position+Vector2(left,19 if title!="" else 11)
 	words.size = Vector2(box.size.x-left-12,52)
 	words.add_theme_color_override("font_color",INK)
 	words.text = set_type(tr(text))
@@ -87,8 +87,8 @@ func narrate(text: String) -> void:
 	actor = ""
 	speaker = ""
 	portrait = null
-	var box := BOX if not top else Rect2(6,6,372,68)
-	words.position = box.position+Vector2(26,9)
+	var box := BOX if not top else Rect2(6,4,372,72)
+	words.position = box.position+Vector2(26,11)
 	words.size = Vector2(320,52)
 	words.add_theme_color_override("font_color",CREAM)
 	words.text = set_type(tr(text))
@@ -392,15 +392,15 @@ func _draw() -> void:
 
 func _draw_words() -> void:
 	if not words.visible: return
-	var box := BOX if not top else Rect2(6,6,372,68)
+	var box := BOX if not top else Rect2(6,4,372,72)
 	if speaker=="" and portrait==null:
 		draw_rect(box,Color(NIGHT,.86))
 		draw_rect(Rect2(box.position.x,box.position.y,box.size.x,1),Color("8d7350"))
 		draw_rect(Rect2(box.position.x,box.end.y-1,box.size.x,1),Color("8d7350"))
 	else:
 		_paper(box)
-		if portrait!=null: draw_texture(portrait,box.position+Vector2(8,8))
-		_text(box.position+Vector2(64 if portrait!=null else 14,13),speaker,Color("8a3f2c"))
+		if portrait!=null: draw_texture(portrait,box.position+Vector2(8,10))
+		_text(box.position+Vector2(64 if portrait!=null else 14,17),speaker,Color("8a3f2c"))
 	if mode!="choose" and revealed():
 		var bounce := roundf(sin(Time.get_ticks_msec()*.006)*1.5)
 		var tip := box.end+Vector2(-14,-11+bounce)
@@ -429,7 +429,7 @@ func _draw_hud() -> void:
 			draw_rect(Rect2(209-wide/2,3,wide,19),Color(NIGHT,.55))
 			_text(Vector2(95,17),aim,CREAM,228,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 		for pip: Dictionary in story.pips(): _pip(pip)
-	if prompt!="":
+	if prompt!="" and card_time<=0:
 		var width := FONT.get_string_size(set_type(tr(prompt)),HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+12
 		var at := prompt_at.clamp(Vector2(width/2+4,42),Vector2(380-width/2,200))
 		draw_rect(Rect2((at-Vector2(width/2,16)).round(),Vector2(width,18)),Color(NIGHT,.82))
@@ -498,7 +498,8 @@ func _draw_book() -> void:
 		var text := set_type(tr(entry.text))
 		var inset := 56.0 if face!=null else 0.0
 		var height := FONT.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,BODY).y
-		var block := maxf(height+22,60.0 if face!=null else 0.0)
+		var head := 18.0 if entry.title!="" else 0.0
+		var block := maxf(height+4+head,60.0 if face!=null else 0.0)
 		if entry.has("id"):
 			var box := Rect2(26,y-2,330,block+4)
 			var seen := box.intersection(Rect2(clip.position-Vector2(0,1),clip.size))
@@ -509,7 +510,7 @@ func _draw_book() -> void:
 		if y+block>clip.position.y-40 and y<clip.end.y:
 			if face!=null and y>clip.position.y-4 and y+52<clip.end.y: draw_texture(face,Vector2(left,y))
 			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c") if not entry.get("worked",false) else Color("2f6664"),310-inset)
-			_lines(text,Vector2(left+inset,y+29),318-inset,clip)
+			_lines(text,Vector2(left+inset,y+11+head),318-inset,clip)
 		y += block+8
 	book_height = y+book_scroll-clip.position.y
 	if book_height>clip.size.y:

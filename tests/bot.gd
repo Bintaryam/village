@@ -68,8 +68,13 @@ func snap(label: String) -> void:
 	if shots=="": return
 	shot_index += 1
 	if shot_index<skip: return
+	RenderingServer.render_loop_enabled = true
+	await process_frame
+	await process_frame
+	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("%s/%s_%03d_%s.png" % [shots,route,shot_index,label.validate_filename()])
+	RenderingServer.render_loop_enabled = false # Only the frames being kept are drawn. Needs --fixed-fps.
 
 func attach() -> void:
 	world = current_scene
@@ -202,7 +207,7 @@ func check_words() -> void:
 		if body==null: fail("%s speaks but is not here: %s" % [id,story.ui.words.text])
 		else:
 			var at: Vector2 = body.get_global_transform_with_canvas().origin+Vector2(0,-14*world._zoom)
-			var box := Rect2(6,144,372,68) if not story.ui.top else Rect2(6,6,372,68)
+			var box := Rect2(6,140,372,72) if not story.ui.top else Rect2(6,4,372,72)
 			if not Rect2(0,0,384,216).has_point(at) and not story.cam_active: hidden += 1
 			elif not Rect2(0,0,384,216).has_point(at): fail("%s speaks off screen at %s: %s" % [id,at,story.ui.words.text])
 			elif box.has_point(at): fail("%s is behind the words at %s: %s" % [id,at,story.ui.words.text])
@@ -332,7 +337,7 @@ func optional() -> Array:
 		"d2_food": return [{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
 		"d1_night": return [{"key":"post1","zone":"village","at":Vector2(738,468)}]
 		"d2_net": return [{"key":"net_umm","zone":"village","at":Vector2(636,611)},{"key":"net_salem","zone":"village","at":Vector2(664,593)}]
-		"d2_eve": return [{"key":"eve_hamad","zone":"village","at":Vector2(388,358)},{"key":"eve_alya","zone":"village","at":Vector2(470,396)}]
+		"d2_eve": return [{"key":"eve_hamad","zone":"village","at":Vector2(388,358)},{"key":"eve_alya","zone":"village","at":Vector2(446,386)}]
 		"d2_night": return [{"key":"alya","zone":"village","at":Vector2(444,386)}]
 		"d3_line": return [{"key":"maryam","zone":"weaver","at":Vector2(155,146)},{"key":"umm3","zone":"guest","at":Vector2(171,142)},{"key":"hamad","zone":"village","at":Vector2(403,380)},{"key":"alya3","zone":"fisher","at":Vector2(301,134)}]+([{"key":"h1","zone":"weaver","at":Vector2(155,146)},{"key":"h2","zone":"guest","at":Vector2(171,142)},{"key":"h3","zone":"village","at":Vector2(403,380)},{"key":"h4","zone":"village","at":Vector2(424,392)}] if route=="whole" else [])
 		"d3_dusk": return [{"key":"salem","zone":"pearl_family","at":Vector2(180,128)},{"key":"post","zone":"village","at":Vector2(738,468)}]

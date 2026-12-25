@@ -114,6 +114,29 @@ async function checkMotion(page, canvas, hold, release, control) {
   console.log(`${control}: movement changed ${(moved * 100).toFixed(1)}% of the frame, settling changed ${(idle * 100).toFixed(1)}%.`);
 }
 
+// The bed mat is just above where the walk ends. Step up to it, trying to use it each time,
+// until the words open at the bottom of the screen.
+async function checkUse(page, canvas, use, stepUp, control) {
+  const bounds = await canvas.boundingBox();
+  const words = () => page.screenshot({
+    scale: "css",
+    clip: { x: bounds.x + bounds.width * 0.3, y: bounds.y + bounds.height * 0.76, width: bounds.width * 0.4, height: bounds.height * 0.18 },
+  });
+  let changed = 0;
+  for (let step = 0; step < 7 && changed <= 0.6; step++) {
+    if (step > 0) await stepUp();
+    await page.waitForTimeout(250);
+    const before = await words();
+    await page.screenshot({ path: path.join(screenshots, `${control.replaceAll(" ", "-").toLowerCase()}-prompt.png`), scale: "css" });
+    await use();
+    await page.waitForTimeout(700);
+    changed = await fractionChanged(page, before, await words());
+  }
+  await page.screenshot({ path: path.join(screenshots, `${control.replaceAll(" ", "-").toLowerCase()}.png`), scale: "css" });
+  assert.ok(changed > 0.6, `${control} uses what is nearby (changed ${changed.toFixed(3)})`);
+  console.log(`${control}: opened the words at the bottom of the screen.`);
+}
+
 async function checkDesktop(browser) {
   const page = await browser.newPage({ viewport: { width: 1152, height: 648 } });
   try {
@@ -128,6 +151,14 @@ async function checkDesktop(browser) {
       () => page.keyboard.up("ArrowLeft"),
       "Desktop arrow key",
     );
+    const stepUp = () => page.keyboard.press("ArrowUp", { delay: 100 });
+    await checkUse(page, canvas, () => page.keyboard.press("e", { delay: 60 }), stepUp, "Desktop E key");
+    for (let turn = 0; turn < 4; turn++) {
+      await page.keyboard.press("e", { delay: 60 });
+      await page.waitForTimeout(500);
+    }
+    await page.keyboard.press("ArrowDown", { delay: 60 });
+    await checkUse(page, canvas, () => page.keyboard.press("Space", { delay: 60 }), stepUp, "Desktop Space key");
     await page.setViewportSize({ width: 320, height: 180 });
     await page.waitForTimeout(350);
     await checkCanvas(page, canvas);
@@ -178,6 +209,12 @@ async function checkMobile(browser) {
       () => input.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }),
       "Mobile touch with a second finger down",
     );
+    const up = { x: bounds.x + bounds.width * 32 / width, y: bounds.y + bounds.height * 158 / height, id: 1 };
+    await checkUse(page, canvas, () => press(page, canvas, 350, 176), async () => {
+      await input.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [up] });
+      await page.waitForTimeout(100);
+      await input.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    }, "Mobile round button");
     assert.deepEqual(await page.evaluate(() => [scrollX, scrollY]), [0, 0]);
 
     await page.setViewportSize({ width: 390, height: 844 });

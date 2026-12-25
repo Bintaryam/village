@@ -15,10 +15,7 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		_finger = -1
 		return
-	if event.is_action_pressed("interact"):
-		activated.emit()
-		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if get_global_rect().has_point(event.position):
 			activated.emit()
 	elif event is InputEventScreenTouch:

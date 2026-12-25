@@ -199,6 +199,29 @@ func prepare(data: Dictionary) -> Dictionary:
 		result.props.append({"texture":"res://assets/home/home_mat.png","at":[335,207]})
 	return result
 
+var at_start := false
+var can_continue := false
+
+func open_start_menu(restored: bool) -> void:
+	at_start = true
+	can_continue = restored
+	start_menu()
+
+func start_menu() -> void:
+	var rows: Array = []
+	if can_continue:
+		rows.append(row("resume","Continue",location(story.world.zone_id)+"  ·  "+clock.format_stamp(clock.stamp())))
+	rows.append(row("new_game","New Game","Begin in the village"))
+	rows.append(row("settings","Settings","Audio and dialogue"))
+	if saves.error != "": rows.append(row("",saves.error,"",true))
+	open_panel("Red Island",rows)
+	panel.show_title()
+
+func leave_start() -> void:
+	at_start = false
+	if story.state.entries.is_empty(): story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+	close_panel()
+
 func open_panel(title: String, rows: Array, mode := "panel") -> void:
 	story.ui.mode = mode
 	story.ui.book.visible = false
@@ -206,6 +229,9 @@ func open_panel(title: String, rows: Array, mode := "panel") -> void:
 	panel.show_list(title,rows)
 
 func close_panel() -> void:
+	if at_start:
+		start_menu()
+		return
 	if story.finale.stage==12 and story.state.events.get("game_completed",false) and not developer.active:
 		show_credits()
 		return
@@ -252,8 +278,10 @@ func command(id: String) -> void:
 		if _confirm_action in ["final_crossing"]:
 			_confirm_action = ""
 			close_panel()
+		elif at_start: start_menu()
 		elif story.finale.stage==12: show_credits()
 		else: pause_menu()
+	elif id=="new_game" and (can_continue or saves.protected_autosave): confirm("new_game","Replace this playthrough?")
 	elif id=="restart": confirm(id,"Restart and reset this playthrough?")
 	elif id=="sleep": confirm("sleep_now","Rest until you wake?")
 	else: execute(id)
@@ -266,8 +294,20 @@ func execute(id: String) -> void:
 		close_panel()
 		story.finale.enter()
 	elif id=="credits": show_credits()
-	elif id=="resume": close_panel()
-	elif id=="pause": pause_menu()
+	elif id=="resume":
+		if at_start: leave_start()
+		else: close_panel()
+	elif id=="pause":
+		if at_start: start_menu()
+		else: pause_menu()
+	elif id=="new_game":
+		if can_continue or saves.protected_autosave:
+			at_start = false
+			execute("restart")
+			story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+		else:
+			leave_start()
+			autosave()
 	elif id=="settings": settings_menu()
 	elif id=="sound":
 		story._toggle_sound()

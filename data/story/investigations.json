@@ -1179,7 +1179,9 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "He’ll talk when he’s ready. His gate is southwest of the dock."
+          "text": "He’ll talk when he’s ready. His gate is southwest of the dock.",
+          "after_talk": "work_song",
+          "after_text": "I still catch myself waiting for Juma’s breath before I pull a line."
         }
       ]
     },
@@ -1211,7 +1213,9 @@
       "lines": [
         {
           "actor": "villager_space",
-          "text": "Some evenings I hear my father in my own voice."
+          "text": "Some evenings I hear my father in my own voice.",
+          "after_talk": "well_story",
+          "after_text": "You brought the water up cold this morning. Juma used to leave the bucket in the shade for the next person too."
         }
       ]
     },
@@ -1250,7 +1254,9 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "There’s Maleh soaking in the kitchen. Salt fish keeps us fed when there’s nothing fresh. I always soak too much."
+          "text": "There’s Maleh soaking in the kitchen. Salt fish keeps us fed when there’s nothing fresh. I always soak too much.",
+          "after_event": "alya_savings_returned",
+          "after_text": "I used a little of what you brought back to patch the roof. Come by when the Maleh is ready. I always soak too much."
         }
       ]
     },
@@ -1263,7 +1269,8 @@
           "actor": "woman_question",
           "text": "You’re welcome to use my shovel.",
           "after_discovery": "borrowed_shovel",
-          "after_text": "Keep the shovel as long as you need."
+          "after_text": "I keep thinking of the sailcloth you saw. Bilal always tugged it over his feet, even in the heat.",
+          "after_talk": "family_return"
         }
       ],
       "repeatable": true
@@ -1553,7 +1560,7 @@
     },
     "crew_goods": {
       "title": "Where the Men Slept",
-      "summary": "A sailcloth patch on a mat. Juma’s cork float rolled out of a fold. Aisha may know whose mat it was.",
+      "summary": "A sailcloth patch on a mat. Juma’s cork float rolled out of a fold. Ask Aisha about the mat. Her gate has a large woven basket and sits east of the donkey pen.",
       "kind": "lead",
       "resolved_by": [
         "family_news"
@@ -1567,7 +1574,7 @@
     },
     "crew_room": {
       "title": "What Juma Took",
-      "summary": "Salem wonders why Juma took a fishing float diving. Check the gear by the mirror in the middle storeroom across Khalfan’s courtyard, southwest of the dock.",
+      "summary": "Salem wonders why Juma took a fishing float diving. Go southwest from the dock to Khalfan’s gate, marked by a rolled fishing net. The mirror is in the middle storeroom across his courtyard.",
       "kind": "lead",
       "resolved_by": [
         "deck_visit"
@@ -1625,7 +1632,7 @@
     },
     "night_path": {
       "title": "The Evening Walk",
-      "summary": "Obaid remembers Alya with one animal before Khalfan returned. Follow her from the gathering beach to Aisha’s courtyard after dark.",
+      "summary": "Obaid remembers Alya with one animal before Khalfan returned. After dark, look for her near the gathering beach and follow at a distance. Aisha’s courtyard has a large woven basket by its gate, east of the donkey pen.",
       "kind": "lead",
       "resolved_by": [
         "night_reveal"
@@ -1645,7 +1652,7 @@
     },
     "mentor": {
       "title": "A Fish in a Dry Bucket",
-      "summary": "Juma let me think I’d caught my first fish. Khalfan remembers too. He offered to fix my basket at his house.",
+      "summary": "Juma let me think I’d caught my first fish. Khalfan remembers too. He offered to fix my basket. His courtyard is southwest of the dock, by the rolled fishing net.",
       "kind": "lead",
       "resolved_by": [
         "knot"

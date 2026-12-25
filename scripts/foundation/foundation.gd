@@ -688,6 +688,7 @@ func _remove_memory(id: String) -> void:
 	for index in range(story.state.entries.size()): story.state.entries[index].sequence = index+1
 
 func _input(event: InputEvent) -> void:
+	if at_start: return
 	if not developer.enabled() or story.world._transitioning or story.world.zone_id == "endless_sea": return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F8 and story.ui.mode in ["","panel"]:
 		dev_menu()

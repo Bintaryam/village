@@ -240,6 +240,20 @@
         276,
         174
       ]
+    },
+    {
+      "texture": "res://assets/furniture/dallah.png",
+      "at": [
+        129,
+        148
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dates_plate.png",
+      "at": [
+        137,
+        150
+      ]
     }
   ],
   "ground": "res://assets/architecture/fisher_courtyard.png"

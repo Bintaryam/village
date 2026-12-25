@@ -111,6 +111,13 @@
         267,
         86
       ]
+    },
+    {
+      "texture": "res://assets/furniture/incense.png",
+      "at": [
+        235,
+        108
+      ]
     }
   ],
   "ground": "res://assets/architecture/pearl_family.png"

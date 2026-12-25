@@ -236,6 +236,8 @@ func start_dialogue(id: String) -> bool:
 			line.text = line.presence[index]+" Before the voyage my husband buried our savings."
 		if line.has("period_text"):
 			line.text = line.period_text.get(foundation.clock.period(),line.text)
+		if line.has("after_event") and state.events.get(line.after_event,false):
+			line.text = line.after_text
 		if line.has("after_discovery") and state.has_discovery(line.after_discovery):
 			line.text = line.after_text
 		if characters.has(line.get("actor","")): line.speaker = person_name(line.actor)

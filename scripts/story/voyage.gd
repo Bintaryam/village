@@ -96,7 +96,11 @@ func interact() -> void:
 			var hint := ""
 			if memory in DECK and available("turned"): hint = " A sound at the rail…"
 			if memory in HOME and available("pearl_rule"): hint = " A whisper at the window…"
-			story.ui.notify(VOICES[memory]+hint)
+			var impression: String = VOICES[memory]
+			if memory=="crew_goods":
+				story.play("motif",-27)
+				impression = ("Juma’s hauling tune. The last note hangs in the air. " if story.state.events.get("work_song_heard",false) else "A few notes rise from the empty deck. ")+impression
+			story.ui.notify(impression+hint)
 			story.ui.toast_time = 7
 			story.save_checkpoint()
 

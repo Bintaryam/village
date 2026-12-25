@@ -51,6 +51,12 @@ func on_zone() -> void:
 	refresh_excavation()
 	install_animals()
 	if settled(): populate()
+	if story.world.zone_id == "village":
+		set_point("falcon_scene",[393,377],"Look by the brazier",false)
+	if story.world.zone_id == "weaver":
+		set_point("basket_scene",[138,137],"Look at the date basket",false)
+	if story.world.zone_id == "pearl_family":
+		set_point("dukhoon",[235,108],"Notice the incense",false)
 
 func populate() -> void:
 	_populated = true
@@ -171,7 +177,7 @@ func follow_jasmine(delta: float) -> void:
 			shadow = Polygon2D.new()
 			shadow.color = Color("291c43cb")
 			story.world.zone.add_child(shadow)
-			story.ui.notify("That perfume. The yard has gone very still.")
+			story.ui.notify("Not the Dukhoon from home. This fragrance is sharper." if state.events.get("dukhoon_known",false) else "A sharp perfume. The yard has gone very still.")
 		var at := Vector2(242,121)
 		visitor.pose(at,Vector2.RIGHT+at,delta)
 		shadow.position = at
@@ -228,9 +234,12 @@ func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
-	if id in ["basket","sort","well_story"]:
+	if id == "work_song": story.play("motif",-22)
+	if id == "sailor_awake": story.play("pour",-23)
+	if id in ["basket","sort","well_story","sailor_awake","donkey_feed"]:
+		var textures := {"basket":"basket","sort":"rope","well_story":"jar_glaze","sailor_awake":"dallah","donkey_feed":"basket"}
 		var prop := Sprite2D.new()
-		prop.texture = load("res://assets/furniture/"+{"basket":"basket","sort":"rope","well_story":"jar_glaze"}[id]+".png")
+		prop.texture = load("res://assets/furniture/"+textures[id]+".png")
 		prop.position = story.world.player.position+Vector2(9,-6)
 		prop.z_index = 2
 		story.world.zone.add_child(prop)
@@ -253,12 +262,12 @@ func begin_rest() -> void:
 	story.state.environment.rashed_deadline = story.foundation.clock.minutes + rest_remaining()
 
 const TOPICS := {
-	"fisherman":["identify_pearl","merchant_clue","salem_doubt","salem_expedition","sort","sea_tale","salem_diving_cord","crew_context","salem_coral"],
+	"fisherman":["identify_pearl","merchant_clue","salem_doubt","salem_expedition","sort","work_song","sea_tale","salem_diving_cord","crew_context","salem_coral"],
 	"sailor":["reckoning","rescue","sailor_awake","basket","sailor_salem","sailor_dream","float","thanks","rashed_coral","sailor_evidence"],
 	"waiting_woman":["woman_waiting","alya_burial_lead","alya_savings_return","alya_memory","alya_after_night"],
 	"woman_question":["aisha_shovel","family","family_return"],
-	"villager_space":["well_story","perfume","hamad_greeting"],
-	"man_waiting":["rumour"], "child_question":["boy","reply","midday_heat"], "keeper":["obaid_memory","keeper_hello"]
+	"villager_space":["well_story","perfume","trade_story","hamad_greeting"],
+	"man_waiting":["rumour"], "child_question":["boy","reply","midday_heat"], "keeper":["obaid_memory","keeper_hello","donkey_feed"]
 }
 
 func topics(actor: String) -> Array:
@@ -353,6 +362,24 @@ func add_prop(id: String, at: Array) -> Sprite2D:
 	return sprite
 
 func interact(id: String) -> bool:
+	var state: RefCounted = story.state
+	if id == "well" and settled():
+		story.play("pour",-20)
+		state.events.tawi_drawn = true
+		story.ui.notify("The bucket comes up cold. Hamad could use a drink.")
+		story.save_checkpoint()
+		return true
+	if id in ["falcon_scene","basket_scene"]:
+		if settled() and not state.events.get("theft",false):
+			var topic := "falcon_joke" if id=="falcon_scene" else "basket_joke"
+			if story.start_dialogue(topic): return true
+		story.ui.notify("A falcon rests on the wall." if id=="falcon_scene" else "Soft dates in a palm-frond basket.")
+		return true
+	if id == "dukhoon":
+		state.events.dukhoon_known = true
+		story.ui.notify("Dukhoon. The incense has settled into the folded cloth beside the burner.")
+		story.save_checkpoint()
+		return true
 	if id == "pearl_box":
 		if story.state.environment.get(pearl.id,false): story.ui.notify("The box is empty.")
 		elif not story.state.has_discovery("merchant_clue"): story.ui.notify("A little box with a faded lining.")

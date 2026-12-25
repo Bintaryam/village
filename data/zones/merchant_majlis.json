@@ -111,6 +111,13 @@
         263,
         152
       ]
+    },
+    {
+      "texture": "res://assets/furniture/pearl_scale.png",
+      "at": [
+        188,
+        106
+      ]
     }
   ],
   "ground": "res://assets/architecture/merchant_majlis.png"

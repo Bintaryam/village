@@ -25,7 +25,7 @@ var _unlocked := not OS.has_feature("web")
 
 func _ready() -> void:
 	audible = DisplayServer.get_name() != "headless"
-	for id in ["wood","sand","stone","wood_step","rug","dig","collapse","cry"] + MUSIC:
+	for id in ["wood","sand","stone","wood_step","rug","dig","collapse","cry","motif","pour"] + MUSIC:
 		var sound := AudioStreamPlayer.new()
 		sound.stream = load("res://assets/audio/%s.wav" % id)
 		add_child(sound)

@@ -226,6 +226,13 @@
         114,
         173
       ]
+    },
+    {
+      "texture": "res://assets/furniture/dates_plate.png",
+      "at": [
+        138,
+        133
+      ]
     }
   ],
   "ground": "res://assets/architecture/weaver_courtyard.png"

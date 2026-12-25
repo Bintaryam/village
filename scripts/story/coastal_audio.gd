@@ -1,6 +1,6 @@
 extends Node2D
 ## Music by place and hour, footsteps by surface, and short wordless syllables under dialogue.
-const EFFECTS := ["wood","wood_step","rug","dig","cry","pour","tug","creak","splash","bubbles","prise","pearl","heart","crack","slack","knock","calling","whistle","tune_a","tune_b","tune_end"]
+const EFFECTS := ["wood","wood_step","rug","dig","cry","pour","tug","creak","splash","bubbles","prise","pearl","heart","crack","slack","knock","calling","whistle","tune_a","tune_b","tune_end","three","haul_drum"]
 const MUSIC := {"land":-13.0,"nightfall":-9.0,"deep":-8.0,"dread":-9.0,"title":-9.0,"homeward":-7.0,"breath":-7.0,"under":-9.0}
 const SEA_ZONES := ["endless_sea","dhow","dwelling"]
 var story: Node

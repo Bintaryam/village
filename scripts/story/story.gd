@@ -3,8 +3,10 @@ extends Node2D
 const STATE := preload("res://scripts/story/state.gd")
 const NPC := preload("res://scenes/npc/npc.tscn")
 const CLOCK := preload("res://scripts/foundation/clock.gd")
-const PHASES := ["prologue","d1_wake","d1_after","d1_fire","d1_night","d2_wake","d2_food","d2_supper","d2_search","d2_night","d3_wake","d3_pearl","d3_line","d3_dusk","end"]
-const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.7,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":5.35,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
+const PHASES := ["prologue","d1_wake","d1_after","d1_fire","d1_night","d2_wake","d2_net","d2_eve","d2_food","d2_supper","d2_search","d2_night","d3_wake","d3_pearl","d3_line","d3_dusk","end"]
+const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.7,"d1_night":21.0,"d2_wake":6.4,"d2_net":15.6,"d2_eve":18.9,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":5.35,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
+## Which day a chapter falls on. The names are older than the calendar, and saves use the names.
+const DAYS := {"prologue":1,"d1":1,"d2_wake":2,"d2_net":2,"d2_eve":2,"d2":3,"d3":4,"end":5}
 const HOME := "dates_sleep"
 static var boot := "title"
 var world: Node2D
@@ -21,6 +23,7 @@ var chapters: Array = []
 var people: Dictionary
 var notes: Dictionary
 var talk: Dictionary
+var links: Array
 var npcs: Dictionary = {}
 var spots: Array = []
 var busy := false
@@ -44,6 +47,7 @@ func setup(owner_world: Node2D) -> void:
 	people = _json("people")
 	notes = _json("journal")
 	talk = _json("small_talk")
+	links = JSON.parse_string(FileAccess.get_file_as_string("res://data/story/links.json"))
 	clock.config = _json("time")
 	state.enabled = DisplayServer.get_name()!="headless" or "--save-test" in OS.get_cmdline_user_args()
 	settings.load_settings()
@@ -77,7 +81,7 @@ func setup(owner_world: Node2D) -> void:
 	light.clock = clock
 	light.world = world
 	add_child(light)
-	for file in ["day_one","day_two","day_three","finale"]:
+	for file in ["day_one","day_two","day_three","finale","good_day"]:
 		var chapter: Node = load("res://scripts/story/chapters/%s.gd" % file).new()
 		chapter.s = self
 		add_child(chapter)
@@ -127,6 +131,7 @@ func begin() -> void:
 	if mode.begins_with("test:end:"):
 		jump("d3_dusk")
 		if not mode.ends_with("slack"): state.set_flag("alya_line")
+		if mode.ends_with("whole"): chapters[3].rehearse_whole()
 		run(chapters[3]._descent)
 		return
 	if mode.begins_with("test:"):
@@ -155,6 +160,8 @@ func resume() -> void:
 	if state.phase=="prologue":
 		_fresh()
 		return
+	# Saves from before 0.2 may lack something that was said to them.
+	if is_after("d3_pearl") and state.phase!="end" and not "the_law" in state.journal: state.note("the_law")
 	var zone: String = state.zone
 	var spot: Vector2 = state.at
 	if not graph.has(zone):
@@ -204,7 +211,10 @@ func enter(phase: String) -> void:
 		if chapter.has_method("on_phase"): chapter.on_phase(phase)
 
 func _minutes(phase: String) -> float:
-	return HOURS[phase]*60+(2880 if phase=="end" else maxi(int(phase.substr(1,1))-1,0)*1440)
+	return HOURS[phase]*60+(day_of(phase)-1)*1440
+
+func day_of(phase: String) -> int:
+	return DAYS.get(phase,DAYS.get(phase.left(2),1))
 
 func is_after(phase: String) -> bool:
 	return PHASES.find(state.phase)>=PHASES.find(phase)
@@ -266,6 +276,9 @@ func small_talk(id: String) -> void:
 	var turn: int = said.get(id,0)
 	said[id] = turn+1
 	for entry: String in options[mini(turn,options.size()-1)]:
+		if entry.begins_with("@"):
+			note(entry.substr(1))
+			continue
 		var cut := entry.find("|")
 		await speak(entry.substr(0,cut),entry.substr(cut+1))
 
@@ -345,7 +358,8 @@ func on_travel(_from: String, _to: String) -> void:
 
 func chapter() -> Node:
 	var index := PHASES.find(state.phase)
-	return chapters[0 if index<5 else (1 if index<10 else (2 if index<13 else 3))]
+	if state.phase in ["d2_net","d2_eve"]: return chapters[4]
+	return chapters[0 if index<5 else (1 if index<12 else (2 if index<15 else 3))]
 
 func _donkeys() -> void:
 	var pen := [[188,352],[214,351],[244,351],[186,379],[216,379],[244,378],[230,365]]
@@ -379,7 +393,7 @@ func _process(delta: float) -> void:
 	if absf(clock.minutes-state.minutes)>1 and not title.visible: clock.minutes = move_toward(clock.minutes,state.minutes,delta*maxf(90,absf(clock.minutes-state.minutes)*.8))
 	for id: String in npcs:
 		if is_instance_valid(npcs[id]) and not ui.mode in ["say","choose"]: npcs[id].speaking = false
-	control.visible = not busy and ui.mode=="" and not title.visible and (touch() or not OS.has_feature("web")) and not world._transitioning
+	control.visible = not busy and ui.mode=="" and not title.visible and touch() and not world._transitioning
 	control.available = not nearest.is_empty()
 	if dive.active: world._touch.visible = dive.control and touch() and ui.mode==""
 	elif not busy and not title.visible:
@@ -480,6 +494,28 @@ func _toward(goal: Dictionary) -> Variant:
 
 # ---- notebook and menus
 
+func knows(id: String) -> bool:
+	return id in state.journal
+
+## Hold two pages against each other. The player does the thinking, and the notebook only answers.
+func weigh(first: String, second: String) -> String:
+	if first==second: return "It agrees with itself."
+	var near := false
+	for link: Dictionary in links:
+		var one: Array = link.get("any",link.get("a",[]))
+		var two: Array = link.get("any",link.get("b",[]))
+		var fits: bool = first in one and second in two or second in one and first in two
+		if fits:
+			if knows(link.id): return "I've made sense of that already."
+			state.note(link.id)
+			sfx("pearl",-8)
+			save()
+			refresh()
+			return link.say
+		if not knows(link.id) and (first in one or first in two or second in one or second in two):
+			if one.any(knows) and two.any(knows): near = true
+	return "Not with each other. But one of them itches." if near else "They could both be true."
+
 func book_page(tab: int) -> Array:
 	var list := []
 	if tab==0:
@@ -488,7 +524,7 @@ func book_page(tab: int) -> Array:
 	elif tab==1:
 		for i in range(state.journal.size()-1,-1,-1):
 			var entry: Dictionary = notes.get(state.journal[i],{})
-			if not entry.is_empty(): list.append({"title":entry.title,"text":entry.text})
+			if not entry.is_empty(): list.append({"title":entry.title,"text":entry.text,"id":state.journal[i],"worked":links.any(func(one): return one.id==state.journal[i])})
 		if list.is_empty(): list.append({"title":"","text":"Nothing yet."})
 	else:
 		for id: String in people:
@@ -505,8 +541,8 @@ func _face(id: String) -> Texture2D:
 	return faces[id]
 
 func phase_name() -> String:
-	var day: String = {"d1":"Day One","d2":"Day Two","d3":"Day Three"}.get(state.phase.left(2),"")
-	var part: String = {"wake":"morning","after":"afternoon","fire":"evening","night":"night","food":"midday","supper":"evening","search":"night","pearl":"midday","line":"afternoon","dusk":"sunset"}.get(state.phase.substr(3),"")
+	var day: String = ["","Day One","Day Two","Day Three","Day Four",""][day_of(state.phase)] if state.phase!="prologue" else ""
+	var part: String = {"wake":"morning","after":"afternoon","fire":"evening","night":"night","net":"afternoon","eve":"evening","food":"midday","supper":"evening","search":"night","pearl":"midday","line":"afternoon","dusk":"sunset"}.get(state.phase.substr(3),"")
 	return day+", "+part if day!="" else "The Red Island"
 
 func test_build() -> bool:
@@ -532,7 +568,7 @@ func show_title() -> void:
 
 func chapter_menu() -> void:
 	var rows := []
-	for pair in [["prologue","The evening before"],["d1_wake","Day One"],["d2_wake","Day Two"],["d3_wake","Day Three"],["d3_dusk","The dock, sunset"]]:
+	for pair in [["prologue","The evening before"],["d1_wake","Day One"],["d2_wake","Day Two"],["d2_food","Day Three"],["d3_wake","Day Four"],["d3_line","The last afternoon"],["d3_dusk","The dock, sunset"]]:
 		rows.append({"label":pair[1],"run":func(): _replay(pair[0])})
 	ui.open_menu("Chapters",rows,show_title)
 
@@ -545,8 +581,8 @@ func _replay(phase: String) -> void:
 	jump(phase)
 	for key: String in kept:
 		if key.begins_with("ending_") or key=="finished": state.flags[key] = kept[key]
-	if phase=="d3_dusk":
-		for key in ["alya_line","hamad_truth","told_maryam","told_umm","told_alya","answered","cups"]:
+	if phase in ["d3_line","d3_dusk"]:
+		for key in ["alya_line","answered","listened","cups","promise"]+(["hamad_truth","told_maryam","told_umm","told_alya","message_bilal","message_majid","hold_maryam","hold_umm","hold_hamad","hold_saeed"] if phase=="d3_dusk" else []):
 			if kept.has(key): state.flags[key] = kept[key]
 	state.write()
 	restart("continue")
@@ -554,7 +590,7 @@ func _replay(phase: String) -> void:
 func test_menu() -> void:
 	var rows := []
 	for phase: String in PHASES: rows.append({"label":phase,"run":func(): restart("test:"+phase)})
-	for id in ["slack","juma","self"]: rows.append({"label":"ending: "+id,"run":func(): restart("test:end:"+id)})
+	for id in ["slack","juma","self","whole"]: rows.append({"label":"ending: "+id,"run":func(): restart("test:end:"+id)})
 	ui.open_menu("Test chapters",rows,show_title)
 
 func settings_menu() -> void:
@@ -565,6 +601,9 @@ func settings_menu() -> void:
 			_change(pair[0],0.0 if next>1 else next)})
 	rows.append({"label":"Text","detail":"Letter by letter" if settings.values.typewriter else "All at once","run":func(): _change("typewriter",not settings.values.typewriter)})
 	rows.append({"label":"Guidance","detail":"Shown" if settings.values.guidance else "Hidden","run":func(): _change("guidance",not settings.values.guidance)})
+	if not OS.has_feature("web") and not OS.has_feature("mobile"): rows.append({"label":"Full screen","detail":"On" if DisplayServer.window_get_mode()>=DisplayServer.WINDOW_MODE_FULLSCREEN else "Off","run":func():
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()>=DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		settings_menu()})
 	rows.append({"label":"All sound","detail":"Off" if settings.values.muted else "On","run":func(): _change("muted",not settings.values.muted)})
 	ui.open_menu("Settings",rows,show_title if title.visible else pause_menu)
 

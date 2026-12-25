@@ -25,6 +25,12 @@ var message := ""
 var pressed := ""
 var press_time := 0.0
 var dead_pulls := 0
+## Many hands: everyone pulls together, on the drum. A pull between beats moves nothing.
+const BEAT := .92
+var crew := false
+var verses: Array = []
+var beat := 0.0
+var early := 0
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -40,10 +46,18 @@ func play(options: Dictionary) -> int:
 	hauled = 0
 	mistakes = 0
 	dead_pulls = 0
+	crew = options.get("crew",false)
+	verses = options.get("words",[])
+	beat = -.5
+	early = 0
 	message = options.get("intro","")
 	active = true
 	show()
 	_quiet(1.4)
+	if crew:
+		stage = "hauling"
+		expected = "haul"
+		message = verses[0] if verses.size() else ""
 	var result: int = await finished
 	active = false
 	hide()
@@ -68,6 +82,14 @@ func _process(delta: float) -> void:
 	if not active: return
 	jerk = move_toward(jerk,0,delta*4)
 	press_time = maxf(0,press_time-delta)
+	if crew:
+		beat += delta
+		if beat>=BEAT:
+			beat -= BEAT
+			jerk = maxf(jerk,.25)
+			story.sfx("haul_drum",-6)
+		queue_redraw()
+		return
 	time -= delta
 	if time<=0:
 		match stage:
@@ -102,6 +124,24 @@ func answer(kind: String) -> void:
 	if not active: return
 	pressed = kind
 	press_time = .16
+	if crew:
+		if kind!="haul": return
+		# After a few misses the others carry you: nobody should be stuck behind a drum they can't hear.
+		if not on_beat() and early<3:
+			early += 1
+			jerk = .3
+			message = "Together. On the drum."
+			return
+		if on_beat(): early = 0
+		hauled += 1
+		slide += 22
+		jerk = 1
+		story.sfx("creak",-14)
+		if hauled>=haul_needed:
+			finished.emit(mistakes)
+			return
+		message = verses[mini(hauled*verses.size()/haul_needed,verses.size()-1)] if verses.size() else ""
+		return
 	if stage=="hauling" or (stage=="answer" and expected=="haul" and kind=="haul"):
 		if kind!="haul": return
 		stage = "hauling"
@@ -127,6 +167,9 @@ func answer(kind: String) -> void:
 	elif expected=="wait": _wrong("Too soon. He wasn't ready." if kind=="haul" else "Now there's too much slack.")
 	elif expected=="haul": _wrong_haul()
 	else: _wrong("He wanted rope, not the surface.")
+
+func on_beat() -> bool:
+	return beat<.24 or beat>BEAT-.2
 
 func _wrong_haul() -> void:
 	mistakes += 1
@@ -162,6 +205,11 @@ func _draw() -> void:
 	if stage=="hauling":
 		draw_rect(Rect2(142,190,100,3),Color("5c6d6d"))
 		if not dead: draw_rect(Rect2(142,190,100.0*hauled/haul_needed,3),Color("ebce9a"))
+	if crew:
+		var near := clampf(beat/BEAT,0,1)
+		draw_arc(Vector2(192,177),7,0,TAU,20,Color("ebce9a"),1)
+		draw_arc(Vector2(192,177),7+(1-near)*18,0,TAU,28,Color(.92,.81,.6,.25+.6*near),1)
+		if on_beat(): draw_circle(Vector2(192,177),5,Color("ebce9a"))
 	if stage!="hauling": _button(LEFT,"Give rope","give",lesson and expected=="give")
 	_button(RIGHT,"Haul","haul",(lesson and expected=="haul") or stage=="hauling")
 

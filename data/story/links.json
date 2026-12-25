@@ -1,0 +1,9 @@
+[
+{"id":"three_stories","any":["story_night","story_dawn","story_noon"],"say":"Night. Dawn. Noon. There was only one boat."},
+{"id":"no_wind","a":["story_noon"],"b":["salem_fever"],"say":"A wave needs a wind. Salem's curtain never moved."},
+{"id":"not_him","a":["three_stones","supper"],"b":["mended","three_stones","supper"],"say":"What sort of man forgets he needs a lamp?"},
+{"id":"seventh","a":["noon_donkey"],"b":["alya_noon"],"say":"She goes out when it comes in. Every time."},
+{"id":"hamads_rope","a":["old_rope"],"b":["rope_money"],"say":"Fourteen fathoms, every spring, for a man with no boat."},
+{"id":"float_guess","a":["last_evening"],"b":["hint_wax","hint_pocket"],"say":"Keep it dry. Who worries about a fishing float getting wet?"},
+{"id":"hold_them","a":["the_law"],"b":["khalfan_truth","many_hands","dream_dock","dream_deck"],"say":"It was never a law about Khalfan. It's a law about ropes."}
+]

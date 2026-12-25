@@ -52,6 +52,8 @@ var tint := 0.0
 var closing := 0.0
 var near_up := false
 var _close := 0.0
+var falling := 0.0
+var held: Array = []
 var clock := 0.0
 var shake := 0.0
 var juma := Vector2(566,1010)
@@ -111,6 +113,8 @@ func start(which: String, options := {}) -> void:
 	wife_on = false
 	juma_on = false
 	ship_on = false
+	falling = 0
+	held = []
 	look = null
 	points = []
 	pull_count = 0
@@ -171,6 +175,7 @@ func _process(delta: float) -> void:
 	delta = minf(delta,.05)
 	clock += delta
 	shake = maxf(0,shake-delta*2)
+	if falling>0: falling += delta*150
 	_grab = maxf(0,_grab-delta)
 	pull_time = maxf(0,pull_time-delta)
 	if pull_time==0: pull_count = 0
@@ -346,6 +351,7 @@ func _draw() -> void:
 				var r := fposmod(clock*24+i*34,68)
 				draw_arc(juma+o,16+r,0,TAU,28,Color(.92,.87,.68,.28*(1-r/68)),1)
 	if ally_on: _body("khalfan_swim",ally+o,ally_face,1.0)
+	if falling>0: _lines(o)
 	if show_rope: _draw_rope(o)
 	if kind=="surface": _bob(o)
 	elif upright: draw_texture_rect_region(tex.thani_up,Rect2((pos+o-Vector2(9,12)).round(),Vector2(18,30)),Rect2(int(clock*3)%4*18,0,18,30))
@@ -458,6 +464,22 @@ func _dock(o: Vector2) -> void:
 		for x in range(int(o.x),int(o.x)+182,6): draw_rect(Rect2(x,y+3,4,1),Color("cfeee655"))
 	if not holder_hide and tex.has(holder):
 		draw_texture_rect_region(tex[holder],Rect2((holder_at+o-Vector2(8,23)).round(),Vector2(16,24)),Rect2(0,48,16,24))
+
+## Ropes let down by people who have decided to answer. A held one pulls straight.
+func _lines(o: Vector2) -> void:
+	for i in 34:
+		var x := 14+i*21.0+(i*i*13)%11
+		var end := minf(680+falling-(i*37)%120,760+(i*97)%330)
+		var last := Vector2(x,view.y-10)+o
+		var y := view.y-10
+		while y<minf(end,view.y+230):
+			y += 14
+			var next := Vector2(x+sin(clock*.8+i+y*.02)*5,minf(y,end))+o
+			draw_line(last,next,Color(.86,.74,.52,.30+.35*(i%2)),1)
+			last = next
+	for at: Vector2 in held:
+		draw_line(Vector2(at.x,view.y-10)+o,at+Vector2(0,6)+o,Color("6e5132"),2)
+		draw_line(Vector2(at.x,view.y-10)+o,at+Vector2(0,6)+o,Color("dcb983"),1)
 
 func _draw_rope(o: Vector2) -> void:
 	for i in rope.size()-1:

@@ -29,6 +29,10 @@ var selected := 0
 var book_tab := 0
 var book_scroll := 0.0
 var book_height := 0.0
+var page_at := 0
+var page_held := ""
+var page_says := ""
+var pages: Array = []
 var menu_title := ""
 var rows: Array = []
 var menu_scroll := 0
@@ -137,6 +141,9 @@ func open_book() -> void:
 	mode = "book"
 	book_tab = 0
 	book_scroll = 0
+	page_at = 0
+	page_held = ""
+	page_says = ""
 	_cool = .15
 	story.sfx("rug",-12)
 
@@ -185,7 +192,9 @@ func _confirm() -> void:
 				advanced.emit()
 		"choose": _pick(selected)
 		"menu","title": _run(selected)
-		"book": close()
+		"book":
+			if book_tab==1 and pages.size()>1: _hold(page_at)
+			else: close()
 
 func _pick(index: int) -> void:
 	if index<0 or index>=options.size(): return
@@ -208,10 +217,31 @@ func _move(step: int) -> void:
 			selected = posmod(selected+step,rows.size())
 			if rows[selected].has("run"): break
 		menu_scroll = clampi(menu_scroll,maxi(0,selected-4),selected)
-	elif mode=="book": _scroll(step*30)
+	elif mode=="book":
+		if book_tab==1 and pages.size()>1:
+			page_at = clampi(page_at+step,0,pages.size()-1)
+			var box: Rect2 = pages[page_at].box
+			if box.position.y<48: _scroll(box.position.y-50)
+			elif box.end.y>178: _scroll(minf(box.end.y-176,box.position.y-50))
+		else: _scroll(step*30)
+
+## One page, then another. The notebook says whether they belong together.
+func _hold(index: int) -> void:
+	if _cool>0 or index<0 or index>=pages.size(): return
+	_cool = .15
+	page_at = index
+	var id: String = pages[index].id
+	story.sfx("rug",-16)
+	if page_held=="":
+		page_held = id
+		page_says = ""
+	elif page_held==id: page_held = ""
+	else:
+		page_says = story.weigh(page_held,id)
+		page_held = ""
 
 func _scroll(amount: float) -> void:
-	book_scroll = clampf(book_scroll+amount,0,maxf(0,book_height-138))
+	book_scroll = clampf(book_scroll+amount,0,maxf(0,book_height-(138 if book_tab!=1 else 114)))
 
 func choice_box(index: int) -> Rect2:
 	var height := options.size()*21.0
@@ -251,7 +281,13 @@ func _input(event: InputEvent) -> void:
 
 func _tab(step: int) -> void:
 	book_tab = posmod(book_tab+step,3)
+	_turn()
+
+func _turn() -> void:
 	book_scroll = 0
+	page_at = 0
+	page_held = ""
+	page_says = ""
 
 func _pointer(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
@@ -272,6 +308,7 @@ func _pointer(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch and not event.pressed and event.index==_drag:
 		_drag = -1
+		if mode=="book" and book_tab==1 and not _moved and _down.y>=42: _tap(_down)
 		_used()
 		return
 	if press or event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
@@ -308,7 +345,10 @@ func _tap(point: Vector2) -> bool:
 			if Rect2(310,10,60,32).has_point(point): close()
 			elif Rect2(20,12,280,30).has_point(point):
 				book_tab = clampi(int((point.x-20)/92),0,2)
-				book_scroll = 0
+				_turn()
+			elif book_tab==1 and pages.size()>1:
+				for i in pages.size():
+					if pages[i].box.has_point(point): _hold(i)
 			return true
 	if story.busy or story.dive.active or _cool>0: return false
 	if NOTE_BUTTON.grow(2).has_point(point):
@@ -443,6 +483,13 @@ func _draw_book() -> void:
 		if i==book_tab: draw_rect(Rect2(32+92*i,36,68,1),Color("8a3f2c"))
 	_text(Vector2(316,31),"Close",Color("8a3f2c"),46,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 	var clip := Rect2(24,42,336,162)
+	if book_tab==1:
+		clip.size.y = 138
+		draw_rect(Rect2(24,183,336,1),Color("c5a271"))
+		var help := "Choose a page, then another, to hold them together" if page_held=="" else "Now choose the page that belongs with it"
+		if pages.size()<2: help = ""
+		_text(Vector2(24,198),page_says if page_says!="" else help,Color("8a3f2c") if page_says!="" else Color("856b52"),336,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+	pages = []
 	var y := clip.position.y+8-book_scroll
 	var list: Array = story.book_page(book_tab)
 	for entry: Dictionary in list:
@@ -452,9 +499,16 @@ func _draw_book() -> void:
 		var inset := 56.0 if face!=null else 0.0
 		var height := FONT.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,BODY).y
 		var block := maxf(height+22,60.0 if face!=null else 0.0)
+		if entry.has("id"):
+			var box := Rect2(26,y-2,330,block+4)
+			var seen := box.intersection(Rect2(clip.position-Vector2(0,1),clip.size))
+			if seen.size.y>0:
+				if entry.id==page_held: draw_rect(seen,Color("d0a56b"))
+				elif pages.size()==page_at: draw_rect(seen,Color("dcbd89"))
+			pages.append({"id":entry.id,"box":box})
 		if y+block>clip.position.y-40 and y<clip.end.y:
 			if face!=null and y>clip.position.y-4 and y+52<clip.end.y: draw_texture(face,Vector2(left,y))
-			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c"),310-inset)
+			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c") if not entry.get("worked",false) else Color("2f6664"),310-inset)
 			_lines(text,Vector2(left+inset,y+29),318-inset,clip)
 		y += block+8
 	book_height = y+book_scroll-clip.position.y

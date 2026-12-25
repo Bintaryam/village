@@ -1,7 +1,8 @@
 """Original score and foley for The Red Island, synthesised with NumPy. No samples or recordings.
 
-The melody is an invented hauling tune in a Bayati-like mode (its second degree sits between
-E flat and E). Its last phrase is withheld until somebody comes up.
+Everything grows from one figure: three low notes, the same as three tugs on a rope. It opens the
+title before anybody knows what it means. The last phrase answers it, and is withheld until somebody
+comes up. There are no sung melodies: reed, plucked strings and hand drum only.
 """
 import subprocess, tempfile, wave
 from pathlib import Path
@@ -12,11 +13,12 @@ R = 22050
 OUT = ROOT / "assets/audio"
 rng = np.random.default_rng(410271)
 D3 = 146.83
-CENTS = {-3: -500, -2: -400, -1: -200, 0: 0, 1: 150, 2: 300, 3: 500, 4: 700, 5: 800, 6: 1000, 7: 1200, 8: 1350, 9: 1500}
+CENTS = {-3: -500, -2: -400, -1: -200, 0: 0, 1: 200, 2: 300, 3: 500, 4: 700, 5: 800, 6: 1000, 7: 1200, 8: 1400, 9: 1500}
 
-A = [(0, 1.5), (2, .5), (3, 1), (4, 2), (3, .5), (4, .5), (5, 1), (4, 3)]
-B = [(6, 1), (5, .5), (4, .5), (3, 1), (4, 1), (3, .5), (2, .5), (1, 1), (2, 3)]
-END = [(3, 1), (2, .75), (1, .75), (2, .5), (1, 1), (0, 5)]
+TUGS = [(0, 1), (0, 1), (0, 2)]
+A = [(0, 1), (0, 1), (0, 1), (2, 1), (4, 2), (3, 1), (2, 1)]
+B = [(3, 1), (3, 1), (3, 1), (5, 1), (4, 1.5), (2, .5), (1, 2)]
+END = [(4, 1), (4, 1), (4, 1), (2, 1), (1, 1), (0, 5)]
 
 
 def hz(degree, octave=0):
@@ -101,21 +103,25 @@ def sing(notes, beat, octave=0, vowel="u", breath=.02, vib=.011, size=1.0):
     return y / (np.max(np.abs(y)) + 1e-9)
 
 
-def whistle(notes, beat, octave=2):
-    total = sum(b for _, b in notes) * beat; n = int(total * R); p = np.concatenate([np.full(int(b * beat * R), np.log2(hz(d, octave))) for d, b in notes]); p = np.pad(p, (0, max(0, n - len(p))), "edge")[:n]
-    k = int(.05 * R); p = np.convolve(np.pad(p, (k, k), "edge"), np.ones(k) / k, "same")[k:-k]
-    a = np.concatenate([.3 + .7 * env(int(b * beat * R), .05, .09) for _, b in notes]); a = np.pad(a, (0, max(0, n - len(a))))[:n]
-    x = np.arange(n) / R; f = 2 ** p * (1 + .008 * np.sin(2 * np.pi * 5.6 * x))
-    return (np.sin(2 * np.pi * np.cumsum(f) / R) + lowpass(rng.normal(size=n), 3000) * .05) * a * env(n, .03, .2)
+def reed(notes, beat, octave=1, air=.10):
+    """An end-blown reed: a round tone with breath in it, leaning into each note."""
+    total = sum(b for _, b in notes) * beat; n = int(total * R); x = np.arange(n) / R
+    p = np.concatenate([np.full(int(b * beat * R), np.log2(hz(d, octave))) for d, b in notes]); p = np.pad(p, (0, max(0, n - len(p))), "edge")[:n]
+    k = int(.045 * R); p = np.convolve(np.pad(p, (k, k), "edge"), np.hanning(k) / np.hanning(k).sum(), "same")[k:-k]
+    a = np.concatenate([.15 + .85 * env(int(b * beat * R), .09, .16) for _, b in notes]); a = np.pad(a, (0, max(0, n - len(a))))[:n]
+    bend = -.012 * np.exp(-np.mod(x, beat) * 14); f = 2 ** (p + bend) * (1 + .006 * np.sin(2 * np.pi * 4.6 * x) * np.clip(x - .4, 0, 1))
+    ph = 2 * np.pi * np.cumsum(f) / R; y = np.sin(ph) + .34 * np.sin(2 * ph + .4) + .10 * np.sin(3 * ph) + .04 * np.sin(4 * ph)
+    y += highpass(lowpass(rng.normal(size=n), 3600), 700) * air * 3
+    y = y * a * env(n, .05, .3); return y / (np.max(np.abs(y)) + 1e-9)
 
 
 def drone(sec, octave=-1, voices=6):
-    """The deep bass hum (al-nahma) that carries under a crew's song."""
-    y = np.zeros(int(sec * R))
+    """Low strings held so long that they start to beat against each other."""
+    x = t(sec); y = np.zeros(len(x))
     for v in range(voices):
-        s = sing([(0, sec)], 1.0, octave, "u", .03, .006, .92 + .03 * v); s *= .7 + .3 * np.sin(2 * np.pi * (.06 + .017 * v) * t(sec)[: len(s)] + v)
-        add(y, s, 0, 1 / voices)
-    return y
+        f = hz(0 if v % 3 else 4, octave - (v % 3 == 1)) * (1 + .0016 * (v - voices / 2))
+        y += sum(np.sin(2 * np.pi * f * h * x + v * h) / h ** 1.7 for h in range(1, 7)) * (.6 + .4 * np.sin(2 * np.pi * (.05 + .013 * v) * x + v)) / voices
+    return y * env(len(x), 2, 2)
 
 
 def drum(low=78, sec=.7, snap=.2):
@@ -157,49 +163,56 @@ def save(name, x, db, ogg=False):
 WANT = set()
 
 
+def low(d, n): return pluck(hz(d, -1), 4, .22)
+
+
 def music():
-    beat = .62
-    # Land: a lone oud wandering round the tune, never reaching its last phrase.
-    b = np.zeros(int(58 * R)); p = lambda d, n: pluck(hz(d), max(1.6, n * beat + 1.2), .42)
-    at = 1.0
-    for phrase, gap in ((A[:4], 3.2), (B, 3.6), ([(-3, 1), (0, 1), (2, 1), (1, 3)], 2.8), (A, 3.2), ([(3, 1), (2, 1), (1, 1), (2, 4)], 0)):
-        at = line_of(b, phrase, beat * 1.1, at, p, .8) + gap
-    for s in np.arange(1, 50, 6.82): add(b, pluck(hz(0, -1), 4, .2), s, .55)
-    save("land", reverb(b, 2.2, .32), -22, True)
-    # Night: low strings, a distant whistle.
-    b = np.zeros(int(52 * R)); at = 2.0; low = lambda d, n: pluck(hz(d, -1), 4, .25)
-    for phrase, gap in (([(0, 2), (1, 2), (0, 4)], 4), ([(-1, 2), (0, 2), (2, 2), (1, 5)], 4), ([(0, 2), (3, 2), (2, 4)], 0)): at = line_of(b, phrase, beat * 1.3, at, low, .9) + gap
-    add(b, whistle(A, .8, 1) * .16, 27, 1); b += drone(52, -1, 4)[: len(b)] * .16
-    save("nightfall", reverb(b, 3, .45, 1700), -25, True)
-    # The deep: the crew's drone with no oud, no drum, and the tune very slow above it.
-    b = drone(60, -1, 7) * .8; add(b, sing(A, 1.5, 0, "u", .06) * .30, 8); add(b, sing(B, 1.5, 0, "u", .06) * .26, 31)
+    beat = .62; p = lambda d, n: pluck(hz(d), max(1.6, n * beat + 1.2), .42)
+    # Land: one plucked string with long rests, so the sea is most of it.
+    b = np.zeros(int(66 * R)); at = 1.5
+    for phrase, gap in ((A, 5.5), ([(4, 1), (3, 1), (2, 1), (1, 3)], 6), (B, 6.5), ([(-1, 1), (0, 1), (2, 1), (0, 4)], 0)):
+        at = line_of(b, phrase, beat * 1.15, at, p, .8) + gap
+    for s in (1.5, 13.4, 24, 38, 50): add(b, low(0, 1), s, .5)
+    save("land", reverb(b, 2.2, .32), -23, True)
+    # Night: the three notes far down, and a reed a long way off that never gets past the first phrase.
+    b = np.zeros(int(56 * R)); line_of(b, TUGS, 1.1, 2, low, .9); line_of(b, [(0, 1), (0, 1), (-1, 3)], 1.1, 17, low, .8); line_of(b, TUGS, 1.1, 40, low, .7)
+    add(b, reed(A[:5], .9, 1, .2) * .13, 26); b += drone(56, -1, 4)[: len(b)] * .10
+    save("nightfall", reverb(b, 3, .45, 1700), -26, True)
+    # The deep: no strings, no drum. The same tune at a quarter of its speed.
+    b = drone(60, -1, 6) * .6; add(b, reed(A, 2.1, 0, .12) * .30, 9); add(b, reed(B, 2.1, 0, .12) * .24, 34)
     b += sea(60, 220, .05)[: len(b)] * .5
-    save("deep", reverb(b, 4.5, .6, 1300), -22, True)
-    # Dread: two drones a quarter-tone apart.
-    b = drone(24, -1, 5); y = sing([(1, 24)], 1, -1, "u", .05, .004); b[: len(y)] += y * .5 * np.linspace(0, 1, len(y)); save("dread", reverb(b * env(len(b), 3, 4), 3, .4, 900), -23, True)
-    # Title: open sea, then one voice.
-    b = sea(46, 900, .09) * .55; add(b, sing(A, .82, 0, "u", .04) * .6, 5); add(b, sing(B, .82, 0, "u", .04) * .55, 15.5); add(b, drone(38, -1, 5), 6, .22)
-    for s, d in ((5, 0), (9.1, 4), (15.5, 2), (20, 1), (27, 0), (30.2, 2), (33.4, 1)): add(b, pluck(hz(d, -1), 4, .3), s, .22)
+    save("deep", reverb(b, 4.5, .6, 1200), -23, True)
+    # Dread: two low strings a quarter-tone apart, closing.
+    x = t(24); b = drone(24, -1, 4); b += np.sin(2 * np.pi * np.cumsum(np.linspace(hz(0, -1) * 1.03, hz(0, -1) * 1.004, len(x))) / R) * .4 * np.linspace(.2, 1, len(x)); save("dread", reverb(b * env(len(b), 3, 4), 3, .4, 900), -24, True)
+    # Title: open sea. Three low notes. A very long wait. Then the tune, once, unfinished.
+    b = sea(52, 900, .09) * .62
+    line_of(b, TUGS, .95, 3, low, .8); line_of(b, TUGS, .95, 14, low, .55); add(b, reed(A, .95, 1, .16) * .30, 20); line_of(b, B, .95, 30, p, .42); line_of(b, TUGS, .95, 42, low, .7)
     save("title", reverb(b, 3, .38, 2200), -22, True)
-    # The ending: the whole tune, finished, by everyone.
-    b = np.zeros(int(50 * R)); at = 1.5; q = .74
-    for k, ph in enumerate((A, B, A, END)):
-        for v in range(1 + k * 2): add(b, sing(ph, q, -1 if v % 3 == 2 else 0, "a" if k > 1 and v % 2 else "u", .03, .012, 1 + .02 * v) * (.55 / (1 + .32 * k)), at + v * .02)
-        line_of(b, ph, q, at, lambda d, n: pluck(hz(d), 2.4, .4), .28); at += sum(n for _, n in ph) * q + .5
-    add(b, drone(38, -1, 7), 10, .4); b *= env(len(b), 1, 5)
-    for s in np.arange(18, 40, q * 2): add(b, drum(74), s, .35); add(b, clap(), s + q, .22)
-    save("homeward", reverb(b, 3.2, .36, 2600), -20, True)
-    # The hauling song is also the breath: 30 seconds, thinning as it runs out.
-    b = np.zeros(int(30 * R)); q = .56
-    at = .4
-    for ph in (A, B, A, B): add(b, sing(ph, q, 0, "a", .02, .012) * .6, at); at += sum(n for _, n in ph) * q + .1
-    for i, s in enumerate(np.arange(.4, 29, q)): add(b, drum(80 if i % 2 else 66, .5), s, .42 if i % 4 == 0 else .22); add(b, clap(), s + q / 2, .13 if i % 2 else .05)
-    b = lowpass(b, 1500) * np.concatenate([np.ones(int(20 * R)), np.linspace(1, .45, int(10 * R))]); save("breath", reverb(b, 1.6, .3, 900), -20, True)
+    # The ending: three notes, answered, and the last phrase at last.
+    b = np.zeros(int(58 * R)); at = 1.5; q = .78
+    for k, ph in enumerate((A, B, A, B, END)):
+        line_of(b, ph, q, at, lambda d, n: pluck(hz(d), 2.6, .4), .45); line_of(b, [(d, n) for d, n in ph if n >= 1], q, at, lambda d, n: pluck(hz(d, -1), 3, .2), .25)
+        if k: add(b, reed(ph, q, 1, .12) * (.16 + .06 * k), at)
+        if k > 1: add(b, reed(ph, q, 0, .10) * .16, at)
+        at += sum(n for _, n in ph) * q + .35
+    add(b, drone(40, -1, 6), 12, .22)
+    for s in np.arange(15, 37, q * 2): add(b, drum(74), s, .3); add(b, clap(), s + q, .14)
+    b *= env(len(b), .5, 6); save("homeward", reverb(b, 3.2, .36, 2600), -20, True)
+    # A held breath: hand drum and string for thirty seconds, slowing down and going dark.
+    b = np.zeros(int(30 * R)); at = .3; k = 0
+    while at < 28.5:
+        gap = .56 + .012 * max(0, at - 14); add(b, drum(80 if k % 2 else 66, .5), at, .5 if k % 4 == 0 else .26); add(b, clap(), at + gap / 2, .10 if k % 2 else .04)
+        if at < 21: add(b, pluck(hz((0, 0, 0, 2, 4, 3, 2, 3, 3, 3, 5, 4, 2, 1)[k % 14]), 1.4, .4), at, .5)
+        at += gap; k += 1
+    b = lowpass(b, 1700) * np.concatenate([np.ones(int(20 * R)), np.linspace(1, .45, int(10 * R))]); save("breath", reverb(b, 1.6, .3, 900), -21, True)
 
 
 def foley():
-    save("tune_a", reverb(sing(A, .6, 0, "u", .03), 1.2, .25), -20); save("tune_b", reverb(sing(B, .6, 0, "u", .03), 1.2, .25), -20)
-    save("tune_end", reverb(sing(END, .66, 0, "u", .03), 1.8, .3), -20); save("whistle", reverb(whistle(A, .62), 2.4, .5, 2000), -23)
+    # Juma's own version of the tune, on whatever he has: breath through his teeth.
+    save("tune_a", reverb(reed(A, .5, 1, .5), 1.2, .25), -22); save("tune_b", reverb(reed(B, .5, 1, .5), 1.2, .25), -22)
+    save("tune_end", reverb(reed(END, .56, 1, .4), 1.8, .3), -22); save("whistle", reverb(reed(A, .7, 2, .12), 2.8, .55, 2000), -25)
+    b = np.zeros(int(4 * R)); line_of(b, TUGS, .8, 0, low, 1); save("three", reverb(b, 2, .3), -19)
+    b = np.zeros(int(.8 * R)); add(b, drum(70, .7, .35), 0); add(b, clap(), 0, .3); save("haul_drum", reverb(b, .8, .2), -17)
     # Someone calling the end of a name across a great deal of water.
     call = np.zeros(int(6 * R)); add(call, sing([(3, .9), (4, .5)], 1, 0, "a", .1, .02), .3); add(call, sing([(4, .3), (3, 1.5)], 1, 0, "i", .12, .025), 1.7); add(call, sing([(2, 1.6)], 1, 0, "a", .12, .02), 4, .4)
     save("calling", reverb(highpass(lowpass(call, 1100), 260), 4, .72, 1100), -25)

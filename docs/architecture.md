@@ -28,22 +28,17 @@ Player artwork uses `res://assets/sprites/player.png` with four columns and four
 
 The desktop accepts WASD and arrow keys. Touch gets a directional control that supports holding, pointer changes, and release/cancellation. The Web shell owns browser safe-area and scrolling policy. Doors need no button.
 
-## Red Island opening
+## Story
 
-`data/story/opening.json` defines the event, cast, authored paths, dialogue, conditional availability, follow-ups, inspections and discoveries. `scripts/story/` separates persistent state, scripted event staging, visual NPCs, audio, modal presentation and the notebook. `opening.gd` integrates these with the existing world and independent interaction finger; player movement and zone geometry retain their original owners. NPCs share `scenes/npc/npc.tscn` and four-direction 16 × 24 sheets, use authored routes and never block doorways or the player.
+`scripts/story/story.gd` owns the game above the village: the title, the current phase, who stands where, interaction, guidance, the notebook, menus and saving. The story is a list of phases (`PHASES`), each handled by one chapter script in `scripts/story/chapters/`.
 
-A visit counts only after a village-to-courtyard entry and that compound's subsequent exit. Rooms do not count. Arrival and dispersal use saved event flags and elapsed values; actor paths and the vessel start beyond the camera. Conversation completion applies authored event/discovery IDs. Definitions can require completed events or witnessed discovery IDs; inspections may optionally register authored discoveries. `game_state.discover(id)` is also available to environmental and future event triggers; it deduplicates and appends the authored entry at observation time. Only witnessed entries are presented.
+| A chapter provides | For |
+| --- | --- |
+| `cast(zone)`, `spots(zone)` | People and things to use here, now |
+| `objective()`, `thoughts()`, `goals()` | The line at the top, the notebook's first page, the arrows |
+| `tick(zone)` | Scenes that begin by themselves |
+| `rehearse(phase)` | A truthful past, so tests can begin at any phase |
 
-`user://red_island_v3.json` stores visits, event and conversation states, ordered discoveries, epoch-millisecond timestamps, sequence numbers, mute and a safe player checkpoint. It does not import the old experimental save. Invalid files start fresh; unsafe positions fall back to the village arrival. Modal dialogue restarts from its first line after reload, without awarding an incomplete conversation's discovery. The browser storage test verifies actual page reload persistence.
+Scenes are ordinary coroutines written with the verbs in `kit.gd` (`say`, `tell`, `choose`, `walk`, `cam`, `note`, `flag`). `story.run(scene)` saves before and after and never during, so a scene is either done or not done. `dive.gd` is the side view under water, `line.gd` the rope held from above, `game_ui.gd` the text and menus, `coastal_audio.gd` the sound.
 
-For browser UI checks, `tools/export_story_qa.sh` temporarily installs `tests/visual_story.gd` into a separate QA export and restores the production scene through an EXIT trap. Its staging shortcuts and state bridge never enter the production export. The Actions workflow tests both exports but uploads only `build/web` as the playable artifact/Pages content.
-
-## v0.0.3 foundation
-
-`data/story/characters.json` maps stable actor IDs to personal names, roles and original art. Dialogue resolves labels from these definitions; learning a speaker's name permits authored named journal summaries at discovery time. Existing entries are never retimestamped. The reused home IDs are `dates`, `dates_sleep`, `dates_family` and `dates_store`; display names and home exclusion live in `foundation.json`.
-
-`scripts/foundation/` separates the configurable global clock, inexpensive atmosphere, weighted sleep/night-cycle rules, empty item registry and quantities, atomic save slots, and isolated developer presets. `foundation.gd` routes their small modal menus through a shared scrollable panel and integrates with the existing story controller. New item definitions provide stable IDs, names, descriptions and icons; adding registered quantities signals an autosave. The empty registry creates no story collectibles.
-
-Save schema 4 stores game-minute clock, sleep-night ID, learned names, event/conversation/house states, original per-entry in-game timestamps, environmental state, storage and a validated scene/position. Files are staged before replacing a slot, with a previous-file backup. Invalid/incompatible originals are kept and autosave protection persists even when a manual slot is saved. The original v3 journal is read once if no new save exists; older entry times remain explicitly unknown. A migration marker prevents deleted modern autosaves from resurrecting an old journal.
-
-Developer presets are structured definitions in `foundation.json`, not teleports alone. A test session captures the normal in-memory snapshot and uses a dedicated debug file; normal manual slots are unavailable there. Exiting restores the captured normal state and autosave protection. Reload defaults to normal play. The central project development flag and a `production` export feature independently disable every developer entry point. Version comes from `application/config/version`; the export injects a Git identifier into HTML for development HUD display. The Pages workflow still publishes only the existing `build/web` output after approval.
+`state.gd` holds flags, notes, phase, minutes, zone and position in `user://the_red_island.json`, with the previous save beside it as `.bak`. A damaged file falls back to the backup. Endings reached survive New Game. Test sessions use a separate file. Older games' saves are neither read nor removed.

@@ -1,5 +1,20 @@
 # Asset provenance
 
+## Version 0.1.0 · The Red Island
+
+Every addition is original, drawn or synthesized by the scripts below, with one exception: the typeface.
+
+| Files | Source | Notes |
+| --- | --- | --- |
+| `assets/portraits/` | `portraits.py` | 48 × 52 faces with moods, Pillow |
+| `assets/deep/` | `deep.py` | The bay, the deep, swimmers and the pearl |
+| `assets/npc/{juma,obaid,saeed,mohammed,yousef}.png` | `cast.py` | Recoloured and redrawn from this project's own walking sheets to match the portraits |
+| `assets/investigation/dhow.png` | `deck.py` | Earlier deck with its puzzle pieces painted out |
+| `assets/audio/*.ogg` and new `.wav` | `score.py` | Eight pieces and the effects, synthesized with NumPy. No recordings, samples or generative service |
+| `assets/fonts/red_island_17.*` | `pixel_font.py` | Bitmap made from **Handjet** Regular, The Handjet Project, SIL Open Font License 1.1, kept in `assets/fonts/OFL.txt` |
+
+`python3 tools/asset_generation/<script>` regenerates each. Sections below are older. Some of the art and sound they describe has since been removed, though the scripts can still draw it.
+
 ## The last crossing
 
 `tools/asset_generation/final_sea.py` uses the existing Pillow pipeline and original sailor and swimmer pixels to draw three foreground swimmers, a distant reflection and six transformation poses. The dock and water are the original sea ground. These project assets share the existing permission terms.

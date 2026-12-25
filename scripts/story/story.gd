@@ -4,7 +4,7 @@ const STATE := preload("res://scripts/story/state.gd")
 const NPC := preload("res://scenes/npc/npc.tscn")
 const CLOCK := preload("res://scripts/foundation/clock.gd")
 const PHASES := ["prologue","d1_wake","d1_after","d1_fire","d1_night","d2_wake","d2_food","d2_supper","d2_search","d2_night","d3_wake","d3_pearl","d3_line","d3_dusk","end"]
-const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.4,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":5.35,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
+const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.7,"d1_night":21.0,"d2_wake":6.4,"d2_food":11.6,"d2_supper":17.4,"d2_search":20.2,"d2_night":21.5,"d3_wake":5.35,"d3_pearl":10.5,"d3_line":15.4,"d3_dusk":18.5,"end":18.8}
 const HOME := "dates_sleep"
 static var boot := "title"
 var world: Node2D
@@ -32,6 +32,7 @@ var cam_zoom := 1.0
 var focused := true
 var graph: Dictionary = {}
 var said: Dictionary = {}
+var faces: Dictionary = {}
 var _cool := 0.0
 var _touch_shown := false
 var _pips_age := 0.0
@@ -486,8 +487,13 @@ func book_page(tab: int) -> Array:
 			var known := ""
 			for item: Dictionary in lines:
 				if item.get("when","")=="" or state.has(item.when) or item.when in state.journal: known = item.text if item.get("replace",false) else (known+" "+item.text).strip_edges()
-			if known!="": list.append({"title":people[id].name,"text":known,"face":load("res://assets/portraits/%s.png" % (people[id].face if people[id].get("face","")!="" else id))})
+			if known!="": list.append({"title":people[id].name,"text":known,"face":_face(id)})
 	return list
+
+## Pictures are kept: a texture released while the page is drawing comes out white.
+func _face(id: String) -> Texture2D:
+	if not faces.has(id): faces[id] = load("res://assets/portraits/%s.png" % id)
+	return faces[id]
 
 func phase_name() -> String:
 	var day: String = {"d1":"Day One","d2":"Day Two","d3":"Day Three"}.get(state.phase.left(2),"")

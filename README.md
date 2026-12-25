@@ -1,49 +1,49 @@
-# Red Island
+# The Red Island
 
-An atmospheric Emirati coastal mystery in a fictional traditional village. This milestone contains the empty-village opening, a shoreline gathering and its immediate aftermath.
+A short story game set in a fictional Emirati pearling village. Five men went out. One came back. At night somebody calls from the water, and everyone on this coast knows you must never answer.
+
+Three days, three endings, about an hour a route at an easy reading pace (an estimate, not yet timed with players). English only for now.
+
+![The title](docs/screenshots/title.png)
+
+![Hamad tells a story by the fire](docs/screenshots/fire.png)
+
+![Diving on a rope, one breath long](docs/screenshots/dive.png)
 
 ## Play
 
-- **Phone** · Open the private Codex preview when available, or open the GitHub Pages link from a published Actions run. Hold and drag the on-screen control to walk. Landscape gives the roomiest view.
-- **Desktop** · Walk with WASD or the arrow keys. Inspect nearby objects with E or Space.
-- **Interaction** · A small diamond appears near meaningful objects. On phones, tap the diamond button at the lower right while using the movement pad.
-- **Dialogue** · Tap the dialogue box or press E/Space to continue. Movement pauses until the conversation ends.
-- **Notebook** · Tap Notebook or press J. Swipe or use the mouse wheel to read observations in discovery order; tap Close or press J/Escape to return.
-- **Menu / Escape** · Resume, Settings and confirmed Restart Game. The game resumes one autosave. M toggles sound. Existing manual files stay on the device.
-- **Version** · `v0.0.4` remains at the bottom of the game; development Web builds also show a short commit identifier.
-- **Testing builds** · Tap the version stamp five times within three seconds, use F8, or open Menu → Developer tools. Enter a separate test session, choose coherent story checkpoints, change time, travel or reset test state. Choose **Exit testing** to restore your normal session. The TEST stamp identifies the isolated session.
-- **Persistence** · Browser site storage holds saves. Private browsing, clearing site data or changing deployment origin can lose access. Earlier journals are imported without deleting the original; historical in-game times remain unrecorded rather than invented.
-- Walk through an open wooden threshold to change places. Walk back through it to return.
+| | Phone | Desktop |
+| --- | --- | --- |
+| Walk, swim | Pad, lower left | WASD or arrows |
+| Talk, use, tug | Round button, lower right | E or Space |
+| Continue, choose | Tap | E or Space, arrows |
+| Notebook | Notebook | J |
+| Menu | Menu | Escape |
 
-You begin at home on Day 0 at 07:00. The clock advances while exploring and pauses in menus and dialogue. Sleep at your own mat at night; your mandoos starts empty. Home visits do not count toward the shoreline event. A woven threshold identifies the house. Explore the houses and shoreline; distant voices also have a short visual cue. Landscape and headphones are recommended. The village is fictional; its events do not describe any real heritage site.
+Landscape and headphones are best. The game saves by itself between scenes. On the Web the save lives in the browser, so private windows and cleared site data lose it. Text speed, sound levels and guidance are in Settings.
 
-## GitHub Pages setup
+The village and events are invented. Umm Al Duwais, Bu Darya and the noon donkey belong to the people of this coast. What they do in this story is made up.
 
-The workflow builds pull requests, pushes to `main`, and manual runs. It stores the Web build in the run's **Artifacts** section. After approval to publish, use GitHub in your phone browser to enable Pages:
+## Build
 
-1. Open the repository and go to **Settings → Pages**. If the browser hides Settings, use its **Desktop site** menu option.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Go to **Settings → Secrets and variables → Actions → Variables → New repository variable**. Set `PUBLISH_PAGES` to `true`.
-4. Once the approved code is on `main`, go to **Actions → Validate and build → Run workflow** and select `main`. Open the **github-pages** deployment link after the run succeeds.
+Use **Godot 4.5.1-stable** with its export templates.
 
-Publishing depends on GitHub Pages availability for the repository and current plan. Keep the repository's existing visibility.
+```bash
+godot --path .
+```
 
-## Development
+```bash
+tools/export_web.sh
+```
 
-Open `project.godot` with **Godot 4.5.1-stable**. Run the main scene from the editor or run `godot --path .`. Install the matching official export templates and run `tools/export_web.sh` to build into `build/web/`. Serve the output over HTTP. The export uses Compatibility and a single thread and can be hosted under a repository subdirectory.
+The second writes a single-threaded build to `build/web/` that runs from any folder of a web server. Development builds offer test chapters at an address ending in `?test`. `RED_ISLAND_PRODUCTION=1 tools/export_web.sh` removes them. Presets for Linux and Windows are included and always leave them out.
 
-The workflow runs content validation, the movement/door smoke suite, `tests/story.gd`, and desktop/mobile browser checks. `tools/export_story_qa.sh` produces an isolated test-only export for `tests/story_browser.cjs`; only `build/web` is published. See [PROGRESS.md](PROGRESS.md) for the milestone's playtest results.
+## Publish
 
-| File | Use |
-| --- | --- |
-| [GAME_DESIGN.md](GAME_DESIGN.md) | Milestone and exploration design |
-| [ART_DIRECTION.md](ART_DIRECTION.md) | Materials, scale, and architectural standard |
-| [Architecture](docs/architecture.md) | Zone data, art anchors, and doorway contracts |
-| [ASSET_PROVENANCE.md](ASSET_PROVENANCE.md) | Artwork origins and regeneration |
-| [PROGRESS.md](PROGRESS.md) | Verified behavior and remaining playtest conditions |
+Pull requests build and test. The game is published to GitHub Pages only from `main`, and only when the repository variable `PUBLISH_PAGES` is `true` and **Settings → Pages → Source** is **GitHub Actions**. Every run also keeps the playable build under **Artifacts**.
 
-Built with Godot Engine, distributed under the MIT license. [Godot license and third-party notices](https://godotengine.org/license/)
+## Documents
 
-Production exports can disable every developer entry point with `RED_ISLAND_PRODUCTION=1 tools/export_web.sh`, or turn off the central development setting. The current phone-testing build enables tools. The autosave retains compatibility with the existing save schema. The developer save and audio settings use separate files.
+Start with the [project index](docs/PROJECT_INDEX.md). [The story](docs/STORY.md) spoils everything.
 
-After the gathering, villagers return to the courtyard houses and public spaces. Several optional investigations can be explored independently. See [PROGRESSION.md](PROGRESSION.md) for the developer-facing progression network.
+Built with Godot Engine under the MIT license ([notices](https://godotengine.org/license/)). Typeface made from Handjet, SIL Open Font License.

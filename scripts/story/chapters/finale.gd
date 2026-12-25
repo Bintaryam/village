@@ -23,7 +23,7 @@ func spots(zone: String) -> Array:
 	return out
 
 func objective() -> String: return "Khalfan is waiting at the end of the dock" if s.state.phase=="d3_dusk" else ""
-func thoughts() -> Array: return ["Salem swore he'd be here. He'd be at home, if he isn't. The house north-east of the dock."] if s.state.phase=="d3_dusk" else []
+func thoughts() -> Array: return ["Salem swore he'd be here. He'd be at home, if he isn't. The house just north of the dock."] if s.state.phase=="d3_dusk" else []
 func goals() -> Array: return [{"zone":"village","at":at(704,466)}] if s.state.phase=="d3_dusk" else []
 func tick(_zone: String, _where: Vector2) -> void: pass
 

@@ -70,33 +70,24 @@ jobs:
       - name: Run Godot smoke tests
         run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd
 
-      - name: Validate opening, dialogue and notebook recovery
-        run: godot --headless --path . --fixed-fps 60 --script tests/story.gd
+      - name: Validate saves
+        run: XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --script tests/saves.gd
 
-      - name: Validate clock, sleep, slots and debug isolation
-        run: godot --headless --path . --fixed-fps 60 --script tests/foundation.gd
-
-      - name: Validate investigations and dock recovery
-        run: godot --headless --path . --fixed-fps 60 --script tests/investigations.gd
-
-      - name: Validate pearl progression and ending recovery
-        run: godot --headless --path . --fixed-fps 60 --script tests/finale.gd
+      - name: Play the whole game to every ending
+        run: tests/run_routes.sh
 
       - name: Export the Web build
         run: tools/export_web.sh
 
-      - name: Verify production export excludes obsolete and QA gameplay
+      - name: Verify production export has the game and no author notes
         working-directory: ${{ runner.temp }}
         run: godot --headless --main-pack "$GITHUB_WORKSPACE/build/web/index.pck" --script "$GITHUB_WORKSPACE/tests/export_safety.gd"
 
-      - name: Verify future production disables developer tools
+      - name: Verify production hides the test chapters
         run: |
           RED_ISLAND_PRODUCTION=1 WEB_OUTPUT_DIR=build/production-test tools/export_web.sh
           cd "$RUNNER_TEMP"
           godot --headless --main-pack "$GITHUB_WORKSPACE/build/production-test/index.pck" --script "$GITHUB_WORKSPACE/tests/production_guard.gd"
-
-      - name: Export isolated story UI fixture (never published)
-        run: tools/export_story_qa.sh
 
       - uses: actions/setup-node@v4
         with:
@@ -119,13 +110,11 @@ jobs:
             sleep 0.25
           done
           node tests/browser_smoke.cjs http://127.0.0.1:4173/web/
-          node tests/story_browser.cjs http://127.0.0.1:4173/story-qa/
-          node tests/foundation_browser.cjs
 
       - name: Upload the playable build
         uses: actions/upload-artifact@v4
         with:
-          name: where-the-tide-rests-web
+          name: the-red-island-web
           path: build/web/
           if-no-files-found: error
 

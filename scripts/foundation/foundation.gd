@@ -219,7 +219,6 @@ func start_menu() -> void:
 
 func leave_start() -> void:
 	at_start = false
-	if story.state.entries.is_empty(): story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 	close_panel()
 
 func open_panel(title: String, rows: Array, mode := "panel") -> void:
@@ -304,10 +303,10 @@ func execute(id: String) -> void:
 		if can_continue or saves.protected_autosave:
 			at_start = false
 			execute("restart")
-			story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 		else:
 			leave_start()
 			autosave()
+		story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
 	elif id=="settings": settings_menu()
 	elif id=="sound":
 		story._toggle_sound()

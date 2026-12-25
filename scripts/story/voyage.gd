@@ -111,7 +111,7 @@ func interact() -> void:
 				story.play("motif",-27)
 				impression = ("Juma’s hauling tune. The last note hangs in the air. " if story.state.events.get("work_song_heard",false) else "A few notes rise from the empty deck. ")+impression
 			story.ui.notify(impression+hint)
-			story.ui.toast_time = 7
+			story.ui.toast_time = clampf((impression.length()+hint.length()) / 17.0, 7.0, 16.0)
 			story.save_checkpoint()
 
 func travel(id: String, marker: String, memory := "") -> void:

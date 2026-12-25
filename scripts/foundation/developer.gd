@@ -1,6 +1,6 @@
 extends RefCounted
 ## Checkpoints are data, not teleports. Normal saves are never used by test sessions.
-const CHAPTERS := ["Rest","Attachment","Permission","Excavation","Mirror locked","Mirror","Sleeping mats","Diving equipment","Empty deck","Last fragment","Salem doubt","Dwelling","Alya memories","Obaid account","Perfume night","Midday pen"]
+const CHAPTERS := ["Rest","Attachment","Permission","Excavation","Mirror locked","Mirror","Sleeping mats","Diving equipment","Empty deck","Last fragment","Salem doubt","Dwelling","Alya memories","Obaid account","Perfume night","Midday pen","Tawi and falcon","Aisha and dates","Dukhoon at home","Maritime song","Donkey feeding"]
 const ENDINGS := ["Box locked","Box unlocked","Pearl acquired","Dock ready","Final sea","Follower","Theft","Release","Transformation","Dock collapse","Trapped swimmer","Boat one","Boat two","Boat three","Last image","Title","Credits"]
 var app: Node2D
 var normal_snapshot: Dictionary = {}
@@ -65,6 +65,19 @@ func chapter(label: String) -> void:
 		zone = "weaver"
 		at = Vector2(209,145)
 		memories = ["aisha_shovel"]
+	elif label in ["Tawi and falcon","Aisha and dates","Dukhoon at home","Maritime song","Donkey feeding"]:
+		match label:
+			"Tawi and falcon": at = Vector2(411,389)
+			"Aisha and dates":
+				zone = "weaver"
+				at = Vector2(155,150)
+			"Dukhoon at home":
+				zone = "pearl_family"
+				at = Vector2(235,127)
+			"Maritime song":
+				at = Vector2(662,576)
+				memories = ["salem_account"]
+			"Donkey feeding": at = Vector2(212,412)
 	elif label=="Midday pen":
 		at = Vector2(220,412)
 		app.clock.set_hour(12)

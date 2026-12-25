@@ -61,8 +61,8 @@
       80
     ],
     [
-      111,
-      113,
+      139,
+      140,
       7,
       6
     ],
@@ -201,8 +201,8 @@
     {
       "texture": "res://assets/environment/palm_2_0.png",
       "at": [
-        114,
-        116
+        142,
+        143
       ],
       "frames": [
         "res://assets/environment/palm_2_0.png",

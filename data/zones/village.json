@@ -2254,6 +2254,20 @@
         "res://assets/environment/palm_2_3.png"
       ],
       "fps": 2.2
+    },
+    {
+      "texture": "res://assets/furniture/falcon.png",
+      "at": [
+        393,
+        373
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/brazier.png",
+      "at": [
+        388,
+        382
+      ]
     }
   ],
   "ground": "res://assets/environment/village_ground.png"

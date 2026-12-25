@@ -111,6 +111,20 @@
         263,
         152
       ]
+    },
+    {
+      "texture": "res://assets/furniture/sadu_cushion.png",
+      "at": [
+        151,
+        105
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/dates_plate.png",
+      "at": [
+        189,
+        107
+      ]
     }
   ],
   "ground": "res://assets/architecture/guest_majlis.png"

@@ -306,7 +306,7 @@ func execute(id: String) -> void:
 		else:
 			leave_start()
 			autosave()
-		story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+		story.ui.notify("Juma should have been home by now. Walk with the pad / WASD. Inspect with diamond / E.")
 	elif id=="settings": settings_menu()
 	elif id=="sound":
 		story._toggle_sound()

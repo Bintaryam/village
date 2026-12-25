@@ -25,7 +25,7 @@ func _ready() -> void:
 		bird.position = PERCHES[i]
 
 func _process(delta: float) -> void:
-	if world._transitioning or world.story.ui.mode != "" or world.story.finale.cinematic: return
+	if world._transitioning or world.story.ui.mode in ["menu","book"]: return
 	phase += delta
 	var feet: Vector2 = world.player.position
 	var velocity: Vector2 = world.player.get_real_velocity()
@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 	if age > .32 and not prints.is_empty():
 		prints.pop_front()
 		age = 0
-	var hour := fmod(world.story.foundation.clock.minutes,1440)/60.0
+	var hour := fmod(world.story.clock.minutes,1440)/60.0
 	light = maxf(smoothstep(17.5,19.5,hour),1.0-smoothstep(5,6.5,hour))
 	for i in PERCHES.size():
 		var distance := feet.distance_to(PERCHES[i])

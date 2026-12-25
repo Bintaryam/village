@@ -19,6 +19,7 @@ const OUTLINE := [
 ]
 
 var direction := Vector2.ZERO
+var wanted := false
 var _fingers: Dictionary = {}
 
 
@@ -26,13 +27,20 @@ func _ready() -> void:
 	visible = DisplayServer.is_touchscreen_available()
 	if OS.has_feature("web") and not visible:
 		visible = bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches"))
+	wanted = visible
 
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		if not _fingers.is_empty():
+			_fingers.clear()
+			_update_direction()
+		if event is InputEventScreenTouch: wanted = true
+		return
 	if event is InputEventScreenTouch:
 		var local := _local_point(event.position)
 		if event.pressed and not event.canceled and _in_pad(local):
-			show()
+			wanted = true
 			_fingers[event.index] = local
 			_update_direction()
 			get_viewport().set_input_as_handled()

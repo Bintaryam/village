@@ -1,0 +1,64 @@
+{
+ "real_seconds_per_hour": 60,
+ "periods": [
+  {
+   "id": "Morning",
+   "hour": 6,
+   "tint": "fff0d8"
+  },
+  {
+   "id": "Midday",
+   "hour": 11,
+   "tint": "fff8eb"
+  },
+  {
+   "id": "Afternoon",
+   "hour": 15,
+   "tint": "f6d5ad"
+  },
+  {
+   "id": "Sunset",
+   "hour": 18,
+   "tint": "e8ac8b"
+  },
+  {
+   "id": "Night",
+   "hour": 20,
+   "tint": "8294bf"
+  }
+ ],
+ "night_start": 20,
+ "night_end": 6,
+ "lighting": [
+  {
+   "id": "Night",
+   "hour": 5,
+   "tint": "8294bf"
+  },
+  {
+   "id": "Morning",
+   "hour": 6,
+   "tint": "fff0d8"
+  },
+  {
+   "id": "Midday",
+   "hour": 11,
+   "tint": "fff8eb"
+  },
+  {
+   "id": "Afternoon",
+   "hour": 15,
+   "tint": "f6d5ad"
+  },
+  {
+   "id": "Sunset",
+   "hour": 18,
+   "tint": "e8ac8b"
+  },
+  {
+   "id": "Night",
+   "hour": 20,
+   "tint": "8294bf"
+  }
+ ]
+}

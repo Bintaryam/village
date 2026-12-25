@@ -9,6 +9,9 @@ var zone: Node2D
 var player: CharacterBody2D
 var _transitioning := false
 var story: Node2D
+var _centre := Vector2.ZERO
+var _zoom := 1.0
+var _settling := false
 
 @onready var _camera: Camera2D = $Camera2D
 @onready var _curtain: ColorRect = $HUD/Curtain
@@ -16,22 +19,15 @@ var story: Node2D
 
 
 func _ready() -> void:
-	story = load("res://scripts/story/opening.gd").new()
+	story = load("res://scripts/story/story.gd").new()
 	add_child(story)
 	story.setup(self)
-	var restored: bool = story.restore()
-	if not restored:
-		open_zone(story.foundation.config.home_room,"view")
-	if DisplayServer.get_name() != "headless" and show_start_menu():
-		story.foundation.open_start_menu(restored)
-
-func show_start_menu() -> bool:
-	return true
+	story.begin()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if is_instance_valid(player):
-		_update_camera()
+		_update_camera(minf(delta, 0.05))
 
 
 func open_zone(id: String, marker_id: String = "arrival") -> bool:
@@ -48,13 +44,11 @@ func open_zone(id: String, marker_id: String = "arrival") -> bool:
 
 func move_player_to(location: Vector2) -> void:
 	player.place(location)
-	_update_camera()
-	_camera.force_update_scroll()
+	snap_camera()
 
 
 static func zone_path(id: String) -> String:
-	if id == "endless_sea": return "res://data/story/sea_zone.json"
-	if id in ["dhow","dwelling","final_sea"]: return "res://data/story/%s.json" % id
+	if id in ["endless_sea","dhow","dwelling"]: return "res://data/story/%s.json" % id
 	return "res://data/zones/%s.json" % id
 
 func _read_zone(id: String) -> Dictionary:
@@ -93,8 +87,7 @@ func _install_zone(data: Dictionary, arrival: Vector2, heading: Vector2 = Vector
 	player.place(arrival, heading, held)
 	zone.watch_doors()
 	player.movement_input.touch_direction = _touch.direction
-	_update_camera()
-	_camera.force_update_scroll()
+	snap_camera()
 	story.on_zone()
 
 
@@ -121,15 +114,15 @@ func _travel(target_zone: String, target_door: String) -> void:
 	var held: Vector2 = player.movement_input.read_direction()
 	var arrival := ZONE_SCRIPT.point(landing.arrival)
 	var heading := (arrival - ZONE_SCRIPT.rectangle(landing.rect).get_center()).normalized()
-	story.play("wood", -14)
+	story.sfx("wood", -14)
 	player.movement_enabled = false
 	await _fade_to(1.0, 0.11).finished
-	story.on_travel(source_zone,target_zone)
+	story.on_travel(source_zone, target_zone)
 	_install_zone(data, arrival, heading, held)
 	await _fade_to(0.0, 0.15).finished
-	player.movement_enabled = story.ui.mode == ""
 	_transitioning = false
-	story.save_checkpoint()
+	story._free()
+	story.save()
 
 
 func _fade_to(alpha: float, duration: float) -> Tween:
@@ -138,11 +131,30 @@ func _fade_to(alpha: float, duration: float) -> Tween:
 	return fade
 
 
-func _update_camera() -> void:
+## Free play follows the player exactly. Scenes ease towards a face, at twice the size.
+func _update_camera(delta := 1.0) -> void:
+	var goal: Vector2 = story.cam_point if story.cam_active else player.position
+	var zoom_goal: float = story.cam_zoom if story.cam_active else 1.0
+	_zoom = lerpf(_zoom, zoom_goal, 1.0 - exp(-7.0 * delta))
+	if absf(_zoom - zoom_goal) < 0.01: _zoom = zoom_goal
+	if story.cam_active or _settling:
+		_centre = _centre.lerp(goal, 1.0 - exp(-6.0 * delta))
+		_settling = story.cam_active or _centre.distance_to(goal) > 0.8 or _zoom != 1.0
+	else:
+		_centre = goal
 	var bounds: Rect2 = zone.camera_bounds
 	var center := bounds.get_center()
-	var range_from_center := (bounds.size - get_viewport_rect().size).max(Vector2.ZERO) * 0.5
-	_camera.position = player.position.clamp(center - range_from_center, center + range_from_center).round()
+	var range_from_center := (bounds.size - get_viewport_rect().size / _zoom).max(Vector2.ZERO) * 0.5
+	_camera.zoom = Vector2(_zoom, _zoom)
+	_camera.position = (_centre.clamp(center - range_from_center, center + range_from_center) * _zoom).round() / _zoom
+
+
+func snap_camera() -> void:
+	_centre = story.cam_point if story.cam_active else player.position
+	_zoom = story.cam_zoom if story.cam_active else 1.0
+	_settling = story.cam_active
+	_update_camera()
+	_camera.force_update_scroll()
 
 
 func _on_touch_direction_changed(direction: Vector2) -> void:

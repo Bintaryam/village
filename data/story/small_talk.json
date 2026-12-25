@@ -1,0 +1,320 @@
+{
+ "any": {},
+ "d1_after": {
+  "salem": [
+   [
+    "salem|Eleven years on that rope. My hands still close at night."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|Your great-grandfather dug that well. He hit water on the fourth day, and wept, and it was sweet."
+   ],
+   [
+    "hamad|Come and sit by the fire tonight. All of you. It's no night for separate houses."
+   ]
+  ],
+  "obaid": [
+   [
+    "obaid|Donkeys don't grieve. They look like that all the time."
+   ],
+   [
+    "obaid|That one bit the tax collector. I've never had the heart to sell him."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|Maleh? Fresh this morning. Well. Fresh that morning.",
+    "yousef|The trader took nothing for bringing him. Nothing! I've never seen a man so keen to leave a beach."
+   ],
+   [
+    "yousef|They said he was dry, Thani. On a sandbar, in the middle of the sea. Bone dry."
+   ]
+  ],
+  "noura": [
+   [
+    "noura|We're playing Bu Darya. Mohammed drowns, and I'm not allowed to turn round.",
+    "mohammed|HELP ME! I HAVE CHILDREN!",
+    "noura|You do not. You're seven."
+   ],
+   [
+    "noura|He's very good at it. I nearly turned round twice."
+   ]
+  ],
+  "khalfan": [
+   [
+    "khalfan|Have you brought me that basket? It's by your gate, you said."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|He's outside, asking where things are. I've told him twice where the cups are."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|If you're standing there, you can hold this end.",
+    "maryam|I keep folding things. It's something to do with them."
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|Mama's making too much rice again. I haven't told her."
+   ]
+  ],
+  "umm_majid": [
+   [
+    "umm_majid|WHAT? Speak up. No, don't shout.",
+    "umm_majid|Nobody tells me anything. I watched his mouth on that beach. I know what shape it made."
+   ]
+  ]
+ },
+ "d1_fire": {
+  "obaid": [
+   [
+    "obaid|Sit, sit. There's Karak in the pot. It's mostly sugar."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|I'm waiting to tell the one about the falcon. You have to let people settle first."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|I can see the dock from here. I didn't sit here on purpose."
+   ]
+  ],
+  "saeed": [
+   [
+    "saeed|If there's a fire he can see where we are."
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|Uncle Hamad's going to do a frightening one. You can tell by his beard."
+   ]
+  ],
+  "mohammed": [
+   [
+    "mohammed|I'm not scared. I just like sitting near Obaid. He's big."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|You go. I've got bread on.",
+    "maryam|There isn't any bread on."
+   ]
+  ],
+  "umm_majid": [
+   [
+    "umm_majid|Stories. I buried three husbands without any stories."
+   ]
+  ]
+ },
+ "d1_night": {
+  "saeed": [
+   [
+    "|He was asleep, or being polite."
+   ]
+  ]
+ },
+ "d2_wake": {
+  "obaid": [
+   [
+    "obaid|Six. Good. I like to start the day with six."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|That Khalfan's been up and down since before prayers. Every door in the village. He carried my salt for me."
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|I lost a tooth. I put it in the sea. Noura says now it knows what I taste like."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|I slept. I don't know what to do with myself."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|He mended your basket all night. Did he say? By the window. He never once lit a lamp."
+   ]
+  ],
+  "saeed": [
+   [
+    "saeed|I'm having a lie-in. It's horrible."
+   ]
+  ]
+ },
+ "d2_food": {
+  "saeed": [
+   [
+    "saeed|If you pull too early you lose it. If you pull too late you've lost it already. Baba says that's all there is to know about fish."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|Have you taken the food round? They won't ask. You have to just put it down."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|I've told the falcon one at three weddings. At the third the bride's father was the cousin."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|You called back to it. Or you didn't. I'm not asking. I'm only saying, don't."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|Asleep. He was asleep.",
+    "maryam|He used to talk in his sleep, you know. Mostly about soup."
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|Khalfan can hold his breath for ever. We asked him to. We got bored first."
+   ]
+  ],
+  "umm_majid": [
+   [
+    "umm_majid|Forehead to the wood. Fancy."
+   ]
+  ]
+ },
+ "d2_supper": {
+  "alya": [
+   [
+    "alya|Go and sit with him. It's nearly ready. I've done enough for four, and I couldn't tell you why."
+   ]
+  ],
+  "saeed": [
+   [
+    "saeed|I'm going to fetch Baba's drum. Then I'll have something to be bad at."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|A guest who asks questions at supper should bring a very good appetite."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|Kindly. Remember? There'll be a reason."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|Go and eat somebody else's rice for once."
+   ]
+  ]
+ },
+ "d2_search": {
+  "saeed": [
+   [
+    "saeed|He even swept."
+   ]
+  ]
+ },
+ "d2_night": {
+  "saeed": [
+   [
+    "|He'd pushed the mat against the door. He was asleep sitting up, on guard."
+   ]
+  ]
+ },
+ "d3_wake": {
+  "obaid": [
+   [
+    "obaid|The boy went by before it was light. No sandals. He said good morning to me, so I thought nothing was wrong."
+   ]
+  ]
+ },
+ "d3_pearl": {
+  "saeed": [
+   [
+    "saeed|Khalfan told me to get warm. I can't get warm. What did he say?",
+    "thani|I'll tell you. I promise. After.",
+    "saeed|After's a horrible word."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|You talked to him. I can see you did. Come back and tell me when it's got an end to it."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|The boy answered it. I heard him, from my roof.",
+    "hamad|I ought to be angry."
+   ]
+  ],
+  "obaid": [
+   [
+    "obaid|Khalfan came by and fed them. He knew all their names. He never used to know their names."
+   ]
+  ],
+  "khalfan": [
+   [
+    "khalfan|Juma would have given it to somebody who didn't know he had it. That's what I'd do.",
+    "khalfan:soft|I've looked everywhere that isn't a person."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|He's sitting very still. When a man like that sits still, there's something moving a long way down."
+   ]
+  ],
+  "umm_majid": [
+   [
+    "umm_majid|You've got sand in your ears, boy? You're walking like someone who's been told something."
+   ]
+  ]
+ },
+ "d3_line": {
+  "saeed": [
+   [
+    "saeed|Hamad says you can't bargain with the sea. I said you're only going to ask it."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|My brother's name was Rashid. I haven't said it for some time. It still works."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|Take a fish. For the journey. No, take it. Don't make me put a price on it."
+   ]
+  ],
+  "obaid": [
+   [
+    "obaid|If you're not back I'm not feeding your goat.",
+    "thani|I don't have a goat.",
+    "obaid|Then you'd better come back and get one."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|Go on. While I'm still being good about it."
+   ]
+  ],
+  "umm_majid": [
+   [
+    "umm_majid|Eat before you go. Nobody ever drowned on a full stomach. That's a lie, but eat."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|Quietly. Remember."
+   ]
+  ]
+ }
+}

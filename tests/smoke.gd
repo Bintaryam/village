@@ -18,6 +18,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# Rehearse the evening by the fire: everyone is present and nothing starts by itself.
+	load("res://scripts/story/story.gd").boot = "test:d1_fire"
 	world = WORLD_SCENE.instantiate()
 	root.add_child(world)
 	current_scene = world
@@ -98,6 +100,11 @@ func _check_touch(start: Vector2) -> void:
 	var pad_center: Vector2 = touch.get_global_rect().get_center()
 	_check(not touch.visible, "Desktop touch controls start hidden in the headless desktop test")
 
+	# The first touch anywhere brings the pad up.
+	_send_touch(9, Vector2(200, 100), true)
+	_send_touch(9, Vector2(200, 100), false)
+	await process_frame
+	await process_frame
 	_send_touch(0, pad_center + Vector2(0, 16), true)
 	_send_touch(1, pad_center + Vector2(-16, 0), true)
 	await _physics_steps(12)

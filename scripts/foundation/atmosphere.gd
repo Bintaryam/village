@@ -2,7 +2,7 @@ extends Node2D
 var clock: RefCounted
 var world: Node2D
 var modulation: CanvasModulate
-const OTHERWORLD := {"endless_sea":"ffffff","final_sea":"dae7eb","dhow":"e9e2d2","dwelling":"e4dce6"}
+const OTHERWORLD := {"endless_sea":"ffffff","dhow":"e9e2d2","dwelling":"e4dce6"}
 var last_zone := ""
 var last_beams := false
 

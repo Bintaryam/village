@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://mb4mxil0kx37"
+path="res://.godot/imported/red_island_17.fnt-18a5d435dfc8a4ab06c519eadc24f860.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/red_island_17.fnt"
+dest_files=["res://.godot/imported/red_island_17.fnt-18a5d435dfc8a4ab06c519eadc24f860.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=1

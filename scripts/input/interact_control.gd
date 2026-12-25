@@ -15,7 +15,7 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		_finger = -1
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_E, KEY_SPACE]:
+	if event.is_action_pressed("interact"):
 		activated.emit()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:

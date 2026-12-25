@@ -1,43 +1,69 @@
 extends Node2D
-## A small visual actor: authored paths, shared four-direction sheets, no blocking body.
+## A villager. Walks authored paths, turns to whoever is near, and never blocks the player.
+signal arrived
 var actor_id := ""
-var label := ""
-var definition: Dictionary
-var _sprite: Sprite2D
-var _last := Vector2.ZERO
-var _clock := 0.0
 var speaking := false
+var lying := false
+var heading := Vector2.DOWN
+var watch: Node2D
+var _sprite: Sprite2D
+var _route: Array = []
+var _pace := 46.0
+var _clock := 0.0
 
-func configure(data: Dictionary) -> void:
-	definition = data
-	actor_id = data.id
-	label = data.label
+func configure(id: String, art: String) -> void:
+	actor_id = id
 	_sprite = Sprite2D.new()
-	_sprite.texture = load("res://assets/npc/%s.png" % data.art)
+	_sprite.texture = load("res://assets/npc/%s.png" % art)
 	_sprite.hframes = 4
 	_sprite.vframes = 4
 	_sprite.position = Vector2(0,-12)
 	add_child(_sprite)
+	_clock = float(hash(id)%100)*.1
+	_show(false)
+
+func go(points: Array, pace := 46.0) -> void:
+	_route = points.duplicate()
+	_pace = pace
+
+func walking() -> bool:
+	return not _route.is_empty()
+
+func lie() -> void:
+	lying = true
+	_sprite.rotation = -PI/2
+	_sprite.position = Vector2(0,-4)
 	queue_redraw()
 
-func pose(at: Vector2, look_at: Vector2, delta: float) -> void:
-	var motion := at-_last
-	var moving := motion.length() > .02 and motion.length() < 10
-	position = at.round()
+func _process(delta: float) -> void:
 	_clock += delta
-	var facing := motion if moving else look_at-at
-	var row := 0
-	if absf(facing.x)>absf(facing.y): row = 2 if facing.x>0 else 1
-	elif facing.y<0: row = 3
-	_sprite.frame_coords = Vector2i([1,2,3,2][int(_clock*7)%4] if moving else 0,row)
-	_last = at
+	if lying: return
+	if _route.is_empty():
+		if is_instance_valid(watch) and watch.position.distance_to(position)<46: _turn(watch.position-position)
+		_show(false)
+		return
+	var target: Vector2 = _route[0]
+	_turn(target-position)
+	position = position.move_toward(target,_pace*delta)
+	if position.distance_to(target)<.5:
+		_route.pop_front()
+		if _route.is_empty(): arrived.emit()
+	_show(true)
+
+func look(direction: Vector2) -> void:
+	_turn(direction)
+	_show(false)
+
+func _turn(direction: Vector2) -> void:
+	if lying: return
+	if direction.length()<.1: return
+	heading = Vector2(signf(direction.x),0) if absf(direction.x)>absf(direction.y) else Vector2(0,signf(direction.y))
+
+func _show(moving: bool) -> void:
+	var row: int = {Vector2.DOWN:0,Vector2.LEFT:1,Vector2.RIGHT:2,Vector2.UP:3}.get(heading,0)
+	_sprite.frame_coords = Vector2i([1,2,3,2][int(_clock*8)%4] if moving else 0,row)
 	queue_redraw()
 
 func _draw() -> void:
-	draw_ellipse_shadow()
-	if speaking:
-		draw_rect(Rect2(-3,-31,6,4),Color("fff3d8"))
-		draw_rect(Rect2(-1,-27,2,2),Color("fff3d8"))
-
-func draw_ellipse_shadow() -> void:
-	draw_rect(Rect2(-5,-2,11,3),Color("96795780"))
+	if lying: return
+	draw_rect(Rect2(-5,-2,11,3),Color("5e453a66"))

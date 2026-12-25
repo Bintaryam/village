@@ -11,6 +11,10 @@ var _held_at_arrival := Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
+	# Scenes move the player themselves.
+	if not movement_enabled:
+		velocity = Vector2.ZERO
+		return
 	var direction: Vector2 = movement_input.read_direction() if movement_enabled else Vector2.ZERO
 	if _held_at_arrival != Vector2.ZERO and movement_enabled:
 		if direction.dot(_held_at_arrival) > 0.9:
@@ -41,3 +45,9 @@ func _face_direction(direction: Vector2) -> void:
 		facing = Vector2(signf(direction.x), 0.0)
 	else:
 		facing = Vector2(0.0, signf(direction.y))
+
+
+func turn(direction: Vector2) -> void:
+	if direction.length() < 0.1: return
+	facing = Vector2(signf(direction.x), 0.0) if absf(direction.x) > absf(direction.y) else Vector2(0.0, signf(direction.y))
+	appearance.show_motion(facing, false, 0.0)

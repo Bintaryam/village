@@ -1,5 +1,7 @@
 # Red Island story bible
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author reference — contains major spoilers · Prompt 02.** CONFIRMED means explicitly established by the creative director; APPROVED DIRECTION describes a goal whose details remain open; PROPOSED requires approval; UNRESOLVED needs a decision; INTENTIONALLY AMBIGUOUS is withheld from the player; REJECTED is excluded. The existing game is the implementation baseline, not evidence that future story is playable.
 
 ## Logline and synopsis

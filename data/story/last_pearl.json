@@ -14,183 +14,116 @@
   },
   "dialogues": {
     "merchant_clue": {
+      "topic": "Tell Salem what one pearl could do",
+      "who": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
       "requires_discoveries": [
-        "pearl_lead"
+        "pearl_rule",
+        "doubt",
+        "confession"
       ],
       "discoveries": [
         "merchant_clue"
       ],
-      "events": [],
       "repeatable": false,
       "lines": [
         {
-          "actor": "fisherman",
-          "text": "An old merchant bought a pearl that kept its light even in a dark room. He died years ago. No one ever claimed what he left."
+          "speaker": "Me",
+          "text": "If the drowned can still breathe there, I could reach Juma."
         },
         {
           "actor": "fisherman",
-          "text": "His courtyard is northeast of the well, past the lane. The store is the rightmost door across the yard. You can look there."
+          "text": "Years ago a diver sold a pearl that shone in a closed fist. The merchant lived northeast of the well. Rightmost storeroom. Look for the box."
+        },
+        {
+          "actor": "fisherman",
+          "text": "If you find it, call Juma at the end of the dock. Don’t let anyone take it. Especially Khalfan."
         }
       ]
     },
     "identify_pearl": {
+      "topic": "Let Salem see the light",
+      "who": "fisherman",
+      "requires": [
+        "shoreline_gathering.completed"
+      ],
       "requires_discoveries": [
-        "pearl_lead",
         "merchant_clue",
         "pearl_found"
       ],
       "discoveries": [
         "pearl_identified"
       ],
-      "events": [
-        "pearl_identified"
-      ],
       "repeatable": false,
       "lines": [
         {
           "actor": "fisherman",
-          "text": "That light in the shade. I remember it. You found the merchant’s pearl."
+          "text": "Don’t open your hand. I can see it through your fingers."
         },
         {
           "actor": "fisherman",
-          "text": "I can tell you what it is. Rashed can tell you what he wants with it."
-        }
-      ]
-    },
-    "rashed_pearl": {
-      "requires_discoveries": [
-        "pearl_lead",
-        "pearl_identified"
-      ],
-      "discoveries": [
-        "rashed_informed"
-      ],
-      "events": [],
-      "repeatable": false,
-      "lines": [
-        {
-          "actor": "sailor",
-          "text": "You found it. It can bring her out. Only one person."
-        },
-        {
-          "actor": "sailor",
-          "text": "Will you come with me to the dock? Keep it with you for now."
-        }
-      ]
-    },
-    "sea_context": {
-      "requires_discoveries": [
-        "final_sea_visit",
-        "final_juma",
-        "final_bilal"
-      ],
-      "discoveries": [
-        "final_context"
-      ],
-      "events": [],
-      "repeatable": false,
-      "lines": [
-        {
-          "actor": "sailor",
-          "text": "That’s her, where the coral catches the light."
-        },
-        {
-          "actor": "sailor",
-          "text": "Majid used to tap his cup against the rail. I can see his hand doing it even now."
-        },
-        {
-          "actor": "sailor",
-          "text": "I left those men in the water. One pearl will bring her out. The men will still be here."
+          "text": "When you reach the end of the dock, call for Juma. Tell him I’m sorry."
         }
       ]
     }
   },
   "discoveries": {
     "merchant_clue": {
-      "title": "The merchant’s storeroom",
-      "summary": "Salem recalled an unclaimed luminous pearl bought by a merchant. His courtyard is northeast of the well. The store is the rightmost door across the yard.",
+      "title": "Light in a Closed Fist",
+      "summary": "Salem remembers a luminous pearl. Try the box in the rightmost storeroom across the merchant courtyard northeast of the well. Keep the pearl close and call for Juma at the dock.",
       "kind": "lead",
       "resolved_by": [
         "pearl_found"
       ]
     },
     "shell_cache": {
-      "title": "The shell-marked stone",
-      "summary": "The old pearl box was empty. A note says the finest pearl lies beneath the shell stone in the loose sand outside the store.",
+      "title": "Sand in the Lining",
+      "summary": "A shallow hollow, grains of sand and shell. Try the loose sand outside the merchant’s store beside the shell stone.",
       "kind": "lead",
       "resolved_by": [
         "pearl_found"
       ]
     },
     "pearl_found": {
-      "title": "A light in the sand",
-      "summary": "A pale pearl came out of the sand beside the carved shell. Its light held even in shadow.",
-      "kind": "observation",
-      "resolved_by": []
-    },
-    "pearl_identified": {
-      "title": "The merchant’s pearl",
-      "summary": "Salem recognized the pearl by its light. Rashed may know more about what it can do.",
-      "kind": "lead",
-      "resolved_by": [
-        "rashed_informed"
-      ]
-    },
-    "rashed_informed": {
-      "title": "Rashed has seen the pearl",
-      "summary": "Rashed recognized its purpose. He asked me to accompany him to the dock.",
-      "kind": "observation",
-      "resolved_by": []
-    },
-    "dock_agreement": {
-      "title": "Meet Rashed on the dock",
-      "summary": "I agreed to meet Rashed on the wooden dock. I still hold the pearl.",
+      "title": "A Light in the Sand",
+      "summary": "The pearl shines through my fingers. Can I reach Juma at the end of the dock?",
       "kind": "lead",
       "resolved_by": [
         "final_sea_visit"
       ]
     },
-    "final_sea_visit": {
-      "title": "Back on the still water",
-      "summary": "The pearl opened a way across. It still held its light.",
-      "kind": "encounter",
+    "pearl_identified": {
+      "title": "Through My Fingers",
+      "summary": "Salem recognized the light. He wants me to give Juma a message.",
+      "kind": "observation",
       "resolved_by": []
+    },
+    "final_sea_visit": {
+      "title": "A Whistle at the Rail",
+      "summary": "The pearl still shines. I hear Juma’s fishing whistle by the first posts.",
+      "kind": "encounter"
     },
     "final_juma": {
-      "title": "Juma in the water",
-      "summary": "Rashed recognized Juma and remembered the comb he carved for his daughter.",
-      "kind": "observation",
-      "resolved_by": []
+      "title": "My First Teacher",
+      "summary": "“Keep a finger on the loop!” Juma’s voice. His float. I can reach him from the far end.",
+      "kind": "encounter"
     },
     "final_bilal": {
-      "title": "Bilal in the water",
-      "summary": "Rashed recognized Bilal by the cap his mother kept patching.",
-      "kind": "observation",
-      "resolved_by": []
+      "title": "Bilal",
+      "summary": "“Tell them my place is still mine.” His left hand keeps reaching for the rail.",
+      "kind": "encounter"
     },
     "final_majid": {
-      "title": "Majid in the water",
-      "summary": "Rashed recognized Majid and remembered the copper cup he tapped on the rail.",
-      "kind": "observation",
-      "resolved_by": []
+      "title": "Majid",
+      "summary": "Majid takes a breath. “I’ve swum all night. Why isn’t it any closer?”",
+      "kind": "encounter"
     },
-    "final_context": {
-      "title": "One light, one passage",
-      "summary": "Rashed recognized his wife beyond the coral. He said that freeing her would leave his companions behind.",
-      "kind": "observation",
-      "resolved_by": []
-    },
-    "final_choice": {
-      "title": "The last pearl",
-      "summary": "I gave Rashed the pearl. He used it to free his wife. The light went out, and the sailors remained in the water.",
-      "kind": "encounter",
-      "resolved_by": []
-    },
-    "last_shore": {
-      "title": "Rashed’s last shore",
-      "summary": "I saw Rashed change at the water’s edge and enter the sea.",
-      "kind": "encounter",
-      "resolved_by": []
+    "lost_light": {
+      "title": "The Last Pearl",
+      "summary": "Khalfan tore the pearl from my hand. The light went out. Juma is still here.",
+      "kind": "encounter"
     }
   }
 }

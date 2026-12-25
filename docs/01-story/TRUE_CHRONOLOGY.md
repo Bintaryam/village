@@ -1,5 +1,7 @@
 # True chronology
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author-only spoilers · Prompt 02.** This is author truth and intended direction, not the order of player discoveries. Dates, intervals and several causal mechanisms remain UNRESOLVED. The proposed ending is not implemented.
 
 1. **Earlier village life — APPROVED DIRECTION.** A fictional coastal settlement lives with pearling, fishing, trade, scarcity and long absences. Exact year and history are UNRESOLVED. **CONFIRMED:** Rashed and Salem grow up as friends. Rashed and Alya have a genuine marriage and human life.

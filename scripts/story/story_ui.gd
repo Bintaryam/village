@@ -140,7 +140,7 @@ func reveal(delta: float) -> void:
 		if letter in [",",";",":",".","?","!","—"]:
 			_reveal_wait += .11 if letter == "," else .19
 			_syllable = 0
-		elif letter != " ":
+		elif letter.to_lower() != letter.to_upper() or letter.is_valid_int():
 			if _syllable % interval == 0: babble_requested.emit(actor)
 			_syllable += 1
 	if dialogue_text.visible_characters >= sentence.length():
@@ -181,7 +181,7 @@ func _input(event: InputEvent) -> void:
 		if mode=="notebook" and Rect2(16,45,352,130).has_point(at): _touch_scroll = event.index
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: at = event.position
 	if at.x<0: return
-	if mode in ["panel","storage","digging"]: return
+	if mode in ["panel","storage","digging","ending"]: return
 	if mode=="dialogue":
 		if Rect2(12,121,360,87).has_point(at): advance()
 		get_viewport().set_input_as_handled()
@@ -216,7 +216,6 @@ func _text(at: Vector2, text: String, font_size := 12, width := 340.0, colour :=
 func _draw() -> void:
 	if mode in ["panel","storage"]: return
 	if cinematic:
-		_text(Vector2(290,204),"Tap / Space to skip",9,90,Color("fff3d8"))
 		return
 	if quiet_scene:
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))

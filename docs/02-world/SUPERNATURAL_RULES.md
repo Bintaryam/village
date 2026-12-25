@@ -1,5 +1,7 @@
 # Supernatural concepts
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author-only spoilers · Prompt 02.** These are Red Island's fictional rules, not claims of historical supernatural events or uniform regional folklore. The [decision register](../05-production/DECISION_REGISTER.md) records implementation differences and open questions.
 
 - **CONFIRMED — Endless Sea:** a real realm associated with drowning and banishment. Its inhabitants include beings from different backgrounds and eras, not only pearl divers. People appear to swim endlessly. The authority and mechanisms behind banishment are UNRESOLVED.

@@ -23,6 +23,13 @@ func _run() -> void:
 	check(story.inspection_text(well)==well.night,"Night inspection follows game time")
 	story.foundation.clock.set_hour(7)
 	check(story.prepare(world._read_zone("weaver_family"))==world._read_zone("weaver_family"),"No alternate geometry")
+	var life: Node2D = world.zone.get_children().filter(func(node): return node.get_script()==preload("res://scripts/world/village_life.gd"))[0]
+	world.move_player_to(life.PERCHES[0])
+	life._process(.1)
+	check(life.birds[0].z_index==3,"Bird lifts above the roofs")
+	world.move_player_to(Vector2(584,470))
+	life._process(6.1)
+	check(life.birds[0].z_index==0,"Bird lands in ordinary Y sort")
 	# Count actual courtyard enter/exit transitions, including rooms and repeat visits.
 	await travel("merchant","gate")
 	check(story.state.houses.is_empty(),"Entry alone doesn't count as completed visit")

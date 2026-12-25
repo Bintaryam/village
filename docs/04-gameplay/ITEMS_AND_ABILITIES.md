@@ -1,5 +1,7 @@
 # Items and abilities
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author design; no runtime changes authorized.** IDs below are planning IDs, not replacements for runtime identifiers. See [nodes](../03-progression/MASTER_FLOWCHART.md), [knowledge](../03-progression/KNOWLEDGE_GRAPH.md) and [puzzles](PUZZLES_AND_INTERACTIONS.md). All later items, rules and locations need approval before implementation.
 
 | ID | Acquisition and purpose | Limitations, uses and knowledge | Debug requirement |

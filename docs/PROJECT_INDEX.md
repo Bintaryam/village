@@ -1,6 +1,6 @@
 # Red Island project index
 
-Red Island is a top-down Emirati folklore mystery in Godot **4.5.1-stable**. The main project branch is `main`. The last verified implemented milestone is **v0.0.4**, with the returned sailor opening, populated village and initial investigations; see the [repository audit](05-production/REPOSITORY_AUDIT.md) and `project.godot`. Current focus is maintaining the design foundation for incremental future development. Future story and mechanics in design documents are not necessarily implemented.
+Red Island is a top-down Emirati folklore mystery in Godot **4.5.1-stable**. The main project branch is `main`. Current implementation is [Milestone 13](05-production/RECONSTRUCTION.md), v0.0.11. This takes precedence over older milestone descriptions.
 
 The repository is public. The Story Bible, Character Dossiers and True Chronology contain major spoilers; keep them out of player-facing exports and game UI. The [decision register](05-production/DECISION_REGISTER.md) defines creative status. Latest explicit creative-director instructions take precedence over earlier provisional ideas. Permanent technical rules are in [AGENTS.md](../AGENTS.md). Do not treat a proposal as canon merely because it is documented.
 

@@ -1,5 +1,7 @@
 # Character dossiers
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author-only spoilers · Prompt 02.** CONFIRMED identifies developer-established facts; APPROVED DIRECTION is intended but detailed execution is open; PROPOSED needs approval; UNRESOLVED is undecided. Player knowledge must follow actual discoveries. Runtime IDs are preserved from `data/story/characters.json`.
 
 ## Protagonist — player, unnamed

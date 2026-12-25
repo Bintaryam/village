@@ -35,7 +35,19 @@ func discover(id: String) -> bool:
 	discovery_added.emit(entry)
 	return true
 
+func knows(ids: Array) -> bool:
+	for id in ids:
+		if not has_discovery(id): return false
+	return true
+
+func mirror_ready() -> bool:
+	return knows(["deck_dream","crew_room","salem_cord_reply"])
+
 func allowed(definition: Dictionary) -> bool:
+	for key: String in definition.get("requires_talk",[]):
+		if not conversations.get(key,false): return false
+	for key: String in definition.get("unless_talk",[]):
+		if conversations.get(key,false): return false
 	for key: String in definition.get("requires",[]):
 		if not events.get(key,false): return false
 	for key: String in definition.get("unless",[]):
@@ -47,7 +59,7 @@ func allowed(definition: Dictionary) -> bool:
 	return true
 
 func snapshot(zone_id: String, at: Vector2) -> Dictionary:
-	return {"version":4,"entered":entered.duplicate(),"houses":houses.duplicate(),"events":events.duplicate(),"conversations":conversations.duplicate(),"entries":entries.duplicate(true),"elapsed":elapsed,"arrival":arrival,"dispersal":dispersal,"muted":muted,"zone":zone_id,"at":[at.x,at.y],"known_names":known_names.duplicate(),"environment":environment.duplicate(true),"last_sleep_night":last_sleep_night}
+	return {"narrative":13,"version":4,"entered":entered.duplicate(),"houses":houses.duplicate(),"events":events.duplicate(),"conversations":conversations.duplicate(),"entries":entries.duplicate(true),"elapsed":elapsed,"arrival":arrival,"dispersal":dispersal,"muted":muted,"zone":zone_id,"at":[at.x,at.y],"known_names":known_names.duplicate(),"environment":environment.duplicate(true),"last_sleep_night":last_sleep_night}
 
 func restore() -> Dictionary:
 	if not storage_enabled or not FileAccess.file_exists(SAVE_PATH): return {}
@@ -66,14 +78,19 @@ func load_snapshot(data: Dictionary) -> Dictionary:
 		if not (data.get(key) is float or data.get(key) is int): return {}
 		if not is_finite(float(data[key])) or data[key] < 0: return {}
 	if not data.get("entries") is Array: return {}
+	var legacy: bool = data.get("narrative",0) < 13
 	var clean: Array = []
+	var ordinal := 0
 	var seen: Dictionary = {}
 	for entry in data.entries:
-		if not entry is Dictionary or not definitions.has(str(entry.get("id",""))): return {}
+		ordinal += 1
+		if not entry is Dictionary or not entry.has("id"): return {}
+		if legacy and entry.id in RETIRED: continue
+		if not definitions.has(str(entry.id)): return {}
 		if seen.has(entry.id): return {}
 		if not (entry.get("timestamp") is float or entry.get("timestamp") is int): return {}
 		if not is_finite(float(entry.timestamp)) or entry.timestamp < 0: return {}
-		if entry.get("sequence") != clean.size()+1: return {}
+		if entry.get("sequence") != ordinal: return {}
 		var authored: Dictionary = definitions[entry.id].duplicate(true)
 		authored.merge({"id":entry.id,"timestamp":entry.timestamp,"sequence":clean.size()+1})
 		var stamp = entry.get("game_time")
@@ -114,4 +131,13 @@ func load_snapshot(data: Dictionary) -> Dictionary:
 	arrival = float(data.arrival)
 	dispersal = float(data.dispersal)
 	muted = data.get("muted") == true
+	if legacy:
+		# Keep earned objects, times and unaffected memories. Replay changed testimony.
+		for key in ["crew_context","rescue","reckoning","pearl_purpose","merchant_clue","identify_pearl","sailor_awake","sailor_dream","sailor_salem","sea_context","rashed_pearl","salem_expedition","salem_diving_cord","hamad_greeting"]:
+			conversations.erase(key)
+		for key in ["finale_agreed","final_sea_entered","pearl_handoff","pearl_spent","game_completed","transformation_completed","pearl_identified"]:
+			events.erase(key)
+		if id in ["final_sea","dwelling","dhow"]: return {"zone":"village","at":Vector2(509,510)}
 	return {"zone":id,"at":Vector2(at[0],at[1])}
+
+const RETIRED := ["salem_account","salem_cord_reply","deck_dream","crew_room","deck_visit","crew_goods","deck_tools","deck_detail","signal_reply","rescue_account","dwelling_visit","two_places","rashed_mark","reef_coral","confession","pearl_lead","merchant_clue","shell_cache","pearl_identified","rashed_informed","dock_agreement","final_sea_visit","final_juma","final_bilal","final_majid","final_context","final_choice","last_shore"]

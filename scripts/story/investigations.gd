@@ -36,6 +36,7 @@ func on_zone() -> void:
 	var env: Dictionary = story.state.environment
 	trail = clampf(float(env.get("jasmine_trail",0)),0,1) if clock.is_night() and int(env.get("jasmine_night",-999)) == clock.night_id() else 0.0
 	shadow = null
+	visitor = null
 	residents.clear()
 	donkeys.clear()
 	_populated = false
@@ -50,18 +51,13 @@ func on_zone() -> void:
 	refresh_excavation()
 	install_animals()
 	if settled(): populate()
-	install_pearl_agreement()
-
-func install_pearl_agreement() -> void:
-	if story.world.zone_id == data.sailor.home and story.state.has_discovery("rashed_informed") and not story.state.events.get("finale_agreed",false):
-		set_point("pearl_agree",[109,147],"Agree to meet at the dock",false)
 
 func populate() -> void:
 	_populated = true
 	var zone_id: String = story.world.zone_id
 	for person: Dictionary in data.residents:
 		if person.zone == zone_id: add_resident(person)
-	if zone_id == data.sailor.home and progress() >= 1 and not story.state.events.get("finale_agreed",false):
+	if zone_id == data.sailor.home and progress() >= 1:
 		add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 
 func install_animals() -> void:
@@ -125,7 +121,7 @@ func tick(delta: float, walking_time: bool) -> void:
 			if progress() >= 1:
 				environment.home_walk = 0.0 if story.world.zone_id == data.sailor.home else 1.0
 				begin_rest()
-				if story.world.zone_id == data.sailor.home and not residents.has("sailor") and not story.state.events.get("finale_agreed",false):
+				if story.world.zone_id == data.sailor.home and not residents.has("sailor"):
 					add_resident({"id":"sailor","at":data.sailor.at,"talk":["sailor_evidence","sailor_after_evidence","sailor_home"]})
 				story.save_checkpoint()
 	if not _populated: populate()
@@ -150,43 +146,58 @@ func tick(delta: float, walking_time: bool) -> void:
 		actor.speaking = story.event.speaker == actor.actor_id
 		actor.pose(at, story.world.player.position, delta)
 
-const WALK := [[650,621],[647,590],[608,546],[568,517],[532,514],[414,513],[407,382],[339,380]]
+const WALK := [[650,621],[647,590],[608,546],[568,517],[532,514],[414,513],[407,382],[339,380],[339,352]]
 var trail := 0.0
 var shadow: Polygon2D
+var visitor: Node2D
 
 func follow_jasmine(delta: float) -> void:
-	if story.world.zone_id != "village": return
-	var actor: Node2D = story.event.actors.get("waiting_woman")
-	if not is_instance_valid(actor): return
 	var clock: RefCounted = story.foundation.clock
 	var state: RefCounted = story.state
-	if not state.has_discovery("night_path") or not clock.is_night() or state.has_discovery("night_reveal"):
-		trail = move_toward(trail,0,delta/15)
-		state.environment.erase("jasmine_trail")
-		state.environment.erase("jasmine_night")
-		if is_instance_valid(shadow): shadow.hide()
-		if trail>0: actor.pose(EVENT.path_at(WALK,trail),story.world.player.position,delta)
-		return
 	var player: Vector2 = story.world.player.position
+	var eligible: bool = state.has_discovery("night_path") and clock.is_night() and not state.has_discovery("night_reveal")
+	if story.world.zone_id=="weaver":
+		if not eligible or trail<1:
+			if is_instance_valid(visitor): visitor.hide()
+			if is_instance_valid(shadow): shadow.hide()
+			return
+		if not is_instance_valid(visitor):
+			visitor = NPC.instantiate()
+			var profile: Dictionary = story.characters.waiting_woman.duplicate()
+			profile.id = "waiting_woman"
+			profile.label = "Alya"
+			visitor.configure(profile)
+			story.world.zone.get_node("Foreground").add_child(visitor)
+			shadow = Polygon2D.new()
+			shadow.color = Color("291c43cb")
+			story.world.zone.add_child(shadow)
+			story.ui.notify("That perfume. The yard has gone very still.")
+		var at := Vector2(242,121)
+		visitor.pose(at,Vector2.RIGHT+at,delta)
+		shadow.position = at
+		var end := (player-at).limit_length(41)+Vector2(0,sin(active_time*4)*4)
+		shadow.polygon = PackedVector2Array([Vector2(-4,0),Vector2(4,0),end+Vector2(6,-4),end+Vector2(-4,-6)])
+		if player.distance_to(at)<37 and delta>0:
+			state.environment.perfume_night = clock.night_id()
+			story.start_dialogue("night_voice")
+		return
+	if story.world.zone_id!="village": return
+	var actor: Node2D = story.event.actors.get("waiting_woman")
+	if not is_instance_valid(actor): return
+	actor.visible = not (clock.is_night() and state.environment.get("perfume_night",-999)==clock.night_id())
+	if not eligible:
+		trail = 0
+		state.environment.erase("jasmine_trail")
+		return
 	var at := EVENT.path_at(WALK,trail)
-	if player.distance_to(at)<80 and delta>0:
-		if trail==0: story.ui.notify("Jasmine, here by the salt water…")
+	if player.distance_to(at)<80 and delta>0 and trail<1:
+		if trail==0: story.ui.notify("A perfume I don’t know. Alya is walking inland.")
 		trail = minf(1,trail+delta/16)
 		state.environment.jasmine_trail = trail
 		state.environment.jasmine_night = clock.night_id()
+		if trail==1: story.ui.notify("She slipped into Aisha’s courtyard.")
 	actor.pose(at,EVENT.path_at(WALK,trail+.01),delta)
-	if trail<1: return
-	if not state.has_discovery("night_reveal") and not is_instance_valid(shadow):
-		story.ui.notify("Jasmine again. There’s no wind in this lane.")
-	if not is_instance_valid(shadow):
-		shadow = Polygon2D.new()
-		shadow.polygon = PackedVector2Array([Vector2(-5,0),Vector2(5,0),Vector2(21,-25),Vector2(15,-30)])
-		shadow.color = Color("281e40cd")
-		story.world.zone.add_child(shadow)
-		story.play("wood",-10)
-	shadow.show()
-	shadow.position = at+Vector2(sin(active_time*3)*5,0)
-	if player.distance_to(at)<35 and delta>0: story.start_dialogue("night_voice")
+	actor.visible = trail<1
 
 func advance_keeper(delta: float) -> void:
 	var env: Dictionary = story.state.environment
@@ -197,39 +208,39 @@ func animal_count() -> int:
 
 func rest_remaining() -> float:
 	var duration := rest_override if rest_override > 0.0 else float(data.sailor.rest_minutes)
-	return maxf(0.0, duration - float(story.state.environment.get("rashed_rest_elapsed", 0.0)))
+	var start := float(story.state.environment.get("rashed_rest_started",story.foundation.clock.minutes))
+	return maxf(0.0, duration - maxf(0.0,story.foundation.clock.minutes-start))
 
 func advance_rest(game_minutes: float) -> void:
 	var state: RefCounted = story.state
 	if not state.events.get("rashed_resting", false) or game_minutes <= 0.0:
 		return
-	state.environment.rashed_rest_elapsed = float(state.environment.get("rashed_rest_elapsed", 0.0)) + game_minutes
+	state.environment.rashed_rest_elapsed = maxf(0,story.foundation.clock.minutes - state.environment.get("rashed_rest_started",story.foundation.clock.minutes))
 	if rest_remaining() <= 0.0:
 		state.events.rashed_resting = false
 		state.events.rashed_awake = true
 		story.save_checkpoint()
 
 func home_conversation() -> String:
-	var state: RefCounted = story.state
-	if not state.events.get("rashed_awake",false) and not state.conversations.get("sailor_refusal", false):
-		return "sailor_refusal"
-	if not state.events.get("rashed_awake", false):
-		return "sailor_resting"
-	if not state.conversations.get("sailor_awake", false):
-		return "sailor_awake"
-	if state.has_discovery("salem_account") and not state.conversations.get("sailor_salem", false):
-		return "sailor_salem"
-	if not state.conversations.get("sailor_dream", false):
-		return "sailor_dream"
-	return ""
+	return talk("sailor")
 
 func dialogue_started(id: String) -> void:
 	var shown: String = story.content.dialogues[id].get("on_start_event", "")
 	if not shown.is_empty():
 		story.state.events[shown] = true
+	if id in ["basket","sort","well_story"]:
+		var prop := Sprite2D.new()
+		prop.texture = load("res://assets/furniture/"+{"basket":"basket","sort":"rope","well_story":"jar_glaze"}[id]+".png")
+		prop.position = story.world.player.position+Vector2(9,-6)
+		prop.z_index = 2
+		story.world.zone.add_child(prop)
+		var lift := prop.create_tween()
+		lift.tween_property(prop,"position:y",prop.position.y-6,.35)
+		lift.tween_property(prop,"rotation",.25,.25)
+		lift.tween_property(prop,"rotation",0,.3)
+		story.ui.conversation_finished.connect(func(_key):
+			if is_instance_valid(prop): prop.queue_free(),CONNECT_ONE_SHOT)
 	if id == "identify_pearl": story.state.events.pearl_shown_salem = true
-	if id == "rashed_pearl": story.state.events.pearl_shown_rashed = true
-	if id == "coral_truth": story.state.events.coral_shown_rashed = true
 	if id == "sailor_refusal":
 		story.state.events.rashed_visited = true
 		begin_rest()
@@ -241,56 +252,61 @@ func begin_rest() -> void:
 	story.state.environment.rashed_rest_elapsed = 0.0
 	story.state.environment.rashed_deadline = story.foundation.clock.minutes + rest_remaining()
 
-func state_after_rescue() -> bool:
-	return story.state.has_discovery("rescue_account")
+const TOPICS := {
+	"fisherman":["identify_pearl","merchant_clue","salem_doubt","salem_expedition","sort","sea_tale","salem_diving_cord","crew_context","salem_coral"],
+	"sailor":["reckoning","rescue","sailor_awake","basket","sailor_salem","sailor_dream","float","thanks","rashed_coral","sailor_evidence"],
+	"waiting_woman":["woman_waiting","alya_burial_lead","alya_savings_return","alya_memory","alya_after_night"],
+	"woman_question":["aisha_shovel","family","family_return"],
+	"villager_space":["well_story","perfume","hamad_greeting"],
+	"man_waiting":["rumour"], "child_question":["boy","reply","midday_heat"], "keeper":["obaid_memory","keeper_hello"]
+}
 
-func talk(actor_id: String) -> String:
-	if actor_id == "waiting_woman" and story.state.has_discovery("night_reveal"): return "alya_after_night"
-	if actor_id == "fisherman":
-		return available_dialogue(["identify_pearl","merchant_clue","salem_coral","salem_expedition","salem_diving_cord","crew_context"])
-	if actor_id == "sailor" and residents.has("sailor"):
-		if story.state.events.get("rashed_awake", false):
-			var coral := available_dialogue(["rashed_pearl","rescue","coral_truth","reckoning","pearl_purpose"] if state_after_rescue() else ["rashed_coral","rescue"])
-			if coral != "": return coral
-		var topic := home_conversation()
-		if topic != "":
-			return topic
-	var options: Array = []
-	if residents.has(actor_id): options = residents[actor_id].definition.talk
-	elif actor_id == "waiting_woman":
-		options = ["woman_waiting", "alya_burial_lead", "alya_savings_return", "alya_memory","alya_after_night", "alya_ordinary"]
-	elif actor_id == "sailor": options = ["rashed_coral", "sailor_evidence", "sailor_after_evidence"]
-	var unseen := available_dialogue(options)
-	if unseen != "": return unseen
+func topics(actor: String) -> Array:
+	var state: RefCounted = story.state
+	if actor=="waiting_woman" and state.has_discovery("night_reveal"): return ["alya_after_night"]
+	if actor=="sailor":
+		if not residents.has(actor): return ["sailor_rest"]
+		if not state.events.get("rashed_awake",false):
+			return ["sailor_resting" if state.conversations.get("sailor_refusal",false) else "sailor_refusal"]
+	var result := []
+	for id: String in TOPICS.get(actor,[]):
+		if state.conversations.get(id,false): continue
+		if state.allowed(story.content.dialogues[id]): result.append(id)
+	return result
+
+func fallback(actor: String) -> String:
+	match actor:
+		"fisherman":
+			if story.state.has_discovery("doubt"): return "salem_guard"
+			return "salem_wait"
+		"sailor":
+			if story.state.has_discovery("confession"): return "guarded"
+			if story.state.has_discovery("rescue_account"): return "uneasy"
+			return "sailor_home"
+		"waiting_woman": return "alya_after_night" if story.state.has_discovery("night_reveal") else "alya_ordinary"
+		"woman_question": return "aisha_repeat"
+		"villager_space": return "elder_rest"
+	return residents[actor].definition.talk[-1] if residents.has(actor) else ""
+
+func talk(actor: String) -> String:
+	var choices := topics(actor)
+	return choices[0] if choices.size() else fallback(actor)
+
+func conversation_prompt(actor: String, label: String) -> String:
+	var options := topics(actor)
+	if options.size()>1: return label+" · Talk"
+	if options.size(): return story.content.dialogues[options[0]].get("topic",label)
+	return label
+
+func converse(actor: String) -> void:
+	var options := topics(actor)
+	if options.size()<2:
+		story.start_dialogue(talk(actor))
+		return
+	var rows := []
 	for id: String in options:
-		var dialogue: Dictionary = story.content.dialogues.get(id, {})
-		if not dialogue.is_empty() and dialogue.get("repeatable",true) and story.state.allowed(dialogue): return id
-	return ""
-
-func available_dialogue(options: Array) -> String:
-	for id: String in options:
-		var dialogue: Dictionary = story.content.dialogues.get(id, {})
-		if not dialogue.is_empty() and story.state.allowed(dialogue) and not story.state.conversations.get(id, false):
-			return id
-	return ""
-
-func conversation_prompt(actor_id: String, actor_label: String) -> String:
-	if actor_id in ["sailor", "fisherman", "waiting_woman"]:
-		match talk(actor_id):
-			"crew_context": return "Tell Salem about the dream"
-			"salem_diving_cord": return "Show Salem the diving cord"
-			"sailor_dream": return "Ask what Rashed remembers"
-			"merchant_clue": return "Ask about the old pearl"
-			"reckoning": return "Ask about the two cups"
-			"pearl_purpose": return "Ask why he came back"
-			"rescue": return "Ask about the cut lashings"
-			"coral_truth": return "Ask about the coral"
-			"identify_pearl": return "Show the pearl to Salem"
-			"rashed_pearl": return "Show Rashed the pearl"
-			"salem_coral": return "Show coral to Salem"
-			"rashed_coral": return "Show coral to Rashed"
-			"alya_savings_return": return "Return savings to Alya"
-	return actor_label
+		rows.append(story.foundation.row("topic:"+id,story.content.dialogues[id].get("topic","Talk")))
+	story.foundation.open_panel(story.person_name(actor),rows)
 
 func set_point(id: String, at: Array, label: String, marker := true) -> void:
 	story._points[id] = {"id":id, "at":at, "label":label, "marker":marker}
@@ -305,7 +321,7 @@ func refresh_excavation() -> void:
 		child.queue_free()
 	if story.world.zone_id == data.shovel.zone:
 		story._points.erase("shovel")
-		if not has_shovel():
+		if not has_shovel() and story.state.has_discovery("aisha_shovel"):
 			add_prop("shovel", data.shovel.at)
 			set_point("shovel", data.shovel.at, "Borrow Aisha’s shovel", false)
 	if story.world.zone_id == "village":
@@ -321,13 +337,12 @@ func refresh_excavation() -> void:
 				label = "Dig · " + label
 			set_point(spot.id, spot.at, label, false)
 
-	if story.world.zone_id == "merchant":
+	if story.world.zone_id == "merchant" and story.state.has_discovery("shell_cache"):
 		var dug: bool = story.state.environment.get(pearl.id,false)
 		add_prop("shell_marker",pearl.at)
 		set_point(pearl.id,pearl.at,"Excavated sand" if dug else ("Dig beside the shell stone" if has_shovel() else pearl.label),false)
 	elif story.world.zone_id == "merchant_store":
-		add_prop("shell_marker",[204,103])
-		set_point("pearl_box",[204,103],"Examine the old pearl box")
+		set_point("pearl_box",[204,95],"Examine the pearl box" if story.state.has_discovery("merchant_clue") else "Storage box",false)
 
 func add_prop(id: String, at: Array) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -339,15 +354,18 @@ func add_prop(id: String, at: Array) -> Sprite2D:
 
 func interact(id: String) -> bool:
 	if id == "pearl_box":
-		story.state.discover("shell_cache")
-		story.ui.notify("Empty. The note reads: “My finest pearl rests beneath the shell stone outside.”")
+		if story.state.environment.get(pearl.id,false): story.ui.notify("The box is empty.")
+		elif not story.state.has_discovery("merchant_clue"): story.ui.notify("A little box with a faded lining.")
+		else:
+			story.state.discover("shell_cache")
+			story.ui.notify("Sand in the lining. Shell grit too, like the loose patch beside the shell stone just outside.")
 		return true
-	if id == pearl.id:
+	if id == pearl.id and story.state.has_discovery("shell_cache"):
 		if story.state.environment.get(id,false): story.ui.notify("I already dug here.")
 		elif not has_shovel(): story.ui.notify(pearl.hint)
 		elif not _digging: dig(pearl)
 		return true
-	if id == "shovel":
+	if id == "shovel" and story.world.zone_id == data.shovel.zone and story.state.has_discovery("aisha_shovel"):
 		if not has_shovel():
 			story.state.environment.shovel = true
 			story.state.discover("borrowed_shovel")
@@ -407,6 +425,7 @@ func dig(spot: Dictionary) -> void:
 	story.save_checkpoint()
 
 func record_excavation(spot: Dictionary) -> void:
+	if spot.id==pearl.id and not story.state.has_discovery("shell_cache"): return
 	if story.state.environment.get(spot.id, false): return
 	story.state.environment[spot.id] = true
 	if spot.has("item"): story.foundation.storage.add(spot.item)

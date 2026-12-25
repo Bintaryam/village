@@ -1,6 +1,7 @@
 extends RefCounted
 ## Checkpoints are data, not teleports. Normal saves are never used by test sessions.
-const ENDINGS := ["Unopened cache","Early pearl","Identified pearl","Rashed informed","Dock ready","Final sea","After release","Transformation","Completed game"]
+const CHAPTERS := ["Rest","Attachment","Permission","Excavation","Mirror locked","Mirror","Sleeping mats","Diving equipment","Empty deck","Last fragment","Salem doubt","Dwelling","Alya memories","Obaid account","Perfume night","Midday pen"]
+const ENDINGS := ["Box locked","Box unlocked","Pearl acquired","Dock ready","Final sea","Follower","Theft","Release","Transformation","Dock collapse","Trapped swimmer","Boat one","Boat two","Boat three","Last image","Title","Credits"]
 var app: Node2D
 var normal_snapshot: Dictionary = {}
 var active := false
@@ -47,107 +48,96 @@ func preset(definition: Dictionary) -> void:
 	app.story.save_checkpoint()
 
 func chapter(label: String) -> void:
-	if not active: return
+	if not active or (label not in CHAPTERS and label not in ENDINGS): return
 	preset(app.config.checkpoints[4])
-	if label in ENDINGS:
-		ending_checkpoint(label)
-		return
 	var state: RefCounted = app.story.state
 	var zone := "village"
-	var at := Vector2(662,607)
+	var at := Vector2(662,576)
 	var memories := []
 	state.environment.keeper_walk = 1.0
 	state.environment.sailor_walk = 1.0
-	state.events.rashed_awake = true
-	if label in ["Alya memories","Obaid account","Jasmine night","Midday pen"]:
-		at = Vector2(220,412)
-		app.clock.set_hour(12)
-		if label != "Midday pen":
-			state.environment.shovel = true
-			state.environment.alya_savings = true
-			state.events.alya_savings_returned = true
-			memories = ["borrowed_shovel","three_stones","alya_savings","savings_returned"]
-			if label != "Alya memories": memories.append("alya_animals")
-			if label != "Obaid account": at = Vector2(650,612)
-			if label == "Jasmine night":
-				memories.append("night_path")
-				app.clock.set_hour(21)
-	else:
-		state.environment.shovel = true
-		state.environment.sailor_bundle = true
-		state.conversations.sailor_awake = true
-		state.conversations.sailor_salem = true
-		memories = ["borrowed_shovel","sailor_bundle","salem_account","salem_cord_reply","deck_dream"]
-		if label != "Crew context": memories.append("crew_room")
-		if label == "Mirror":
-			zone = "fisher_store"
-			at = Vector2(188,94)
-		elif label != "Crew context":
-			zone = "dhow"
-			at = Vector2(178,127)
-			memories.append_array(["deck_visit","deck_detail","crew_goods"])
-			if label != "Dhow signal": memories.append("signal_reply")
-			if label in ["Confrontation","Revelations","Pearl lead"]:
-				zone = "fisher"
-				at = Vector2(109,149)
-			if label in ["Dwelling","Revelations","Pearl lead"]:
-				memories.append("rescue_account")
-				at = Vector2(294,117) if zone=="dhow" else at
-			if label in ["Revelations","Pearl lead"]:
-				memories.append_array(["dwelling_visit","two_places","rashed_mark","reef_coral"])
-			if label == "Pearl lead": memories.append_array(["confession","pearl_lead"])
-	for id in memories: state.discover(id)
-	for key in app.story.content.dialogues:
-		var entries: Array = app.story.content.dialogues[key].get("discoveries",[])
-		if entries.size() and entries[-1] in memories: state.conversations[key] = true
-	app.story.world._install_zone(app.story.world._read_zone(zone),at)
-	app.story.save_checkpoint()
-
-func ending_checkpoint(label: String) -> void:
-	var state: RefCounted = app.story.state
-	var index := ENDINGS.find(label)
-	var zone := "merchant"
-	var at := Vector2(265,135)
-	var memories := ["borrowed_shovel"]
-	state.environment.shovel = true
-	state.environment.sailor_walk = 1.0
-	state.events.rashed_awake = true
-	if index != 1:
-		memories.append_array(["salem_account","salem_cord_reply","deck_dream","crew_room","deck_visit","deck_detail","crew_goods","signal_reply","rescue_account","dwelling_visit","two_places","rashed_mark","reef_coral","confession","pearl_lead","merchant_clue","shell_cache"])
-	if index >= 1:
-		state.environment.pearl_cache = true
-		memories.append("pearl_found")
-	if index >= 2:
-		state.events.pearl_shown_salem = true
-		state.events.pearl_identified = true
-		memories.append("pearl_identified")
+	state.events.rashed_awake = label!="Rest"
+	if label=="Rest": app.story.investigations.begin_rest()
+	if label in ["Rest","Attachment"]:
 		zone = "fisher"
 		at = Vector2(109,149)
-	if index >= 3:
-		state.events.pearl_shown_rashed = true
-		memories.append("rashed_informed")
-	if index >= 4:
-		state.events.finale_agreed = true
-		memories.append("dock_agreement")
-		zone = "village"
-		at = Vector2(704,465)
-	if index >= 5:
-		state.events.final_sea_entered = true
-		memories.append("final_sea_visit")
-		if index <= 6:
-			zone = "final_sea"
-			at = Vector2(119,160)
-	if index >= 6:
-		state.events.pearl_handoff = true
-		state.events.pearl_spent = true
-		memories.append_array(["final_juma","final_bilal","final_majid","final_context","final_choice"])
-	if index == 8:
-		state.events.transformation_completed = true
-		state.events.game_completed = true
-		memories.append("last_shore")
-	for id: String in memories: state.discover(id)
+	elif label=="Permission":
+		zone = "weaver"
+		at = Vector2(209,145)
+		memories = ["aisha_shovel"]
+	elif label=="Midday pen":
+		at = Vector2(220,412)
+		app.clock.set_hour(12)
+	elif label=="Mirror locked":
+		zone = "fisher_store"
+		at = Vector2(188,94)
+	elif label=="Box locked":
+		zone = "merchant_store"
+		at = Vector2(204,107)
+	else:
+		state.environment.shovel = true
+		memories = ["aisha_shovel","borrowed_shovel"]
+		if label in ["Alya memories","Obaid account","Perfume night"]:
+			state.environment.alya_savings = true
+			state.events.alya_savings_returned = true
+			memories.append_array(["waiting_return","three_stones","alya_savings","savings_returned"])
+			at = Vector2(650,612)
+			if label!="Alya memories": memories.append("alya_animals")
+			if label=="Obaid account": at = Vector2(204,415)
+			if label=="Perfume night":
+				memories.append("night_path")
+				app.clock.set_hour(21)
+		elif label=="Excavation": at = Vector2(304,565)
+		else:
+			state.environment.sailor_bundle = true
+			state.environment.living_coral = true
+			memories.append_array(["mentor","knot","deck_dream","float_story","salem_account","crew_work","warning","sailor_bundle","salem_cord_reply","living_coral","missing_crew","crew_room"])
+			zone = "fisher_store"
+			at = Vector2(188,94)
+			if label!="Mirror":
+				zone = "dhow"
+				memories.append("deck_visit")
+				at = Vector2(112,122)
+				if label!="Sleeping mats":
+					memories.append("crew_goods")
+					at = Vector2(234,96)
+				if label not in ["Sleeping mats","Diving equipment"]:
+					memories.append("deck_tools")
+					at = Vector2(161,106)
+				if label in ["Last fragment","Salem doubt","Dwelling"] or label in ENDINGS:
+					memories.append("deck_detail")
+					at = Vector2(195,144)
+				if label in ["Salem doubt","Dwelling"] or label in ENDINGS:
+					memories.append("turned")
+					at = Vector2(662,576)
+					zone = "village"
+				if label=="Dwelling" or label in ENDINGS:
+					memories.append_array(["doubt","rescue_account","dwelling_visit"])
+					zone = "dwelling"
+					at = Vector2(192,136)
+			if label in ENDINGS:
+				memories.append_array(["two_places","rashed_mark","reef_coral","pearl_rule","confession","merchant_clue"])
+				zone = "merchant_store"
+				at = Vector2(204,107)
+				if label!="Box unlocked":
+					state.environment.pearl_cache = true
+					memories.append_array(["shell_cache","pearl_found"])
+					zone = "village"
+					at = Vector2(716,465)
+				var beat := ENDINGS.find(label)-4
+				if beat>=0:
+					state.events.final_sea_entered = true
+					memories.append("final_sea_visit")
+					zone = "final_sea"
+					at = Vector2(119,160)
+					if beat>0:
+						memories.append("final_juma")
+						state.environment.last_beat = beat
+						for i in range(1,beat+1): state.events[app.story.finale.FLAGS[i]] = true
+						if beat>=3: memories.append("lost_light")
+	for id in memories: state.discover(id)
 	for key in app.story.content.dialogues:
-		var entries: Array = app.story.content.dialogues[key].get("discoveries",[])
-		if not entries.is_empty() and entries[-1] in memories: state.conversations[key] = true
-	app.story.world._install_zone(app.story.world._read_zone(zone),at)
+		var rewards: Array = app.story.content.dialogues[key].get("discoveries",[])
+		if rewards.size() and state.knows(rewards): state.conversations[key] = true
+	app.story.install_checkpoint({"zone":zone,"at":at})
 	app.story.save_checkpoint()

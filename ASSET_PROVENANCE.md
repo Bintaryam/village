@@ -39,3 +39,7 @@ The same Python 3.12/Pillow generator synthesizes `assets/audio/crowd.wav`: filt
 ## The forgotten pearl
 
 The shell-marked stone and luminous pearl are original native-resolution vector drawings using integer pixel geometry and the project palette. The finale reuses existing coastal audio and adds no audio recordings.
+
+## Narrative 13
+
+The revised deck, household traces, mirrors and three adult working crews are original project pixel art derived from the village sprites by [revised_voyage.py](tools/asset_generation/revised_voyage.py). Run it after the earlier voyage generator. The dockless water uses the same original seeded surface in investigation_art.py. Same project permissions. See [Tidal Audio](tools/asset_generation/TIDAL_AUDIO.md) for original synthesis and reproduction details.

@@ -1,6 +1,6 @@
 {
   "sailor": {
-    "name": "Rashed",
+    "name": "Khalfan",
     "role": "Pearl diver",
     "art": "sailor",
     "voice": "rough"
@@ -30,7 +30,7 @@
     "voice": "woman"
   },
   "man_waiting": {
-    "name": "Khalfan",
+    "name": "Khalfan (Net mender)",
     "role": "",
     "art": "man_olive",
     "voice": "man"

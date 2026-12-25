@@ -1,5 +1,7 @@
 # Knowledge graph and dialogue state
 
+> **Milestone 13 supersedes conflicting earlier material below.** Use the [current scene and dependency record](../05-production/RECONSTRUCTION.md) and [decision register](../05-production/DECISION_REGISTER.md) for Khalfan, evidence, supernatural access and the ending.
+
 **Author spoilers · Prompt 03.** The [story bible](../01-story/STORY_BIBLE.md) is author truth. The table describes proposed player knowledge; source flags and entry kinds are not yet implemented. Existing authored entries and IDs remain intact during any future migration. Distinguish W witnessed, H heard and attributed, I inferred and V independently corroborated. One source never silently promotes a claim to verified truth. `M?` means possible main path, not an approved gate; O is optional; C conditional. D references [discoveries](DISCOVERY_MAP.md), N references [flowchart nodes](MASTER_FLOWCHART.md).
 
 | ID | Obtain / status | Notebook | Reactions and downstream nodes | Class |

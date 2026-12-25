@@ -1,65 +1,76 @@
 extends Node2D
 
 const POINTS := {
-	"fisher_store": {"mirror":Vector2(188,72)},
-	"dhow": {
-		"return":Vector2(68,96), "deck_detail":Vector2(161,94),
-		"crew_goods":Vector2(112,137), "deck_tools":Vector2(234,82),
-		"short":Vector2(178,145), "long":Vector2(219,145),
-		"hatch":Vector2(297,103)
-	},
-	"dwelling": {
-		"stairs":Vector2(192,152), "two_places":Vector2(135,95),
-		"rashed_mark":Vector2(202,88), "reef_coral":Vector2(257,99)
-	}
+	"fisher_store":{"mirror":Vector2(188,72)},
+	"dhow":{"return":Vector2(68,96),"deck_detail":Vector2(161,94),
+		"crew_goods":Vector2(112,137),"deck_tools":Vector2(234,82),
+		"turned":Vector2(195,145),"passage":Vector2(297,103)},
+	"dwelling":{"stairs":Vector2(192,152),"two_places":Vector2(135,95),
+		"rashed_mark":Vector2(202,88),"reef_coral":Vector2(257,99),"pearl_rule":Vector2(187,65)}
 }
 const TITLES := {
-	"mirror":"Look through glass", "return":"Return through glass",
-	"deck_detail":"Split mast", "crew_goods":"Open chest", "deck_tools":"Diving gear",
-	"short":"Short pull", "long":"Long pull", "hatch":"Blue hatch",
-	"stairs":"Back to deck", "two_places":"Two mats", "rashed_mark":"Folded cloth",
-	"reef_coral":"Coral bowl"
+	"mirror":"Look into the mirror","return":"Return through glass",
+	"deck_detail":"Listen on deck","crew_goods":"Unroll the mat","deck_tools":"Test the diving line",
+	"turned":"Listen at the rail","passage":"Coral at the bow",
+	"stairs":"Back to deck","two_places":"Two mats","rashed_mark":"Folded cloth",
+	"reef_coral":"Coral bowl","pearl_rule":"Listen at the window"
 }
-const COMMENTS := {
-	"deck_detail":"Red cloth holds a split mast. Three lashings have been cut clean through.",
-	"crew_goods":"A carved comb and a patched cap. The men left both behind.",
-	"deck_tools":"A diving stone and a basket, still rigged for the next descent.",
-	"two_places":"Two cups between two mats. One cup lies on its side.",
-	"rashed_mark":"A striped wizar like Rashed’s. A white wrap still rests on it.",
-	"reef_coral":"Pink branches stir in the bowl. There’s no breeze."
+const DECK := ["deck_detail","deck_tools","crew_goods"]
+const HOME := ["two_places","rashed_mark","reef_coral"]
+const VOICES := {
+	"deck_detail":"Rope against wood. A voice like Khalfan’s. “Juma? Bilal?” Only the rope answers.",
+	"crew_goods":"Sailcloth sewn over a tear. Juma’s cork float rolls out. “Keep it dry for the boy.”",
+	"deck_tools":"A left-handed knot. From beneath the boards, “Pull me up! Please!”",
+	"turned":"“Throw us the line!” A man turns his back. The cries go on.",
+	"two_places":"“Will you still be here when I wake?”   “Every morning.”",
+	"rashed_mark":"Khalfan’s striped waist wrap. A laugh. “My husband still folds it like a sail.”",
+	"reef_coral":"A hand lifts him into the light. “Keep this branch. It will live for you.”",
+	"pearl_rule":"“In the Endless Sea the drowned breathe beside the banished. The deep clam’s pearl opens the way. One soul goes free. Then the light dies.”"
 }
-const PATTERN := ["short","long","short"]
 var story: Node2D
 var target := Vector2.ZERO
 var focus := ""
-var pulls := 0
 var phase := 0.0
-var tug := 0.0
-var line_x := 0
+var memory_time := 0.0
+var memory := ""
+var glass: Sprite2D
+var apparition: Sprite2D
 
 func setup(owner_story: Node2D) -> void:
 	story = owner_story
 	z_index = 1
 
 func on_zone() -> void:
-	pulls = 0
-	tug = 0
+	memory_time = 0
 	focus = ""
-	if story.world.zone_id == "fisher_store":
-		var glass := Sprite2D.new()
-		glass.texture = load("res://assets/investigation/deck_mirror.png")
+	glass = null
+	apparition = null
+	if story.world.zone_id=="fisher_store":
+		glass = Sprite2D.new()
+		glass.texture = preload("res://assets/investigation/plain_mirror.png")
 		glass.centered = false
 		glass.position = Vector2(176,44)
 		story.world.zone.add_child(glass)
+	elif story.world.zone_id=="endless_sea":
+		apparition = Sprite2D.new()
+		apparition.texture = preload("res://assets/investigation/presence.png")
+		apparition.position = Vector2(425,116)
+		story.world.zone.add_child(apparition)
 	queue_redraw()
+
+func available(key: String) -> bool:
+	if key=="turned": return story.state.knows(DECK)
+	if key=="pearl_rule": return story.state.knows(HOME)
+	return true
 
 func nearest() -> String:
 	focus = ""
 	var points: Dictionary = POINTS.get(story.world.zone_id,{})
 	var closest := 26.0
 	for key: String in points:
+		if not available(key): continue
 		var distance: float = story.world.player.position.distance_to(points[key])
-		if distance < closest:
+		if distance<closest:
 			closest = distance
 			target = points[key]
 			focus = key
@@ -69,39 +80,25 @@ func interact() -> void:
 	if nearest().is_empty(): return
 	match focus:
 		"mirror":
-			if story.event.completed(): travel("dhow","arrival","deck_visit")
-			else: story.ui.notify("A mast in the glass? My hand meets only cool silver.")
+			if story.state.mirror_ready(): travel("dhow","arrival","deck_visit")
+			else: story.ui.notify("Dust on the glass. I wipe a little circle around my face.")
 		"return": travel("fisher_store","view")
-		"hatch":
-			if story.state.conversations.get("rescue",false): travel("dwelling","arrival","dwelling_visit")
-			else: story.ui.notify("The blue hatch holds fast. Someone must know how to open it.")
-		"stairs": travel("dhow","hatch")
-		"short","long": signal_line(focus)
+		"passage":
+			if not story.state.has_discovery("turned"): story.ui.notify("A coral branch grows through the boards. I can still hear the men on deck.")
+			elif not story.state.has_discovery("living_coral"): story.ui.notify("That colour… like the fleck in damp sand north of the village dock.")
+			else: travel("dwelling","arrival","dwelling_visit")
+		"stairs": travel("dhow","passage")
 		_:
-			story.state.discover(focus)
-			story.ui.notify(COMMENTS[focus])
+			memory = focus
+			memory_time = 4.2
+			story.state.discover(memory)
+			story.play("cry" if memory=="turned" else "wood_step",-22)
+			var hint := ""
+			if memory in DECK and available("turned"): hint = " A sound at the rail…"
+			if memory in HOME and available("pearl_rule"): hint = " A whisper at the window…"
+			story.ui.notify(VOICES[memory]+hint)
+			story.ui.toast_time = 7
 			story.save_checkpoint()
-
-func signal_line(length: String) -> void:
-	if story.state.has_discovery("signal_reply"):
-		story.ui.notify("The line hangs slack now. The cup is still here.")
-		return
-	line_x = 178 if length == "short" else 219
-	tug = .32 if length == "short" else .72
-	story.audio.sounds.wood_step.pitch_scale = 1.12 if length == "short" else .68
-	story.play("wood_step",-16)
-	if length != PATTERN[pulls]:
-		pulls = 0
-		story.ui.notify("Slack. The cuts between the lines read short, long, short.")
-		return
-	pulls += 1
-	if pulls == PATTERN.size():
-		pulls = 0
-		story.state.discover("signal_reply")
-		story.ui.notify("A pull from below! A copper cup comes up tangled in the line.")
-		story.save_checkpoint()
-	else:
-		story.ui.notify("One pull. The marks read short, long, short." if pulls == 1 else "Two pulls. The last mark is short.")
 
 func travel(id: String, marker: String, memory := "") -> void:
 	var world: Node2D = story.world
@@ -122,12 +119,34 @@ func travel(id: String, marker: String, memory := "") -> void:
 	story.save_checkpoint()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(apparition):
+		apparition.modulate.a = minf(apparition.modulate.a, .5*(1-smoothstep(302,356,story.world.player.position.x)))
+	if is_instance_valid(glass):
+		glass.texture = preload("res://assets/investigation/deck_mirror.png") if story.state.mirror_ready() and fmod(phase,4)<2 else preload("res://assets/investigation/plain_mirror.png")
 	if story.world.zone_id in ["dhow","dwelling","fisher_store"]:
 		phase += delta
-		tug = maxf(0,tug-delta)
+		memory_time = maxf(0,memory_time-delta)
 		queue_redraw()
 
 func _draw() -> void:
+	if memory_time>0:
+		var t := 1-memory_time/4.2
+		var ink := Color(.07,.16,.21,.72*sin(t*PI))
+		draw_rect(Rect2(0,0,384,216),Color(.02,.11,.14,ink.a*.4))
+		var origin: Vector2 = POINTS[story.world.zone_id][memory]
+		var at := origin+Vector2(-22,-14)
+		var body := preload("res://assets/npc/diver_1.png")
+		var back := memory=="turned" and t>.4
+		draw_texture_rect_region(body,Rect2(at,Vector2(16,24)),Rect2(0,72 if back else 24,16,24),ink)
+		if memory in HOME or memory=="pearl_rule":
+			draw_texture(preload("res://assets/investigation/presence.png"),at+Vector2(35,-4+sin(phase)*2),ink)
+		elif memory=="turned":
+			for x in [143,181,218]:
+				draw_texture(preload("res://assets/investigation/swimmer_1.png"),Vector2(x,166+round(sin(phase+x))),Color(1,1,1,ink.a))
+	for key in ["turned","pearl_rule"]:
+		if POINTS.get(story.world.zone_id,{}).has(key) and available(key) and not story.state.has_discovery(key):
+			var p: Vector2 = POINTS[story.world.zone_id][key]
+			draw_arc(p,4+fmod(phase*6,9),0,PI,12,Color("ffe2aeaa"))
 	if story.world.zone_id == "dwelling":
 		# The bars on the three high windows break the light into slow ripples.
 		for x in [103,181,259]:
@@ -146,25 +165,13 @@ func _draw() -> void:
 			draw_rect(Rect2(tip,Vector2(2,2)),Color("ffcd96",reach))
 		return
 	if story.world.zone_id == "fisher_store":
+		if not story.state.mirror_ready(): return
 		var reflection := int(phase*8)%56
 		if reflection < 17:
 			draw_rect(Rect2(180,49+reflection,15,1),Color("b3eff34a"))
 			draw_rect(Rect2(180,51+reflection,9,1),Color("b3eff327"))
 		return
 	if story.world.zone_id != "dhow": return
-	if tug > 0:
-		var progress := 1.0-tug/(.32 if line_x==178 else .72)
-		var lift := roundf(sin(progress*PI)*9)
-		draw_rect(Rect2(line_x,146-lift,2,38+lift),Color("ebc591"))
-		for side in [-1,1]:
-			draw_rect(Rect2(line_x+side*roundf(progress*11)-3,185,7,1),Color(.8,1,1,1-progress))
 	for i in 32:
 		var pos := Vector2(floor(fposmod(41*i+phase*4,384)),6+i*19%29+(171 if i%2 else 0))
 		draw_rect(Rect2(pos,Vector2(8,1)),Color("93c4c44d"))
-	if story.state.has_discovery("signal_reply"):
-		draw_rect(Rect2(194,144,8,7),Color("733725"))
-		draw_rect(Rect2(194,144,8,2),Color("f3b778"))
-		draw_rect(Rect2(195,146,5,4),Color("cb794c"))
-	else:
-		for i in pulls:
-			draw_rect(Rect2([188,195,209][i],133,[5,11,5][i],2),Color("9eddd7"))

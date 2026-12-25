@@ -2,7 +2,7 @@
   "event": {
     "id": "shoreline_gathering",
     "houses": 3,
-    "fallback_seconds": 120,
+    "fallback_seconds": 90,
     "arrival_seconds": 12,
     "dispersal_seconds": 18,
     "observation_at": [
@@ -10,7 +10,7 @@
       607
     ],
     "observation_radius": 112,
-    "arrival_notice": "Voices carry from the shore.",
+    "arrival_notice": "Voices carry from the beach southeast of the village.",
     "boat": {
       "from": [
         970,
@@ -596,7 +596,7 @@
   "discoveries": {
     "empty_village": {
       "title": "An Empty Village",
-      "summary": "The houses are quiet. I haven't seen anyone in the village.",
+      "summary": "Even the courtyards are quiet. Juma’s family usually puts a mat outside by now. I’ll look toward the shore.",
       "location": "Village"
     },
     "shore_gathering": {
@@ -609,7 +609,7 @@
       "summary": "A man has returned from a missing pearling expedition. The other sailors are still unaccounted for. He claims he cannot remember what happened.",
       "location": "Shoreline",
       "name_id": "sailor",
-      "named_summary": "Khalfan came back alone. My neighbour Juma taught me to fish. I owe his family more than silence. Salem and Alya are still on the beach. Khalfan lives southwest of the dock.",
+      "named_summary": "Khalfan came back alone. Juma taught me to fish. Now his son is asking when he’ll be home. Salem and Alya are still on the beach. Khalfan lives southwest of the dock, by the rolled net.",
       "kind": "lead",
       "resolved_by": [
         "crew_room"
@@ -809,6 +809,17 @@
         "label": "Spice basket",
         "text": "I rub a dry lime between my palms. The scent stays with me.",
         "marker": false
+      }
+    ],
+    "dates_sleep": [
+      {
+        "id": "juma_basket",
+        "at": [
+          266,
+          95
+        ],
+        "label": "Look at the loose handle",
+        "text": "Juma lent me this basket. I promised to bring it back with fish in it. I haven’t seen his boat since it sailed."
       }
     ]
   }

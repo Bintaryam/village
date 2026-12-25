@@ -41,11 +41,11 @@ func _draw() -> void:
 		draw_string(_font,Vector2(5,y),when,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))
 		y += 18
 		var title: String = entry.title
-		draw_multiline_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_CENTER,310,12,-1,ink)
-		y += _font.get_multiline_string_size(title,HORIZONTAL_ALIGNMENT_CENTER,310,12).y+5
+		draw_multiline_string(_font,Vector2(5,y),title,HORIZONTAL_ALIGNMENT_CENTER,310,15,-1,ink)
+		y += _font.get_multiline_string_size(title,HORIZONTAL_ALIGNMENT_CENTER,310,15).y+5
 		var summary: String = entry.summary
-		draw_multiline_string(_font,Vector2(5,y),summary,HORIZONTAL_ALIGNMENT_LEFT,302,12,-1,ink)
-		y += _font.get_multiline_string_size(summary,HORIZONTAL_ALIGNMENT_LEFT,302,12).y+10
+		draw_multiline_string(_font,Vector2(5,y),summary,HORIZONTAL_ALIGNMENT_LEFT,302,15,-1,ink)
+		y += _font.get_multiline_string_size(summary,HORIZONTAL_ALIGNMENT_LEFT,302,15).y+10
 		if entry.get("location","") != "":
 			draw_string(_font,Vector2(5,y),entry.location,HORIZONTAL_ALIGNMENT_LEFT,302,10,Color("82634a"))
 			y += 16
@@ -53,7 +53,7 @@ func _draw() -> void:
 		y += 23
 	if not drawn:
 		var empty: String = ["Your observations will be kept here.","No observations yet.","No leads yet.","No encounters yet."][selected]
-		draw_string(_font,Vector2(5,20),empty,HORIZONTAL_ALIGNMENT_LEFT,302,12,ink)
+		draw_string(_font,Vector2(5,20),empty,HORIZONTAL_ALIGNMENT_LEFT,302,15,ink)
 	content_height = y+scroll
 	if content_height>size.y:
 		var top := scroll/content_height*size.y

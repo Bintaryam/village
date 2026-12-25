@@ -66,6 +66,10 @@ func _run() -> void:
 	story.state.arrival = float(story.content.event.arrival_seconds)
 	await steps(2)
 	world.move_player_to(Vector2(654,608))
+	story.foundation.pause_menu()
+	await steps(3)
+	check(not ids().has("shore_gathering"),"Paused play does not award shore observations")
+	story.foundation.close_panel()
 	await steps(3)
 	check(ids()==["empty_village","shore_gathering"],"Shore observation registers in range")
 	await steps(25)
@@ -188,12 +192,15 @@ func _run() -> void:
 	await steps(3)
 	story = world.story
 	story.ui.typewriter = false
-	world.open_zone("village")
 	check(not story.start_dialogue("fisherman_crew"),"Conditional conversation unavailable early")
 	story.state.elapsed = float(story.content.event.fallback_seconds)
 	await steps(3)
-	check(story.event.started() and story.state.houses.is_empty(),"Time fallback starts gathering")
+	check(story.event.started() and story.state.houses.is_empty(),"Time fallback starts gathering indoors")
 	check(story.state.entries.is_empty(),"Fallback doesn't invent discoveries")
+	check(story.ui.toast != story.content.event.arrival_notice,"An indoor timeout keeps the shoreline cue pending")
+	world.open_zone("village")
+	await steps(3)
+	check(story.ui.toast == story.content.event.arrival_notice,"Opening cue appears after the player returns outside")
 	story.state.arrival = 12
 	world.move_player_to(Vector2(654,608))
 	await steps(3)

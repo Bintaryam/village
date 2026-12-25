@@ -43,11 +43,11 @@ func _ready() -> void:
 	book.visible = false
 	add_child(book)
 	dialogue_text = Label.new()
-	dialogue_text.position = Vector2(24,148)
-	dialogue_text.size = Vector2(334,44)
+	dialogue_text.position = Vector2(24,126)
+	dialogue_text.size = Vector2(334,62)
 	dialogue_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	dialogue_text.add_theme_font_size_override("font_size",12)
+	dialogue_text.add_theme_font_size_override("font_size",15)
 	dialogue_text.add_theme_color_override("font_color",Color("4d3e36"))
 	dialogue_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dialogue_text.hide()
@@ -71,6 +71,10 @@ func _show_line() -> void:
 	wait = maxf(.25,float(line.get("pause",0)))
 	babble_stopped.emit()
 	dialogue_text.text = line.text
+	var reading_size := 15
+	while reading_size > 11 and _font.get_multiline_string_size(line.text,HORIZONTAL_ALIGNMENT_LEFT,334,reading_size).y > 63:
+		reading_size -= 1
+	dialogue_text.add_theme_font_size_override("font_size",reading_size)
 	dialogue_text.visible_characters = 0 if typewriter and not line.has("pause") else -1
 	dialogue_text.show()
 	_reveal_wait = 0.0
@@ -183,7 +187,7 @@ func _input(event: InputEvent) -> void:
 	if at.x<0: return
 	if mode in ["panel","storage","digging","ending"]: return
 	if mode=="dialogue":
-		if Rect2(12,121,360,87).has_point(at): advance()
+		if Rect2(12,96,360,112).has_point(at): advance()
 		get_viewport().set_input_as_handled()
 	elif mode=="notebook":
 		if Rect2(15,176,98,28).has_point(at):
@@ -221,11 +225,11 @@ func _draw() -> void:
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		return
 	if mode=="dialogue":
-		_paper(Rect2(12,121,360,86))
+		_paper(Rect2(12,96,360,111))
 		var line: Dictionary = definition.lines[line_index]
-		_text(Vector2(24,139),line.speaker,12)
-		draw_line(Vector2(24,144),Vector2(360,144),Color("b89870"),1)
-		_text(Vector2(228,198),"Tap to show line" if dialogue_text.visible_characters>=0 else ("Listen..." if wait>0 else "Tap / E / Space  >"),10,132)
+		_text(Vector2(24,115),line.speaker,14)
+		draw_line(Vector2(24,121),Vector2(360,121),Color("b89870"),1)
+		_text(Vector2(228,198),"Tap to show line" if dialogue_text.visible_characters>=0 else ("Listen..." if wait>0 else "Tap / E / Space  >"),12,132)
 	elif mode=="notebook":
 		_paper(Rect2(14,12,356,193))
 		for i in range(4):
@@ -260,7 +264,8 @@ func _draw() -> void:
 		draw_rect(Rect2(319,3,60,26),Color("302f28b8"))
 		_text(Vector2(330,20),"Menu",11,45,Color("fff3d8"))
 		if toast_time>0:
-			var height := _font.get_multiline_string_size(toast,HORIZONTAL_ALIGNMENT_CENTER,225,10).y
+			var toast_font := 12 if toast_below_scene else 10
+			var height := _font.get_multiline_string_size(toast,HORIZONTAL_ALIGNMENT_CENTER,225,toast_font).y
 			var top := minf(171,202-height) if toast_below_scene else 33.0
 			draw_rect(Rect2(79,top,237,height+8),Color("302f28d9"))
-			draw_multiline_string(_font,Vector2(85,top+12),toast,HORIZONTAL_ALIGNMENT_CENTER,225,10,-1,Color("fff3d8"))
+			draw_multiline_string(_font,Vector2(85,top+toast_font+2),toast,HORIZONTAL_ALIGNMENT_CENTER,225,toast_font,-1,Color("fff3d8"))

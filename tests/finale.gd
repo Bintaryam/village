@@ -36,6 +36,11 @@ func visit(at: Vector2) -> void:
 	world.move_player_to(at)
 	story.voyage.interact()
 
+func route_order(values: Array) -> Array:
+	if "--reverse-route" in OS.get_cmdline_user_args():
+		values.reverse()
+	return values
+
 func run() -> void:
 	world = load("res://scenes/world/world.tscn").instantiate()
 	root.add_child(world)
@@ -56,7 +61,7 @@ func run() -> void:
 		for key in branch.TOPICS[actor]:
 			check(story.content.dialogues.has(key),"Valid topic "+key)
 	world.open_zone("village")
-	for house in ["merchant","weaver","fisher"]:
+	for house in route_order(["merchant","weaver","fisher"]):
 		story.on_travel("village",house)
 		story.on_travel(house,"village")
 	story.event.tick(12,true)
@@ -76,7 +81,7 @@ func run() -> void:
 	reload_state()
 	check(not story._points.has("shovel") and branch.has_shovel(),"No duplicate shovel")
 	world.open_zone("village")
-	for id in ["alya_savings","living_coral","sailor_bundle"]:
+	for id in route_order(["alya_savings","living_coral","sailor_bundle"]):
 		branch.interact(id)
 		await create_timer(1.65).timeout
 		reload_state()
@@ -112,10 +117,10 @@ func run() -> void:
 	check(world.zone_id=="dhow","Mirror")
 	reload_state()
 	check(not story.voyage.available("turned"),"Premature fragment")
-	visit(Vector2(234,96))
-	visit(Vector2(112,122))
-	reload_state()
-	visit(Vector2(161,106))
+	var fragments := route_order([Vector2(234,96),Vector2(112,122),Vector2(161,106)])
+	for at in fragments:
+		visit(at)
+		reload_state()
 	visit(Vector2(195,144))
 	check(story.state.has_discovery("turned"),"Independent fragments")
 	visit(Vector2(68,108))
@@ -130,7 +135,8 @@ func run() -> void:
 	await create_timer(.8).timeout
 	check(world.zone_id=="dwelling","Passage")
 	reload_state()
-	for at in [Vector2(135,106),Vector2(202,102),Vector2(257,113),Vector2(191,78)]: visit(at)
+	for at in route_order([Vector2(135,106),Vector2(202,102),Vector2(257,113)]): visit(at)
+	visit(Vector2(191,78))
 	check(story.state.has_discovery("pearl_rule"),"Rule learned")
 	visit(Vector2(192,137))
 	await create_timer(.8).timeout

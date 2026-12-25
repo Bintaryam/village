@@ -2268,6 +2268,34 @@
         388,
         382
       ]
+    },
+    {
+      "texture": "res://assets/furniture/net.png",
+      "at": [
+        485,
+        493
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/basket.png",
+      "at": [
+        320,
+        355
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_glaze.png",
+      "at": [
+        521,
+        311
+      ]
+    },
+    {
+      "texture": "res://assets/furniture/jar_clay.png",
+      "at": [
+        320,
+        529
+      ]
     }
   ],
   "ground": "res://assets/environment/village_ground.png"

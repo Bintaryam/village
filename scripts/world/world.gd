@@ -19,9 +19,14 @@ func _ready() -> void:
 	story = load("res://scripts/story/opening.gd").new()
 	add_child(story)
 	story.setup(self)
-	if not story.restore():
+	var restored: bool = story.restore()
+	if not restored:
 		open_zone(story.foundation.config.home_room,"view")
-		if story.foundation.saves.error == "": story.ui.notify("Walk with the pad / WASD. Inspect with diamond / E.")
+	if DisplayServer.get_name() != "headless" and show_start_menu():
+		story.foundation.open_start_menu(restored)
+
+func show_start_menu() -> bool:
+	return true
 
 
 func _process(_delta: float) -> void:

@@ -424,21 +424,21 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Sit a moment. The Gahwa is still warm. A little coffee before we talk.",
+          "text": "Come, sit. The Gahwa’s still warm.",
           "after_event": "gahwa_shared",
           "after_text": "Come sit. There is still Gahwa in the pot."
         },
         {
           "actor": "sailor",
-          "text": "You came back. Juma used to say you could catch a fish in a dry bucket."
+          "text": "Juma taught you to fish, didn’t he? He told me you could catch one in a dry bucket."
         },
         {
           "speaker": "Me",
-          "text": "He’d put one on my hook when I wasn’t looking."
+          "text": "There was always a fish on the line when he handed it back."
         },
         {
           "actor": "sailor",
-          "text": "He told me you never noticed! Here, let me see that loose handle on your basket."
+          "text": "He never told you? Here, give me that basket. He’d have my hide if I let you carry it by that handle."
         }
       ],
       "requires_talk": [],
@@ -460,11 +460,11 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "Khalfan and I grew up on that jetty. Even standing there he’d say he missed the sea. When the fever came, my mother said, “Every delay carries a blessing.”"
+          "text": "My fever sent Khalfan in my place. Mother said, “Every delay carries a blessing.” Try saying that to the families waiting here."
         },
         {
           "actor": "fisherman",
-          "text": "The Nokhatha needed a diver. Fever kept me ashore, so Khalfan sailed in my place. Lend a hand with this gear?"
+          "text": "The Nokhatha needed one more diver. Khalfan took my place before I could even get out of bed. Will you help me sort the gear they left ashore?"
         }
       ]
     },
@@ -506,15 +506,15 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "The same dream. I’m up on deck. Water on every side. Even the sleeping mats are laid out."
+          "text": "Same dream. I wake on deck. Sleeping mats laid out, a cup still warm."
         },
         {
           "actor": "sailor",
-          "text": "I call their names. I can hear the ends of the ropes knocking. Nobody answers."
+          "text": "I call their names. The ropes knock against the rail. Nobody answers."
         },
         {
           "speaker": "Me",
-          "text": "Perhaps that’s how it comes back. A little at a time."
+          "text": "When I wake up here, I’m still listening for them."
         }
       ]
     },
@@ -762,19 +762,19 @@
         },
         {
           "actor": "sailor",
-          "text": "I was afraid of her at first. A woman with a fish’s tail, laughing at how fast I swam away from her."
+          "text": "She laughed when I tried to swim away. Then she held out her hand again."
         },
         {
           "actor": "sailor",
-          "text": "I went back. Again and again. We married. She gave me a little branch of living coral."
+          "text": "I kept coming back. When we married, she gave me the coral. It was still alive in my hands."
         },
         {
           "actor": "sailor",
-          "text": "She never asked me to give anything up. I was the one who couldn’t bear to leave."
+          "text": "She never asked me to give anything up. I chose what I left behind."
         },
         {
           "actor": "sailor",
-          "text": "Her people forbid marriage to a human. They took her away. I want to put things right."
+          "text": "Her people took her away for marrying a human. I keep thinking what it must be like to wait where no one comes."
         }
       ]
     },
@@ -923,15 +923,15 @@
       "lines": [
         {
           "actor": "sailor",
-          "text": "Juma threw his cork float onto the deck to free his hands when he went under."
+          "text": "Juma threw the cork float back as he went under. I heard it hit the deck."
         },
         {
           "speaker": "Me",
-          "text": "You saw him go under?"
+          "text": "In the dream nobody answered. How did you hear that?"
         },
         {
           "actor": "sailor",
-          "text": "I… I must have dreamed that too."
+          "text": "The two run together sometimes. Please. Let me leave it there."
         }
       ]
     },
@@ -1179,7 +1179,9 @@
       "lines": [
         {
           "actor": "fisherman",
-          "text": "He’ll talk when he’s ready. His gate is southwest of the dock."
+          "text": "He’ll talk when he’s ready. His gate is southwest of the dock.",
+          "after_talk": "work_song",
+          "after_text": "I still catch myself waiting for Juma’s breath before I pull a line."
         }
       ]
     },
@@ -1211,7 +1213,9 @@
       "lines": [
         {
           "actor": "villager_space",
-          "text": "Some evenings I hear my father in my own voice."
+          "text": "Some evenings I hear my father in my own voice.",
+          "after_talk": "well_story",
+          "after_text": "You brought the water up cold this morning. Juma used to leave the bucket in the shade for the next person too."
         }
       ]
     },
@@ -1231,15 +1235,15 @@
       "lines": [
         {
           "speaker": "Me",
-          "text": "I saw the patched mat. Someone stood on deck as the men called. He turned his back."
+          "text": "The men called up from the water. Someone stood over them and never threw the rope."
         },
         {
           "actor": "fisherman",
-          "text": "I was going to call it grief. Then you described the patch on the mat. I was there when she stitched it."
+          "text": "I watched Aisha stitch sailcloth into that mat. I can’t tell myself you imagined it now."
         },
         {
           "actor": "fisherman",
-          "text": "Don’t give Khalfan anything you find. I need to know why my friend came back alone."
+          "text": "Khalfan was meant to take my place aboard. I never asked what it cost the others. Keep what you find between us."
         }
       ]
     },
@@ -1250,7 +1254,9 @@
       "lines": [
         {
           "actor": "waiting_woman",
-          "text": "There’s Maleh soaking in the kitchen. Salt fish keeps us fed when there’s nothing fresh. I always soak too much."
+          "text": "There’s Maleh soaking in the kitchen. Salt fish keeps us fed when there’s nothing fresh. I always soak too much.",
+          "after_event": "alya_savings_returned",
+          "after_text": "I used a little of what you brought back to patch the roof. Come by when the Maleh is ready. I always soak too much."
         }
       ]
     },
@@ -1263,7 +1269,8 @@
           "actor": "woman_question",
           "text": "You’re welcome to use my shovel.",
           "after_discovery": "borrowed_shovel",
-          "after_text": "Keep the shovel as long as you need."
+          "after_text": "I keep thinking of the sailcloth you saw. Bilal always tugged it over his feet, even in the heat.",
+          "after_talk": "family_return"
         }
       ],
       "repeatable": true
@@ -1553,7 +1560,7 @@
     },
     "crew_goods": {
       "title": "Where the Men Slept",
-      "summary": "A sailcloth patch on a mat. Juma’s cork float rolled out of a fold. Aisha may know whose mat it was.",
+      "summary": "A sailcloth patch on a mat. Juma’s cork float rolled out of a fold. Ask Aisha about the mat. Her gate has a large woven basket and sits east of the donkey pen.",
       "kind": "lead",
       "resolved_by": [
         "family_news"
@@ -1567,7 +1574,7 @@
     },
     "crew_room": {
       "title": "What Juma Took",
-      "summary": "Salem wonders why Juma took a fishing float diving. Check the gear by the mirror in the middle storeroom across Khalfan’s courtyard, southwest of the dock.",
+      "summary": "Salem wonders why Juma took a fishing float diving. Go southwest from the dock to Khalfan’s gate, marked by a rolled fishing net. The mirror is in the middle storeroom across his courtyard.",
       "kind": "lead",
       "resolved_by": [
         "deck_visit"
@@ -1625,7 +1632,7 @@
     },
     "night_path": {
       "title": "The Evening Walk",
-      "summary": "Obaid remembers Alya with one animal before Khalfan returned. Follow her from the gathering beach to Aisha’s courtyard after dark.",
+      "summary": "Obaid remembers Alya with one animal before Khalfan returned. After dark, look for her near the gathering beach and follow at a distance. Aisha’s courtyard has a large woven basket by its gate, east of the donkey pen.",
       "kind": "lead",
       "resolved_by": [
         "night_reveal"
@@ -1645,7 +1652,7 @@
     },
     "mentor": {
       "title": "A Fish in a Dry Bucket",
-      "summary": "Juma let me think I’d caught my first fish. Khalfan remembers too. He offered to fix my basket at his house.",
+      "summary": "Juma let me think I’d caught my first fish. Khalfan remembers too. He offered to fix my basket. His courtyard is southwest of the dock, by the rolled fishing net.",
       "kind": "lead",
       "resolved_by": [
         "knot"

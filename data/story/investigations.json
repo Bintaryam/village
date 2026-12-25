@@ -1063,6 +1063,10 @@
         {
           "actor": "woman_question",
           "text": "Then he took it after all. He said my stitches would scratch him."
+        },
+        {
+          "actor": "woman_question",
+          "text": "Take a little Harees when you go. Bilal used to eat the crust off the side of the pot."
         }
       ]
     },
@@ -1330,18 +1334,18 @@
       "lines": [
         {
           "actor": "woman_question",
-          "text": "Khalfan! Did you find the dates?"
+          "text": "Would you pass me the dates?"
         },
         {
-          "actor": "man_waiting",
-          "text": "I’ve looked in every room."
+          "speaker": "Me",
+          "text": "I thought you said they were in the kitchen."
         },
         {
           "actor": "woman_question",
           "text": "As tall as a palm tree, with the mind of a young goat. Look at the basket on your arm!"
         },
         {
-          "actor": "man_waiting",
+          "speaker": "Me",
           "text": "I was saving the last ones for you."
         }
       ],
@@ -1362,8 +1366,8 @@
           "text": "Don’t put that on the brazier! He who doesn’t know the falcon grills it."
         },
         {
-          "actor": "man_waiting",
-          "text": "That’s my oven mitt. The falcon is on the wall."
+          "speaker": "Me",
+          "text": "That’s the cooking cloth. The falcon is on the wall."
         },
         {
           "actor": "villager_space",

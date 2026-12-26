@@ -96,6 +96,5 @@ func glow(on: Node2D) -> void:
 	if not is_instance_valid(tall): return
 	# Two eyes, a long way up.
 	var high := tall.position-Vector2(0,160 if tall.frame==3 else 167)
-	var side := -1 if tall.flip_h else 1
-	for x in [-7,5]: box(high.x+x*side-1,high.y,5,2,Color(1,.8,.35,.95),on)
+	for x in [-9,3]: box(high.x+x,high.y,6,2,Color(1,.8,.35,.95),on)
 	halo(on,high,26,Color(1,.75,.3,.22))

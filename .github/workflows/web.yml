@@ -68,7 +68,12 @@ jobs:
         run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd
 
       - name: Play the whole island, every rare event, both endings and the saves
-        run: XDG_DATA_HOME="$(mktemp -d)" RED_ISLAND_SAVE=1 godot --headless --path . --fixed-fps 60 --script tests/island.gd
+        run: |
+          for part in routes first worlds rest rare end; do
+            XDG_DATA_HOME="$(mktemp -d)" RED_ISLAND_SAVE=1 godot --headless --path . --fixed-fps 60 --script tests/island.gd -- only=$part &
+            pids="$pids $!"
+          done
+          for pid in $pids; do wait "$pid"; done
 
       - name: Export the Web build
         run: tools/export_web.sh

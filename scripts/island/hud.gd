@@ -3,8 +3,11 @@ extends CanvasLayer
 const HELD := Rect2(8,6,24,24)
 const WAKE := Rect2(352,6,24,24)
 const ACT := Rect2(326,156,48,48)
-const MENU_ROW := [Rect2(84,90,32,32),Rect2(132,90,32,32),Rect2(180,90,32,32),Rect2(228,90,32,32),Rect2(276,90,32,32)]
-const TESTS := [["day","The house"],["shore","The shore, ready to end"],["sea","1 Sea village"],["white","2 White place"],["majlis","3 Endless majlis"],["desert","4 Desert fire"],["noon","5 Noon"],["washing","6 Washing"],["sky","7 Upside-down sky"],["stairs","8 Stairs"],["deep","The village below"],["items","Give every item"],["r_crowd","Rare: crowd faces you"],["r_tv","Rare: you on the TV"],["r_double","Rare: still dreaming"],["r_prints","Rare: wet prints"],["r_cushions","Rare: cushions taken"],["r_guest","Rare: she is home"],["r_shore","Rare: figure on title"],["end_stay","Ending: stay"],["end_alone","Ending: go back"],["reset","Erase the save"]]
+const MENU_ROW := [Rect2(60,90,32,32),Rect2(106,90,32,32),Rect2(152,90,32,32),Rect2(198,90,32,32),Rect2(244,90,32,32),Rect2(290,90,32,32)]
+const TESTS := [["day","The house, new day"],["dusk","Make it evening"],["night","Skip 3 nights"],["items","Give every item"],["shore_end","Ready to end"],["reset","Erase the save"],["sea","Sea village"],["white","White place"],["majlis","Endless majlis"],["desert","Desert fire"],["more","Next page >"],
+	["noon","Noon"],["washing","Washing"],["sky","Upside-down sky"],["stairs","Stairs"],["boat","Dhow (Bu Darya)"],["alley","Lanes"],["garden","Garden"],["deep","The village below"],["shore","The secret shore"],["end_stay","Ending: stay"],["end_alone","Ending: go back"],
+	["r_crowd","Rare: crowd faces you"],["r_tv","Rare: you on the TV"],["r_double","Rare: still dreaming"],["r_prints","Rare: wet prints"],["r_cushions","Rare: cushions taken"],["r_guest","Rare: she is home"],["r_shore","Rare: figure on title"],["s_duwais","Umm Al Duwais visits"],["s_lamps","Sea: lamps go out"],["s_nobody","White: nobody"],
+	["s_fire","Desert: fire moved"],["s_lying","Noon: all still"],["s_feet","Washing: all feet"],["s_red","Washing: the red one"],["s_rain","Sky: rain goes up"],["d_chairs","Day: chairs"],["d_tvbeach","Day: TV on beach"],["d_second","Day: another you"],["d_longlegs","Day: long legs"],["d_head","Day: head in water"],["more","First page >"]]
 var game: Node
 var canvas := Control.new()
 var font: Font
@@ -78,11 +81,11 @@ func _menu(event: InputEvent, tap: Vector2) -> bool:
 	if event.is_action_pressed("menu"):
 		game.mode = "play"
 		return true
-	if event.is_action_pressed("move_left"): pick = posmod(pick-1,5)
-	elif event.is_action_pressed("move_right"): pick = posmod(pick+1,5)
+	if event.is_action_pressed("move_left"): pick = posmod(pick-1,6)
+	elif event.is_action_pressed("move_right"): pick = posmod(pick+1,6)
 	elif event.is_action_pressed("interact"): _choose(pick)
 	elif tap!=Vector2.INF:
-		for i in 5:
+		for i in 6:
 			if MENU_ROW[i].grow(6).has_point(tap): _choose(i)
 	else: return false
 	return true
@@ -99,6 +102,9 @@ func _choose(index: int) -> void:
 			game.settings.save_settings()
 			game.apply_window()
 		4:
+			game.settings.values.calm = not game.settings.values.calm
+			game.settings.save_settings()
+		5:
 			if _confirm>0:
 				_confirm = 0
 				game.save.erase()
@@ -115,25 +121,44 @@ func _test(event: InputEvent, tap: Vector2) -> bool:
 	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_right"): pick = posmod(pick+half,TESTS.size())
 	elif event.is_action_pressed("interact"): run_test(TESTS[pick][0])
 	elif tap!=Vector2.INF:
-		var index := int((tap.y-12)/17)+(half if tap.x>192 else 0)
-		if tap.y>=12 and index<TESTS.size() and int((tap.y-12)/17)<half: run_test(TESTS[index][0])
+		var index := pick/22*22+int((tap.y-12)/17)+(half if tap.x>192 else 0)
+		if tap.y>=12 and index<TESTS.size() and int((tap.y-12)/17)<half:
+			pick = index
+			run_test(TESTS[index][0])
 	else: return false
 	return true
 
 func run_test(id: String) -> void:
 	var g := game
+	if id=="more":
+		pick = (pick/22+1)%int(ceil(TESTS.size()/22.0))*22
+		return
 	g.sound.tune = false
 	g.world._curtain.modulate.a = 0
+	g.lids = 0
+	g.double = false
 	g.mode = "play"
-	if id=="day": g.go_day(g.HOME,g.MAT)
-	elif id=="shore":
+	if id=="day":
+		g.hour = .1
+		g._new_day()
+		g.go_day(g.HOME,g.MAT)
+	elif id=="dusk":
+		if g.dreaming: g.go_day(g.HOME,g.MAT)
+		g.hour = .9
+	elif id=="night":
+		g.save.data.nights += 3
+		show_item()
+	elif id=="shore_end":
 		g.save.data.stairs = true
+		g.save.data.sat = true
+		g.save.data.ended = -9
 		g.save.data.items = g.SAVE.ITEMS.duplicate()
-		g.go_day("village",Vector2(610,620))
+		g.hour = .5
+		g.go_day("village",Vector2(600,634))
 	elif g.PLACES.has(id): g.go_dream(id)
 	elif id=="items":
 		g.save.data.items = g.SAVE.ITEMS.duplicate()
-		g.hud.show_item()
+		show_item()
 	elif id=="reset":
 		g.save.data = g.SAVE.fresh()
 		g.save.write()
@@ -141,6 +166,15 @@ func run_test(id: String) -> void:
 	elif id.begins_with("end_"):
 		g.go_dream("deep")
 		g.finish(id.trim_prefix("end_"))
+	elif id.begins_with("d_"):
+		g.today = [id.trim_prefix("d_")]
+		g.hour = .3
+		g.save.data.nights = maxi(1,g.save.data.nights)
+		g.go_day("village",{"chairs":Vector2(540,600),"tvbeach":Vector2(650,628),"second":Vector2(417,390),"longlegs":Vector2(417,384),"head":Vector2(630,570)}[g.today[0]])
+	elif id.begins_with("s_"):
+		g.forced = id.trim_prefix("s_")
+		g.save.data.nights = maxi(3,g.save.data.nights)
+		g.go_dream({"duwais":"white","lamps":"sea","nobody":"white","fire":"desert","lying":"noon","feet":"washing","red":"washing","rain":"sky"}[g.forced])
 	elif id.begins_with("r_"):
 		g.forced = id.trim_prefix("r_")
 		match g.forced:
@@ -166,34 +200,63 @@ func _draw_all() -> void:
 		"credits": _credits()
 		"menu": _menu_draw()
 		"test": _test_draw()
-		_: _play()
+		_:
+			_lids()
+			_play()
 
 const INK := Color("fff3d8")
 
+## Heavy eyes: two curved edges, meeting.
+func _lids() -> void:
+	var shut: float = clampf(game.lids,0,1)
+	if shut<=0: return
+	for x in range(0,384,4):
+		var bend := pow((x+2-192)/192.0,2)
+		var drop := roundf(shut*112+bend*46*minf(1,shut*3)*(1-shut*.4)-10*(1-shut))
+		if drop<=0: continue
+		box(x,0,4,drop,Color(.02,.01,.03))
+		box(x,216-drop,4,drop,Color(.02,.01,.03))
+		box(x,drop,4,4,Color(.02,.01,.03,.5))
+		box(x,212-drop,4,4,Color(.02,.01,.03,.5))
+
 func _play() -> void:
 	var data: Dictionary = game.save.data
-	if not data.items.is_empty():
-		box(HELD.position.x,HELD.position.y,24,24,Color(0,0,0,.35))
-		icon(data.held,HELD.position+Vector2(12,12),INK)
+	# Stand still, and there is nothing between you and it.
+	var a: float = 1.0-smoothstep(1.4,2.6,game.still) if game.mode=="play" else 0.0
+	var ink := Color(INK,a)
+	if not data.items.is_empty() and a>0:
+		box(HELD.position.x,HELD.position.y,24,24,Color(0,0,0,.35*a))
+		icon(data.held,HELD.position+Vector2(12,12),ink)
 		if _item>0:
 			for i in data.items.size():
 				var at := Vector2(20+i*20,44)
-				box(at.x-9,at.y-9,18,18,Color(0,0,0,.5 if data.items[i]==data.held else .25))
-				icon(data.items[i],at,INK if data.items[i]==data.held else Color(1,1,1,.45))
+				box(at.x-9,at.y-9,18,18,Color(0,0,0,(.5 if data.items[i]==data.held else .25)*a))
+				icon(data.items[i],at,ink if data.items[i]==data.held else Color(1,1,1,.45*a))
 	if game.mode=="play":
 		# A single eye to wake with; by day, three strokes for the menu.
-		box(WAKE.position.x,WAKE.position.y,24,24,Color(0,0,0,.3))
+		box(WAKE.position.x,WAKE.position.y,24,24,Color(0,0,0,.3*a))
 		var c := WAKE.get_center()
 		if game.dreaming:
-			canvas.draw_arc(c+Vector2(0,4),9,PI*1.22,PI*1.78,12,INK,1)
-			canvas.draw_arc(c-Vector2(0,4),9,PI*.22,PI*.78,12,INK,1)
-			box(c.x-1,c.y-1,3,3,INK)
+			canvas.draw_arc(c+Vector2(0,4),9,PI*1.22,PI*1.78,12,ink,1)
+			canvas.draw_arc(c-Vector2(0,4),9,PI*.22,PI*.78,12,ink,1)
+			box(c.x-1,c.y-1,3,3,ink)
 		else:
-			for i in 3: box(c.x-7,c.y-5+i*5,14,1,INK)
+			for i in 3: box(c.x-7,c.y-5+i*5,14,1,ink)
 		if game.world._touch.visible:
-			canvas.draw_circle(ACT.get_center(),21,Color(0,0,0,.3))
-			canvas.draw_arc(ACT.get_center(),21,0,TAU,32,Color(1,.95,.85,.9 if not game.near.is_empty() else .35),1)
-	if not game.near.is_empty():
+			game.world._touch.modulate.a = .25+.75*a
+			# The button is a hand when there is something, and somebody sitting when there is not.
+			var hand: bool = not game.near.is_empty()
+			var b := maxf(a,.9 if hand else .15)
+			canvas.draw_circle(ACT.get_center(),21,Color(0,0,0,.3*b))
+			canvas.draw_arc(ACT.get_center(),21,0,TAU,32,Color(1,.95,.85,b*(.95 if hand else .4)),1)
+			var m := ACT.get_center()
+			if hand:
+				for i in 3: box(m.x-5+i*4,m.y-1,3,3,Color(INK,b))
+			else:
+				box(m.x-2,m.y-8,4,4,Color(INK,b*.6))
+				box(m.x-4,m.y-3,8,5,Color(INK,b*.6))
+				box(m.x-7,m.y+2,14,3,Color(INK,b*.6))
+	if not game.near.is_empty() and game.mode=="play":
 		var at: Vector2 = game.world.player.get_global_transform_with_canvas().origin-Vector2(0,30+roundf(sin(t*4)))
 		for i in 3: box(at.x-4+i*3,at.y,2,2,INK)
 
@@ -230,6 +293,10 @@ func icon(id: String, c: Vector2, ink: Color) -> void:
 		"cup":
 			box(x-4,y-2,8,7,ink)
 			box(x-3,y-1,6,2,Color(.35,.2,.14,ink.a))
+		"pearl":
+			canvas.draw_circle(c,5,ink)
+			box(x-3,y-3,2,2,Color(1,1,1,ink.a))
+			canvas.draw_arc(c,7,0,TAU,20,Color(.7,1,1,ink.a*.5),1)
 		"shell":
 			for i in 5: canvas.draw_line(c+Vector2(0,5),c+Vector2(-7+i*3.5,-5+absf(i-2)*1.5),ink,1)
 
@@ -246,7 +313,7 @@ func _title() -> void:
 			box(x+8,150-h+8,5,7,Color(1,.82,.45,.7+.2*sin(t+i)))
 		for i in 30: box(fposmod(i*53+t*3,384),fposmod(i*31-t*6,216),1,1,Color(.8,1,1,.4))
 	else:
-		_shore()
+		shore(canvas,t,0)
 		if ending=="alone":
 			box(246,166,3,8,Color("f4efe3"))
 			box(247,163,1,2,Color("a86f52"))
@@ -254,50 +321,62 @@ func _title() -> void:
 		if shore_figure:
 			box(116,142,3,9,Color("23202a"))
 			box(117,139,1,3,Color("23202a"))
-	var title := "THE RED ISLAND"
-	var width := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
-	canvas.draw_set_transform(Vector2(192-width,30),0,Vector2(2,2))
-	canvas.draw_string(font,Vector2(1,18),title,HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color(0,0,0,.35))
-	canvas.draw_string(font,Vector2(0,17),title,HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)
-	canvas.draw_set_transform(Vector2.ZERO)
+	name_on(canvas,9 if game.save.data.nameless else 0)
 	if fmod(t,2.2)<1.5: box(190,196,4,4,INK)
 	if game.test_build(): box(368,204,4,4,Color(1,1,1,.3))
 
 ## The shore at the end of the day, and the village black against it.
-func _shore() -> void:
-	for row in 24: box(0,row*5,384,5,Color("3a3050").lerp(Color("f0a86e"),row/23.0))
-	for i in 24: box(i*97%384,i*13%46,1,1,Color(1,.95,.85,.25+.25*sin(t*.8+i)))
-	canvas.draw_circle(Vector2(278,104),17,Color("ffd9a0"))
-	box(0,110,384,42,Color("2f5a66"))
-	for i in 9: box(278-14+sin(t*1.3+i)*4,112+i*4,28-i*2,1,Color(1,.82,.55,.55-i*.05))
-	for i in 34: box(fposmod(i*47+sin(t*.5+i)*5,384),114+i*13%36,5+i%7,1,Color(1,.9,.75,.14+.1*sin(t+i)))
+func shore(on: CanvasItem, t: float, late: int) -> void:
+	var box := func(x: float, y: float, w: float, h: float, colour: Color) -> void: on.draw_rect(Rect2(x,y,w,h),colour)
+	var sun := 104.0+late*7
+	for row in 24: box.call(0,row*5,384,5,Color("3a3050").lerp(Color("f0a86e"),row/23.0).darkened(late*.17))
+	for i in 24: box.call(i*97%384,i*13%46,1,1,Color(1,.95,.85,.25+.25*sin(t*.8+i)))
+	on.draw_circle(Vector2(278,sun),17,Color("ffd9a0"))
+	box.call(0,110,384,42,Color("2f5a66"))
+	for i in 9: box.call(278-14+sin(t*1.3+i)*4,112+i*4,28-i*2,1,Color(1,.82,.55,.55-i*.05))
+	for i in 34: box.call(fposmod(i*47+sin(t*.5+i)*5,384),114+i*13%36,5+i%7,1,Color(1,.9,.75,.14+.1*sin(t+i)))
 	# Houses, a watchtower, palms.
 	var dark := Color("2a1c24")
-	for house in [[0,96,30,16],[28,88,22,24],[54,98,34,14],[118,94,26,18]]: box(house[0],house[1],house[2],house[3],dark)
-	box(92,66,20,46,dark)
-	for i in 4: box(92+i*6,62,3,4,dark)
-	box(100,80,4,6,Color(1,.8,.45,.55+.25*sin(t*.7)))
+	for house in [[0,96,30,16],[28,88,22,24],[54,98,34,14],[118,94,26,18]]: box.call(house[0],house[1],house[2],house[3],dark)
+	box.call(92,66,20,46,dark)
+	for i in 4: box.call(92+i*6,62,3,4,dark)
+	box.call(100,80,4,6,Color(1,.8,.45,.55+.25*sin(t*.7)))
 	for palm in [[16,58,1],[140,70,-1],[154,84,1]]:
 		var top := Vector2(palm[0],palm[1])
-		canvas.draw_line(Vector2(palm[0]-palm[2]*4,112),top,dark,2)
+		on.draw_line(Vector2(palm[0]-palm[2]*4,112),top,dark,2)
 		for leaf in 7:
 			var angle := PI+leaf*PI/6
 			var tip := top+Vector2(cos(angle)*17,sin(angle)*8+5+sin(t*.9+leaf))
-			canvas.draw_line(top,top.lerp(tip,.5)-Vector2(0,4),dark,2)
-			canvas.draw_line(top.lerp(tip,.5)-Vector2(0,4),tip,dark,1)
-	box(0,112,160,4,dark)
+			on.draw_line(top,top.lerp(tip,.5)-Vector2(0,4),dark,2)
+			on.draw_line(top.lerp(tip,.5)-Vector2(0,4),tip,dark,1)
+	box.call(0,112,160,4,dark)
 	# A boat that has not moved.
-	canvas.draw_colored_polygon(PackedVector2Array([Vector2(322,128),Vector2(368,128),Vector2(358,136),Vector2(330,136)]),dark)
-	box(344,100,1,28,dark)
-	box(0,150,384,66,Color("b98a66"))
-	for i in 90: box(i*73%384,154+i*29%60,3,1,Color("a47656"))
-	for i in 3: box(0,150+i*3+roundf(sin(t*.9+i)*2),384,1,Color(1,.93,.84,.5-i*.14))
+	on.draw_colored_polygon(PackedVector2Array([Vector2(322,128),Vector2(368,128),Vector2(358,136),Vector2(330,136)]),dark)
+	box.call(344,100,1,28,dark)
+	box.call(0,150,384,66,Color("b98a66"))
+	for i in 90: box.call(i*73%384,154+i*29%60,3,1,Color("a47656"))
+	for i in 3: box.call(0,150+i*3+roundf(sin(t*.9+i)*2),384,1,Color(1,.93,.84,.5-i*.14))
 	# One line of small footprints going in.
-	for i in 8: box(208+i*3+(i%2)*4,208-i*7,2,3,Color(.35,.22,.18,.5))
+	for i in 8: box.call(208+i*3+(i%2)*4,208-i*7,2,3,Color(.35,.22,.18,.5))
+
+## The only words there are.
+func name_on(on: CanvasItem, gone: int) -> void:
+	var title := "THE RED ISLAND"
+	var width := font.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+	on.draw_set_transform(Vector2(192-width,30),0,Vector2(2,2))
+	var x := 0.0
+	for i in title.length():
+		var letter := title[i]
+		var kept := (i*5+2)%14>=gone*3
+		if kept and letter!=" ":
+			on.draw_string(font,Vector2(x+1,18),letter,HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color(0,0,0,.35))
+			on.draw_string(font,Vector2(x,17),letter,HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)
+		x += font.get_string_size(letter,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+	on.draw_set_transform(Vector2.ZERO)
 
 func _menu_draw() -> void:
 	box(0,0,384,216,Color(0,0,0,.6))
-	for i in 5:
+	for i in 6:
 		var r: Rect2 = MENU_ROW[i]
 		box(r.position.x,r.position.y,32,32,Color(1,1,1,.2 if i==pick else .06))
 		var c := r.get_center()
@@ -312,6 +391,13 @@ func _menu_draw() -> void:
 				for corner in [Vector2(-9,-7),Vector2(3,-7),Vector2(-9,5),Vector2(3,5)]: box(c.x+corner.x,c.y+corner.y,6,2,INK)
 				for corner in [Vector2(-9,-7),Vector2(7,-7),Vector2(-9,1),Vector2(7,1)]: box(c.x+corner.x,c.y+corner.y,2,6,INK)
 			4:
+				# A picture that keeps still.
+				canvas.draw_rect(Rect2(c.x-9,c.y-7,18,14),INK,false,1)
+				if game.settings.values.calm:
+					for k in 3: box(c.x-6,c.y-4+k*3,12,1,INK)
+				else:
+					for k in 14: box(c.x-7+(k*5)%14,c.y-5+(k*7+int(t*20))%10,2,1,INK)
+			5:
 				var ink := Color("e8705c") if _confirm>0 else INK
 				canvas.draw_arc(c,8,.6,TAU-.4,24,ink,2)
 				canvas.draw_colored_polygon(PackedVector2Array([c+Vector2(3,-9),c+Vector2(11,-6),c+Vector2(5,-1)]),ink)
@@ -320,8 +406,9 @@ func _menu_draw() -> void:
 
 func _test_draw() -> void:
 	box(0,0,384,216,Color(0,0,0,.88))
-	for i in TESTS.size():
-		var at := Vector2(10+(192 if i>=11 else 0),12+(i%11)*17)
+	var page := pick/22*22
+	for i in range(page,mini(page+22,TESTS.size())):
+		var at := Vector2(10+(192 if i-page>=11 else 0),12+((i-page)%11)*17)
 		if i==pick: box(at.x-4,at.y,184,16,Color(1,1,1,.18))
 		canvas.draw_string(font,at+Vector2(0,13),TESTS[i][1],HORIZONTAL_ALIGNMENT_LEFT,-1,17,INK)
 

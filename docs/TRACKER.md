@@ -1,15 +1,20 @@
-# Direction and progress, version 0.4
+# Direction and progress, version 0.5
 
 **Contains spoilers.** [The design](DESIGN.md) holds what the game is.
 
 | Work | State |
 | --- | --- |
-| Title, menu, saving, both endings, question-mark credits | Done, played by the test |
-| Eight dream worlds, the village below, ten things, seven rare events | Done, played by the test |
-| Test menu for rare events, worlds and endings | Done |
+| Reaching a dream without knowing how | Done. The day ends by itself, 75 seconds at the longest the first time |
+| Eleven joined dream worlds, the village below, the shore after an ending | Done, every door and find walked to by the test |
+| Eleven things, each with two effects; seven rare events; sixteen changes by day and seven by night | Done, played by the test |
+| One old man; Umm Al Duwais, Himarat Al Gayla, Bu Darya | Done |
+| Both endings, and an island that goes on changed | Done |
+| Less flicker (menu), symbols that leave the screen when still | Done |
 | Web export with keys and touch | Done, in an emulated browser only |
-| Store builds, trailer | Builds not rerun for 0.4.0. No trailer |
-| Sound | Synthesized, and unheard by any person |
-| Real phone, real controller, people playing | Not done |
+| Desktop, Xcode project and test-signed Android builds | Built. Only Linux was started |
+| Trailer and store screenshots | Done, from the running game |
+| Sound | Synthesized. Levels and loops measured, unheard by the maker |
+| Changing the buttons, Steam achievements, a real demo cut | Not done |
+| Real phone, real controller, people playing, an Emirati reader | Not done |
 
-**What would most raise it:** watching a few people play in silence (can they work out any rule?), a listen on headphones, richer art for the dream worlds, which are simpler than the village, more to find in each, and an Emirati reader.
+**What would most raise it now:** five people playing in silence while somebody watches, a listen on headphones, and more to do in each world once its thing is found.

@@ -12,7 +12,7 @@ Build a wordless, eerie, fictional island drawn from the traditional coastal vil
 
 ## Permanent continuity rules
 
-The village architecture, houses, interiors and artwork are the permanent foundation, and so is the wordless game of version 0.4.0. Develop incrementally. Never restart or replace them with generated content, and avoid duplicate architecture. Preserve movement, mobile controls, interaction, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
+The village architecture, houses, interiors and artwork are the permanent foundation, and so is the wordless game since version 0.4.0. Develop incrementally. Never restart or replace them with generated content, and avoid duplicate architecture. Preserve movement, mobile controls, interaction, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
 
 Check the branch and working tree before editing. Make a Git checkpoint before significant changes. Preserve uncommitted developer work, using a separate branch or worktree if needed. Never use destructive Git commands to solve ordinary development problems. Obtain approval before merging or publishing.
 

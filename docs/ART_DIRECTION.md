@@ -43,4 +43,4 @@ The home reuses the modest dates compound. A small woven threshold identifies it
 
 ## Dreams
 
-Dream worlds are drawn in code by `scripts/island/places/`, one strong idea each, at the same pixel size. Big things may be enlarged whole. Lamplight is never tinted. Leave the mosque lit, closed and unaltered.
+Dream worlds are laid out by `scripts/island/places/` from the seamless ground and objects in `assets/dream/`, one strong idea and one ground each, at the same pixel size. Darkness is a soft-edged pool, coloured, never plain black. Big things may be enlarged whole. Lamplight is never tinted. Leave the mosque lit, closed and unaltered.

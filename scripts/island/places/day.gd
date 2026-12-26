@@ -3,7 +3,7 @@ extends "res://scripts/island/place.gd"
 const TV := Vector2(192,92)
 const SILL := {"lamp":"e2bd68","wet":"5f8a92","small":"c9a57a","cloth":"f4efe3","static":"9aa0a6","donkey":"d9a94e","shadow":"2c2630","perfume":"d9788c","cup":"f3ead6","shell":"e8b9a0","pearl":"ffffff"}
 ## What can be different today, and where. Two of these a day, from the second day on.
-const TODAY := {"chairs":"village","tvbeach":"village","second":"village","dhowlight":"village","gathered":"village","hanging":"dates","coffee":"dates_family","longlegs":"village","flowers":"dates","head":"village","tracks":"village","openchest":"dates_sleep","sleeper":"guest_sleep","guests":"merchant_majlis","jars":"dates","firepit":"village"}
+const TODAY := {"chairs":"village","tvbeach":"village","second":"village","dhowlight":"village","gathered":"village","hanging":"dates","coffee":"dates_family","longlegs":"village","flowers":"dates","head":"village","tracks":"village","openchest":"dates_sleep","sleeper":"guest_sleep","guests":"merchant_majlis","jars":"dates","firepit":"village","tall":"village"}
 var man: Sprite2D
 var woman: Sprite2D
 var beast: Sprite2D
@@ -33,6 +33,14 @@ func furnish() -> void:
 			if game.roll("guest"):
 				woman = person("woman_red",Vector2(236,104),0)
 				woman.self_modulate = Color(1.15,.82,.9)
+			if data.lost!="":
+				# Dropped in the night, or chewed.
+				thing("lost",Vector2(172,132),func():
+					game.take(data.lost)
+					drop("lost"),18)
+			if game.did("wed"): sprite("dream/chair",Vector2(270,124))
+			if game.did("ate"): sprite("furniture/rope",Vector2(120,140))
+			if "home" in game.news: sprite("dream/cup",Vector2(166,108))
 			if today("openchest"): sprite("home/mandoos_open",Vector2(218,96))
 			if data.caught: sprite("dream/flowers",Vector2(168,112))
 			if data.ending=="alone": seated("man_elder",Vector2(236,128),3) if data.nights==data.ended else sprite("dream/cup",Vector2(236,126))
@@ -69,6 +77,8 @@ func _village(data: Dictionary) -> void:
 	elif data.nights>=1 and (data.nights<4 or randf()<.35):
 		# Far off, and gone before you are near enough to be sure.
 		man = person("man_elder",[Vector2(700,622),Vector2(560,250),Vector2(300,600),Vector2(690,240)][data.nights%4],3)
+	_neighbours(data)
+	if today("tall"): tall = sprite("dream/goat",Vector2(560,330),4,1,Vector2i(3,0))
 	if today("chairs"):
 		for i in 7: sprite("dream/chair",Vector2(560+i*17,585))
 	if today("tvbeach"): television(Vector2(690,590))
@@ -85,8 +95,34 @@ func _village(data: Dictionary) -> void:
 			if world.read_zone("village").solids.any(func(s): return Rect2(s[0],s[1],s[2],s[3]).grow(6).has_point(at)): continue
 			person(arts[i%8],at,3)
 
+var tall: Sprite2D
+var folks: Array = []
+const SPOTS := [Vector2(372,232),Vector2(560,470),Vector2(470,250),Vector2(600,560),Vector2(290,470),Vector2(480,400),Vector2(640,430),Vector2(400,480),Vector2(330,330),Vector2(540,250),Vector2(620,330),Vector2(440,560)]
+
+## Whoever you brought back is about, doing nothing in particular. If you pulled the rope, they know.
+func _neighbours(data: Dictionary) -> void:
+	var walls: Array = world.read_zone("village").solids
+	for i in data.home.size():
+		var at: Vector2 = SPOTS[game.SOULS.keys().find(data.home[i])]
+		for step in 40:
+			var there := at+Vector2.from_angle(step*2.4)*step*3
+			if walls.any(func(s): return Rect2(s[0],s[1],s[2],s[3]).grow(9).has_point(there)): continue
+			at = there.round()
+			break
+		var one := person(game.SOULS[data.home[i]][0],at,(i+data.nights)%4)
+		folks.append(one)
+		thing("folk%d" % i,at,func(): game.sfx("frag_%d" % (i%5),-9),24)
+
 func tick(delta: float) -> void:
 	var at := me()
+	for one: Sprite2D in folks:
+		if at.distance_to(one.position)<46: one.frame_coords.y = way_to(one.position,at) if not game.did("pulled") else way_to(at,one.position)
+	if is_instance_valid(tall):
+		if seen(tall.position-Vector2(0,60),30): hush = maxf(hush,.8)
+		look.y = move_toward(look.y,-112.0*smoothstep(240,130,at.distance_to(tall.position)),delta*60)
+		tall.flip_h = at.x<tall.position.x
+		if at.distance_to(tall.position)<84: tall.queue_free()
+	elif look.y<0: look.y = move_toward(look.y,0,delta*60)
 	if world.zone_id=="dates_family":
 		game.sound.static_level = clampf(1.0-at.distance_to(TV)/140.0,.1,1)
 	if is_instance_valid(woman):
@@ -124,6 +160,42 @@ func _yourself(delta: float, at: Vector2) -> void:
 	if _running:
 		double_you.y -= 90*delta
 		if not seen(double_you,20): double_you = Vector2.INF
+
+func _news(on: Node2D) -> void:
+	# What you brought up tonight still shines a little.
+	for i in game.save.data.items.size():
+		if game.save.data.items[i] in game.news: halo(on,Vector2(112+i*13,66),16+sin(t*2)*3,Color(1,.9,.6,.8))
+	if "home" in game.news: halo(on,Vector2(166,104),14+sin(t*2)*2,Color(1,.9,.6,.6))
+	if game.save.data.lost!="":
+		game.hud.box_on(on,game.save.data.lost,Vector2(172,130))
+		halo(on,Vector2(172,130),15,Color(1,.95,.8,.3+.2*sin(t*3)))
+	# Somebody is asleep in the other bed, until you go and look.
+	_shape = move_toward(_shape,0.0 if me().distance_to(Vector2(235,104))<44 else 1.0,.02 if me().distance_to(Vector2(235,104))<44 else .0)
+	if (game.save.data.nights==0 or game.save.data.nights%5==3) and _shape>0:
+		var h := roundf((7+sin(t*1.4)*1.6)*_shape)
+		box(217,109-h,36,h,Color("a88a50"),on)
+		box(219,108-h,32,2,Color("c7a766"),on)
+		box(217,109,36,1,Color("7d6338"),on)
+var _shape := 1.0
+
+## The old man, and over him a picture of the kind of thing that has not happened yet.
+func _wish(on: Node2D, at: Vector2, a: float) -> void:
+	var ink := Color(1,.95,.85,a)
+	on.draw_circle(at,10,Color(0,0,0,.4*a))
+	match game.missing():
+		"home":
+			box(at.x-2,at.y-6,5,4,ink,on)
+			box(at.x-4,at.y-1,9,7,ink,on)
+		"sat":
+			box(at.x-1,at.y-2,2,8,ink,on)
+			for i in 5: box(at.x-6+i*3,at.y-5+absi(i-2),2,3,Color(.6,.85,.5,a),on)
+		"stairs":
+			for i in 4: box(at.x-6+i*3,at.y+4-i*3,3,2+i*3,ink,on)
+		"flat":
+			on.draw_rect(Rect2(at.x-6,at.y-5,12,10),ink,false,1)
+			for i in 8: box(at.x-4+i*5%8,at.y-3+i*3%6,1,1,ink,on)
+		"items":
+			for i in 3: box(at.x-6+i*5,at.y-2,3,5,ink if i<2 else Color(1,1,1,.25*a),on)
 
 func paint() -> void:
 	var data: Dictionary = game.save.data
@@ -172,7 +244,9 @@ func paint() -> void:
 			box(693,615,3,1,"fff3d8")
 
 func glow(on: Node2D) -> void:
+	if world.zone_id=="dates_sleep": _news(on)
 	if world.zone_id!="village": return
+	if is_instance_valid(man) and not game.ready_to_end(): _wish(on,man.position-Vector2(0,34),man.modulate.a)
 	if today("dhowlight"):
 		for i in 4: on.draw_circle(Vector2(742,486),5+i*9+sin(t*4+i),Color(1,.75,.4,.1))
 	# When it gets dark there is one lit door, and it is yours.

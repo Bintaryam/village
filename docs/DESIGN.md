@@ -1,10 +1,12 @@
 # Design (spoils everything)
 
-Version 0.5.1. Never ship this file or quote it in the game or a store page.
+Version 1.0.0. Never ship this file or quote it in the game or a store page.
 
 ## The idea
 
 A wordless island that appears with no explanation. The player is a child in a white kandura whose face is never clear. By day the village is empty. By night the dream is elsewhere. Nobody says anything, nothing is written, and nothing is explained. The feelings wanted are eeriness, fear, sadness, peace and homesickness. Fear comes from wrongness: no jump scares, gore, weapons or chases.
+
+**What it is about, never said.** The old man is the child, grown old, asleep in a flat in a city, dreaming of the village he left. It is empty by day because only what he remembers is in it. Each dream holds one person he has lost. Bringing them home fills the village.
 
 **Rules, learned by doing:** standing still matters. Looking away matters. What you carry changes you. Where you fall asleep matters.
 
@@ -44,6 +46,26 @@ Every world has several doors. A door is lit in the colour of where it leads, an
 
 The shell waits on the day beach from the second night.
 
+| Palms | Trunks with no tops. One of them is a very tall man with a goat's face, from the saying about the height of a palm and the mind of a goat. He copies you a moment late, and eats whatever you hold | |
+| Wedding | Everything set out, nobody there. Guests appear when you look away. Sit on the bride and groom's seat and all of them come, and the lights go out | |
+| City | Years later. Windows go dark as you pass. The old man walks ahead to his own door | Opens through the majlis television, or a hidden door in the palms, once three people are home |
+| His room | The first room again: two beds, a cup, light on the floor. Your things, old, on a shelf. Photographs of whoever came home. The mirror shows an old man. Stand by the bed and he opens his eyes | The realisation |
+| Inside the credits | Touch the question marks and they are people | A door |
+| The last morning | The village, by day, with everybody in it. Go in at your own door | The complete title |
+
+**Twelve people.** One in each dream, standing with their back to you, dim. Close to them, a picture shows what they want. Hold it and stand still. They turn, walk off, and by day they live in the village.
+
+| Dream | Wants | Dream | Wants |
+| --- | --- | --- | --- |
+| Sea | Shell | Sky | Pearl |
+| White | Static | Dhow | Shadow |
+| Majlis | Cup | Lanes | Bell |
+| Desert | Wet feet | Garden | Flowers |
+| Noon | White cloth | Palms | Lamp, which he will eat if he can |
+| Washing | Small | Wedding | Cup |
+
+**The island remembers.** Pull the rope for Bu Darya and people turn their backs by day. Eat the falcon, sit at the wedding, or be caught, and something of it is in your room. Caught or robbed, you lose what you held, and it is on the floor by your bed.
+
 **The old man.** One man, the same one everywhere. Always further off, always with his back to you, beside something not yet found. He leaves when you come close. Each sighting plays one piece of a tune. The whole tune is heard in the garden and at the end.
 
 **Hints without words.** Undiscovered things glint, even at the edge of the picture. What only comes to somebody who stands still draws a ring that closes round you as you do. A door that needs something shows a picture of it. Keys are drawn beside what they do.
@@ -59,7 +81,7 @@ The shell waits on the day beach from the second night.
 | White cloth | The crowd ignores you | Everyone else in white stands round you |
 | Static | Passes doors of static | You come out somewhere you have not been |
 | Cup | You are joined at the fire | Somebody sits with you |
-| Bell (saved as `donkey`) | Faster. The sixth cannot come near | A line of light runs toward a door not yet opened |
+| Bell (saved as `donkey`) | You ride a donkey, faster. The sixth cannot come near | A line of light runs toward a door not yet opened |
 | Perfume | Petals fall behind you. Brings her | Flowers grow |
 | Shadow | Walks towards what is lost | |
 | Shell | Knocks faster the closer you are | A piece of the tune. On the dhow, he comes to listen |
@@ -71,7 +93,7 @@ The shell waits on the day beach from the second night.
 
 ## What changes
 
-Sixteen things may be different by day, two or three at a time, unseen ones first: chairs on the beach, a television in the surf, another child running off, a head in the water. Seven more happen in dreams. The rare events are below. All are recorded and all have a test trigger, or are forced by the test.
+Seventeen things may be different by day, two or three at a time, unseen ones first: chairs on the beach, a television in the surf, another child running off, a head in the water. Eight more happen in dreams, among them a falcon being grilled at the fire: whoever does not know the falcon, grills it. The rare events are below. All are recorded and all have a test trigger, or are forced by the test.
 
 | Rare event | Chance |
 | --- | --- |
@@ -85,7 +107,11 @@ Sixteen things may be different by day, two or three at a time, unseen ones firs
 
 ## Ending
 
-After the top of the stairs, sitting beside the old man, and any seven things, the day stops at sunset and he stands on the beach. He walks into the sea and waits. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. The credits are only question marks.
+After the top of the stairs, sitting beside the old man, his room, five people home, and any seven things, the day stops at sunset and he stands on the beach. He walks into the sea and waits. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. On the seat, the child and the old man change places. The credits are the title and then only question marks, and pressing one goes inside them.
+
+By day the old man far off has a picture over him of the kind of thing still missing.
+
+**Titles.** A different picture for: not finished, stayed, went back, and complete (through the credits). Starting again is asked twice and keeps the title.
 
 It then goes on, changed. After staying, the village above is the colour of water and the people are in it. After leaving, the birds are back and his cup is on your floor. It can end again after three more nights, the other way.
 

@@ -1,5 +1,9 @@
 # Asset provenance
 
+## Version 1.0.0
+
+All original, drawn or synthesized here with Python, Pillow and NumPy. `last_art.py` draws the tall man, the spit, the sleeper, `npc/woman_black.png` (from this project's own sheet) and every seated figure again without seams; run it after `playtest_art.py`. `last_audio.py` makes the beds `grove`, `wedding`, `city` and `flat`. The new places and titles are drawn in code. `store_art.py` puts the tall man and the child into the store pictures; `tools/trailer.gd` films the trailer and, with `stills=`, the screenshots.
+
 ## Version 0.5.1
 
 `playtest_art.py` redraws `seated_*`, `child_rest` and adds `child_small`, `child_rest_small`, `washing_*` and `bu_darya`, all from this project's own sheets or drawn with Pillow. `bed_washing` now comes from `island_more_audio.py`.

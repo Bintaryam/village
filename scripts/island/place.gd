@@ -1,7 +1,9 @@
 extends Node2D
 ## One place. A subclass says how big it is, paints it, and says what can happen there.
 ## What is shared by all of them lives here: doors, distant lights, the old man, and what each carried thing does.
-const HUES := {"sea":"6fc6d4","white":"fffdf4","majlis":"e0604e","desert":"f2a04c","noon":"fff09c","washing":"a9cbe6","sky":"8a86ee","stairs":"9dbcff","boat":"46a39a","alley":"dba45c","garden":"86d072","shore":"f0a86e","deep":"ffd98c"}
+const HUES := {"sea":"6fc6d4","white":"fffdf4","majlis":"e0604e","desert":"f2a04c","noon":"fff09c","washing":"a9cbe6","sky":"8a86ee","stairs":"9dbcff","boat":"46a39a","alley":"dba45c","garden":"86d072","shore":"f0a86e","deep":"ffd98c","grove":"5f9a86","wedding":"f58fb0","city":"c4d4e6","flat":"b8c8dc","marks":"fff3d8","morning":"ffe2a0"}
+## A mark over each door, so that no two are told apart by colour alone.
+const MARKS := {"sea":"..... .#.#. #.#.# ..... #####","white":".###. #...# #...# #...# .###.","majlis":"##### #...# #...# #...# #####","desert":"..#.. ..#.. .#.#. .#.#. #####","noon":"#.#.# .###. ##### .###. #.#.#","washing":"##### .#.#. .#.#. .#.#. .....","sky":"##### .#.#. .#.#. ..#.. ..#..","stairs":"....# ...## ..### .#### #####","boat":"..#.. ..##. ..#.. ##### .###.","alley":"..#.. ..#.. ##### ..#.. ..#..","garden":"..#.. .###. ##### ..#.. ..#..","shore":"..... .###. ##### ..... #####","grove":"#.#.# #.#.# #.#.# #.#.# #.#.#","wedding":"#...# ..#.. #...# ..#.. #...#","city":"..##. #.##. ##### ##### #####","flat":"##### #.#.# ##### #.#.# #####"}
 const FOLK := ["man_white","woman_blue","man_elder","woman_red","man_sand","woman_olive","boy_cream","woman_green"]
 var game: Node
 var world: Node2D
@@ -50,6 +52,55 @@ func over(_on: Node2D) -> void: pass
 func glow(_on: Node2D) -> void: pass
 ## Where something still waits to be found. The shell, the shadow and the old man all go by this.
 func secrets() -> Array: return []
+## Those, and whoever could be brought home with what you have by now.
+func waiting() -> Array:
+	return secrets()+([soul_one.position] if is_instance_valid(soul_one) and not _freed and game.has(game.SOULS[game.place_id()][1]) else [])
+
+# ---- one person, lost here, who wants one thing
+
+var soul_one: Sprite2D
+var _freed := false
+func soul(at: Vector2) -> void:
+	var id: String = game.place_id()
+	if id in game.save.data.home: return
+	soul_one = person(game.SOULS[id][0],at,3)
+	soul_one.self_modulate = Color(.55,.6,.78)
+
+func _soul_tick(delta: float) -> void:
+	if not is_instance_valid(soul_one): return
+	var at := me()
+	var gap := at.distance_to(soul_one.position)
+	if _freed:
+		soul_one.position.y -= delta*20
+		soul_one.frame_coords = Vector2i([1,2,3,2][int(t*6)%4],3)
+		soul_one.modulate.a -= delta*.2
+		if soul_one.modulate.a<=0: soul_one.queue_free()
+		return
+	if gap>34 or game.mode!="play":
+		soul_one.frame_coords.y = 3
+		return
+	var need: String = game.SOULS[game.place_id()][1]
+	if not game.holding(need):
+		game.hud.wants(need)
+		return
+	hush = maxf(hush,.6)
+	soul_one.frame_coords.y = way_to(soul_one.position,at)
+	soul_one.self_modulate = Color(.55,.6,.78).lerp(Color.WHITE,clampf(game.still/1.4,0,1))
+	if game.still>1.4:
+		_freed = true
+		game.bring_home(game.place_id())
+
+func mark(on: Node2D, to: String, at: Vector2) -> void:
+	if not MARKS.has(to): return
+	var rows: PackedStringArray = MARKS[to].split(" ")
+	for y in 5:
+		for x in 5:
+			if rows[y][x]=="#":
+				box(at.x-4+x*2,at.y-9+y*2,2,2,Color(.08,.05,.08,.75),on)
+	for y in 5:
+		for x in 5:
+			if rows[y][x]=="#": box(at.x-5+x*2,at.y-10+y*2,2,2,Color(str(HUES[to])).lerp(Color.WHITE,.45),on)
+
 ## Something was just picked up here.
 func found() -> void:
 	if is_instance_valid(elder) and _elder!="leave": _elder = "leave"
@@ -115,7 +166,9 @@ func _way_fill(on: Node2D, to: String, at: Vector2, kind: String) -> void:
 	var hue := Color(str(HUES.get(to,"ffffff")))
 	if kind=="static": noise(on,Rect2(at.x-8,at.y-32,16,31))
 	elif kind=="small": doorway_light(on,at,hue,8,13)
-	else: doorway_light(on,at,hue,16,31)
+	else:
+		doorway_light(on,at,hue,16,31)
+		mark(on,to,at-Vector2(0,42))
 
 func open_way(one: Dictionary) -> bool:
 	match one.kind:
@@ -246,7 +299,7 @@ func _rest_tick(delta: float) -> void:
 	if not game.dreaming or game.place_id()=="deep" or game.mode!="play": return
 	if resting=="wet" and _rest>4.5 and game.place_id()!="sea": game.pass_to("sea",Vector2(690,606))
 	elif resting=="static" and _rest>4:
-		var open: Array = ["white","majlis","desert","noon","washing","sky","boat","alley","garden"].filter(func(one): return one!=game.place_id())
+		var open: Array = ["white","majlis","desert","noon","washing","sky","boat","alley","garden","grove","wedding"].filter(func(one): return one!=game.place_id())
 		var fresh: Array = open.filter(func(one): return not one in game.save.data.seen)
 		if fresh.is_empty(): fresh = open
 		game.pass_to(fresh[randi()%fresh.size()])
@@ -332,7 +385,7 @@ func _carried(delta: float) -> void:
 
 func nearest_secret(from: Vector2) -> Vector2:
 	var best := Vector2.INF
-	for spot: Vector2 in secrets():
+	for spot: Vector2 in waiting():
 		if best==Vector2.INF or from.distance_to(spot)<from.distance_to(best): best = spot
 	return best
 
@@ -369,7 +422,7 @@ func _glints(on: Node2D) -> void:
 	if not game.dreaming or game.mode!="play": return
 	var v := view()
 	var at := me()
-	for goal: Vector2 in secrets():
+	for goal: Vector2 in waiting():
 		var beat := pow(maxf(0,sin(t*2.1+goal.x)),6)
 		var gap := v.get_center().distance_to(goal)
 		var spot := (goal-Vector2(0,10)).clamp(v.position+Vector2(7,7),v.end-Vector2(7,7)).round()
@@ -409,6 +462,11 @@ func _tv_glow(on: Node2D, one: Array) -> void:
 		on.draw_rect(r,Color("4a4f58"))
 		box(r.position.x,r.position.y+14,34,10,"6a6f78",on)
 		folk(on,"",Vector2(r.position.x+17,r.position.y+23),3,.9,false)
+	elif picture=="him":
+		# Somebody very old, asleep, a long way from here.
+		on.draw_rect(r,Color("2a3140"))
+		box(r.position.x+3,r.position.y+12,28,8,"6f7f92",on)
+		on.draw_texture_rect_region(tex("dream/elder_lying"),Rect2(r.position.x+1,r.position.y,32,24),Rect2(0,0,32,24))
 	elif picture=="sea":
 		on.draw_rect(r,Color("2b4650"))
 		for i in 9: box(r.position.x+fposmod(i*13+t*4,28),r.position.y+3+i*2.4,5,1,Color(.7,.9,.95,.5),on)
@@ -431,6 +489,7 @@ func _process(delta: float) -> void:
 		_carried(delta)
 		_rest_tick(delta)
 		_elder_tick(delta)
+		_soul_tick(delta)
 		if game.dreaming and game.mode=="play": _ways_tick()
 	queue_redraw()
 	_over.queue_redraw()

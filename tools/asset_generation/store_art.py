@@ -1,5 +1,5 @@
 """Icons and store pictures. One dusk, painted at any shape: the village dark on top, lit underneath, and a rope going down.
-Everything here is what the title screen already shows, so it gives nothing away.
+One thing in it should not be there. Nothing else is given away.
 Usage: store_art.py path/to/handjet.ttf"""
 import math, random, sys
 from pathlib import Path
@@ -69,6 +69,19 @@ def rope(im, x, top, k=1):
         d.rectangle((px, y, px + k, y + k - 1), "#e3c591" if (y // k) % 3 else "#a87d4e"); y += k
 
 
+def tall(im, x, horizon, k):
+    """Somebody very tall is standing in the village. Only the eyes are lit, and the water does not show them."""
+    g = Image.open(ROOT / "assets/dream/goat.png").convert("RGBA").crop((0, 0, 72, 190)); g = g.resize((round(72 * k), round(190 * k)), Image.NEAREST)
+    shape = Image.new("RGBA", g.size, "#2b1420"); shape.putalpha(g.getchannel("A").point(lambda a: 255 if a > 90 else 0)); im.paste(shape, (x, horizon - g.height), shape)
+    d = ImageDraw.Draw(im); e = max(1, round(k * 2))
+    for ex in (27, 39): d.rectangle((x + round(ex * k), horizon - g.height + round(22 * k), x + round((ex + 5) * k), horizon - g.height + round(22 * k) + e - 1), "#ffd268")
+
+
+def child(im, x, y, k):
+    """And somebody small, on the dock, looking at it."""
+    c = Image.open(ROOT / "assets/sprites/child.png").convert("RGBA").crop((0, 72, 16, 96)); c = c.resize((16 * k, 24 * k), Image.NEAREST); im.paste(c, (x, y - 24 * k), c)
+
+
 def words(w, h, lines, k):
     """The title in its own face, one module to one pixel, then doubled."""
     layer = Image.new("RGBA", (w, h)); y = 0
@@ -82,9 +95,12 @@ def words(w, h, lines, k):
     return layer.crop(layer.getbbox())
 
 
-def picture(name, size, scale, horizon, k, left, post=None, title=None, at=None, crop=None):
+def picture(name, size, scale, horizon, k, left, post=None, title=None, at=None, giant=None):
     w, h = math.ceil(size[0] / scale), math.ceil(size[1] / scale); im = dusk(w, h, int(h * horizon), village=k, left=left)
-    if post: rope(im, int(w * post[0]), int(h * post[1]), post[2])
+    if giant: tall(im, int(w * giant[0]), int(h * horizon), giant[1])
+    if post:
+        rope(im, int(w * post[0]), int(h * post[1]), post[2])
+        if giant: child(im, int(w * post[0]) - 34 * post[2], int(h * post[1]) + 34 * post[2], post[2])
     if title:
         t = words(w, h, title[0], title[1]); im.paste(t, (int(w * at[0] - t.width / 2), int(h * at[1])), t)
     out = im.resize((w * scale, h * scale), Image.NEAREST).crop((0, 0, *size)); out.save(ART / f"{name}.png", optimize=True); return out
@@ -108,16 +124,16 @@ def icon(size, n=32):
 
 if __name__ == "__main__":
     full = [("THE", 0), ("RED ISLAND", 1)]; stack = [("THE", 0), ("RED", 1), ("ISLAND", 1)]
-    picture("steam_header_920x430", (920, 430), 2, .56, 1.2, .55, (.80, .60, 1), (full, 3), (.33, .13))
+    picture("steam_header_920x430", (920, 430), 2, .56, 1.2, .55, (.80, .60, 1), (full, 3), (.33, .13), giant=(.70, .50))
     picture("steam_small_462x174", (462, 174), 2, .74, .75, .03, None, (full, 3), (.5, .05))
-    picture("steam_main_1232x706", (1232, 706), 2, .55, 1.6, .45, (.72, .66, 2), (full, 4), (.36, .13))
-    picture("steam_vertical_748x896", (748, 896), 2, .56, 1.6, .20, (.62, .70, 2), (stack, 4), (.5, .08))
-    picture("steam_library_600x900", (600, 900), 2, .56, 1.5, .16, (.62, .72, 2), (stack, 4), (.5, .08))
-    picture("steam_library_header_920x430", (920, 430), 2, .56, 1.2, .55, (.80, .60, 1), (full, 3), (.33, .13))
-    picture("steam_hero_3840x1240", (3840, 1240), 4, .56, 2, .46, (.40, .64, 2))
-    picture("steam_page_background_1438x810", (1438, 810), 2, .56, 1.6, .45)
+    picture("steam_main_1232x706", (1232, 706), 2, .55, 1.6, .45, (.72, .66, 2), (full, 4), (.36, .13), giant=(.70, .82))
+    picture("steam_vertical_748x896", (748, 896), 2, .56, 1.6, .20, (.62, .70, 2), (stack, 4), (.5, .08), giant=(.58, .44))
+    picture("steam_library_600x900", (600, 900), 2, .56, 1.5, .16, (.62, .72, 2), (stack, 4), (.5, .08), giant=(.58, .44))
+    picture("steam_library_header_920x430", (920, 430), 2, .56, 1.2, .55, (.80, .60, 1), (full, 3), (.33, .13), giant=(.70, .50))
+    picture("steam_hero_3840x1240", (3840, 1240), 4, .56, 2, .46, (.40, .64, 2), giant=(.68, .70))
+    picture("steam_page_background_1438x810", (1438, 810), 2, .56, 1.6, .45, giant=(.74, .80))
     logo = words(320, 180, full, 5); logo.resize((logo.width * 4, logo.height * 4), Image.NEAREST).save(ART / "steam_logo.png")
-    picture("play_feature_1024x500", (1024, 500), 2, .56, 1.3, .54, (.80, .60, 1), (full, 3), (.33, .16))
+    picture("play_feature_1024x500", (1024, 500), 2, .56, 1.3, .54, (.80, .60, 1), (full, 3), (.33, .16), giant=(.72, .56))
     icon(1024).save(ICONS / "icon_1024.png"); icon(512).save(ICONS / "icon_512.png"); icon(256).save(ROOT / "assets/icon.png")
     icon(192).save(ICONS / "android_192.png"); icon(256).save(ICONS / "windows.ico", sizes=[(n, n) for n in (16, 32, 48, 64, 128, 256)])
     # Android's adaptive icon: the picture stays inside the middle two thirds.

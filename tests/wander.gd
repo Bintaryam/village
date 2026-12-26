@@ -57,6 +57,8 @@ func watch() -> void:
 	for id in game.save.data.rare: note("rare "+id)
 	if game.save.data.ending!="": note("ending "+game.save.data.ending)
 	if game.save.data.stairs: note("top of the stairs")
+	for id in game.save.data.home: note("home "+id)
+	if game.save.data.flat: note("HIS ROOM")
 	if game.save.data.sat: note("sat beside him")
 	if game.save.data.caught: note("caught")
 	if game.ready_to_end(): note("ready to end")
@@ -92,6 +94,14 @@ func think() -> void:
 	if game.dreaming and game.still>.3 and game.still<9 and place.patient.any(func(p): return p in place.secrets() and p.distance_to(me)<100) and holds:
 		release()
 		return
+	# Somebody wants something, and a picture says what.
+	if is_instance_valid(place.soul_one) and not place._freed and place.soul_one.position.distance_to(me)<34:
+		var need: String = game.SOULS[game.place_id()][1]
+		release()
+		if game.has(need) and game.holding(need): return
+		if game.has(need) and randf()<.05:
+			key(KEY_J)
+			return
 	if game.sitting:
 		if game.still<randf_range(5,14): return
 		goal = Vector2.INF
@@ -133,7 +143,7 @@ func choose(place: Node2D, me: Vector2) -> void:
 	for one: Dictionary in place.ways:
 		if one.kind!="hidden" or game.holding("lamp"):
 			if room.has_point(one.at) or randf()<.4: options.append([one.at+Vector2(0,2),3 if not known.has("world "+one.to) else 1])
-	for at: Vector2 in place.secrets():
+	for at: Vector2 in place.waiting():
 		# A glint at the edge of the picture counts as seen, but is easier to miss.
 		if room.has_point(at): options.append([at+Vector2(0,8),6])
 		elif at.distance_to(me)<760: options.append([at+Vector2(0,8),2])
@@ -146,6 +156,7 @@ func choose(place: Node2D, me: Vector2) -> void:
 	if "_doors" in place:
 		for one: Dictionary in place._doors:
 			if place._lit.has(one.key) and room.has_point(one.at): options.append([one.at+Vector2(0,3),3])
+	if is_instance_valid(place.soul_one) and not place._freed and room.has_point(place.soul_one.position): options.append([place.soul_one.position+Vector2(0,16),6 if game.has(game.SOULS[game.place_id()][1]) else 1])
 	if is_instance_valid(place.elder) and room.has_point(place.elder.position): options.append([place.elder.position+Vector2(0,14),5])
 	for i in 3: options.append([me+Vector2.from_angle(randf()*TAU)*randf_range(60,240),1])
 	var total := 0

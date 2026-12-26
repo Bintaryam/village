@@ -16,6 +16,14 @@ Version 0.1.0 was made under a full creative and technical approval from the cre
 | CONFIRMED CANON | Bu Darya joins Umm Al Duwais and Himarat Al Gayla. All three stay separate and unnamed in play. | Creative director. |
 | PROPOSED IDEA | The island goes on, changed, after an ending. | The director was not sure. Built this way so far. |
 | APPROVED DESIGN DIRECTION | Controls are shown as single keys and little pictures. No other text in play. | Creative director, 0.5.0 playtest: "people sort of need to know the controls". |
+| CONFIRMED CANON | The old man is the child, grown old. | Creative director: "It feels right." Whether he is dying was left open. |
+| APPROVED DESIGN DIRECTION | 1.0: a very tall man with a goat's face; a falcon grilled at the fire, rarely. Both from proverbs. | Creative director. |
+| APPROVED DESIGN DIRECTION | The bell lets the child ride a donkey. | Creative director, in place of turning into one. |
+| APPROVED DESIGN DIRECTION | The island reacts to how each person played. | Creative director. |
+| APPROVED DESIGN DIRECTION | Start menu, restart asked twice, a different title after finishing, the title in the credits, and one last world inside them. | Creative director. |
+| APPROVED DESIGN DIRECTION | Twelve lost people, a wedding with nobody at it, a city and the old man's room. | Built under "you do you"; not yet played by the director. |
+| APPROVED DESIGN DIRECTION | A finished game: after release, fixes only. | Recommended to the director, who asked for the full game. |
+| INTENTIONALLY AMBIGUOUS | Whether he is asleep, dying or dead, and which outcome is the good one. | The director did not want to say. |
 | REJECTED | The child turning into a donkey. Walking with the donkeys now gives a bell. | Creative director: it ties Emirati culture to donkeys. |
 | REJECTED | Drums, and synthesized singing. | Creative director. |
 | REJECTED | The story game of 0.1.0 to 0.3.0: dialogue, notebook, four days, four endings. | A story is something the director would write themselves. |

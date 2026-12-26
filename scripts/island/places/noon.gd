@@ -19,6 +19,7 @@ func furnish() -> void:
 	legs = clampi((nights()-3)*3,0,16)
 	for i in 6: beasts.append(sprite("investigation/noon_donkey_%d" % (i%3),CENTRE))
 	way("sea",Vector2(700,860))
+	soul(Vector2(1010,268))
 	way("washing",Vector2(110,240))
 	way("garden",Vector2(1290,330))
 	way("desert",Vector2(1240,820),"hidden")

@@ -39,6 +39,7 @@ func furnish() -> void:
 			one.set_meta("home",one.position)
 			one.set_meta("line",true)
 	way("alley",Vector2(230,206))
+	soul(Vector2(1370,560))
 	way("sky",Vector2(1290,170))
 	way("sea",Vector2(420,950))
 	way("noon",Vector2(1400,800),"small")

@@ -5,7 +5,7 @@ config_version=5
 [application]
 
 config/name="The Red Island"
-config/version="0.5.1"
+config/version="1.0.0"
 config/description="An empty village. At night it is not."
 config/quit_on_go_back=false
 config/icon="res://assets/icon.png"

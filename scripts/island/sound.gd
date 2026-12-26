@@ -2,7 +2,7 @@ extends Node
 ## Wind, the sea, one low bed for each place, footsteps, and now and then something far off with no source.
 ## When something is looking at you, all of it stops. No drums and no voices.
 const EFFECTS := ["wood","creak","splash","bubbles","pearl","heart","knock","pour","her","call","sand","far_0","far_1","far_2","far_3","frag_0","frag_1","frag_2","frag_3","frag_4"]
-const PLACES := {"sea":"sea","white":"white","majlis":"majlis","desert":"desert","noon":"noon","washing":"washing","sky":"sky","stairs":"stairs","deep":"garden","boat":"boat","alley":"alley","garden":"garden","shore":"shore_bed"}
+const PLACES := {"sea":"sea","white":"white","majlis":"majlis","desert":"desert","noon":"noon","washing":"washing","sky":"sky","stairs":"stairs","deep":"garden","boat":"boat","alley":"alley","garden":"garden","shore":"shore_bed","grove":"grove","wedding":"wedding","city":"city","flat":"flat","marks":"stairs","morning":"shore_bed"}
 var game: Node
 var audible := true
 var _fx: Dictionary = {}
@@ -52,6 +52,7 @@ func _wanted() -> Dictionary:
 		return out
 	var room: bool = game.world.zone!=null and game.world.zone.kind=="room"
 	var out := {"wind":-18.0 if room else -11.0,"shore":-22.0 if room else -10.0}
+	if not room and game.save.data.home.size()>=6: out.garden = -20.0
 	if static_level>0: out.static = -30.0+static_level*18.0
 	return out
 

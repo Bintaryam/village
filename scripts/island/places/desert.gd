@@ -8,6 +8,7 @@ var gap := 150.0
 var company := 0.0
 var taken := false
 var bloom := false
+var falcon := false
 var _y := 0.0
 
 func _init() -> void:
@@ -24,6 +25,17 @@ func furnish() -> void:
 	gap = 150.0
 	_y = arrive.y
 	taken = game.roll("cushions")
+	# Whoever does not know the falcon, grills it.
+	falcon = game.some("falcon",7)
+	if falcon:
+		sprite("dream/spit",fire+Vector2(0,3))
+		seated("man_olive",fire+Vector2(-40,6),2)
+		thing("falcon",fire+Vector2(0,12),func():
+			# You eat with them.
+			drop("falcon")
+			game.deed("ate")
+			game.sfx("heart",-4)
+			game.wake(),20)
 	bloom = not game.has("perfume")
 	if not game.has("cup"):
 		thing("cup",fire+Vector2(36,10),func():
@@ -40,6 +52,7 @@ func furnish() -> void:
 	hulk.modulate = Color(.72,.66,.68)
 	way("boat",Vector2(1420,474))
 	way("majlis",Vector2(1600,1050),"static")
+	soul(Vector2(1560,300))
 	way("white",Vector2(170,190))
 	way("garden",Vector2(560,250),"hidden")
 	for spot in [[300,420],[610,1080],[1180,220],[980,1120],[1500,800],[160,760],[700,150],[1250,1000],[420,640]]: sprite("dream/bush",Vector2(spot[0],spot[1]))

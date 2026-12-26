@@ -5,7 +5,10 @@ const SAVE := preload("res://scripts/island/save.gd")
 const PREFS := preload("res://scripts/foundation/preferences.gd")
 const HUD := preload("res://scripts/island/hud.gd")
 const SOUND := preload("res://scripts/island/sound.gd")
-const PLACES := {"sea":preload("res://scripts/island/places/sea.gd"),"white":preload("res://scripts/island/places/white.gd"),"majlis":preload("res://scripts/island/places/majlis.gd"),"desert":preload("res://scripts/island/places/desert.gd"),"noon":preload("res://scripts/island/places/noon.gd"),"washing":preload("res://scripts/island/places/washing.gd"),"sky":preload("res://scripts/island/places/sky.gd"),"stairs":preload("res://scripts/island/places/stairs.gd"),"deep":preload("res://scripts/island/places/deep.gd"),"boat":preload("res://scripts/island/places/boat.gd"),"alley":preload("res://scripts/island/places/alley.gd"),"garden":preload("res://scripts/island/places/garden.gd"),"shore":preload("res://scripts/island/places/shore.gd")}
+const PLACES := {"sea":preload("res://scripts/island/places/sea.gd"),"white":preload("res://scripts/island/places/white.gd"),"majlis":preload("res://scripts/island/places/majlis.gd"),"desert":preload("res://scripts/island/places/desert.gd"),"noon":preload("res://scripts/island/places/noon.gd"),"washing":preload("res://scripts/island/places/washing.gd"),"sky":preload("res://scripts/island/places/sky.gd"),"stairs":preload("res://scripts/island/places/stairs.gd"),"deep":preload("res://scripts/island/places/deep.gd"),"boat":preload("res://scripts/island/places/boat.gd"),"alley":preload("res://scripts/island/places/alley.gd"),"garden":preload("res://scripts/island/places/garden.gd"),"shore":preload("res://scripts/island/places/shore.gd"),"grove":preload("res://scripts/island/places/grove.gd"),"wedding":preload("res://scripts/island/places/wedding.gd"),"city":preload("res://scripts/island/places/city.gd"),"flat":preload("res://scripts/island/places/flat.gd"),"marks":preload("res://scripts/island/places/marks.gd"),"morning":preload("res://scripts/island/places/morning.gd")}
+const SOULS := SAVE.SOULS
+## Where nobody follows you.
+const CALM := ["deep","stairs","boat","shore","city","flat","marks","morning"]
 const DAY := preload("res://scripts/island/places/day.gd")
 const HOME := "dates_sleep"
 const MAT := Vector2(145,116)
@@ -36,6 +39,10 @@ var rested := false
 var tv_world := ""
 ## What is not as it was, today.
 var today: Array = []
+## What tonight changed; it shines beside the bed in the morning.
+var news: Array = []
+## Where the menu goes back to.
+var menu_from := "play"
 var _last := Vector2.ZERO
 var _cool := 0.0
 
@@ -106,7 +113,7 @@ func apply_window() -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST,NOTIFICATION_WM_GO_BACK_REQUEST]:
 		save.write()
-		if what==NOTIFICATION_WM_GO_BACK_REQUEST and mode=="play": mode = "menu"
+		if what==NOTIFICATION_WM_GO_BACK_REQUEST and mode=="play" and not dreaming: open_menu()
 
 # ---- places
 
@@ -185,7 +192,16 @@ func open_title() -> void:
 	lids = 0
 	_to_bed()
 	world._curtain.modulate.a = 0
+	hud.pick = 0
+	if world._touch.wanted: hud.by = "touch"
 	if roll("shore"): hud.shore_figure = true
+
+func open_menu() -> void:
+	menu_from = "title" if mode=="title" else "play"
+	mode = "menu"
+	hud.pick = 0
+
+func close_menu() -> void: mode = menu_from
 
 func _new_day() -> void:
 	today = []
@@ -234,8 +250,8 @@ func _open_eyes() -> void:
 
 ## Where you lie down decides where you go.
 func dream_for(zone: String, at: Vector2) -> String:
-	if zone=="dates_family": return "majlis"
-	if save.data.nights==0: return "sea"
+	if save.data.nights==0: return "majlis" if zone=="dates_family" else "sea"
+	if {"dates_family":"majlis","merchant_majlis":"wedding","clay_kitchen":"grove","clay_store":"grove"}.has(zone): return {"dates_family":"majlis","merchant_majlis":"wedding","clay_kitchen":"grove","clay_store":"grove"}[zone]
 	var house := zone.get_slice("_",0)
 	if zone=="village":
 		if at.x>640 and at.y>430: return "boat"
@@ -260,6 +276,7 @@ func sleep() -> void:
 	save.data.nights += 1
 	save.data.tv = roll("tv")
 	double = false
+	news = []
 	var wild := ["white","desert","noon","washing","sky","garden","alley","sea"]
 	tv_world = wild[randi()%wild.size()] if save.data.nights>=4 and randf()<.6 else ""
 	go_dream(to)
@@ -272,7 +289,13 @@ func sleep() -> void:
 
 func wake(caught := false) -> void:
 	if not dreaming or mode!="play": return
+	if place_id() in ["marks","morning"]:
+		after_credits()
+		return
 	mode = "busy"
+	if caught:
+		deed("caught")
+		lose()
 	sfx("bubbles",-8)
 	await world.fade_to(1,.3 if caught else .9).finished
 	double = roll("double")
@@ -286,6 +309,11 @@ func wake(caught := false) -> void:
 	await get_tree().create_timer(.9 if caught else .3).timeout
 	await world.fade_to(0,.1).finished
 	await _open_eyes()
+	if OS.has_feature("demo") and save.data.nights>=5:
+		mode = "busy"
+		await world.fade_to(1,3.0).finished
+		mode = "credits"
+		hud.roll_credits()
 
 ## Waking from a waking.
 func second_waking() -> void:
@@ -360,6 +388,7 @@ func _pose(frame: int, wide := false) -> void:
 	player.appearance.sprite.visible = false
 
 func sit() -> void:
+	_last = world.player.position
 	sitting = true
 	rested = false
 	_pose({Vector2.DOWN:0,Vector2.LEFT:1,Vector2.RIGHT:2,Vector2.UP:3}.get(world.player.facing,0))
@@ -388,6 +417,37 @@ func roll(id: String) -> bool:
 # ---- things carried
 
 func has(id: String) -> bool: return id in save.data.items
+## Something you did that the island will not forget.
+func deed(id: String) -> void:
+	if not id in save.data.deeds: save.data.deeds.append(id)
+func did(id: String) -> bool: return id in save.data.deeds
+func deeper() -> bool: return save.data.home.size()>=3
+## Whatever was in your hands is gone. It will be on the floor beside your bed.
+func lose() -> void:
+	var id: String = save.data.held
+	if id=="": return
+	if save.data.lost!="" and not has(save.data.lost): save.data.items.append(save.data.lost)
+	save.data.items.erase(id)
+	save.data.lost = id
+	save.data.held = ""
+	save.write()
+	_dress()
+## Somebody turns round, and is not lost any more.
+func bring_home(id: String) -> void:
+	if id in save.data.home: return
+	save.data.home.append(id)
+	news.append("home")
+	save.write()
+	sfx("pearl",-8,.8)
+	sfx("frag_%d" % (save.data.home.size()%5),-6)
+## What the old man is still waiting for.
+func missing() -> String:
+	if save.data.home.size()<3: return "home"
+	if not save.data.sat: return "sat"
+	if not save.data.stairs: return "stairs"
+	if not save.data.flat: return "flat"
+	if save.data.home.size()<5: return "home"
+	return "items" if save.data.items.size()<7 else ""
 func done(id: String) -> bool:
 	match id:
 		"white": return has("small")
@@ -404,6 +464,8 @@ func holding(id: String) -> bool: return save.data.held==id
 func take(id: String) -> void:
 	if has(id): return
 	save.data.items.append(id)
+	if save.data.lost==id: save.data.lost = ""
+	news.append(id)
 	save.data.held = id
 	save.write()
 	sfx("pearl",-6)
@@ -428,8 +490,26 @@ func _dress() -> void:
 	# Drawn small, not shrunk, so that nothing flickers.
 	player.appearance.sprite.texture = load("res://assets/dream/child_small.png" if held=="small" else "res://assets/sprites/child.png")
 	if is_instance_valid(_rest_sprite): _rest_sprite.texture = _rest_art()
-	player.speed = {"small":52.0,"donkey":80.0}.get(held,62.0)
+	player.speed = {"small":52.0,"donkey":94.0}.get(held,62.0)
 	player.appearance.modulate = Color(1.25,1.25,1.3) if held=="cloth" else Color.WHITE
+
+## With the bell in your hand you do not walk. It carries you.
+var _mount: Sprite2D
+func _ride() -> void:
+	var player: CharacterBody2D = world.player
+	var up: bool = dreaming and holding("donkey") and not sitting
+	if up and not is_instance_valid(_mount):
+		_mount = Sprite2D.new()
+		_mount.centered = false
+		_mount.offset = Vector2(-14,-23)
+		player.appearance.add_child(_mount)
+		player.appearance.move_child(_mount,0)
+	if is_instance_valid(_mount):
+		_mount.visible = up
+		var going: bool = player.velocity.length()>5
+		_mount.texture = load("res://assets/investigation/noon_donkey_%d.png" % (int(Time.get_ticks_msec()/130)%3 if going else 0))
+		if player.facing.x!=0: _mount.flip_h = player.facing.x>0
+	player.appearance.sprite.position.y = -10.0 if up else 0.0
 
 # ---- Umm Al Duwais. She mostly watches. Carry her flowers and she comes, a little nearer each time you look away.
 
@@ -445,13 +525,13 @@ func _duwais_reset() -> void:
 	_duwais_seen = false
 	_due = INF
 	_hunts = false
-	if save.data.nights>=3 and not place_id() in ["deep","stairs","boat","shore"] and (forced=="duwais" or randf()<.3):
+	if save.data.nights>=3 and not place_id() in CALM and (forced=="duwais" or randf()<.3):
 		_due = 3.0 if forced=="duwais" else randf_range(14,50)
 		_hunts = randf()<.12
 		if forced=="duwais": forced = ""
 
 func _duwais(delta: float) -> void:
-	if place_id() in ["deep","stairs","boat","shore"]: return
+	if place_id() in CALM: return
 	var lured := holding("perfume")
 	if lured: _due = minf(_due,8.0)
 	var me: Vector2 = world.player.position
@@ -498,7 +578,7 @@ func _haunt() -> void:
 	if tv_world==place_id():
 		place.television((world.player.position+Vector2(110,-50)).clamp(Vector2(40,60),place.size-Vector2(40,20)),"sea")
 	var goal: Vector2 = place.lost_thing(world.player.position)
-	if goal!=Vector2.INF and place_id() not in ["deep","boat","majlis","stairs","shore","garden"] and (randf()<.75 or save.data.nights<4):
+	if goal!=Vector2.INF and place_id() not in CALM+["majlis","garden"] and (randf()<.75 or save.data.nights<4):
 		# Beside it, but a step back, so that he is found first.
 		place.elder_at((goal+Vector2(-30 if goal.x>40 else 30,10)).clamp(Vector2(12,30),place.size-Vector2(12,8)))
 
@@ -511,6 +591,7 @@ func _process(delta: float) -> void:
 	player.movement_enabled = mode=="play" and not world._transitioning
 	world._touch.visible = mode in ["play","busy"] and world._touch.wanted
 	tint.color = _colour()
+	_ride()
 	near = {}
 	if mode!="play" or place==null: return
 	var moving: bool = player.position.distance_to(_last)>=.4 or player.movement_input.read_direction()!=Vector2.ZERO
@@ -563,7 +644,7 @@ func _colour() -> Color:
 	return sky.lerp(Color("aab4c4"),worn)
 
 func ready_to_end() -> bool:
-	return save.data.stairs and save.data.sat and save.data.items.size()>=7 and (save.data.ending=="" or save.data.nights>=save.data.ended+3)
+	return save.data.stairs and save.data.sat and save.data.flat and save.data.home.size()>=5 and save.data.items.size()>=7 and (save.data.ending=="" or save.data.nights>=save.data.ended+3)
 
 func act() -> void:
 	if mode!="play" or _cool>0 or world._transitioning: return
@@ -601,11 +682,35 @@ func finish(how: String) -> void:
 	mode = "credits"
 	hud.roll_credits()
 
+## Somebody touched the question marks.
+func inside_credits() -> void:
+	mode = "busy"
+	sound.tune = false
+	save.data.held = ""
+	go_dream("marks")
+	world._curtain.modulate.a = 1
+	await world.fade_to(0,2.5).finished
+	mode = "play"
+	_release()
+
+## The door of your own house, with everybody outside it.
+func come_home() -> void:
+	if mode!="play": return
+	mode = "busy"
+	save.data.whole = true
+	save.write()
+	sound.tune = true
+	world.player.turn(Vector2.UP)
+	await world.fade_to(1,6.0).finished
+	after_credits()
+
 func after_credits() -> void:
 	sound.tune = false
 	# It goes on. The island remembers what you did.
-	save.data.ended = save.data.nights
-	save.data.sat = false
+	if save.data.ending!="":
+		save.data.ended = save.data.nights
+		save.data.wins += 1
+		save.data.sat = false
 	save.data.held = ""
 	save.data.bed = [HOME,MAT.x,MAT.y]
 	save.write()

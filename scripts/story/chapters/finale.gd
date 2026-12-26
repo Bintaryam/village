@@ -712,7 +712,7 @@ func _everybody_hauls() -> void:
 	s.state.minutes = 5.3*60+5760
 	s.clock.minutes = s.state.minutes
 	s.dress = {"juma":"juma","sultan":"diver_1"}
-	for one: Array in [["sultan",742,622],["umm_majid",662,600],["majid",676,602],["maryam",646,618],["bilal",658,620],["fatima",652,628],["captain",700,586],["saeed",712,614],["juma",724,612],["hamad",640,588],["rashid",654,588],["salem",628,604],["alya",604,578]]: place(one[0],at(one[1],one[2]),Vector2.RIGHT)
+	for one: Array in [["sultan",688,560],["umm_majid",662,600],["majid",676,602],["maryam",646,618],["bilal",658,620],["fatima",652,628],["captain",696,592],["saeed",712,614],["juma",724,612],["hamad",640,588],["rashid",654,588],["salem",628,604],["alya",604,578]]: place(one[0],at(one[1],one[2]),Vector2.RIGHT)
 	for pair: Array in [["umm_majid","majid"],["maryam","bilal"],["fatima","bilal"],["saeed","juma"],["hamad","rashid"]]:
 		face(pair[0],pair[1])
 		face(pair[1],pair[0])
@@ -746,7 +746,7 @@ func _everybody_hauls() -> void:
 	await say("juma:work","Good.")
 	quiet()
 	await wait(1.0)
-	await walk("thani",[at(728,622)],26)
+	await walk("thani",[at(704,584),at(674,562)],40)
 	face("thani","sultan")
 	face("sultan","thani")
 	cam(["sultan","thani"])

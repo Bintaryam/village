@@ -63,7 +63,7 @@ func spots(zone: String) -> Array:
 	var phase: String = s.state.phase
 	if zone=="dates_sleep":
 		if phase=="d2_night": out.append(spot("bed",145,106,"Sleep",sleep_two,true))
-		else: out.append(thing("bed",145,106,"My mat","I'd slept. I wouldn't say I'd rested."))
+		else: out.append(bed("I'd slept. I wouldn't say I'd rested."))
 		out.append(thing("mandoos",244,90,"My mother's chest","My grandfather's pearl scales, wrapped in a cloth. And under them, the sandal.") if s.knows("other_sandal") else spot("mandoos",244,90,"My mother's chest",s.chapters[0].mothers_chest))
 	if zone=="dates":
 		if phase=="d2_wake" and not flag("basket_back"):

@@ -120,7 +120,7 @@ func spots(zone: String) -> Array:
 	var phase: String = s.state.phase
 	if zone=="dates_sleep":
 		if phase=="d1_night": out.append(spot("bed",145,106,"Sleep",sleep_one,true))
-		else: out.append(thing("bed",145,106,"My mat","Still warm. I'd been sleeping badly since the boats came in."))
+		else: out.append(bed("Still warm. I'd been sleeping badly since the boats came in."))
 		out.append(spot("mandoos",244,90,"My mother's chest",mothers_chest))
 	if zone=="dates":
 		if not flag("basket") and phase in ["d1_wake","d1_after"]:
@@ -315,6 +315,12 @@ func mothers_chest() -> void:
 	if s.knows("other_sandal"): return
 	await tell("Under the cloth there's one sandal, a man's. My father went out one evening when I was six, to bring in a net. She kept the other one, in case he needed it.")
 	note("other_sandal")
+
+func demo_end() -> void:
+	await fade(1,1.0)
+	quiet()
+	s.ui.chapter("The Red Island","Three more days, if you want them.",5.0)
+	await wait(5.2)
 
 # ---------------------------------------------------------------- afternoon
 
@@ -522,6 +528,7 @@ func sleep_one() -> void:
 	await tell("Down in the water, one by one, the doors were opening.")
 	await fade(1,1.8)
 	note("dream_dock")
+	await s.dream.play()
 	enter("d2_wake")
 	travel(s.HOME,at(158,122))
 	s.clock.minutes = s.state.minutes

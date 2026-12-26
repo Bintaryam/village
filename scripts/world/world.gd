@@ -52,6 +52,7 @@ static func zone_path(id: String) -> String:
 	return "res://data/zones/%s.json" % id
 
 func _read_zone(id: String) -> Dictionary:
+	if id.begins_with("dream_"): return story.dream.zone_data(id)
 	var path := zone_path(id)
 	if not FileAccess.file_exists(path):
 		push_error("Missing zone data: %s" % path)
@@ -122,6 +123,7 @@ func _travel(target_zone: String, target_door: String) -> void:
 	await _fade_to(0.0, 0.15).finished
 	_transitioning = false
 	story._free()
+	story.dream.arrived()
 	story.save()
 
 

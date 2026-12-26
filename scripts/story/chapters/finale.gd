@@ -21,7 +21,7 @@ func cast(zone: String) -> Array:
 func spots(zone: String) -> Array:
 	var out := []
 	if s.state.phase!="d3_dusk": return out
-	if zone=="dates_sleep": out.append(thing("bed",145,106,"My mat","If I lay down now I'd never get up again."))
+	if zone=="dates_sleep": out.append(bed("If I lay down now I'd never get up again."))
 	if zone=="village":
 		out.append_array(s.chapters[0].landmarks())
 	return out
@@ -353,6 +353,8 @@ func _on_the_dock() -> void:
 	await say("khalfan:soft","I'm here. I told you I'd be here.")
 	await wait(1.0)
 	face("khalfan",at(700,466))
+	if flag("dream_house"):
+		await tell("She poured something into her left hand, and held it out to the water where I was. Three times. As if I'd sat at her table once, and been polite.")
 	await tell("He looked down at the place where the rope had gone in.")
 	await read(["khalfan:soft|I'm sorry, Thani.","khalfan:soft|I know what it is to call up, and have no one answer."])
 	quiet()
@@ -769,7 +771,7 @@ func _everybody_hauls() -> void:
 	quiet()
 	await wait(2.4)
 	await tell("Khalfan had gone in the night. He'd coiled his rope and left it on the last post, neatly, for whoever needed it next.")
-	if flag("told_alya"): await tell("Alya has the lamp now. She found it in the roof. She lights it at noon, and people wave to her, and she can't get used to it.")
+	if flag("told_alya"): await tell("Alya has the lamp now. It was in the roof. She lights it at noon, and people wave to her, and she can't get used to it.")
 	else: await tell("Alya sits in her doorway at noon now, where anybody can see her.")
 	await tell("It's quiet at night. If anyone ever calls, we know what to do. Hamad tells it to the children differently.")
 	cam(["hamad","fatima"])

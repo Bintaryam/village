@@ -25,7 +25,7 @@ func spots(zone: String) -> Array:
 	var out := []
 	if zone=="dates_sleep":
 		if s.state.phase=="d2_eve": out.append(spot("bed",145,106,"Sleep",sleep_well,flag("dock_talk")))
-		else: out.append(thing("bed",145,106,"My mat","Not while there's shouting on the beach. Good shouting."))
+		else: out.append(bed("Not while there's shouting on the beach. Good shouting."))
 	if zone=="village":
 		out.append_array(s.chapters[0].landmarks())
 		if s.state.phase=="d2_eve":
@@ -155,6 +155,7 @@ func sleep_well() -> void:
 	await wait(.8)
 	await tell("Nobody called that night. Or somebody did, and for once I was asleep.")
 	quiet()
+	await s.dream.play()
 	enter("d2_food")
 	s.go("village",at(600,480),Vector2.DOWN)
 	s.clock.minutes = s.state.minutes

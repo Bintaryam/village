@@ -6,5 +6,5 @@
 {"id":"hamads_rope","a":["old_rope"],"b":["rope_money"],"say":"Fourteen fathoms, every spring, for a man with no boat."},
 {"id":"float_guess","a":["last_evening"],"b":["hint_wax","hint_pocket"],"say":"Keep it dry. Who worries about a fishing float getting wet?"},
 {"id":"hold_them","a":["the_law"],"b":["khalfan_truth","many_hands","dream_dock","dream_deck"],"say":"It was never a law about Khalfan. It's a law about ropes."},
-{"id":"since_six","a":["wax_ears","told_at_six","other_sandal"],"b":["his_name"],"say":"You don't stop a child's ears against somebody who isn't calling."}
+{"id":"since_six","a":["wax_ears","told_at_six","other_sandal"],"b":["his_name"],"say":"Nobody stops a child's ears against nothing."}
 ]

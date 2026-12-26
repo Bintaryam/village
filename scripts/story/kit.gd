@@ -92,5 +92,22 @@ func spot(id: String, x: float, y: float, label: String, act: Callable, importan
 func thing(id: String, x: float, y: float, label: String, text: String) -> Dictionary:
 	return spot(id,x,y,label,func(): await tell(text))
 
+## The mat is always there. Once you have dreamed properly, you can go back whenever nothing is waiting for you.
+func bed(text: String) -> Dictionary:
+	return spot("bed",145,106,"My mat",func():
+		await tell(text)
+		if not flag("dreamt") and not s.knows("dream_dock"): return
+		if await ask(["Lie down for a while","Not now"])==0: await nap())
+
+func nap() -> void:
+	var back := here()
+	await fade(1,1.2)
+	s.audio.silence()
+	await s.dream.play()
+	s.go(s.HOME,back)
+	s.audio.release()
+	await wait(.4)
+	await fade(0,1.0)
+
 func chat(id: String) -> Callable:
 	return s.small_talk.bind(id)

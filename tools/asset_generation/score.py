@@ -182,6 +182,14 @@ def music():
     b = drone(60, -1, 6) * .6; add(b, reed(A, 2.1, 0, .12) * .30, 9); add(b, reed(B, 2.1, 0, .12) * .24, 34)
     b += sea(60, 220, .05)[: len(b)] * .5
     save("deep", reverb(b, 4.5, .6, 1200), -23, True)
+    # Dreams: the day tune played on glass, upside down, with one beat missing from every bar.
+    b = np.zeros(int(64 * R)); bell = lambda d, n: sum(np.sin(2 * np.pi * hz(d, 1) * k * t(3.4)) * np.exp(-t(3.4) * (1.1 + k * .7)) * g for k, g in ((1, 1), (2.76, .34), (5.4, .10))) * env(int(3.4 * R), .012, .4)
+    flip = lambda ph: [(max(-1, 4 - d), n * (.75 if i % 3 == 2 else 1)) for i, (d, n) in enumerate(ph)]
+    at = 2
+    for ph, gap in ((flip(A), 5), (flip(B), 7), (flip(A[:4]), 6), (flip(B[2:]), 0)): at = line_of(b, ph, .86, at, bell, .34) + gap
+    for s in (.5, 9, 21, 33, 45, 55): add(b, low(int(rng.integers(0, 5)), 1), s, .34)
+    b += drone(64, -1, 5)[: len(b)] * .16 * (1 + .25 * np.sin(2 * np.pi * .21 * t(64)))
+    save("dream", reverb(b, 4.2, .55, 2400), -24, True)
     # Dread: two low strings a quarter-tone apart, closing.
     x = t(24); b = drone(24, -1, 4); b += np.sin(2 * np.pi * np.cumsum(np.linspace(hz(0, -1) * 1.03, hz(0, -1) * 1.004, len(x))) / R) * .4 * np.linspace(.2, 1, len(x)); save("dread", reverb(b * env(len(b), 3, 4), 3, .4, 900), -24, True)
     # Title: open sea. Three low notes. A very long wait. Then the tune, once, unfinished.
@@ -230,6 +238,21 @@ def foley():
     x = t(.5); save("crack", highpass(rng.normal(size=len(x)), 500) * np.exp(-x * 30) + np.sin(2 * np.pi * 130 * x) * np.exp(-x * 19), -18)
     x = t(3.2); save("slack", lowpass(rng.normal(size=len(x)), 300) * np.exp(-x * 1.3) * .5 + np.sin(2 * np.pi * np.cumsum(98 * np.exp(-x * .5)) / R) * np.exp(-x * 1.5), -20)
     b = np.zeros(int(2.4 * R)); [add(b, drum(150, .25, .6), s, 1) for s in (.1, .42, .7)]; save("knock", lowpass(b, 900), -22)
+    for surface, n, low_cut, high_cut, thump, f0 in (("sand", .20, 350, 2300, .10, 0), ("rug", .16, 90, 620, .5, 74), ("stone", .11, 420, 2100, .35, 128), ("wood_step", .17, 150, 900, .9, 104)):
+        for i in range(3):
+            # Heel, then the ball of the foot: two soft contacts, never one click.
+            x = t(n); grain = highpass(lowpass(rng.normal(size=len(x)), high_cut, 2), low_cut); grain /= np.std(grain)
+            shape = np.exp(-((x - .022) / .014) ** 2) + .7 * np.exp(-((x - rng.uniform(.075, .10) * n / .2) / .026) ** 2)
+            foot = grain * shape * .5 + (np.sin(2 * np.pi * f0 * rng.uniform(.94, 1.06) * x) * np.exp(-x * 34) * thump if f0 else 0)
+            if surface == "sand": foot *= .6 + .4 * np.abs(lowpass(rng.normal(size=len(x)), 90) * 8).clip(0, 1)
+            save(surface + (f"_{i}" if i else ""), foot * env(len(x), .006, .05), -27)
+    for i, (vowel, a, b, n) in enumerate((("u", 1, -1, .13), ("a", 0, -2, .12), ("i", 2, 0, .10), ("a", 1, 1, .11), ("u", 0, 2, .14), ("a", 2, -1, .12))):
+        x = t(n); f = 128 * 2 ** ((a + (b - a) * x / n) / 12) * (1 + .012 * lowpass(rng.normal(size=len(x)), 14) * 14); ph = 2 * np.pi * np.cumsum(f) / R
+        opening = np.sin(np.pi * np.clip(x / n, 0, 1)) ** .8; y = np.zeros(len(x))
+        for h in range(1, 22):
+            fh = 128 * h; y += np.sin(ph * h + h * .3) * (sum(g / (1 + ((fh - c) / w) ** 2) for c, w, g in VOWEL[vowel]) + .01) / h ** .55
+        y += highpass(lowpass(rng.normal(size=len(x)), 3200), 900) * .05
+        save(f"voice_{i}", lowpass(y, 2400) * opening * env(len(x), .012, .04), -20)
     save("under", reverb(sea(16, 180, .1) + drone(16, -1, 3)[: int(16 * R)] * .05, 1, .2, 500), -24, True)
 
 

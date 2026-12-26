@@ -46,7 +46,7 @@ func cast(zone: String) -> Array:
 func spots(zone: String) -> Array:
 	var out := []
 	if zone=="dates_sleep":
-		out.append(thing("bed",145,106,"My mat","Not yet."))
+		out.append(bed("Not yet."))
 		out.append(thing("mandoos",244,90,"My mother's chest","I took nothing from it. I wanted something here to come back to.") if s.knows("other_sandal") else spot("mandoos",244,90,"My mother's chest",s.chapters[0].mothers_chest))
 	if zone=="dates_family" and s.state.phase=="d3_wake": out.append(thing("saeed_mat",139,120,"Saeed's mat","Empty, and cold. He'd left his sandals."))
 	if zone=="village": out.append_array(s.chapters[0].landmarks())
@@ -355,6 +355,13 @@ func tell_alya() -> void:
 		mark("alya_line")
 		note("alya_line")
 	else: await read(["alya|He'll be on that dock tonight, whatever he's promised.","alya|You remember what I said about shouting."])
+	if flag("dream_lamp"):
+		await wait(.6)
+		await read(["thani|Alya. Your lamp's in the roof.","alya|...I've turned this house over. Who told you that?","thani|I dreamed it was on the ceiling."])
+		await wait(1.0)
+		await tell("She stood on the chest and put her hand up between the palm trunks. It came out grey with dust, holding a lamp.")
+		await read(["alya|He used to hide it, so I'd have to call him in to light it.","alya|I'd forgotten that. I'd started remembering him as somebody who mended baskets."])
+		mark("found_lamp")
 
 func hamad_truth() -> void:
 	await read(["thani|You stopped too soon the other night. There's more of it.","hamad|There's always more of it."])
@@ -365,7 +372,16 @@ func hamad_truth() -> void:
 	mark("hamad_truth")
 	note("it_trades")
 	note("told_at_six")
-	if await ask(["Then I'll be careful what I trade.","You should tell them the real one."])==1:
+	var options := ["Then I'll be careful what I trade.","You should tell them the real one."]
+	if flag("dream_well"): options.append("Rashid says it's his turn to count.")
+	var pick := await ask(options)
+	if pick==2:
+		await wait(1.6)
+		await read(["hamad|Who told you his name?","thani|He did. He said you always hide in the same place.","hamad|...Behind the jars.","thani|He knows. He's been letting you win."])
+		await wait(1.4)
+		await tell("He laughed until he had to hold on to the coffee pot. I'd never told him anything before that he didn't already have a story for.")
+		mark("rashid_told")
+	elif pick==1:
 		await say("hamad","Yes.")
 		await wait(.6)
 		await say("hamad","If anybody calls from out there again, I believe I'll answer. I'm old. What would it want with me?")

@@ -202,7 +202,8 @@ func _rest_paint() -> void:
 			for i in 5: draw_circle(at,(_rest*16+i*6),Color(.1,.32,.42,.16*a))
 			for i in 3: draw_arc(at,fmod(_rest*14+i*18,54),0,TAU,32,Color(.7,1,1,.3*a),1)
 		"cup":
-			# Somebody comes and sits with you.
+			# Somebody comes and sits with you. At the fire, others already have.
+			if game.place_id()=="desert" and game.place.company>0: return
 			var there := at+Vector2(0,26)
 			folk(self,"man_elder" if game.place_id()=="garden" else FOLK[absi(hash(at.round()))%FOLK.size()],there,3,a*.75,true)
 			draw_texture(tex("dream/cup"),at+Vector2(9,9),Color(1,1,1,a))

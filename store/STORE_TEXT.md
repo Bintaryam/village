@@ -26,7 +26,7 @@ Safe to publish. Every claim is true of version 0.5.0. Check it again before eac
 
 **Content survey:** unsettling imagery, figures that watch, themes of death and loss, walking into the sea at the end. No blood, violence, sexual content, gambling or language. No generative content is made while the game runs. **The director must answer Steam's question about AI used in development truthfully: code, pictures and sound in this project were made with an AI assistant.**
 
-**Length:** not yet measured. Time real players before stating one.
+**Length:** no person has been timed. Simulated strangers that never stop to look (`tests/wander.gd`) reached an ending in 22 to 36 minutes when it needed five things; it now needs seven. Time real players before stating one.
 
 **System requirements (tested only on Linux with a software renderer; confirm on real machines):** 64-bit Windows 10, macOS 11 or Linux, OpenGL 3.3, 200 MB of storage, 2 GB of memory.
 

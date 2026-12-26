@@ -563,7 +563,7 @@ func _colour() -> Color:
 	return sky.lerp(Color("aab4c4"),worn)
 
 func ready_to_end() -> bool:
-	return save.data.stairs and save.data.sat and save.data.items.size()>=5 and (save.data.ending=="" or save.data.nights>=save.data.ended+3)
+	return save.data.stairs and save.data.sat and save.data.items.size()>=7 and (save.data.ending=="" or save.data.nights>=save.data.ended+3)
 
 func act() -> void:
 	if mode!="play" or _cool>0 or world._transitioning: return

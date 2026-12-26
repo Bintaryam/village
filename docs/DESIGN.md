@@ -85,7 +85,7 @@ Sixteen things may be different by day, two or three at a time, unseen ones firs
 
 ## Ending
 
-After the top of the stairs, sitting beside the old man, and any five things, the day stops at sunset and he stands on the beach. He walks into the sea and waits. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. The credits are only question marks.
+After the top of the stairs, sitting beside the old man, and any seven things, the day stops at sunset and he stands on the beach. He walks into the sea and waits. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. The credits are only question marks.
 
 It then goes on, changed. After staying, the village above is the colour of water and the people are in it. After leaving, the birds are back and his cup is on your floor. It can end again after three more nights, the other way.
 

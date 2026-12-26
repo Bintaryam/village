@@ -12,8 +12,8 @@ Nothing in this project submits anything. Each store needs the director's own ac
 ## Steam
 
 1. Join Steamworks, pay the app fee, and create the app. Valve asks for a store page to be public for at least two weeks before release.
-2. `tools/export_stores.sh Linux Windows "Windows Demo" macOS`
-3. Upload `store/art/steam_*`, `store/art/screenshots/` (there is no trailer yet). Text is in [STORE_TEXT.md](STORE_TEXT.md).
+2. The "Windows Demo" preset still holds the whole game: decide what a demo stops at before using it. `tools/export_stores.sh Linux Windows "Windows Demo" macOS`
+3. Upload `store/art/steam_*`, `store/art/screenshots/` and `store/art/trailer/the_red_island.mp4` (filmed by `tools/trailer.gd`). Text is in [STORE_TEXT.md](STORE_TEXT.md).
 4. Steam Cloud: use Auto-Cloud on `red_island_dreams.json`, in Godot's `app_userdata/The Red Island` folder. Leave the settings file out.
 5. Run it once on a real Windows machine and a Steam Deck. An unsigned Windows program may show a warning outside Steam.
 6. A macOS build outside Steam must be signed and notarized with an Apple developer account.

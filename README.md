@@ -12,12 +12,14 @@ No words, no map, no one to tell you anything.
 
 ![Noon](docs/screenshots/noon.png)
 
+![A boat, and somebody asking](docs/screenshots/dhow.png)
+
 ## Play
 
 | | Phone | Keyboard | Controller |
 | --- | --- | --- | --- |
 | Walk | Pad, lower left | WASD or arrows | Left stick |
-| Use | Round button, lower right | E or Space | A |
+| Use, or sit down | Round button, lower right | E or Space | A |
 | Change what you carry | The square, upper left | J | Y |
 | Menu by day, wake in a dream | Upper right | Escape | Start |
 

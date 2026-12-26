@@ -64,23 +64,11 @@ jobs:
       - name: Import the project
         run: godot --headless --editor --path . --import
 
-      - name: Validate navigation data
-        run: python3 tests/validate_content.py
-
       - name: Run Godot smoke tests
         run: godot --headless --path . --fixed-fps 60 --script tests/smoke.gd
 
-      - name: Validate saves
-        run: XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --script tests/saves.gd
-
-      - name: Work the notebook and the shared rope by touch
-        run: godot --headless --path . --fixed-fps 60 --script tests/notebook.gd
-
-      - name: Walk the dreams, by keys and controller, and watch the gulls
-        run: godot --headless --path . --fixed-fps 60 --script tests/dreams.gd
-
-      - name: Play the whole game to every ending
-        run: tests/run_routes.sh
+      - name: Play the whole island, every rare event, both endings and the saves
+        run: XDG_DATA_HOME="$(mktemp -d)" RED_ISLAND_SAVE=1 godot --headless --path . --fixed-fps 60 --script tests/island.gd
 
       - name: Export the Web build
         run: tools/export_web.sh

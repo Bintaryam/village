@@ -12,6 +12,8 @@ import configparser,sys
 c=configparser.RawConfigParser(strict=False); c.read('export_presets.cfg')
 print(next(c[s]['export_path'].strip('\"') for s in c.sections() if c[s].get('name')=='\"'+sys.argv[1]+'\"'))" "$name")"
 	mkdir -p "$(dirname "$target")"
+	# The credits are only question marks, so the engine notices travel as files.
+	cp web/notices/GODOT-LICENSE.txt web/notices/GODOT-COPYRIGHT.txt assets/fonts/OFL.txt "$(dirname "$target")/"
 	if "$godot" --headless --path . --export-release "$name" "$target" >"build/export.log" 2>&1 && [[ -e "$target" ]]; then echo "built  $name: $target ($(du -sh "$(dirname "$target")" | cut -f1))"
 	else echo "FAILED $name"; grep -E "ERROR|error" build/export.log | head -8; status=1; fi
 done

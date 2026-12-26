@@ -5,8 +5,8 @@ config_version=5
 [application]
 
 config/name="The Red Island"
-config/version="0.3.0"
-config/description="A fishing village, four days, and somebody calling from the water."
+config/version="0.4.0"
+config/description="An empty village. At night it is not."
 config/quit_on_go_back=false
 config/icon="res://assets/icon.png"
 boot_splash/bg_color=Color(0.0392157, 0.0588235, 0.0862745, 1)

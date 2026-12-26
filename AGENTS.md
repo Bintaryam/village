@@ -1,6 +1,6 @@
 # The Red Island
 
-Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. The game tells one story in four days with four endings, set out in [docs/STORY.md](docs/STORY.md). Between days the player can walk a dream of the village under the water. It has two verbs: holding a rope, and holding two notebook pages against each other. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
+Build a wordless, eerie, fictional island drawn from the traditional coastal villages of Ras Al Khaimah: an empty village by day, dreams by night, in the spirit of exploration games that explain nothing. The design is in [docs/DESIGN.md](docs/DESIGN.md). Treat the creative director's phone playtest as the main feedback loop. Do not add text, dialogue or explanation to the game, and do not add worlds, items or supernatural encounters without creative direction.
 
 - Pin editor, CI, and official export templates to Godot **4.5.1-stable**. Use GDScript, Compatibility, and a single-threaded Web export. Keep runtime dependencies native to Godot.
 - Keep the 384 × 216 viewport, 16 px construction grid, nearest filtering, and integer world art placement. Read [ART_DIRECTION.md](docs/ART_DIRECTION.md) before adding assets. Preserve projection, palette, shadow direction, and feet anchors.
@@ -12,7 +12,7 @@ Build a warm, restrained, fictional Emirati coastal village inspired by the trad
 
 ## Permanent continuity rules
 
-The Red Island as of version 0.3.0 is the permanent foundation. Develop it incrementally. Never restart it or replace the village with generated content. Preserve completed architecture, houses, interiors, environments and artwork unless a specific refinement is requested. Extend existing systems in place and avoid duplicate or unnecessary architecture. Preserve movement, mobile controls, interaction, existing dialogue, notebook, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
+The village architecture, houses, interiors and artwork are the permanent foundation, and so is the wordless game of version 0.4.0. Develop incrementally. Never restart or replace them with generated content, and avoid duplicate architecture. Preserve movement, mobile controls, interaction, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
 
 Check the branch and working tree before editing. Make a Git checkpoint before significant changes. Preserve uncommitted developer work, using a separate branch or worktree if needed. Never use destructive Git commands to solve ordinary development problems. Obtain approval before merging or publishing.
 
@@ -26,14 +26,14 @@ Whenever implementing a new gameplay mechanic, story event, character state, dis
 
 Where appropriate, add trigger and reset controls, story checkpoints, coherent state presets, location teleportation, NPC dialogue-state testing, item and discovery configuration, and state inspection. Consider this in every implementation milestone. Every new chapter needs checkpoints so the developer can test new content without replaying the opening. Isolate developer sessions from normal player autosaves and disable the tools for production configurations.
 
-Ordinary play uses one autosave, and New Game asks before replacing it. Use disposable user storage when testing saves, migration or restart. Test different discovery orders, optional branches and reloads for softlocks, chronology and dialogue consistency. `tests/run_routes.sh` must keep passing for every ending.
+Ordinary play uses one autosave; erasing it takes two presses. Use disposable user storage when testing. `tests/island.gd` must keep passing: every world, item, rare event and both endings.
 
 ## Context Efficiency and Documentation Usage
 
 Before each assignment, read AGENTS.md and the current instructions, select only genuinely relevant documents using [PROJECT_INDEX.md](docs/PROJECT_INDEX.md), and inspect the actual implementation when runtime behavior matters. Do not automatically read every file in `docs/`.
 
-The immediate task is the implementation specification. The latest explicit creative-director instructions override earlier provisional ideas. AGENTS.md holds permanent technical and continuity rules; the decision register records creative status; the story documents are the narrative reference; gameplay and progression documents guide their features. Treat CONFIRMED CANON, APPROVED DESIGN DIRECTION, PROPOSED IDEA, UNRESOLVED, INTENTIONALLY AMBIGUOUS and REJECTED distinctly. Identify contradictions and never invent missing decisions.
+The immediate task is the implementation specification. The latest explicit creative-director instructions override earlier provisional ideas. AGENTS.md holds permanent technical and continuity rules; the decision register records creative status; the design document is the reference for what the player meets; gameplay and progression documents guide their features. Treat CONFIRMED CANON, APPROVED DESIGN DIRECTION, PROPOSED IDEA, UNRESOLVED, INTENTIONALLY AMBIGUOUS and REJECTED distinctly. Identify contradictions and never invent missing decisions.
 
 Reuse existing systems, IDs and data structures. Avoid unnecessary subagents, duplicate investigations, repeated documentation and full-document summaries unless requested. Update only affected documents after changes, record approved decisions and unresolved questions, and distinguish the implemented game from intended design.
 
-`docs/STORY.md` and `docs/archive/` contain major spoilers. Keep author documents out of player-facing exports and game UI.
+`docs/DESIGN.md` and `docs/archive/` contain major spoilers. Keep author documents out of player-facing exports and game UI.

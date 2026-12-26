@@ -43,4 +43,4 @@ The home reuses the modest dates compound. A small woven threshold identifies it
 
 ## Dreams
 
-Dream rooms are drawn in code by `scripts/story/dream_room.gd` in flat, wrong colours, one strong idea each, at the same pixel size. Big things may be enlarged whole. Lamplight is never tinted. Leave the mosque lit, closed and unaltered.
+Dream worlds are drawn in code by `scripts/island/places/`, one strong idea each, at the same pixel size. Big things may be enlarged whole. Lamplight is never tinted. Leave the mosque lit, closed and unaltered.

@@ -1,6 +1,6 @@
 extends RefCounted
 const PATH := "user://red_island_settings.cfg"
-const DEFAULTS := {"music":.75,"ambience":.75,"effects":.75,"voices":.75,"typewriter":true,"guidance":true,"muted":false,"large":false,"fullscreen":false,"scale":3.0}
+const DEFAULTS := {"music":.75,"ambience":.75,"effects":.75,"voices":.75,"typewriter":true,"guidance":true,"muted":false,"large":false,"calm":false,"fullscreen":false,"scale":3.0}
 var values: Dictionary = DEFAULTS.duplicate()
 
 func load_settings() -> void:

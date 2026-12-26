@@ -1,35 +1,79 @@
 # Design (spoils everything)
 
-Version 0.4.0. Never ship this file or quote it in the game or a store page.
+Version 0.5.0. Never ship this file or quote it in the game or a store page.
 
 ## The idea
 
-A wordless island that appears with no explanation. The player is a child in a white kandura whose face is never clear. By day the village is empty. By night the child sleeps and the dream is elsewhere. Nobody says anything, nothing is written, and nothing is explained. The feelings wanted are eeriness, fear, sadness, peace and homesickness. Fear comes from wrongness: no jump scares, gore, weapons or chases.
+A wordless island that appears with no explanation. The player is a child in a white kandura whose face is never clear. By day the village is empty. By night the dream is elsewhere. Nobody says anything, nothing is written, and nothing is explained. The feelings wanted are eeriness, fear, sadness, peace and homesickness. Fear comes from wrongness: no jump scares, gore, weapons or chases.
 
-**Rules, learned by doing:** standing still matters. Looking away matters. What you carry changes you, one thing at a time.
+**Rules, learned by doing:** standing still matters. Looking away matters. What you carry changes you. Where you fall asleep matters.
+
+## Day and night
+
+The day ends by itself after 75 seconds the first time, about two minutes on later days and just under three after the fourth night. The eyes close and the child sleeps wherever they are. Sitting down closes them sooner. Nobody can fail to reach a dream. You wake where you lay down.
+
+| Asleep in | Dream |
+| --- | --- |
+| Anywhere, the first night; the Dates house | Sea village |
+| By the television | Endless majlis |
+| Beach or dock | Dhow |
+| Donkey pen | Noon |
+| Beside the well; the Clay house | Garden |
+| The lanes | Lanes |
+| Guest, Merchant, Pearl, Fisher, Weaver houses | White place, Desert, Dhow, Sky, Washing |
 
 ## Worlds
 
-| World | Reached from | Way back | Carries up |
-| --- | --- | --- | --- |
-| Sea village | The sleeping mat | Wake (one button) | Lamp (end of the dock), wet feet (stand in the shallows) |
-| White place | Guest house gate | Bottom edge | Small (stand still until the crowd parts, then the chair) |
-| Endless majlis | Dates house gate | Left edge | Static (sit still by the television). The third time round, static opens a way to the desert |
-| Desert fire | Merchant gate, or through static | Walk away from the far door | Cup. From the second visit, flowers: perfume |
-| Noon | The donkey pen | Bottom edge | Donkey (walk round with them). One of the six is not a donkey |
-| Washing | Pearl house gate | Either end | White cloth (stand still by the bright one) |
-| Upside-down sky | Fisher gate | Bottom edge | Shadow (wait in the middle) |
-| Stairs | The watchtower's low door, only when small | Wake | Seeing yourself asleep |
+Every world has several doors. A door is lit in the colour of where it leads, and its light shows at the edge of the picture from far away.
 
-The tenth thing, a shell, waits on the day beach after two nights.
+| World | What it does | Holds |
+| --- | --- | --- |
+| Sea village | The village, under water. Its houses open onto the other worlds | Lamp (end of the dock), wet feet (stand in the shallows) |
+| White place | A crowd that stands a little closer every night | Small (stand still until it parts) |
+| Endless majlis | The same room, going wrong a little each time. The twelfth has a way out | Static (sit by the television) |
+| Desert fire | Something you reach by walking away from it | Cup, flowers |
+| Noon | Donkeys walking in a ring. One of the six is not a donkey | Donkey (walk round with them) |
+| Washing | Lines of white kanduras. Some have feet | White cloth (stand still by the bright one) |
+| Upside-down sky | Somebody walks above you, matching you | Shadow (wait in the middle) |
+| Dhow | Somebody in the water asks for help. Do not answer | Pearl (sit until he passes) |
+| Lanes | They repeat without end. A child your size is always turning the corner | A way to the garden, if you keep following |
+| Garden | The only kind place. The old man sits under the largest palm | Sitting beside him |
+| Stairs | Only when small | Yourself, asleep, seen from below |
+| The village below | The ending | |
+| The shore | After an ending. The title's own picture, walked through until its name is gone | A title screen without a name, for good |
 
-**What things do:** lamp widens light. Wet feet leave prints, and larger ones follow. Small fits low doors. Cloth makes the crowd ignore you. Static passes some walls. Donkey is fast. Shadow walks towards the nearest thing not yet found. Perfume brings her. Cup is how you are joined at the fire. Shell knocks faster the closer you are.
+The shell waits on the day beach from the second night.
 
-**Her.** Never named or announced. Flowers, then a woman far off, facing you. She is nearer each time you look away. If she reaches you, you wake.
+**The old man.** One man, the same one everywhere. Always further off, always with his back to you, beside something not yet found. He leaves when you come close. Each sighting plays one piece of a tune. The whole tune is heard in the garden and at the end.
 
-## Rare events
+**Hints without words.** Undiscovered things glint, even at the edge of the picture. What only comes to somebody who stands still draws a ring that closes round you as you do.
 
-| Event | Chance |
+## Things
+
+| Thing | Walking | Sitting down with it |
+| --- | --- | --- |
+| Nothing | | The old man comes and leads you |
+| Lamp | Widens light, shows hidden doors | A great slow light |
+| Wet feet | Prints, and larger ones that follow | The sea comes up. You are there |
+| Small | Fits low doors | Tiny people gather |
+| White cloth | The crowd ignores you | Everyone else in white stands round you |
+| Static | Passes doors of static | You come out somewhere you have not been |
+| Cup | You are joined at the fire | Somebody sits with you |
+| Donkey | Fast | The others lie down with you |
+| Perfume | Brings her | Flowers grow |
+| Shadow | Walks towards what is lost | |
+| Shell | Knocks faster the closer you are | A piece of the tune. On the dhow, he comes to listen |
+| Pearl | Shows who is absent, by night and in the empty village by day | |
+
+## Three who are never named
+
+**Umm Al Duwais** watches on some nights from the third. Mostly she only watches. With flowers in your hands she is nearer each time you look away. **Himarat Al Gayla** is the sixth donkey. **Bu Darya** is the man in the water. Being caught by any of them wakes you, and there are flowers by your mat.
+
+## What changes
+
+Sixteen things may be different by day, two or three at a time, unseen ones first: chairs on the beach, a television in the surf, another child running off, a head in the water. Seven more happen in dreams. The rare events are below. All are recorded and all have a test trigger, or are forced by the test.
+
+| Rare event | Chance |
 | --- | --- |
 | The whole crowd faces you | 1 in 40 visits |
 | The television shows you from behind | 1 in 60 nights |
@@ -41,8 +85,10 @@ The tenth thing, a shell, waits on the day beach after two nights.
 
 ## Ending
 
-After the stairs and any four things, two old men stand on the day beach. They walk into the sea and wait. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. The credits are only question marks. The title screen is different afterwards, for good.
+After the top of the stairs, sitting beside the old man, and any five things, the day stops at sunset and he stands on the beach. He walks into the sea and waits. Below, everyone is alive and makes room. Sit, and stay. Or walk back the way you came and go up alone. Neither is marked as right. The credits are only question marks.
+
+It then goes on, changed. After staying, the village above is the colour of water and the people are in it. After leaving, the birds are back and his cup is on your floor. It can end again after three more nights, the other way.
 
 ## Open
 
-Whether dreams need more to find. An Emirati reader's view of how the folklore figures are shown. Price.
+An Emirati reader's view of how the folklore figures are shown. Price.

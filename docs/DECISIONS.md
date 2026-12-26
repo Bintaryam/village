@@ -7,10 +7,14 @@ Version 0.1.0 was made under a full creative and technical approval from the cre
 | CONFIRMED CANON | The title is **The Red Island**. | Creative director. |
 | CONFIRMED CANON | No conversations, names or text in play. The title and the developer test menu are the exceptions. | Creative director, 0.4.0. |
 | CONFIRMED CANON | Umm Al Duwais is a woman, subtle and never announced. The noon creature (Himarat Al Gayla) is a separate thing: a sixth among donkeys. | Creative director. |
-| APPROVED DESIGN DIRECTION | A child, alone; an empty village by day; eight dream worlds; ten things carried one at a time; rare events; a test menu that triggers each. | Creative director approved the plan and asked for the full build. |
+| APPROVED DESIGN DIRECTION | A child, alone; an empty village by day; dream worlds; things carried one at a time; rare events; a test menu that triggers each. | Creative director approved the plan and asked for the full build. |
 | APPROVED DESIGN DIRECTION | One ending approached one way, with two outcomes and no right one. Credits are only question marks. | Creative director. |
 | APPROVED DESIGN DIRECTION | Fear from wrongness. No gore, gunfire, shooting or chases. | Creative director. |
 | APPROVED DESIGN DIRECTION | Publishing and store work come last. Nothing is merged or submitted without the director. | Creative director. |
+| APPROVED DESIGN DIRECTION | 0.5.0: full freedom to add and change worlds. The day ends by itself, sleep works anywhere and its place chooses the dream. | Creative director, after playing 0.4.0 and never finding a dream. |
+| APPROVED DESIGN DIRECTION | One old man, not two. | Creative director suggested it. |
+| CONFIRMED CANON | Bu Darya joins Umm Al Duwais and Himarat Al Gayla. All three stay separate and unnamed in play. | Creative director. |
+| PROPOSED IDEA | The island goes on, changed, after an ending. | The director was not sure. Built this way so far. |
 | REJECTED | Drums, and synthesized singing. | Creative director. |
 | REJECTED | The story game of 0.1.0 to 0.3.0: dialogue, notebook, four days, four endings. | A story is something the director would write themselves. |
 | UNRESOLVED | An Emirati reader's view of the folklore figures. Price. Publisher name and app identifier. | Need people, not code. |

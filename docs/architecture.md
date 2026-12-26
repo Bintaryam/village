@@ -30,8 +30,8 @@ The desktop accepts WASD and arrow keys. Touch gets a directional control that s
 
 ## The game above the village
 
-`scripts/island/game.gd` owns modes (title, play, menu, test, credits), sleeping and waking, what is carried, rare events, Umm Al Duwais and the ending. `hud.gd` draws the title, symbols, menu, credits and test menu. `sound.gd` plays the beds. `save.gd` keeps one file, `user://red_island_dreams.json`, with a `.bak`; the ending reached survives erasing.
+`scripts/island/game.gd` owns modes (title, play, menu, test, credits), sleeping and waking, what is carried, rare events, Umm Al Duwais and the ending. `hud.gd` draws the title, symbols, menu, credits and test menu. `sound.gd` plays the beds and falls silent with a place's `hush`. `save.gd` keeps one file, `user://red_island_dreams.json`, with a `.bak`; the ending reached survives erasing.
 
-By day the player is in the zones above. `places/day.gd` adds what can be used there and what changes. Each dream is one script in `places/`, built in memory on `place.gd`: it gives a size, solids, an arrival, what can be used (`thing`), what moves (`tick`), how it is painted (`paint`, `over`, `glow`) and where its undiscovered things are (`secrets`). A new world needs an entry in `PLACES`, a way in and out, a line in the test menu and steps in `tests/island.gd`.
+By day the player is in the zones above. `places/day.gd` adds what can be used there and what changes. Each dream is one script in `places/`, built in memory on `place.gd`: it gives a size, solids, an arrival, what can be used (`thing`), what moves (`tick`), how it is painted (`paint`, `over`, `glow`) where its undiscovered things are (`secrets`), which of them need stillness (`patient`), and its doors (`way`, `landing`). `place.gd` also holds what every world shares: doors and their light, the old man, sitting with each thing, glints. `game.today` lists what is different by day (`DAY.TODAY`), and `game.some(id, odds)` rolls an uncommon dream event. A new world needs an entry in `PLACES`, a way in and out, a line in the test menu and steps in `tests/island.gd`.
 
 The `production` export feature removes the test menu.

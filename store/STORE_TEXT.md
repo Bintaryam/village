@@ -1,6 +1,6 @@
 # Store text
 
-Safe to publish. Every claim is true of version 0.4.0. Check it again before each release.
+Safe to publish. Every claim is true of version 0.5.0. Check it again before each release.
 
 ## Steam
 
@@ -15,9 +15,10 @@ Safe to publish. Every claim is true of version 0.4.0. Check it again before eac
 > By day the village is empty. By night it is not. Walk. Wait. Look away. Carry things back.
 >
 > - No dialogue and no written story
-> - Eight places to be lost in
+> - Eleven places to be lost in, joined to each other
+> - Where you fall asleep decides where you wake
 > - Things that change what you are
-> - Some things happen very, very rarely
+> - Some things happen only once in a while. Some almost never
 > - No fighting
 > - Keyboard, touch or controller
 

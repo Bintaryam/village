@@ -32,6 +32,10 @@ Dive practice shown: a weighted diver on a line held by a hauler, a nose clip, f
 
 Arabic words now appear only where somebody would say them. The unresolved review above still stands.
 
+## Version 0.5.0
+
+**Bu Darya** joins the two below: a figure of the sea who, in Gulf telling, calls out like a drowning man so that sailors will help him. Here he calls from beside an empty dhow, unnamed, and leaves if nobody answers. His look, and that he leaves a pearl or comes to a shell, are invented. The irrigated palm garden and its channel are simplified from the falaj. There is now one old man, not two. **Unresolved:** an Emirati reader's view of all three figures, and of the child following him into the sea.
+
 ## Version 0.4.0
 
 The game has no words and names no figure. Two folklore figures appear: a perfumed woman (**Umm Al Duwais**) and a sixth among five donkeys at noon (**Himarat Al Gayla**). They are separate. Their behaviour here is invented. The version 0.1.0 notes above that mention spoken credits or story characters describe the earlier game. **Unresolved:** an Emirati reader's view of both, and of a child walking into the sea with two old men.

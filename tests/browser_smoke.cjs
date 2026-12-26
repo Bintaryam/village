@@ -40,7 +40,7 @@ async function press(page, canvas, x, y) {
 // Any key or touch leaves the title and wakes the child at home.
 async function walkFreely(page, canvas) {
   await press(page, canvas, 192, 108);
-  await page.waitForTimeout(3800);
+  await page.waitForTimeout(4600);
 }
 
 async function checkCanvas(page, canvas) {
@@ -141,7 +141,7 @@ async function checkDesktop(browser) {
       "Desktop arrow key",
     );
     await page.keyboard.press("Escape", { delay: 60 });
-    await page.waitForTimeout(3600);
+    await page.waitForTimeout(5200);
     await checkSleep(page, canvas, () => page.keyboard.press("Space", { delay: 60 }), "Desktop Space key");
     await page.setViewportSize({ width: 320, height: 180 });
     await page.waitForTimeout(350);

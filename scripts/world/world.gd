@@ -95,7 +95,7 @@ func update_camera() -> void:
 	var bounds: Rect2 = zone.camera_bounds
 	var center := bounds.get_center()
 	var slack := (bounds.size - get_viewport_rect().size).max(Vector2.ZERO) * 0.5
-	_camera.position = player.position.clamp(center - slack, center + slack).round()
+	_camera.position = player.position.clamp(center - slack, center + slack).round() + (game.place.look.round() if is_instance_valid(game.place) else Vector2.ZERO)
 
 
 func view() -> Rect2:

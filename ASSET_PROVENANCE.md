@@ -1,5 +1,14 @@
 # Asset provenance
 
+## Version 0.5.0
+
+All original, drawn or synthesized here.
+
+| Files | Source |
+| --- | --- |
+| `assets/dream/` | `dream_art.py`, drawn with Pillow and NumPy. Seated people and the resting child are cut from this project's own walking sheets |
+| `bed_boat`, `bed_alley`, `bed_garden`, `bed_shore`, `her`, `call`, `far_*`, `frag_*`, `water*` in `assets/audio/` | `island_more_audio.py`, synthesized with NumPy. No recordings, samples or voices. `call` is a low horn tone, not singing |
+
 ## Version 0.4.0
 
 All original, drawn or synthesized here.

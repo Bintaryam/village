@@ -88,6 +88,7 @@ func play() -> void:
 	await frames(260)
 	check(d.active and d.free,"Lying down starts a dream")
 	if d.active: await rooms()
+	await by_touch()
 	await gulls()
 	print("Dreams, controller and gulls: ","passed" if bad==0 else "%d failures" % bad)
 	quit(1 if bad else 0)
@@ -201,6 +202,29 @@ func rooms() -> void:
 	check(s.book_page(3).size()==d.PAGES.size()+1,"A page for each")
 	await pad(JOY_BUTTON_B)
 	check(s.ui.mode=="","B closes the notebook")
+
+## The same again with a thumb.
+func by_touch() -> void:
+	s.run(s.chapters[0].nap)
+	await frames(260)
+	check(d.active and d.free,"A second dream starts")
+	var shape: String = d.shape
+	await touch(s.ui.NOTE_BUTTON.get_center())
+	check(d.shape!=shape,"Touching the name changes shape")
+	await touch(s.ui.MENU_BUTTON.get_center())
+	await frames(260)
+	check(not d.active and not s.busy,"Touching Wake wakes you")
+
+func touch(at: Vector2) -> void:
+	for down in [true,false]:
+		var event := InputEventScreenTouch.new()
+		event.index = 0
+		event.pressed = down
+		event.position = root.get_final_transform()*at
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await frames(3)
+	await frames(26)
 
 ## A gull may leave in front of you. It may never come down in front of you.
 func gulls() -> void:

@@ -28,6 +28,7 @@ func furnish() -> void:
 	if game.has("pearl"): phase = "quiet"
 	else: thing("rope",RAIL,_answer,22,func(): return phase=="asks")
 	way("desert",Vector2(214,206))
+	soul(Vector2(366,252))
 
 func secrets() -> Array:
 	return [RAIL] if phase=="gives" else []
@@ -37,6 +38,7 @@ func _answer() -> void:
 	if phase!="asks": return
 	phase = "rises"
 	clock = 0
+	game.deed("pulled")
 	game.stand()
 	game.mode = "busy"
 	world.player.turn(Vector2.UP)
@@ -65,6 +67,7 @@ func tick(delta: float) -> void:
 		"gives":
 			if clock<delta*2:
 				drop("rope")
+				game.deed("refused")
 				game.sfx("pearl",-14,.7)
 				thing("pearl",RAIL,func():
 					game.take("pearl")

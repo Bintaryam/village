@@ -30,6 +30,7 @@ func furnish() -> void:
 	if game.some("red",7): red = sprite("dream/kandura_red",Vector2(700,296))
 	sprite("dream/kandura_giant",GIANT+Vector2(0,0))
 	way("sea",Vector2(60,150))
+	soul(Vector2(1560,520))
 	way("sky",GIANT+Vector2(0,6))
 	way("majlis",Vector2(2200,470))
 	way("white",Vector2(1000,520),"hidden")

@@ -32,7 +32,18 @@ func furnish() -> void:
 		world.player.place(SEAT+Vector2(0,2))
 		world.player.turn(Vector2.DOWN)
 		drop("seat")
-		game.finish("stay"),18)
+		game.finish("stay")
+		_change(),18)
+
+## The one in your place, and the one who was waiting, were never two people.
+func _change() -> void:
+	await get_tree().create_timer(6.0).timeout
+	if not is_instance_valid(game._rest_sprite): return
+	game.sfx("frag_4",-6)
+	game._rest_sprite.texture = tex("dream/seated_man_elder")
+	him.texture = tex("dream/child_rest")
+	him.hframes = 6
+	him.frame = 0
 
 func secrets() -> Array: return []
 func landing(_from: String) -> Vector2: return Vector2.INF

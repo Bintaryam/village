@@ -20,6 +20,7 @@ func furnish() -> void:
 	_village.sort_custom(func(a,b): return a.at[1]<b.at[1])
 	for p: Dictionary in _village: _art[p.texture] = load(p.texture)
 	way("sea",Vector2(330,530))
+	soul(Vector2(1330,460))
 	way("white",Vector2(1400,300))
 	way("washing",Vector2(90,300))
 	way("shore" if game.save.data.ending!="" else "boat",Vector2(1180,520),"hidden")
@@ -44,9 +45,9 @@ func tick(delta: float) -> void:
 func paint() -> void:
 	var v := view()
 	box(v.position.x,v.position.y,384,216,"181c3c")
-	# Two whole villages, end to end, by their feet.
-	for copy in 2:
-		var shift := copy*880.0-40.0
+	# Whole villages, end to end, by their feet.
+	for copy in 3:
+		var shift := copy*640.0-152.0
 		if shift>v.end.x or shift+896<v.position.x: continue
 		draw_set_transform(Vector2(shift,196+290),0,Vector2(1,-1))
 		draw_texture_rect_region(tex("environment/village_ground"),Rect2(112,290,640,250),Rect2(112,290,640,250),Color(.6,.66,.92))
@@ -86,7 +87,7 @@ func over(on: Node2D) -> void:
 
 func glow(on: Node2D) -> void:
 	var v := view()
-	for copy in 2:
-		for i in 11:
-			var p := Vector2(copy*880+70+i*77,92+i*47%96)
+	for copy in 3:
+		for i in 8:
+			var p := Vector2(copy*640-20+i*77,92+i*47%96)
 			if v.has_point(p): box(p.x,p.y,5,7,Color(1,.84,.5,.75+.2*sin(t+i)),on)

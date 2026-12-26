@@ -11,9 +11,13 @@ func _init() -> void:
 
 func furnish() -> void:
 	patient = [Vector2(192,112)]
-	television(TV)
+	television(TV,"him" if game.deeper() else "")
+	soul(Vector2(70,186))
 	things.clear()
-	thing("tv",Vector2(192,112),func(): game.sfx("knock",-14),20)
+	thing("tv",Vector2(192,112),func():
+		# It has been showing you this since the beginning.
+		if game.deeper(): game.pass_to("city")
+		else: game.sfx("knock",-14),20)
 	_arrange()
 
 func secrets() -> Array:
@@ -63,6 +67,7 @@ func _arrange() -> void:
 	_doorway("desert",Vector2(300,98),"static",loop>=2)
 	_doorway("washing",Vector2(84,98),"door",loop>=4 and loop<12)
 	_doorway("noon",Vector2(344,98),"small",loop>=3)
+	_doorway("wedding",Vector2(250,98),"door",loop>=5)
 	_doorway("boat",Vector2(192,98),"door",loop==10)
 	_doorway("garden",Vector2(84,98),"door",loop>=12)
 

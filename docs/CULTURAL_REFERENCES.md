@@ -39,3 +39,7 @@ Arabic words now appear only where somebody would say them. The unresolved revie
 ## Version 0.4.0
 
 The game has no words and names no figure. Two folklore figures appear: a perfumed woman (**Umm Al Duwais**) and a sixth among five donkeys at noon (**Himarat Al Gayla**). They are separate. Their behaviour here is invented. The version 0.1.0 notes above that mention spoken credits or story characters describe the earlier game. **Unresolved:** an Emirati reader's view of both, and of a child walking into the sea with two old men.
+
+## Version 1.0.0
+
+**Two sayings**, given by the creative director: tall as a palm with the mind of a goat, which became the very tall man; and whoever does not know the falcon grills it, which is a rare night at the fire. The mockery in both is aimed at foolishness, not at a people. **The wedding** has a carpet, a stage with two seats, strings of lights and coffee cups. Men and women sit on separate sides. It is simplified and its seating needs an Emirati reader. **The city** is no real city. **Unresolved:** that review, with all the earlier ones.

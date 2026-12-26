@@ -3,7 +3,7 @@ extends "res://scripts/island/place.gd"
 const PERIOD := Vector2(516,510)
 const HOUSES := [["merchant",70,128,7],["pearl",59,129,-7],["weaver",59,128,-6],["fisher",64,123,21],["clay",62,132,17],["dates",61,108,11],["guest",65,88,-9]]
 const LAYOUT := [[0,3,6],[5,-1,1],[2,4,0]]
-const LEADS := ["washing","white","desert","sky","noon","boat","majlis","garden"]
+const LEADS := ["washing","white","desert","sky","noon","boat","majlis","garden","wedding","grove"]
 var turns := 0
 var chased := 0
 var other := Vector2.INF
@@ -45,8 +45,11 @@ func furnish() -> void:
 			if (row*3+column)%4==1: sprite("furniture/"+["jar_clay","basket","sack","jar_sand"][(row+column)%4],foot+Vector2(44,5))
 	for one: Dictionary in _doors:
 		lantern(one.at,func(on):
-			if _lit.has(one.key): doorway_light(on,one.at,Color(str(HUES[_lit[one.key]])),14,14))
+			if _lit.has(one.key): 
+				doorway_light(on,one.at,Color(str(HUES[_lit[one.key]])),14,14)
+				mark(on,_lit[one.key],one.at-Vector2(0,20)))
 	thing("well",_foot(4,4)-Vector2(0,18),func(): game.pass_to("garden",Vector2(250,250)),30)
+	soul(_foot(4,4)+Vector2(86,40))
 	_light()
 
 ## Which doors are lit is different each time round.

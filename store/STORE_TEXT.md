@@ -1,23 +1,26 @@
 # Store text
 
-Safe to publish. Every claim is true of version 0.5.1. Check it again before each release.
+Safe to publish. Every claim is true of version 1.0.0. Check it again before each release.
 
 ## Steam
 
 **Short description (under 300 characters)**
 
-> An empty island. A child. At night, sleep takes you somewhere else. No words, no map, nobody to explain. A quiet, eerie pixel game about what you find when you stand still.
+> An empty village by the sea. Fall asleep in it, and wake somewhere else. Something tall is standing in the palms. Someone in the water is asking for help. No words. Nobody will explain. A strange, quiet pixel game about finding what is missing.
 
 **About this game**
 
-> Nobody knows where it came from.
+> By day the village is empty. By night it is not.
 >
-> By day the village is empty. By night it is not. Walk. Wait. Look away. Carry things back.
+> Where you fall asleep decides where you go. What you carry changes what you are. Some things only come to somebody who stands still, and some only move when you look away.
+>
+> The island remembers what you did.
 >
 > - No dialogue and no written story
-> - Eleven places to be lost in, joined to each other
-> - Where you fall asleep decides where you wake
-> - Things that change what you are
+> - More than a dozen dreams, joined to each other by lit doors
+> - Eleven things to carry, each of which changes you
+> - An empty village that does not have to stay empty
+> - Two endings, and something after them
 > - Some things happen only once in a while. Some almost never
 > - No fighting
 > - Keyboard, touch or controller

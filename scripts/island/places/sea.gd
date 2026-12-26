@@ -44,7 +44,8 @@ func furnish() -> void:
 		var p := Vector2(door.arrival[0],door.arrival[1]-18)
 		lantern(p,func(on):
 			var to: String = gates.get(door.id,"")
-			doorway_light(on,p,Color(str(HUES[to])),14,14,(.5 if game.done(to) else 1.0)*(.05 if _out>0 else 1.0)))
+			doorway_light(on,p,Color(str(HUES[to])),14,14,(.5 if game.done(to) else 1.0)*(.05 if _out>0 else 1.0))
+			if _out<=0: mark(on,to,p-Vector2(0,20)))
 	for i in 6:
 		var pen: Vector2 = [Vector2(188,352),Vector2(214,351),Vector2(244,351),Vector2(186,379),Vector2(216,379),Vector2(244,378)][i]
 		sprite("investigation/noon_donkey_%d" % (i%3),pen-Vector2(0,5+i%3*3))
@@ -52,6 +53,7 @@ func furnish() -> void:
 	thing("tower",Vector2(606,622),_tower,36)
 	thing("rope",Vector2(738,464),func(): game.pass_to("boat"),20)
 	way("alley",Vector2(420,186))
+	soul(Vector2(160,560))
 	if not game.has("lamp"):
 		thing("lamp",Vector2(700,466),func():
 			game.take("lamp")
@@ -93,7 +95,25 @@ func tick(delta: float) -> void:
 	if not game.has("wet") and Rect2(660,596,96,56).has_point(at) and game.still>2.0:
 		game.take("wet")
 
+## Beside where you first arrive: something that opens for whoever stands still, and shuts for whoever does not.
+const BLOOM := Vector2(480,362)
+var _open := 0.0
+func _bloom() -> void:
+	_open = move_toward(_open,1.0 if game.still>.5 and me().distance_to(BLOOM)<70 else 0.0,get_process_delta_time()*(.6 if game.still>.5 else 1.6))
+	if _open>=1 and _open!=_was: game.sfx("frag_1",-14,1.2)
+	_was = _open
+	var r := 3.0+_open*13
+	for i in 11:
+		var a := PI+i*PI/10
+		var tip := BLOOM+Vector2(cos(a)*r+sin(t*1.5+i)*1.5,sin(a)*r-2)
+		draw_line(BLOOM,tip,Color("c65a72").lerp(Color("ffb3a0"),_open),2)
+		box(tip.x-1,tip.y-1,3,2,Color("ffe2c4") if _open>.6 else Color("d9788c"))
+	if _open>.1: halo(self,BLOOM-Vector2(0,8),34*_open,Color(1,.8,.6,.5*_open))
+	box(BLOOM.x-4,BLOOM.y-1,9,4,"6a3a4c")
+var _was := 0.0
+
 func paint() -> void:
+	_bloom()
 	for i in 30:
 		var x := 700+i*41%190
 		var y := (i*67+int(t*3))%640

@@ -19,7 +19,7 @@ func _init() -> void:
 		var clear := true
 		for one: Vector2 in _spots:
 			if one.distance_to(at)<46: clear = false
-		for spot in [Vector2(250,230),Vector2(980,190),Vector2(120,700),Vector2(1000,680),Vector2(420,120)]:
+		for spot in [Vector2(250,230),Vector2(980,190),Vector2(120,700),Vector2(1000,680),Vector2(420,120),Vector2(700,110),Vector2(900,600)]:
 			if spot.distance_to(at)<50: clear = false
 		if clear:
 			_spots.append(at)
@@ -35,6 +35,8 @@ func furnish() -> void:
 	sprite("environment/well",Vector2(250,230))
 	thing("well",Vector2(250,232),func(): game.pass_to("alley"),30)
 	way("sea",Vector2(120,700))
+	soul(Vector2(900,600))
+	way("grove",Vector2(700,110))
 	way("noon",Vector2(980,190))
 	way("desert",Vector2(1000,690))
 	way("stairs",Vector2(420,120),"small")

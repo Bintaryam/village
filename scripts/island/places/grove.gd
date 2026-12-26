@@ -79,7 +79,7 @@ func over(on: Node2D) -> void:
 	for one: Vector2 in trunks:
 		if one.x<v.position.x-10 or one.x>v.end.x+10 or one.y<v.position.y or one.y>v.end.y+190: continue
 		var a: float = .34 if absf(one.x-me().x)<14 and one.y>me().y else 1.0
-		if absf(one.x-tall.position.x)<30 and one.y>tall.position.y: a = minf(a,.16)
+		if absf(one.x-tall.position.x)<34: a = minf(a,.16)
 		var high := minf(one.y-v.position.y,260.0)
 		for j in range(0,int(high),6):
 			var x := one.x+roundf(sin(j*.016+one.x)*j*.03)

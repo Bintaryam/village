@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/player/player_appearance.gd" id="2_appearance"]
 [ext_resource type="Script" path="res://scripts/input/movement_input.gd" id="3_input"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="4_atlas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/child.png" id="4_atlas"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(6, 5)

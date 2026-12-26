@@ -18,13 +18,12 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	# Rehearse the evening by the fire: everyone is present and nothing starts by itself.
-	load("res://scripts/story/story.gd").boot = "test:d1_fire"
 	world = WORLD_SCENE.instantiate()
 	root.add_child(world)
 	current_scene = world
+	world.game.mode = "play"
 	_check(world.zone_id == "dates_sleep", "Player starts at home")
-	world.open_zone("village")
+	_open("village")
 	await physics_frame
 	player = world.player
 	if player == null:
@@ -58,11 +57,24 @@ func _run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
+func _open(id: String, marker := "arrival") -> bool:
+	var data: Dictionary = world.read_zone(id)
+	if not data.get("markers",{}).has(marker): return false
+	var at: Array = data.markers[marker]
+	world.install(data,Vector2(at[0],at[1]))
+	return true
+
+
+func _put(at: Vector2) -> void:
+	player.place(at)
+	world.update_camera()
+
+
 func _check_movement(start: Vector2) -> void:
 	var sprite: Sprite2D = player.get_node("Appearance/Sprite2D")
 	var camera: Camera2D = world.get_node("Camera2D")
 	for index in range(ACTIONS.size()):
-		world.move_player_to(start)
+		_put(start)
 		_set_key([KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN][index], true)
 		await _physics_steps(8)
 		var first_frame := sprite.frame_coords
@@ -77,13 +89,13 @@ func _check_movement(start: Vector2) -> void:
 		await _physics_steps(2)
 		_check(sprite.frame_coords.x == 0, "Releasing arrow returns player to idle frame")
 
-	world.move_player_to(start)
+	_put(start)
 	_set_key(KEY_D, true, true)
 	await _physics_steps(17)
 	_set_key(KEY_D, false, true)
 	var straight := player.position.distance_to(start)
 	_check(straight > 16.0, "WASD physical binding moves player")
-	world.move_player_to(start)
+	_put(start)
 	_press_direction(Vector2(1, 1))
 	await _physics_steps(17)
 	_press_direction(Vector2.ZERO)
@@ -95,7 +107,7 @@ func _check_movement(start: Vector2) -> void:
 
 
 func _check_touch(start: Vector2) -> void:
-	world.move_player_to(start)
+	_put(start)
 	var touch = world.get_node("HUD/TouchControl")
 	var pad_center: Vector2 = touch.get_global_rect().get_center()
 	_check(not touch.visible, "Desktop touch controls start hidden in the headless desktop test")
@@ -136,7 +148,7 @@ func _check_collision(village: Dictionary) -> void:
 		var start := Vector2(obstacle.position.x - 18, obstacle.get_center().y).round()
 		if not _clear_rect(village, Rect2(start - Vector2(6, 6), Vector2(12, 12))):
 			continue
-		world.move_player_to(start)
+		_put(start)
 		_press_direction(Vector2.RIGHT)
 		await _physics_steps(32)
 		_press_direction(Vector2.ZERO)
@@ -149,12 +161,12 @@ func _check_collision(village: Dictionary) -> void:
 
 func _check_direct_zone_open() -> void:
 	# In this sequence the old courtyard position lies on the new room's exit sensor.
-	_check(world.open_zone("merchant", "view"), "Directly open the merchant courtyard")
+	_check(_open("merchant", "view"), "Directly open the merchant courtyard")
 	await _physics_steps(3)
-	_check(world.open_zone("merchant_majlis", "view"), "Directly open the merchant majlis")
+	_check(_open("merchant_majlis", "view"), "Directly open the merchant majlis")
 	await _physics_steps(28)
 	_check(world.zone_id == "merchant_majlis", "A relocated player ignores the door at its previous position")
-	_check(world.open_zone("village"), "Return to the village for the physics walkthrough")
+	_check(_open("village"), "Return to the village for the physics walkthrough")
 	await _physics_steps(3)
 
 
@@ -181,7 +193,7 @@ func _walk_door(door_id: String, destination: String, paired_id: String) -> bool
 	var door: Area2D = world.zone.doors.get(door_id)
 	if not _check(door != null, "Missing runtime door %s.%s" % [source, door_id]):
 		return false
-	world.move_player_to(door.arrival)
+	_put(door.arrival)
 	await _physics_steps(2)
 	_check(not player.test_move(player.global_transform, Vector2.ZERO, null, 0.02, true), "Clear approach at %s.%s" % [source, door_id])
 

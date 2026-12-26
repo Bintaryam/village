@@ -42,10 +42,10 @@ func _startle(gull: Dictionary, from: Vector2) -> void:
 func _process(delta: float) -> void:
 	delta = minf(delta,.05)
 	clock += delta
-	var hour := fmod(world.story.clock.minutes,1440)/60.0
+	var hour := fmod(world.game.clock.minutes,1440)/60.0
 	light = maxf(smoothstep(17.8,19.3,hour),1.0-smoothstep(5,6.2,hour))
 	var walkers: Array = [world.player.position]
-	for body in world.story.npcs.values():
+	for body in world.game.npcs.values():
 		if is_instance_valid(body) and body.walking(): walkers.append(body.position)
 	for gull: Dictionary in gulls:
 		match gull.state:

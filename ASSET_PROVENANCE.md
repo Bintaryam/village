@@ -1,5 +1,19 @@
 # Asset provenance
 
+## Version 0.4.0
+
+All original, drawn or synthesized here.
+
+| Files | Source |
+| --- | --- |
+| `assets/audio/bed_*.ogg`, `wind.wav`, `static.wav`, `home_tune.ogg` | `island_audio.py`, synthesized with NumPy. No recordings, samples or voices |
+| `assets/sprites/child.png` | This project's own walking sheet with the face painted out |
+| `assets/investigation/noon_donkey_*.png` | This project's donkeys without their ground shadow |
+| Dream worlds, the title shore, item symbols | Drawn in code (`scripts/island/`) |
+| `store/art/screenshots/` | The running game |
+
+The 0.3.0 portraits, voices, most music and the Jersey 20 face were removed; the notes below describe the history.
+
 ## Version 0.3.0
 
 All original, drawn or synthesized here, except the typeface.

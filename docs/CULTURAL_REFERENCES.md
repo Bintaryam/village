@@ -31,3 +31,7 @@ Dive practice shown: a weighted diver on a line held by a hauler, a nose clip, f
 **Folklore.** Umm Al Duwais was told to children by day to keep them in line, and versions differ ([The National](https://www.thenationalnews.com/uae/childhood-stories-tracked-down-and-remembered-1.522185)). Bu Darya and the noon donkey are shared Gulf stories. The published accounts found so far are mostly [Qatari](https://en.wikipedia.org/wiki/Qatari_folklore), so do not call either uniquely Emirati. That the two women are one person is invented.
 
 Arabic words now appear only where somebody would say them. The unresolved review above still stands.
+
+## Version 0.4.0
+
+The game has no words and names no figure. Two folklore figures appear: a perfumed woman (**Umm Al Duwais**) and a sixth among five donkeys at noon (**Himarat Al Gayla**). They are separate. Their behaviour here is invented. The version 0.1.0 notes above that mention spoken credits or story characters describe the earlier game. **Unresolved:** an Emirati reader's view of both, and of a child walking into the sea with two old men.

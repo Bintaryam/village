@@ -4,7 +4,7 @@ Nothing in this project submits anything. Each store needs the director's own ac
 
 ## Before any store
 
-- [ ] An Emirati reader goes through the dialogue, names and folklore. This is the one that matters most.
+- [ ] An Emirati reader goes through the folklore figures, clothing and places. This is the one that matters most.
 - [ ] Five or more people who know nothing about it play from the start while somebody watches in silence. Time them.
 - [ ] Somebody listens to all of it on speakers and headphones.
 - [ ] Decide the price, and whether the publisher name is Bintaryam. The app identifier `com.bintaryam.theredisland` cannot change once an app is live.
@@ -13,10 +13,12 @@ Nothing in this project submits anything. Each store needs the director's own ac
 
 1. Join Steamworks, pay the app fee, and create the app. Valve asks for a store page to be public for at least two weeks before release.
 2. `tools/export_stores.sh Linux Windows "Windows Demo" macOS`
-3. Upload `store/art/steam_*`, `store/art/screenshots/` and the trailer (`store/make_trailer.sh`). Text is in [STORE_TEXT.md](STORE_TEXT.md).
-4. Steam Cloud: use Auto-Cloud on `the_red_island.json`, in Godot's `app_userdata/The Red Island` folder. Leave the settings file out.
+3. Upload `store/art/steam_*`, `store/art/screenshots/` (there is no trailer yet). Text is in [STORE_TEXT.md](STORE_TEXT.md).
+4. Steam Cloud: use Auto-Cloud on `red_island_dreams.json`, in Godot's `app_userdata/The Red Island` folder. Leave the settings file out.
 5. Run it once on a real Windows machine and a Steam Deck. An unsigned Windows program may show a warning outside Steam.
 6. A macOS build outside Steam must be signed and notarized with an Apple developer account.
+
+Ship the `GODOT-*.txt` and `OFL.txt` notices beside every build: the credits screen cannot show them.
 
 There are no achievements and no Steam library in the build. Both can come later without touching saves.
 

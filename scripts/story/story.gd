@@ -595,7 +595,7 @@ func show_title() -> void:
 	_lock()
 	var rows := []
 	if state.read(PHASES) and state.phase!="prologue":
-		if state.phase!="end": rows.append({"label":"Continue","detail":phase_name(),"run":func(): restart("continue")})
+		if state.phase!="end" and not (demo() and is_after("d2_wake")): rows.append({"label":"Continue","detail":phase_name(),"run":func(): restart("continue")})
 	rows.append({"label":"New Game","run":func():
 		if rows.size()>2 and rows[0].label=="Continue": ui.open_menu("Begin again?",[{"label":"Yes, begin again","run":func(): restart("new")},{"label":"No, go back","run":show_title}],show_title)
 		else: restart("new")})
@@ -695,4 +695,11 @@ func _unpause() -> void:
 	_free()
 
 func _notification(what: int) -> void:
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and world!=null and not busy and is_instance_valid(world.player) and not title.visible and not world._transitioning: save()
+	# Back on a phone means what Esc means at a desk.
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		for down in [true,false]:
+			var event := InputEventAction.new()
+			event.action = "menu"
+			event.pressed = down
+			Input.parse_input_event(event)
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST] and world!=null and not busy and is_instance_valid(world.player) and not title.visible and not world._transitioning: save()

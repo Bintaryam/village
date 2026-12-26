@@ -272,7 +272,8 @@ func menu_box(index: int) -> Rect2:
 	return Rect2(52,50+(index-menu_scroll)*26,280,24)
 
 func title_box(index: int) -> Rect2:
-	return Rect2(66,94+index*21,132,19)
+	var step := mini(21,120/maxi(1,rows.size()))
+	return Rect2(66,94+index*step,132,mini(19,step))
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton or event is InputEventJoypadMotion and absf(event.axis_value)>.5:
@@ -424,7 +425,7 @@ func _draw() -> void:
 	if toast_time>0 and mode in ["","say","narrate"]:
 		var alpha := minf(1,toast_time*2)
 		var width := FONT.get_string_size(toast,HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+16
-		var y := 32.0 if mode=="" else (13.0 if not top else 80.0)
+		var y := (46.0 if story.dive.active else 32.0) if mode=="" else (13.0 if not top else 80.0)
 		draw_rect(Rect2(192-width/2,y,width,19),Color(NIGHT,.8*alpha))
 		_text(Vector2(0,y+14),toast,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 
@@ -499,8 +500,8 @@ func _draw_title_rows() -> void:
 		var box := title_box(i)
 		if i==selected:
 			draw_rect(box,Color(NIGHT,.7))
-			draw_rect(Rect2(box.position,Vector2(2,19)),GOLD)
-		_text(box.position+Vector2(0,15),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
+			draw_rect(Rect2(box.position,Vector2(2,box.size.y)),GOLD)
+		_text(box.position+Vector2(0,box.size.y-4),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
 		if rows[i].get("detail","")!="" and i==selected: _text(Vector2(0,212),rows[i].detail,Color(CREAM,.8),378,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _draw_menu() -> void:

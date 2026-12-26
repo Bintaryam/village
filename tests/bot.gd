@@ -118,6 +118,7 @@ func play() -> void:
 	if limit<=0: fail("Ran out of time in "+story.state.phase)
 	if not reached: fail("Did not reach ending "+route+", stopped at "+story.state.phase)
 	print("BOT %s: %d lines, %d words, %d failures" % [route,transcript.size()," ".join(transcript).split(" ").size(),failures.size()])
+	print("BOT time without reading: %d min" % (Engine.get_process_frames()/3600))
 	if shots!="":
 		var file := FileAccess.open(shots+"/"+route+".txt",FileAccess.WRITE)
 		file.store_string("\n".join(transcript))

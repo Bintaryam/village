@@ -151,6 +151,14 @@ func _update_camera(delta := 1.0) -> void:
 	_camera.position = (_centre.clamp(center - range_from_center, center + range_from_center) * _zoom).round() / _zoom
 
 
+## Where somebody will be on the screen once a scene's camera has arrived.
+func settled(at: Vector2) -> Vector2:
+	if not story.cam_active: return get_viewport().canvas_transform*at
+	var bounds: Rect2 = zone.camera_bounds
+	var slack: Vector2 = (bounds.size-get_viewport_rect().size/story.cam_zoom).max(Vector2.ZERO)*.5
+	return (at-story.cam_point.clamp(bounds.get_center()-slack,bounds.get_center()+slack))*story.cam_zoom+Vector2(192,108)
+
+
 func snap_camera() -> void:
 	_centre = story.cam_point if story.cam_active else player.position
 	_zoom = story.cam_zoom if story.cam_active else 1.0

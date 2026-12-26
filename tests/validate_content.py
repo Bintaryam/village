@@ -197,6 +197,9 @@ def validate_story():
         require(pages <= set(notes), f"The link {link['id']} names unknown notes: {sorted(pages - set(notes))}")
     talked |= {link["id"] for link in links}
     require(set(notes) <= used | talked | set(re.findall(r'"([a-z_]+)"', scripts)), "A notebook entry can never be written")
+    # Obaid was called something else once. The old name lives on only as an id in saves.
+    shown = scripts + "".join((story / f).read_text(encoding="utf-8") for f in ("people.json", "journal.json", "small_talk.json", "links.json"))
+    require("Bilal" not in shown, "A retired name is still shown to the player")
     print(f"Validated {len(spoken)} speakers and {len(notes)} notebook entries, {len(links)} of them worked out by the player.")
 
 

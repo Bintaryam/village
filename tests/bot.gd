@@ -216,6 +216,7 @@ func check_words() -> void:
 		if body==null: fail("%s speaks but is not here: %s" % [id,story.ui.words.text])
 		else:
 			var at: Vector2 = body.get_global_transform_with_canvas().origin+Vector2(0,-14*world._zoom)
+			if story.ui.large(): at = world.settled(body.position)-Vector2(0,28 if story.cam_active else 14)
 			var box: Rect2 = story.ui.box()
 			if not Rect2(0,0,384,216).has_point(at) and not story.cam_active: hidden += 1
 			elif not Rect2(0,0,384,216).has_point(at): fail("%s speaks off screen at %s: %s" % [id,at,story.ui.words.text])

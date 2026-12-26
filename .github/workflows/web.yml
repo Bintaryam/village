@@ -76,6 +76,9 @@ jobs:
       - name: Work the notebook and the shared rope by touch
         run: godot --headless --path . --fixed-fps 60 --script tests/notebook.gd
 
+      - name: Walk the dreams, by keys and controller, and watch the gulls
+        run: godot --headless --path . --fixed-fps 60 --script tests/dreams.gd
+
       - name: Play the whole game to every ending
         run: tests/run_routes.sh
 

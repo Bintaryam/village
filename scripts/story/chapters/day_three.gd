@@ -368,7 +368,7 @@ func hamad_truth() -> void:
 	await wait(1.0)
 	await read(["hamad|My brother called for three nights. I was nine. I knew his voice like I know my own feet.","hamad|My father sat on my chest. He put his hands over my ears, and he was crying, and he said, 'It's Bu Darya. It's Bu Darya.'","hamad|On the fourth night it was quiet, and everybody thanked God."])
 	await wait(1.2)
-	await read(["hamad|I've told that story to every child in this village for forty years. I tell it very well.","hamad|You had it before the others. All on your own, when you were six. Your mother brought you. She said you kept getting up at night and going to the door.","thani|...Why, if you knew?","hamad|Because my father did answer. Once, when he was young. He got his friend back.","hamad|And his own brother walked into the sea the same night, and nobody pushed him. The sea doesn't give, Thani. It trades."])
+	await read(["hamad|I've told that story to every child in this village for forty years. I tell it very well.","hamad|You had it before the others. All on your own, when you were six.","hamad|Your mother brought you. She said you kept getting up at night and going to the door.","thani|...Why, if you knew?","hamad|Because my father did answer. Once, when he was young. He got his friend back.","hamad|And his own brother walked into the sea the same night, and nobody pushed him. The sea doesn't give, Thani. It trades."])
 	mark("hamad_truth")
 	note("it_trades")
 	note("told_at_six")

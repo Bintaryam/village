@@ -297,7 +297,7 @@ func speak(who: String, text: String) -> void:
 		var body: Node2D = world.player if id=="thani" else npcs.get(id)
 		ui.top = false
 		if body!=null and not dive.active:
-			ui.top = (body.get_global_transform_with_canvas().origin.y)>158
+			ui.top = body.get_global_transform_with_canvas().origin.y>158 if not ui.large() else world.settled(body.position).y>136
 			if body!=world.player: body.speaking = true
 		ui.say(id,info.get("name",id.capitalize()),load(path) if ResourceLoader.exists(path) else null,text)
 	await ui.advanced

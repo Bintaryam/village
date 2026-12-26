@@ -186,7 +186,7 @@ func _furnish(id: String) -> void:
 			_thing("house",Vector2(664,604),func(): await _pass("dream_house",Vector2(118,146)),26)
 			_thing("rope",Vector2(736,466),_three_tugs,28)
 			if randf()<.7 or not found("sandal"):
-				walker = _body("sultan",[Vector2(560,452),Vector2(417,300),Vector2(300,470)][randi()%3],Vector2.RIGHT)
+				walker = _body("sultan",[Vector2(560,452),Vector2(584,474),Vector2(612,470)][randi()%3],Vector2.RIGHT)
 				walker_stage = 0
 			if PAGES.all(func(page): return found(page[0])):
 				# When there is nothing left to find, everybody comes to see you off.
@@ -281,7 +281,9 @@ func _live(delta: float, player: CharacterBody2D) -> void:
 			if room.open>0: room.open = move_toward(room.open,1.0 if still>.2 else 0.0,delta*(.35 if still>.2 else 3.0))
 			if room.open<=0: story.audio.release()
 		"dream_thread":
-			if player.position.distance_to(Vector2(706,330))<26: _pass("dream_field",Vector2(52,180))
+			if player.position.distance_to(Vector2(706,330))<26:
+				_find("thread")
+				_pass("dream_field",Vector2(52,180))
 		"dream_field":
 			if player.position.x>700: _find("field")
 			if player.position.x>860:
@@ -398,6 +400,7 @@ func act() -> void:
 		_busy = true
 		story.world.player.velocity = Vector2.ZERO
 		await near.act.call()
+		if active: story.ui.hide_words()
 		_busy = false
 		return
 	match shape:

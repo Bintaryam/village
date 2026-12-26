@@ -1,12 +1,16 @@
 # The Red Island
 
-A short story game set in a fictional Emirati pearling village. Five men went out. One came back. At night somebody calls from the water, and everyone on this coast knows you must never answer.
+A short story game set in a fictional Emirati pearling village. Fourteen men went out. One came back. At night somebody calls from the water, and everyone on this coast knows you must never answer.
 
-Three days, three endings, about an hour a route at an easy reading pace (an estimate, not yet timed with players). English only for now.
+Four days, four endings, and probably an hour to an hour and a half for a first route (an estimate from the word count, not timed with players). English only for now.
 
 ![The title](docs/screenshots/title.png)
 
-![Hamad tells a story by the fire](docs/screenshots/fire.png)
+![Our village, a long way under the dock](docs/screenshots/dream.png)
+
+![The whole village on one net](docs/screenshots/net.png)
+
+![Two pages held against each other](docs/screenshots/notebook.png)
 
 ![Diving on a rope, one breath long](docs/screenshots/dive.png)
 
@@ -18,9 +22,10 @@ Three days, three endings, about an hour a route at an easy reading pace (an est
 | Talk, use, tug | Round button, lower right | E or Space |
 | Continue, choose | Tap | E or Space, arrows |
 | Notebook | Notebook | J |
+| Hold two pages together | Touch one, then the other | Arrows, E or Space |
 | Menu | Menu | Escape |
 
-Landscape and headphones are best. The game saves by itself between scenes. On the Web the save lives in the browser, so private windows and cleared site data lose it. Text speed, sound levels and guidance are in Settings.
+Landscape and headphones are best. The game saves by itself between scenes. On the Web the save lives in the browser, so private windows and cleared site data lose it. Text speed, four sound levels and guidance are in Settings.
 
 The village and events are invented. Umm Al Duwais, Bu Darya and the noon donkey belong to the people of this coast. What they do in this story is made up.
 

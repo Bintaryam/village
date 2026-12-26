@@ -4,12 +4,31 @@
 
 ## What is true
 
-- **Khalfan** has a wife and a house under the water. While a crew held his rope he belonged to the land. So on a windless night he opened his hand and sank them. Three lies about the night give him away: he tells Maryam midnight, Umm Majid dawn and Saeed noon.
-- **Juma** found a pearl that shines in the dark, and hid it in his son's fishing float, which sinks. It can bring one person up from the deep. Khalfan came home for it, to free his wife.
-- **The lost** do not rest. They swim in place and call. The living were taught that the voice is Bu Darya, the Father of the Sea, and that you must never answer. So nobody has ever answered them.
-- **Hamad** knows. His brother called, his father told him it was Bu Darya, and he has told that lie to children ever since.
-- **Alya** married Khalfan. She felt his rope go tight under his other life, and let go. She is Umm Al Duwais in this story, and the seventh donkey at noon. She will hold a rope for anyone who says her name quietly.
+- **The law.** As long as somebody on land is holding your line, you belong on land. Everything follows from it. The player hears it on the last morning as a fact about Khalfan, and may see that it is a fact about everyone.
+- **Khalfan** went over the side in the first week and was caught by a woman who had no word for drowning. Five weeks on land were years below, so he has forgotten lamps, his scarf and his street. Thirteen men held his rope and nearly had him back. On a windless night he came up it, asked them to let go, and then holed the boat. He thought they would get houses. They got the end of a rope.
+- **Juma** hid a pearl that shines in the dark inside his son's fishing float. It brings one person up. Khalfan came home for it, to bring up his wife.
+- **The lost** swim in place and call their families. The living were taught that the voice is Bu Darya and must never be answered.
+- **Hamad** knows. His brother Rashid, eleven, called for three nights. Hamad has never said so, but every spring he ties a new rope to the last post on the dock and lets the other end down.
+- **Alya** knew on the first evening that the man who came back was not quite the one who left. She is Umm Al Duwais in this story, and the seventh donkey at noon. She will hold a rope for anyone who says her name quietly.
 - **Thani**, the player, is one of the men who will be called Bu Darya if nobody answers him.
+
+## How it is meant to be understood
+
+Nobody explains the whole. Pages in the notebook can be held against each other, and seven of them only exist if the player makes them. Two help the story along, and Salem or the villagers will get there if the player does not. Five are never pointed at.
+
+| Page made | From | Changes |
+| --- | --- | --- |
+| There was only one boat | Any two of night, dawn and noon | Thani can tell Salem plainly |
+| No wind | Noon, and Salem's still curtain | Thani makes Salem's own case to him |
+| The man who came back | The lamp, the basket, the supper | Alya's page |
+| Who the seventh donkey is | The noon donkey, and where Alya goes | She laughs, for the only time |
+| Hamad's rope | The new rope, and who buys it | What Hamad admits |
+| Keep it dry | The first evening, and either hint | The float, without asking both people |
+| If somebody held them | The law, and any of: the net, the truth, either dream | The fourth ending |
+
+**The good day exists to be missed later.** Khalfan really does bring the village back to life with the net. It teaches hauling together, stops the song before its last line, and gives the player the sentence the ending turns on: twenty hands, and it weighs nothing.
+
+**The player sinks the boat.** On the last morning the player is Khalfan for a few minutes. Lying down to sleep is always offered and never ends the night.
 
 ## Themes
 
@@ -21,39 +40,37 @@
 
 ```mermaid
 flowchart TD
-    P["Prologue: hold Juma's line<br/>one, two, three tugs"] --> A1["Day One: Khalfan comes back alone"]
-    A1 --> S1["Salem: what they left"]
-    A1 --> K1["Khalfan: Juma's basket"]
-    A1 --> L1["Alya: the buried savings"]
-    S1 & K1 & L1 --> F1["The fire: Hamad's Bu Darya"]
-    F1 --> N1["The voice, and a dream of the dock"]
-    N1 --> D2["Day Two: the dive with Khalfan"]
-    D2 --> M["Maryam: midnight"]
-    D2 --> U["Umm Majid: dawn"]
-    D2 --> SA["Saeed: noon"]
-    D2 -.-> DK["The seventh donkey"]
-    M & U & SA --> SU["Supper: which of them<br/>should I have told?"]
-    SU --> J["Juma's house, searched"]
-    J --> AL["Alya, east of the well<br/>'say my name, quietly'"]
-    AL --> D3["Before dawn: the voice says Thani"]
-    D3 --> T["Khalfan tells the truth"]
-    T --> FL["The float that sinks"]
+    P["Prologue: hold Juma's line"] --> A1["Day One: one man comes back<br/>Salem, Khalfan, Alya"]
+    A1 --> F1["The fire, the voice,<br/>the village under the water"]
+    F1 --> D2["Day Two: the dive with Khalfan"]
+    D2 --> NET["The net: everybody hauls"]
+    NET --> EV["The evening, and Khalfan on the dock"]
+    EV --> FO["Day Three: night, dawn, noon"]
+    FO -.-> DK["The seventh donkey"]
+    FO --> SU["Supper: lay it on the table"]
+    SU --> J["Juma's house, and Alya at night"]
+    J --> D3["Day Four: the voice says Thani"]
+    D3 --> K["You are Khalfan, on the boat"]
+    K --> FL["The float that sinks"]
     FL --> R["Last afternoon: Salem's line"]
-    R -.-> O["Optional: Hamad, Maryam,<br/>Umm Majid, Alya, Saeed"]
-    R & O --> DE["The descent, and the forest of men"]
+    R -.->|"if somebody held them"| ASK["Ask Maryam, Umm Majid,<br/>Hamad and Saeed"]
+    R & ASK --> DE["The descent"]
     DE --> TR["The rope comes down"]
-    TR -->|"call for anybody"| E1["Slack"]
-    TR -->|"say Alya's name"| H["It holds one"]
-    H -->|"go"| E3["Answering the sea"]
-    H -->|"tie Juma to it"| E2["The end of the song"]
+    TR -->|"call for anybody"| E1["The Slack Line"]
+    TR -->|"say Alya's name, go"| E3["The One Who Came Home"]
+    TR -->|"say her name, tie Juma"| E2["His Father's Hand"]
+    TR -->|"all four were asked"| E4["Twenty Hands"]
 ```
 
-## The three endings
+## The four endings
 
 | Ending | How | What it leaves |
 | --- | --- | --- |
-| Slack | Shout for anybody | Thani surfaces beside a boat. An old sailor says: turn your face to the land. The player is now the voice from the first night. |
-| The end of the song | Call Alya, tie the rope to Juma | Saeed gets his father. Juma faces the water every night and sings it from the beginning. |
-| Answering the sea | Call Alya, go up alone | Thani tells the village who has been calling. They go out on the dock and answer. |
+| The Slack Line | Shout for anybody | Thani surfaces beside a boat. An old sailor says: turn your face to the land. The player is now the voice from the first night. |
+| His Father's Hand | Say Alya's name, tie the rope to Juma | Saeed gets his father. Juma faces the water every night and sings it from the beginning. |
+| The One Who Came Home | Say Alya's name, go up alone | Thani tells the village who has been calling, or lies as Khalfan did. |
+| Twenty Hands | Work out that every rope could be held, and ask four people to hold them | The village answers. Umm Majid puts a rope in Khalfan's hands. The men come home until sunrise, the last line is sung, and the calling stops. Nobody is given back. |
 
-Optional visits on the last afternoon change what Thani can tell Bilal, Majid and Juma below, what Khalfan says at the dock, and who comes to the shore. They never lock an ending.
+The last line is the law: *Bring him back up where he belongs.* It is heard only in Twenty Hands.
+
+The three low notes that open the title music, and the rope on the title that moves three times, are the signal for *bring me up*. So is the figure that runs through the whole score.

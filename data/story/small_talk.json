@@ -24,8 +24,14 @@
   ],
   "yousef": [
    [
-    "yousef|Maleh? Fresh this morning. Well. Fresh that morning.",
+    "yousef|Salt fish? Fresh this morning. Well. Fresh that morning.",
     "yousef|The trader took nothing for bringing him. Nothing! I've never seen a man so keen to leave a beach."
+   ],
+   [
+    "yousef|You want an honest customer? Hamad. Fourteen fathoms of my best rope, every spring, and he never argues.",
+    "thani|What does he want it for?",
+    "yousef|Not for a boat. He hasn't got one. Forty years, Thani! I don't ask. I give him a price like a brother.",
+    "@rope_money"
    ],
    [
     "yousef|They said he was dry, Thani. On a sandbar, in the middle of the sea. Bone dry."
@@ -72,7 +78,7 @@
  "d1_fire": {
   "obaid": [
    [
-    "obaid|Sit, sit. There's Karak in the pot. It's mostly sugar."
+    "obaid|Sit, sit. There's tea in the pot. It's mostly sugar."
    ]
   ],
   "yousef": [
@@ -97,7 +103,7 @@
   ],
   "mohammed": [
    [
-    "mohammed|I'm not scared. I just like sitting near Obaid. He's big."
+    "mohammed|I'm not scared. I just like sitting near Matar. He's big."
    ]
   ],
   "maryam": [
@@ -142,7 +148,8 @@
   ],
   "alya": [
    [
-    "alya|He mended your basket all night. Did he say? By the window. He never once lit a lamp."
+    "alya|He sat by the window all night with your basket. He never lit a lamp.",
+    "alya|I got up twice to light it for him. He said thank you, both times, as if it were a clever idea."
    ]
   ],
   "saeed": [
@@ -169,7 +176,7 @@
   ],
   "hamad": [
    [
-    "hamad|You called back to it. Or you didn't. I'm not asking. I'm only saying, don't."
+    "hamad|Some things you know, you put somewhere high up, and you don't get the ladder. That's not lying, boy. That's housekeeping."
    ]
   ],
   "maryam": [
@@ -185,7 +192,7 @@
   ],
   "umm_majid": [
    [
-    "umm_majid|Forehead to the wood. Fancy."
+    "umm_majid|Forehead to the wood. Majid. Fancy."
    ]
   ]
  },
@@ -314,6 +321,130 @@
   "alya": [
    [
     "alya|Quietly. Remember."
+   ]
+  ]
+ },
+ "d2_net": {
+  "umm_majid": [
+   [
+    "umm_majid|He came to my door and he WHISPERED. Five weeks they've all been shouting at me through that door.",
+    "umm_majid|He said, 'Mother, we're short of someone to complain.' Well. I got my good shawl."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|I said I wasn't coming. He said that was all right, and would I mind not coming from the beach?"
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|Mama's got shoes on!"
+   ]
+  ],
+  "mohammed": [
+   [
+    "mohammed|I'm on the rope behind Matar. If he falls over I'm supposed to run."
+   ]
+  ],
+  "noura": [
+   [
+    "noura|If there's a shark I've already thought of a name for it."
+   ]
+  ],
+  "obaid": [
+   [
+    "obaid|I brought the donkeys to help. They've come to watch."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|Whatever's in that net, I'll take half. At a fair price. What? Everyone's laughing."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|My father's Yaroof. That net's been in the water more often than I have."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|He used to be hopeless at this. He'd wander off and look at crabs.",
+    "salem|He's got them all out, Thani. I sat outside their doors for a month and couldn't do it."
+   ]
+  ],
+  "saeed": [
+   [
+    "saeed|I'm at the front. Khalfan said the front needs someone who won't let go."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|I'm holding the shoes."
+   ]
+  ]
+ },
+ "d2_eve": {
+  "umm_majid": [
+   [
+    "umm_majid|I ate two. Don't tell Majid, he says I...",
+    "umm_majid|Well. He can say what he likes."
+   ]
+  ],
+  "maryam": [
+   [
+    "maryam|I put out two bowls. I didn't notice until I'd sat down."
+   ],
+   [
+    "maryam|It's not that it was a good day. It's that it was a day."
+   ]
+  ],
+  "fatima": [
+   [
+    "fatima|Khalfan let us bury him in the sand. Only his face showed. He said it was the best he'd slept in ages."
+   ]
+  ],
+  "mohammed": [
+   [
+    "mohammed|He never blinked once. I counted to a hundred and I can't count to a hundred."
+   ]
+  ],
+  "obaid": [
+   [
+    "obaid|He told the donkeys they'd worked hard. They believed him. They'll be unbearable."
+   ]
+  ],
+  "yousef": [
+   [
+    "yousef|I'll tell you what's wrong with that man. Nothing. I've looked. It's bad for business."
+   ],
+   [
+    "yousef|He gave his fish away. All of it. I had to sit down."
+   ]
+  ],
+  "hamad": [
+   [
+    "hamad|In a bad year you haul for whoever's short. In a good year you haul because they hauled.",
+    "hamad|It isn't kindness. It's rope."
+   ]
+  ],
+  "salem": [
+   [
+    "salem|I'd forgotten his laugh. He doesn't do it quite like he did, but then who does?"
+   ]
+  ],
+  "saeed": [
+   [
+    "saeed|We're saving Baba a fish. It'll go off. Matar says you only have to add salt."
+   ],
+   [
+    "saeed|I laughed today. I forgot I wasn't going to."
+   ]
+  ],
+  "alya": [
+   [
+    "alya|He danced. On the beach, with Umm Majid. Did you see?",
+    "alya|Eleven years I've been married to that man, and he does not dance.",
+    "alya|It was lovely. I couldn't take my eyes off it."
    ]
   ]
  }

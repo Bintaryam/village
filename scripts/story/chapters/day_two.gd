@@ -3,15 +3,17 @@ extends "res://scripts/story/kit.gd"
 const CLUES := ["heard_maryam","heard_umm","heard_saeed"]
 
 func rehearse(index: int) -> void:
-	if index>5: mark("basket_back")
-	if index>6:
-		for key in ["dived","heard_maryam","heard_umm","heard_saeed","no_wind"]: mark(key)
-		for id in ["mended","the_dive","three_stories","no_wind"]: s.state.note(id)
-	if index>7:
+	if index>s.PHASES.find("d2_wake"):
+		for key in ["basket_back","dived"]: mark(key)
+		for id in ["mended","the_dive"]: s.state.note(id)
+	if index>s.PHASES.find("d2_food"):
+		for key in ["heard_maryam","heard_umm","heard_saeed","no_wind"]: mark(key)
+		for id in ["story_night","story_dawn","story_noon","three_stories","no_wind"]: s.state.note(id)
+	if index>s.PHASES.find("d2_supper"):
 		mark("supper")
 		s.state.note("supper")
-	if index>8: s.state.note("searched")
-	if index>9: s.state.note("dream_deck")
+	if index>s.PHASES.find("d2_search"): s.state.note("searched")
+	if index>s.PHASES.find("d2_night"): s.state.note("dream_deck")
 
 func all_heard() -> bool:
 	return CLUES.all(func(key): return flag(key))
@@ -62,7 +64,7 @@ func spots(zone: String) -> Array:
 	if zone=="dates_sleep":
 		if phase=="d2_night": out.append(spot("bed",145,106,"Sleep",sleep_two,true))
 		else: out.append(thing("bed",145,106,"My mat","I'd slept. I wouldn't say I'd rested."))
-		out.append(thing("mandoos",244,90,"The Mandoos","My mother's wedding chest. My grandfather's pearl scales are at the bottom, wrapped in a prayer cloth."))
+		out.append(thing("mandoos",244,90,"My mother's chest","My grandfather's pearl scales are at the bottom, wrapped in a prayer cloth."))
 	if zone=="dates":
 		if phase=="d2_wake" and not flag("basket_back"):
 			prop("furniture/basket",at(196,160)).add_to_group("dressing")
@@ -79,7 +81,7 @@ func objective() -> String:
 	match s.state.phase:
 		"d2_wake": return "Khalfan is waiting on the dock" if flag("basket_back") else "Look outside, by the gate"
 		"d2_food":
-			if all_heard(): return "Ask Salem about the weather that day"
+			if all_heard(): return "Tell Salem what doesn't fit" if s.knows("three_stories") else "Something in those stories itches"
 			var left := []
 			if not flag("heard_maryam"): left.append("Maryam")
 			if not flag("heard_umm"): left.append("Umm Majid")
@@ -94,8 +96,8 @@ func thoughts() -> Array:
 	match s.state.phase:
 		"d2_wake": return ["Khalfan said he'd have to take the basket all apart to mend it properly."] if not flag("basket_back") else ["He's offered to teach me to dive, the way Juma was going to."]
 		"d2_food":
-			if all_heard(): return ["Asleep at night. At prayer at dawn. Singing at noon.","They can't all have died the way he said."]
-			return ["Maryam's house is by the well. Umm Majid is in the guest house, south of the watchtower. Saeed is at the end of the dock.","I have Bilal's nose clip and Majid's finger guard to give back."]
+			if all_heard(): return ["Three kind stories, one after another. I've written them all down, and I keep turning back to them.","I could hold one page against another. Or I could take it to Salem, who knew that boat."] if not s.knows("three_stories") else ["Salem's on the beach. He's Khalfan's friend. He should hear it first."]
+			return ["Maryam's house is by the well. Umm Majid is in the guest house, south of the watchtower. Saeed is at the end of the dock.","I have Obaid's nose clip and Majid's finger guard to give back."]
 		"d2_supper": return ["Their house is the one nearest the dock."]
 		"d2_search": return ["Juma's is the clay house in the south-west. It's been empty since the boats left."]
 		"d2_night": return ["Somebody is standing by herself, east of the well."] if not flag("alya_line") else ["'If your line ever goes slack, say my name. Quietly.'"]
@@ -216,7 +218,7 @@ func _second_dive(first: int) -> void:
 	var swim := create_tween()
 	swim.tween_property(s.dive,"ally",goal,2.1).set_trans(Tween.TRANS_SINE)
 	await swim.finished
-	await tell("Khalfan was beside me. He wasn't in any hurry. He looked at the rope the way you'd look at a child's knot.")
+	await tell("Khalfan was beside me. He wasn't in any hurry. He looked at the rope the way you'd look at a child who'd got himself stuck in a jar.")
 	quiet()
 	sfx("slack",-8)
 	await wait(.5)
@@ -252,26 +254,26 @@ func _opened() -> void:
 		sfx("pearl",-6)
 		await say("khalfan","That's a week of rice. Men have died for less.")
 	else: await say("khalfan","No oysters, one rescue. I've had worse mornings.")
-	await read(["khalfan|Juma brought up a big one last season. Did he ever show you?","thani|He never said.","khalfan|No. He wouldn't. It shone, Thani. In the dark, with no lamp near it.","khalfan|A thing like that shouldn't be lost. If you remember anything he gave you, or gave the boy... tell me first."])
+	await read(["khalfan|Now go home and lie down, before Juma's ghost has words with me.","khalfan|And come to the beach after. I've got an idea, and I need every hand in the village. So far I've got mine."])
 	mark("dived")
 	note("the_dive")
 	await fade(1,.6)
-	enter("d2_food")
+	enter("d2_net")
 	remove("khalfan")
-	s.go("village",at(600,480),Vector2.DOWN)
+	s.go("village",at(560,500),Vector2.DOWN)
 	s.clock.minutes = s.state.minutes
 	s.world.snap_camera()
 	await fade(0,.7)
-	s.ui.chapter("Midday","There was food to take round, and what the men had left")
+	s.ui.chapter("Afternoon","He'd knocked on every door there was")
 
 # ---------------------------------------------------------------- three kindnesses
 
 func maryam_story() -> void:
-	await tell("I gave her the rice, and then the nose clip. She turned it over until she found the knot.")
-	await read(["maryam|He never would learn to tie it the right way round.","maryam|Khalfan came this morning, before anybody was up. He sat there, where you are. He was so kind, Thani.","maryam|He told me Bilal was asleep. It was the middle of the night, and he never woke. He didn't know a thing about it."])
+	await tell("I gave her the rice, and then the nose clip. She turned it over until she found the bead.")
+	await read(["maryam|He wore it. I told him he'd be laughed at. He said, that's what it's for.","maryam|Khalfan came this morning, before anybody was up. He sat there, where you are. He was so kind, Thani.","maryam|He told me Obaid was asleep. It was the middle of the night, and he never woke. He didn't know a thing about it."])
 	if await ask(["I'm glad he told you.","Did he say anything else?"])==0: await say("maryam","So am I. I slept, after. I actually slept.")
-	else: await read(["maryam|He asked if Bilal had ever kept something for Juma. Something small.","maryam|I said Bilal couldn't keep a secret for the length of a street."])
-	await _heard("heard_maryam")
+	else: await read(["maryam|He asked if Obaid had ever kept something for Juma. Something small.","maryam|I said Obaid couldn't keep a secret for the length of a street."])
+	await _heard("heard_maryam","story_night")
 
 func umm_story() -> void:
 	await read(["umm_majid|Put it there. THERE. What's this?","thani|Majid's finger guard. It was with the gear."])
@@ -279,38 +281,45 @@ func umm_story() -> void:
 	await read(["umm_majid|You'll have to shout. That sailor shouted. Such a polite boy.","umm_majid|He said it was dawn. They were at prayer, all in a row on the deck. My son had his forehead to the wood.","umm_majid|What mother could ask for better? Eh?"])
 	if await ask(["(shout) GOD HAVE MERCY ON HIM!","(quietly) At dawn?"])==0: await read(["umm_majid|He was NINETEEN, not deaf."])
 	else: await read(["umm_majid|Dawn. That's what I said.","umm_majid|I can hear you perfectly well when you whisper, Thani. It's shouting I can't stand."])
-	await _heard("heard_umm")
+	await _heard("heard_umm","story_dawn")
 
 func fish_with_saeed() -> void:
 	cam(["saeed","thani"])
 	await read(["saeed|I'm fishing for supper. Hold this, I'll do the net.","thani|You're using the float as a weight?","saeed|It's a terrible float. It's a very good weight."])
 	await s.line.play({"tugs":[1,2,3],"fish":true,"haul":5,"intro":"Wait for it."})
 	sfx("splash",-8)
-	await read(["saeed|A Hammour! A small one. Don't tell Yousef, he'll want to salt it.","saeed|Khalfan came and sat with me. He told me about Baba.","saeed|It was noon. They had the line out, and Baba was singing, and a wave came up all at once out of the sun.","saeed|He said Baba didn't even stop singing. He just went on doing it further down."])
+	await read(["saeed|I got one! A small one. Don't tell Yousef, he'll want to salt it.","saeed|Khalfan came and sat with me. He told me about Baba.","saeed|It was noon. They had the line out, and Baba was singing, and a wave came up all at once out of the sun.","saeed|He said Baba didn't even stop singing. He just went on doing it further down."])
 	if await ask(["Do you believe him?","That sounds like your father."])==0: await read(["saeed|I believe the singing."])
 	else: await read(["saeed|It does, doesn't it?","saeed|Only, Baba doesn't sing at noon. He sleeps."])
-	await _heard("heard_saeed")
+	await _heard("heard_saeed","story_noon")
 
-func _heard(key: String) -> void:
+func _heard(key: String, page: String) -> void:
 	mark(key)
-	if not all_heard(): return
-	quiet()
-	await wait(.5)
-	await tell("At night, asleep. At dawn, at prayer. At noon, singing.")
-	await tell("Three kind stories. There was only one boat.")
-	note("three_stories")
+	note(page)
 
+## Salem will get there with the player, or a little behind, but never ahead.
 func no_wind() -> void:
-	await read(["salem|You've got a face on you.","thani|Khalfan's been round to the families."])
-	while true:
-		await tell("How should I put it to him?")
-		var pick := await ask(["He told each of them a different hour.","He told them the men didn't suffer.","He was at the houses before sunrise."])
-		if pick==0: break
-		await say("salem",["","Well, what would you have him say?","So he can't sleep. Can you?"][pick])
-	await wait(.8)
-	await read(["salem|Night. Dawn. Noon.","salem|A man could mix up dawn and night. Nobody mixes up noon.","thani|And a wave, he told Saeed. Out of the sun. What was the weather that week?"])
-	await wait(1.2)
-	await read(["salem|I was lying in bed with nothing to look at but the door. The curtain didn't move. Not for eight days.","salem|There was no wind, Thani. There wasn't a wave on this whole coast."])
+	if not s.knows("three_stories"):
+		if not flag("salem_asked"):
+			mark("salem_asked")
+			await read(["salem|You've got a face on you.","thani|Khalfan's been round to the families. Something he said is wrong, and I can't find it.","salem|Khalfan? He's been nothing but good to them."])
+			await read(["salem|Then say it to me the way they said it to you. Not how the men died. When."])
+			return
+		await read(["thani|Maryam said it was the middle of the night. Umm Majid said dawn.","salem|And the boy?","thani|Noon."])
+		await wait(1.0)
+		s.state.note("three_stories")
+	else: await read(["salem|You've got a face on you.","thani|He told Maryam it was night. He told Umm Majid it was dawn. He told Saeed it was noon."])
+	await wait(1.0)
+	await read(["salem|A man could mix up dawn and night.","salem|Nobody mixes up noon."])
+	if s.knows("no_wind"):
+		await read(["thani|And he told Saeed there was a wave. Salem, your curtain.","salem|What about my curtain?","thani|You watched it for eight days. You said it never moved."])
+		await wait(1.6)
+		await tell("I saw him go back into that room and lie down, and look at the door.")
+		await read(["salem|There was no wind.","salem|There wasn't a wave on this whole coast."])
+	else:
+		await read(["thani|And a wave, he told Saeed. Out of the sun. What was the weather that week?"])
+		await wait(1.2)
+		await read(["salem|I was lying in bed with nothing to look at but the door. The curtain didn't move. Not for eight days.","salem|There was no wind, Thani. There wasn't a wave on this whole coast."])
 	mark("no_wind")
 	note("no_wind")
 	await say("salem","He's my friend. Ask him. Ask him kindly. There'll be a reason.")
@@ -333,6 +342,7 @@ func khalfan_noon() -> void:
 	if not flag("alya_missing"):
 		mark("alya_missing")
 		await read(["thani|Where's Alya?","khalfan|She goes out at midday. She's always back when the shadows are.","khalfan|She says it's too hot to be looked at. Come for supper tonight. She'll be here for that."])
+		note("alya_noon")
 	else: await say("khalfan","My hands are fine. Stop looking at them. Go and see to the families.")
 
 # ---------------------------------------------------------------- supper
@@ -351,12 +361,8 @@ func supper() -> void:
 	await tell("Fish and rice from one dish. Alya tore the best of it off the bone and pushed it to my side without looking.")
 	await read(["khalfan|I used to burn the rice, Alya tells me.","alya|You used to complain that I did."])
 	await wait(.7)
-	await read(["thani|You told Maryam it was night.","khalfan|Yes.","thani|You told Majid's mother it was dawn. You told Saeed it was noon."])
+	await _put_to_him()
 	s.audio.silence()
-	await wait(1.4)
-	await say("khalfan","Which one of them should I have told the truth?")
-	var pick := await ask(["All of them.","Maryam. She can bear it.","Tell me, then."])
-	await read([["khalfan|All right. Go and knock on Umm Majid's door and shout it at her.","khalfan|I've watched you with her. You'd get as far as the gate."],["khalfan|She can. That's why I couldn't. She'd have thanked me for it."],["khalfan|You're not a widow, Thani. You don't get a story. You get your supper."]][pick])
 	await say("khalfan:soft","None of them suffered. That part I'll swear on whatever you like.")
 	await wait(.7)
 	face("alya","khalfan")
@@ -384,6 +390,47 @@ func supper() -> void:
 	s.world.snap_camera()
 	await fade(0,.7)
 
+## Whatever the player has noticed can be laid on the table. He has an answer for all of it, and every answer costs him something.
+func _put_to_him() -> void:
+	var said := []
+	while said.size()<3:
+		var pages := [["three","The three stories",true],["wind","There was no wind",s.knows("no_wind")],["lamp","The lamp",s.knows("three_stones")],["hands","No bubbles, under the water",s.knows("the_dive")],["donkey","Where Alya goes at noon",s.knows("alya_noon") or s.knows("noon_donkey")]]
+		var left := pages.filter(func(page): return page[2] and not page[0] in said)
+		var options: Array = left.map(func(page): return page[1])
+		if "three" in said: options.append("Eat your supper")
+		await tell("There was a gap in the talk, the size of a question." if said.is_empty() else "He waited. He was good at waiting.")
+		var pick := await ask(options.slice(-5))
+		var skipped := maxi(0,options.size()-5)
+		if pick+skipped>=left.size(): return
+		said.append(left[pick+skipped][0])
+		match said[-1]:
+			"three":
+				await read(["thani|You told Maryam it was night.","khalfan|Yes.","thani|You told Majid's mother it was dawn. You told Saeed it was noon."])
+				await wait(1.2)
+				await say("khalfan","Which one of them should I have told the truth?")
+				var answer := await ask(["All of them.","Maryam. She can bear it.","Tell me, then."])
+				await read([["khalfan|All right. Go and knock on Umm Majid's door and shout it at her.","khalfan|I've watched you with her. You'd get as far as the gate."],["khalfan|She can. That's why I couldn't. She'd have thanked me for it."],["khalfan|You're not a widow, Thani. You don't get a story. You get your supper."]][answer])
+			"wind":
+				await read(["thani|Salem says there was no wind that week.","khalfan|Salem had a fever.","thani|His curtain didn't."])
+				await wait(1.6)
+				await tell("He laughed. It was a real one. Then he looked at his hands until it had gone.")
+				await say("khalfan:soft","You're quicker than Juma said. He said you were quick.")
+			"lamp":
+				await read(["thani|You mended that basket in the dark.","khalfan|My fingers know the way."])
+				await say("alya","They didn't use to. You used to put your foot in the bucket.")
+				await wait(1.0)
+				await say("khalfan","Then the sea's done me some good.")
+			"hands":
+				await read(["thani|When you came down for me. There weren't any bubbles."])
+				await wait(1.0)
+				await read(["khalfan|I was holding my breath.","thani|So was I. There were bubbles.","khalfan|You were frightened. It's the frightened ones that leak. Have some more fish."])
+			"donkey":
+				await read(["thani|Alya. Where do you go, at noon?"])
+				await wait(1.4)
+				await tell("It was Khalfan who stopped eating.")
+				await read(["alya|Where there's shade, and nobody asking.","alya|It's a rude question, Thani. It's also the first one anybody's asked me in five weeks."])
+		await wait(.5)
+
 func tidy() -> void:
 	cam(["saeed","thani"])
 	face("thani","saeed")
@@ -398,14 +445,21 @@ func tidy() -> void:
 	travel("village",at(335,216),Vector2.DOWN)
 	s.clock.minutes = s.state.minutes
 	await fade(0,.7)
-	await tell("I put Saeed to bed with his float. When I went back out to close the gate, the air smelled of Oud, and nobody was burning any.")
+	await tell("I put Saeed to bed with his float. When I went back out to close the gate, the air smelled of perfume, the heavy kind, for weddings. Nobody was getting married.")
 
 # ---------------------------------------------------------------- Alya, and the second dream
 
 func night_walk() -> void:
 	cam(["alya","thani"])
 	await read(["alya:night|You're supposed to run, you know.","thani|From you?","alya:night|A woman alone at night, smelling this good? Your grandmother must have told you."])
-	if await ask(["Umm Al Duwais. She has sickles for hands.","You're Alya. You give me the best of the fish."])==0: await read(["alya:night|Hands like sickles. Yes. And donkey's feet. They do go on about the feet.","alya:night|She only ever hurt men who followed her home. Nobody asks why they were following."])
+	var names := ["Umm Al Duwais. She has sickles for hands.","You're Alya. You give me the best of the fish."]
+	if s.knows("seventh"): names.append("Matar's not the only one who can count to seven.")
+	var called := await ask(names)
+	if called==2:
+		await wait(1.2)
+		await tell("She put her head back and laughed out loud. It was the first time I'd heard it. Two streets away, something in the pen laughed too.")
+		await read(["alya:night|All those children sent in for their naps, for all those years.","alya:night|Nobody ever once came out and said good afternoon."])
+	elif called==0: await read(["alya:night|Hands like sickles. Yes. And donkey's feet. They do go on about the feet.","alya:night|She only ever hurt men who followed her home. Nobody asks why they were following."])
 	else:
 		await wait(.6)
 		await say("alya:night","That's a better answer than I'm used to.")
@@ -432,7 +486,7 @@ func sleep_two() -> void:
 	s.world.snap_camera()
 	music("dread")
 	await fade(0,2.0)
-	await tell("The deck was wet, and there was no wind at all. The sail hung like washing.")
+	await tell("The deck was wet, and there was no wind at all.")
 	await tell("Every rope on the rail was tight. Every one had a man on the end of it.")
 	await walk("thani",[at(210,112)],36)
 	await tell("Somebody was standing at the rail with his back to me, holding all of them.")
@@ -454,6 +508,6 @@ func sleep_two() -> void:
 	enter("d3_wake")
 	travel(s.HOME,at(158,122))
 	s.clock.minutes = s.state.minutes
-	s.ui.chapter("Day Three","Saeed's mat was empty")
+	s.ui.chapter("Day Four","Saeed's mat was empty")
 	await wait(.6)
 	await fade(0,1.2)

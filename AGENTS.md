@@ -1,6 +1,6 @@
 # The Red Island
 
-Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. The game tells one story in three days with three endings, set out in [docs/STORY.md](docs/STORY.md). Holding a rope is its one mechanic. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
+Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. The game tells one story in four days with four endings, set out in [docs/STORY.md](docs/STORY.md). It has two verbs: holding a rope, and holding two notebook pages against each other. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
 
 - Pin editor, CI, and official export templates to Godot **4.5.1-stable**. Use GDScript, Compatibility, and a single-threaded Web export. Keep runtime dependencies native to Godot.
 - Keep the 384 × 216 viewport, 16 px construction grid, nearest filtering, and integer world art placement. Read [ART_DIRECTION.md](docs/ART_DIRECTION.md) before adding assets. Preserve projection, palette, shadow direction, and feet anchors.

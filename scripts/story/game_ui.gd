@@ -13,7 +13,7 @@ const EDGE := Color("6d4a39")
 const NIGHT := Color("10222a")
 const CREAM := Color("fff3d8")
 const GOLD := Color("ebce9a")
-const BOX := Rect2(6,144,372,68)
+const BOX := Rect2(6,140,372,72)
 const NOTE_BUTTON := Rect2(4,3,88,24)
 const MENU_BUTTON := Rect2(326,3,54,24)
 var story: Node
@@ -29,6 +29,10 @@ var selected := 0
 var book_tab := 0
 var book_scroll := 0.0
 var book_height := 0.0
+var page_at := 0
+var page_held := ""
+var page_says := ""
+var pages: Array = []
 var menu_title := ""
 var rows: Array = []
 var menu_scroll := 0
@@ -69,9 +73,9 @@ func say(id: String, title: String, face: Texture2D, text: String) -> void:
 	actor = id
 	speaker = title
 	portrait = face
-	var box := BOX if not top else Rect2(6,6,372,68)
+	var box := BOX if not top else Rect2(6,4,372,72)
 	var left := 64.0 if face!=null else 14.0
-	words.position = box.position+Vector2(left,15 if title!="" else 8)
+	words.position = box.position+Vector2(left,19 if title!="" else 11)
 	words.size = Vector2(box.size.x-left-12,52)
 	words.add_theme_color_override("font_color",INK)
 	words.text = set_type(tr(text))
@@ -83,8 +87,8 @@ func narrate(text: String) -> void:
 	actor = ""
 	speaker = ""
 	portrait = null
-	var box := BOX if not top else Rect2(6,6,372,68)
-	words.position = box.position+Vector2(26,9)
+	var box := BOX if not top else Rect2(6,4,372,72)
+	words.position = box.position+Vector2(26,11)
 	words.size = Vector2(320,52)
 	words.add_theme_color_override("font_color",CREAM)
 	words.text = set_type(tr(text))
@@ -137,6 +141,9 @@ func open_book() -> void:
 	mode = "book"
 	book_tab = 0
 	book_scroll = 0
+	page_at = 0
+	page_held = ""
+	page_says = ""
 	_cool = .15
 	story.sfx("rug",-12)
 
@@ -185,7 +192,9 @@ func _confirm() -> void:
 				advanced.emit()
 		"choose": _pick(selected)
 		"menu","title": _run(selected)
-		"book": close()
+		"book":
+			if book_tab==1 and pages.size()>1: _hold(page_at)
+			else: close()
 
 func _pick(index: int) -> void:
 	if index<0 or index>=options.size(): return
@@ -208,10 +217,31 @@ func _move(step: int) -> void:
 			selected = posmod(selected+step,rows.size())
 			if rows[selected].has("run"): break
 		menu_scroll = clampi(menu_scroll,maxi(0,selected-4),selected)
-	elif mode=="book": _scroll(step*30)
+	elif mode=="book":
+		if book_tab==1 and pages.size()>1:
+			page_at = clampi(page_at+step,0,pages.size()-1)
+			var box: Rect2 = pages[page_at].box
+			if box.position.y<48: _scroll(box.position.y-50)
+			elif box.end.y>178: _scroll(minf(box.end.y-176,box.position.y-50))
+		else: _scroll(step*30)
+
+## One page, then another. The notebook says whether they belong together.
+func _hold(index: int) -> void:
+	if _cool>0 or index<0 or index>=pages.size(): return
+	_cool = .15
+	page_at = index
+	var id: String = pages[index].id
+	story.sfx("rug",-16)
+	if page_held=="":
+		page_held = id
+		page_says = ""
+	elif page_held==id: page_held = ""
+	else:
+		page_says = story.weigh(page_held,id)
+		page_held = ""
 
 func _scroll(amount: float) -> void:
-	book_scroll = clampf(book_scroll+amount,0,maxf(0,book_height-138))
+	book_scroll = clampf(book_scroll+amount,0,maxf(0,book_height-(138 if book_tab!=1 else 114)))
 
 func choice_box(index: int) -> Rect2:
 	var height := options.size()*21.0
@@ -251,7 +281,13 @@ func _input(event: InputEvent) -> void:
 
 func _tab(step: int) -> void:
 	book_tab = posmod(book_tab+step,3)
+	_turn()
+
+func _turn() -> void:
 	book_scroll = 0
+	page_at = 0
+	page_held = ""
+	page_says = ""
 
 func _pointer(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
@@ -272,6 +308,7 @@ func _pointer(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch and not event.pressed and event.index==_drag:
 		_drag = -1
+		if mode=="book" and book_tab==1 and not _moved and _down.y>=42: _tap(_down)
 		_used()
 		return
 	if press or event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
@@ -308,7 +345,10 @@ func _tap(point: Vector2) -> bool:
 			if Rect2(310,10,60,32).has_point(point): close()
 			elif Rect2(20,12,280,30).has_point(point):
 				book_tab = clampi(int((point.x-20)/92),0,2)
-				book_scroll = 0
+				_turn()
+			elif book_tab==1 and pages.size()>1:
+				for i in pages.size():
+					if pages[i].box.has_point(point): _hold(i)
 			return true
 	if story.busy or story.dive.active or _cool>0: return false
 	if NOTE_BUTTON.grow(2).has_point(point):
@@ -352,15 +392,15 @@ func _draw() -> void:
 
 func _draw_words() -> void:
 	if not words.visible: return
-	var box := BOX if not top else Rect2(6,6,372,68)
+	var box := BOX if not top else Rect2(6,4,372,72)
 	if speaker=="" and portrait==null:
 		draw_rect(box,Color(NIGHT,.86))
 		draw_rect(Rect2(box.position.x,box.position.y,box.size.x,1),Color("8d7350"))
 		draw_rect(Rect2(box.position.x,box.end.y-1,box.size.x,1),Color("8d7350"))
 	else:
 		_paper(box)
-		if portrait!=null: draw_texture(portrait,box.position+Vector2(8,8))
-		_text(box.position+Vector2(64 if portrait!=null else 14,13),speaker,Color("8a3f2c"))
+		if portrait!=null: draw_texture(portrait,box.position+Vector2(8,10))
+		_text(box.position+Vector2(64 if portrait!=null else 14,17),speaker,Color("8a3f2c"))
 	if mode!="choose" and revealed():
 		var bounce := roundf(sin(Time.get_ticks_msec()*.006)*1.5)
 		var tip := box.end+Vector2(-14,-11+bounce)
@@ -389,7 +429,7 @@ func _draw_hud() -> void:
 			draw_rect(Rect2(209-wide/2,3,wide,19),Color(NIGHT,.55))
 			_text(Vector2(95,17),aim,CREAM,228,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 		for pip: Dictionary in story.pips(): _pip(pip)
-	if prompt!="":
+	if prompt!="" and card_time<=0:
 		var width := FONT.get_string_size(set_type(tr(prompt)),HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+12
 		var at := prompt_at.clamp(Vector2(width/2+4,42),Vector2(380-width/2,200))
 		draw_rect(Rect2((at-Vector2(width/2,16)).round(),Vector2(width,18)),Color(NIGHT,.82))
@@ -443,6 +483,13 @@ func _draw_book() -> void:
 		if i==book_tab: draw_rect(Rect2(32+92*i,36,68,1),Color("8a3f2c"))
 	_text(Vector2(316,31),"Close",Color("8a3f2c"),46,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 	var clip := Rect2(24,42,336,162)
+	if book_tab==1:
+		clip.size.y = 138
+		draw_rect(Rect2(24,183,336,1),Color("c5a271"))
+		var help := "Choose a page, then another, to hold them together" if page_held=="" else "Now choose the page that belongs with it"
+		if pages.size()<2: help = ""
+		_text(Vector2(24,198),page_says if page_says!="" else help,Color("8a3f2c") if page_says!="" else Color("856b52"),336,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+	pages = []
 	var y := clip.position.y+8-book_scroll
 	var list: Array = story.book_page(book_tab)
 	for entry: Dictionary in list:
@@ -451,11 +498,19 @@ func _draw_book() -> void:
 		var text := set_type(tr(entry.text))
 		var inset := 56.0 if face!=null else 0.0
 		var height := FONT.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,BODY).y
-		var block := maxf(height+22,60.0 if face!=null else 0.0)
+		var head := 18.0 if entry.title!="" else 0.0
+		var block := maxf(height+4+head,60.0 if face!=null else 0.0)
+		if entry.has("id"):
+			var box := Rect2(26,y-2,330,block+4)
+			var seen := box.intersection(Rect2(clip.position-Vector2(0,1),clip.size))
+			if seen.size.y>0:
+				if entry.id==page_held: draw_rect(seen,Color("d0a56b"))
+				elif pages.size()==page_at: draw_rect(seen,Color("dcbd89"))
+			pages.append({"id":entry.id,"box":box})
 		if y+block>clip.position.y-40 and y<clip.end.y:
 			if face!=null and y>clip.position.y-4 and y+52<clip.end.y: draw_texture(face,Vector2(left,y))
-			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c"),310-inset)
-			_lines(text,Vector2(left+inset,y+29),318-inset,clip)
+			if y+8>clip.position.y and y+10<clip.end.y: _text(Vector2(left+inset,y+11),entry.title,Color("8a3f2c") if not entry.get("worked",false) else Color("2f6664"),310-inset)
+			_lines(text,Vector2(left+inset,y+11+head),318-inset,clip)
 		y += block+8
 	book_height = y+book_scroll-clip.position.y
 	if book_height>clip.size.y:

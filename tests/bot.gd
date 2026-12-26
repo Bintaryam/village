@@ -1,11 +1,12 @@
 extends SceneTree
 ## Plays the game from the title to a chosen ending with real key events, the way a person would.
-## godot --headless --path . --script res://tests/bot.gd -- route=slack|juma|self [from=phase] [shots=dir] [reload]
+## godot --headless --path . --script res://tests/bot.gd -- route=slack|juma|self|whole [from=phase] [shots=dir] [reload]
 const KEYS := {"l":KEY_LEFT,"r":KEY_RIGHT,"u":KEY_UP,"d":KEY_DOWN}
 const PICKS := {
-	"slack":["Stop and listen","Call back","Give him the rope","Call up to them","HELP","It's time"],
-	"juma":["Keep walking","The hour","He told each of them a different hour","Tell her what happened","Tell her the truth","Tell him everything","Give him the rope","Say her name","Tie it round Juma","It's time"],
-	"self":["Hold out the cup","He told each","Tell her what happened","Tell her the truth","Give him the rope","Say her name","Go home","He's still calling","It's time"]}
+	"slack":["Pick up the mallet","Stop and listen","Call back","Give him the rope","Call up to them","HELP","It's time"],
+	"juma":["Pick up the mallet","Keep walking","The three stories","There was no wind","No bubbles","Tell her what happened","Tell her the truth","Tell him everything","Give him the rope","Say her name","Tie it round Juma","It's time"],
+	"self":["Pick up the mallet","Hold out the cup","The lamp","The three stories","Eat your supper","Tell her what happened","Tell her the truth","Give him the rope","Say her name","Go home","He's still calling","It's time"],
+	"whole":["Pick up the mallet","Hold out the cup","Where Alya goes","The three stories","There was no wind","Matar's not","Three tugs","Did Juma talk","Tell her what happened","Tell her the truth","Tell him everything","Come to the dock","The truth.","Give him the rope","It's time"]}
 var world: Node
 var story: Node
 var route := "slack"
@@ -67,8 +68,13 @@ func snap(label: String) -> void:
 	if shots=="": return
 	shot_index += 1
 	if shot_index<skip: return
+	RenderingServer.render_loop_enabled = true
+	await process_frame
+	await process_frame
+	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("%s/%s_%03d_%s.png" % [shots,route,shot_index,label.validate_filename()])
+	RenderingServer.render_loop_enabled = false # Only the frames being kept are drawn. Needs --fixed-fps.
 
 func attach() -> void:
 	world = current_scene
@@ -119,6 +125,18 @@ func step() -> void:
 	if story.state.phase!=phase_seen:
 		phase_seen = story.state.phase
 		print("  phase ",phase_seen," at ",story.phase_name())
+	if story.line.active and story.line.crew:
+		idle = 0
+		if not seen.has("crew%s%d" % [story.state.phase,story.line.hauled/7]):
+			seen["crew%s%d" % [story.state.phase,story.line.hauled/7]] = true
+			await snap("crew")
+		if story.line.on_beat():
+			var pulls: int = story.line.hauled
+			await tap(KEY_E)
+			if story.line.active and story.line.hauled==pulls and story.line.on_beat(): fail("A pull on the beat was not counted")
+			await wait_frames(28)
+		else: await process_frame
+		return
 	if story.line.active:
 		idle = 0
 		if not seen.has("line%s" % story.state.phase) and story.line.stage=="answer":
@@ -152,7 +170,7 @@ func step() -> void:
 						index = i
 						break
 				if want in story.ui.options[index]: break
-			if story.ui.options.size()==3 and "Bilal's" in story.ui.options: index = 0 if "wrong way" in story.ui.words.text else (1 if "red" in story.ui.words.text else 2)
+			if story.ui.options.size()==3 and "Obaid's" in story.ui.options: index = 0 if "blue bead" in story.ui.words.text else (1 if "red" in story.ui.words.text else 2)
 			transcript.append("   > "+" / ".join(story.ui.options)+"  => "+story.ui.options[index])
 			await snap("choice")
 			while story.ui.mode=="choose" and story.ui._cool>0: await process_frame
@@ -189,7 +207,7 @@ func check_words() -> void:
 		if body==null: fail("%s speaks but is not here: %s" % [id,story.ui.words.text])
 		else:
 			var at: Vector2 = body.get_global_transform_with_canvas().origin+Vector2(0,-14*world._zoom)
-			var box := Rect2(6,144,372,68) if not story.ui.top else Rect2(6,6,372,68)
+			var box := Rect2(6,140,372,72) if not story.ui.top else Rect2(6,4,372,72)
 			if not Rect2(0,0,384,216).has_point(at) and not story.cam_active: hidden += 1
 			elif not Rect2(0,0,384,216).has_point(at): fail("%s speaks off screen at %s: %s" % [id,at,story.ui.words.text])
 			elif box.has_point(at): fail("%s is behind the words at %s: %s" % [id,at,story.ui.words.text])
@@ -247,6 +265,7 @@ func roam() -> void:
 		story.ui.typewriter = false
 		if story.state.phase!=before.phase or JSON.stringify(story.state.flags)!=JSON.stringify(before.flags): fail("Reload lost progress in "+before.phase)
 		return
+	if route=="whole": await think()
 	await snap("walk_"+story.state.phase+"_"+world.zone_id)
 	var goals: Array = story.chapter().goals()
 	if route!="slack":
@@ -281,13 +300,47 @@ func roam() -> void:
 	await tap(KEY_E)
 	await wait_frames(4)
 
+## Work the notebook the way a player would: J, across to the pages, down to one, down to the other.
+func think() -> void:
+	for link: Dictionary in story.links:
+		if story.knows(link.id): continue
+		var one: Array = link.get("any",link.get("a",[])).filter(story.knows)
+		var two: Array = link.get("any",link.get("b",[])).filter(story.knows)
+		var pair := []
+		for a: String in one:
+			for b: String in two:
+				if a!=b and pair.is_empty(): pair = [a,b]
+		if pair.is_empty(): continue
+		await tap(KEY_J)
+		await wait_frames(14)
+		await tap(KEY_RIGHT)
+		await wait_frames(4)
+		for id: String in pair:
+			var want: int = story.ui.pages.map(func(page): return page.id).find(id)
+			while story.ui.page_at<want: await tap(KEY_DOWN)
+			while story.ui.page_at>want: await tap(KEY_UP)
+			await wait_frames(12)
+			if id==pair[1]: await snap("weigh")
+			await tap(KEY_E)
+			await wait_frames(12)
+		await snap("weighed")
+		if not story.knows(link.id): fail("The notebook did not join %s: %s" % [pair,story.ui.page_says])
+		var width: float = story.ui.FONT.get_string_size(story.ui.page_says,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x
+		if width>336: fail("The notebook's answer is too long: "+story.ui.page_says)
+		await tap(KEY_J)
+		await wait_frames(12)
+		if story.ui.mode!="": fail("The notebook did not close")
+
 func optional() -> Array:
 	match story.state.phase:
-		"d1_after": return [{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
+		"d1_after": return [{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"rope","zone":"village","at":Vector2(738,468)},{"key":"stall1","zone":"village","at":Vector2(568,455)},{"key":"stall2","zone":"village","at":Vector2(568,455)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
 		"d2_food": return [{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
+		"d1_night": return [{"key":"post1","zone":"village","at":Vector2(738,468)}]
+		"d2_net": return [{"key":"net_umm","zone":"village","at":Vector2(636,611)},{"key":"net_salem","zone":"village","at":Vector2(664,593)}]
+		"d2_eve": return [{"key":"eve_hamad","zone":"village","at":Vector2(388,358)},{"key":"eve_alya","zone":"village","at":Vector2(446,386)}]
 		"d2_night": return [{"key":"alya","zone":"village","at":Vector2(444,386)}]
-		"d3_line": return [{"key":"maryam","zone":"weaver","at":Vector2(155,146)},{"key":"umm3","zone":"guest","at":Vector2(171,142)},{"key":"hamad","zone":"village","at":Vector2(403,380)},{"key":"alya3","zone":"fisher","at":Vector2(301,134)}]
-		"d3_dusk": return [{"key":"salem","zone":"pearl_family","at":Vector2(180,128)},{"key":"post","zone":"village","at":Vector2(666,450)}]
+		"d3_line": return [{"key":"maryam","zone":"weaver","at":Vector2(155,146)},{"key":"umm3","zone":"guest","at":Vector2(171,142)},{"key":"hamad","zone":"village","at":Vector2(403,380)},{"key":"alya3","zone":"fisher","at":Vector2(301,134)}]+([{"key":"h1","zone":"weaver","at":Vector2(155,146)},{"key":"h2","zone":"guest","at":Vector2(171,142)},{"key":"h3","zone":"village","at":Vector2(403,380)},{"key":"h4","zone":"village","at":Vector2(424,392)}] if route=="whole" else [])
+		"d3_dusk": return [{"key":"salem","zone":"pearl_family","at":Vector2(180,128)},{"key":"post","zone":"village","at":Vector2(738,468)}]
 	return []
 
 func path(zone: Dictionary, a: Vector2, b: Vector2, radius: float, through: String) -> PackedVector2Array:
@@ -370,6 +423,10 @@ func reach(zone_id: String) -> bool:
 				if not previous.has(door.target):
 					previous[door.target] = [here,door]
 					queue.append(door.target)
+		if not previous.has(zone_id):
+			fail("No way from %s to %s" % [world.zone_id,zone_id])
+			await wait_frames(60)
+			return false
 		var step_zone := zone_id
 		while previous[step_zone][0]!=world.zone_id: step_zone = previous[step_zone][0]
 		var door: Dictionary = previous[step_zone][1]

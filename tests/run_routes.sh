@@ -7,9 +7,10 @@ run() { local name="$1"; shift; XDG_DATA_HOME="$log/$name" "$godot" --headless -
 run slack route=slack & pids+=($!)
 run juma route=juma & pids+=($!)
 run self route=self & pids+=($!)
+run whole route=whole & pids+=($!)
 run reload route=juma reload --save-test & pids+=($!)
 for pid in "${pids[@]}"; do wait "$pid" || status=1; done
-for name in slack juma self reload; do
+for name in slack juma self whole reload; do
 	echo "== $name"; grep -E "BOT|ERROR" "$log/$name.log" | sort | uniq -c
 	if grep -q "SCRIPT ERROR" "$log/$name.log" || ! grep -q " 0 failures" "$log/$name.log"; then status=1; grep -A3 "SCRIPT ERROR" "$log/$name.log" | head -20; fi
 done

@@ -177,9 +177,13 @@ def validate_story():
         require(face == "none" or (ROOT / f"assets/portraits/{face}.png").exists(), f"{person} has no portrait")
     scripts = "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "scripts/story/chapters").glob("*.gd")))
     spoken = set(re.findall(r'"([a-z_]+)(?::[a-z]+)?\|', scripts)) | set(re.findall(r'say\("([a-z_]+)', scripts))
+    talked = set()
     for phase in talk.values():
         for entries in phase.values():
-            spoken |= {line.split("|")[0].split(":")[0] for lines in entries for line in lines}
+            spoken |= {line.split("|")[0].split(":")[0] for lines in entries for line in lines if not line.startswith("@")}
+            overheard = {line[1:] for lines in entries for line in lines if line.startswith("@")}
+            require(overheard <= set(notes), f"Unknown notes in small talk: {sorted(overheard)}")
+            talked |= overheard
     spoken.discard("")
     require(spoken <= set(people), f"Unknown speakers: {sorted(spoken - set(people))}")
     for mood in set(re.findall(r'"([a-z_]+:[a-z]+)["|]', scripts)):
@@ -187,8 +191,13 @@ def validate_story():
             require((ROOT / f"assets/portraits/{mood.replace(':', '_')}.png").exists(), f"No portrait for {mood}")
     used = set(re.findall(r'note\("([a-z_]+)"\)', scripts))
     require(used <= set(notes), f"Unknown notes: {sorted(used - set(notes))}")
-    require(set(notes) <= used | set(re.findall(r'"([a-z_]+)"', scripts)), "A notebook entry can never be written")
-    print(f"Validated {len(spoken)} speakers and {len(notes)} notebook entries.")
+    links = json.loads((story / "links.json").read_text(encoding="utf-8"))
+    for link in links:
+        pages = set(link.get("any", []) + link.get("a", []) + link.get("b", [])) | {link["id"]}
+        require(pages <= set(notes), f"The link {link['id']} names unknown notes: {sorted(pages - set(notes))}")
+    talked |= {link["id"] for link in links}
+    require(set(notes) <= used | talked | set(re.findall(r'"([a-z_]+)"', scripts)), "A notebook entry can never be written")
+    print(f"Validated {len(spoken)} speakers and {len(notes)} notebook entries, {len(links)} of them worked out by the player.")
 
 
 def main():

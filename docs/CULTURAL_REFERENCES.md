@@ -23,3 +23,11 @@ The game names three folklore figures. **Bu Darya** (the Father of the Sea) is t
 Dive practice shown: a weighted diver on a line held by a hauler, a nose clip, finger guards and a basket. The code of one, two and three tugs is this game's own. The hauling song is new and is not a recording or transcription of a nahma.
 
 **UNRESOLVED:** the English dialogue was written without an Emirati reader. Names, forms of address, humour and grief need that review before any commercial release.
+
+## Version 0.2.0
+
+**The communal net.** Yaroof is a real shore method: a net is run out in a half circle and hauled up the beach ([Dubai Design Week](https://dubaidesignweek.ae/programme/2015/yaroof)). The FAO records beach seines near Ras Al Khaimah ([profile](https://www.fao.org/fishery/docs/DOCUMENT/fcp/en/FI_CP_AE.pdf)). The drum, the chant and its words, and women and children on the rope are this game's.
+
+**Folklore.** Umm Al Duwais was told to children by day to keep them in line, and versions differ ([The National](https://www.thenationalnews.com/uae/childhood-stories-tracked-down-and-remembered-1.522185)). Bu Darya and the noon donkey are shared Gulf stories. The published accounts found so far are mostly [Qatari](https://en.wikipedia.org/wiki/Qatari_folklore), so do not call either uniquely Emirati. That the two women are one person is invented.
+
+Arabic words now appear only where somebody would say them. The unresolved review above still stands.

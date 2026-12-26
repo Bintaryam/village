@@ -206,7 +206,7 @@ def build():
         return im
     out["juma"] = juma("dusk", "brown")
     out["juma_sea"] = juma("sea", "drowned")
-    # Bilal, Majid, the captain and a stranger, seen only in the water.
+    # Obaid (file name bilal), Majid, the captain and a stranger, seen only in the water.
     for name, style in (("bilal", "stubble"), ("majid", "none"), ("captain", "full"), ("stranger", "full")):
         im, d = base("sea"); work_shirt(d, ("#3c6f76", "#2b565f", "#1c3f49")); head(d, S["drowned"]); face(d, S["drowned"], brow="#1f3d46", eye="#14303a", mood="sad", old=name in ("captain", "stranger"), young=name == "majid")
         if style == "full": beard(d, "#57787b" if name == "captain" else "#a7c2ba", "#7fa09f")
@@ -215,6 +215,9 @@ def build():
         elif name == "stranger": poly(d, [(11, 17), (14, 7), (24, 4), (34, 7), (37, 17), (30, 13), (18, 13)], "#6d8f86"); d.line((11, 17, 37, 17), fill="#33565a")
         else: isama(d, ("#8fb3b0", "#64898b", "#42656b"))
         out[name] = im
+    # The same two men with the colour still in them.
+    im, d = base("land"); work_shirt(d, ("#8fa07c", "#6f8063", "#526049")); head(d, S["tan"], True); hair_child(d, "#2b2020"); face(d, S["tan"], young=True); out["majid_land"] = im
+    im, d = base("land"); work_shirt(d, ("#a9835c", "#876545", "#664a34")); head(d, S["brown"]); face(d, S["brown"]); beard(d, "#33261f", "#33261f", stubble=True); isama(d); out["bilal_land"] = im
     # Alya: indigo cloth, level gaze.
     for name, bg in (("alya", "land"), ("alya_night", "night")):
         im, d = base(bg); c = ("#34435e", "#263248", "#5a6e90") if bg == "land" else ("#1f2a45", "#171f35", "#5d73a8")
@@ -223,7 +226,7 @@ def build():
     im, d = base("land"); c = ("#7a4f43", "#5d3a34", "#a3745f"); shayla(d, c); head(d, S["brown"], wide=1); face(d, S["brown"], mood="sad")
     d.line((21, 33, 26, 33), fill="#7d3f3a"); shayla_front(d, c, "#d9a066"); out["maryam"] = im
     im, d = base("land"); c = ("#2e2a30", "#211e24", "#514a55"); shayla(d, c); head(d, S["tan"]); face(d, S["tan"], brow="#8b8078", mood="sad", old=True); burqa(d); shayla_front(d, c); out["umm_majid"] = im
-    # Hamad, Obaid, Yousef.
+    # Hamad, Matar (file name obaid), Yousef.
     im, d = base("land"); kandura(d); head(d, S["tan"]); face(d, S["tan"], brow="#d9cfc0", mood="stern", old=True); beard(d, "#e4dccd", "#bdb2a2"); ghutra(d); out["hamad"] = im
     im, d = base("land"); kandura(d, ("#cfc3a2", "#aa9e7e", "#83795f")); head(d, S["brown"], wide=1); face(d, S["brown"], mood="calm", old=True); beard(d, "#7a6a5f", "#a4958a", full=False); isama(d, ("#d9b98a", "#b89668", "#8c6d4a")); out["obaid"] = im
     im, d = base("land"); kandura(d, ("#b9c0a0", "#949c7c", "#6f7660")); head(d, S["brown"]); face(d, S["brown"], mood="sad", brow="#2b2120")

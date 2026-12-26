@@ -2,16 +2,16 @@ extends "res://scripts/story/kit.gd"
 ## The evening before, the boat, and the first night. Everybody is still being polite.
 
 func rehearse(index: int) -> void:
-	if index>0: note_all(["last_evening"])
-	if index>1: note_all(["one_man"])
-	if index>2:
+	if index>s.PHASES.find("prologue"): note_all(["last_evening"])
+	if index>s.PHASES.find("d1_wake"): note_all(["one_man"])
+	if index>s.PHASES.find("d1_after"):
 		for key in ["salem_met","gear_sorted","coffee","alya_asked","shovel","savings","savings_back"]: mark(key)
 		mark("cups",3)
-		note_all(["salem_fever","gear","khalfan_coffee","three_stones"])
-	if index>3:
+		note_all(["salem_fever","gear","khalfan_coffee","three_stones","old_rope","rope_money"])
+	if index>s.PHASES.find("d1_fire"):
 		mark("fire")
 		note_all(["bu_darya"])
-	if index>4: note_all(["dream_dock"])
+	if index>s.PHASES.find("d1_night"): note_all(["calling","dream_dock"])
 
 func note_all(ids: Array) -> void:
 	for id: String in ids: s.state.note(id)
@@ -54,7 +54,7 @@ func prologue() -> void:
 	mark("float_seen")
 	await wait(.6)
 	sfx("tune_a",-5)
-	await tell("He sang while he coiled the rope. It was the hauling song, the one the whole crew leans on.")
+	await tell("He sang while he coiled the rope. 'Hand over hand, the night is long.' It's the song the whole crew hauls to.")
 	await tell("He always stopped before the last line.")
 	await read(["thani|What comes after that?","juma|The end. You only sing the end when the man's back on deck.","juma|It's bad luck to finish a song with somebody still in the water."])
 	await read(["juma|My basket's by your door. The bottom's gone. Mend it before I'm home or I'll tell everyone.","juma|And look after him. Four months. You won't even notice."])
@@ -121,7 +121,7 @@ func spots(zone: String) -> Array:
 	if zone=="dates_sleep":
 		if phase=="d1_night": out.append(spot("bed",145,106,"Sleep",sleep_one,true))
 		else: out.append(thing("bed",145,106,"My mat","Still warm. I'd been sleeping badly since the boats came in."))
-		out.append(thing("mandoos",244,90,"The Mandoos","My mother's wedding chest. It smells of her Dukhoon when the lid opens, so I don't open it often."))
+		out.append(thing("mandoos",244,90,"My mother's chest","She brought it here when she married. It smells of her when the lid opens, so I don't open it often."))
 	if zone=="dates":
 		if not flag("basket") and phase in ["d1_wake","d1_after"]:
 			prop("furniture/basket",at(196,160)).add_to_group("dressing")
@@ -139,11 +139,35 @@ func spots(zone: String) -> Array:
 	return out
 
 func landmarks() -> Array:
+	var post := prop("investigation/mooring_post",at(739,459))
+	post.add_to_group("dressing")
 	return [
-		thing("well",424,378,"The Tawi","The rope has worn a groove in the stone as deep as my finger. My grandfather's hands, and his."),
-		thing("tower",604,622,"The Buri","The watchtower. Nobody's climbed it since the last raid, except boys on a dare."),
+		thing("well",424,378,"The well","The rope has worn a groove in the stone as deep as my finger. My grandfather's hands, and his."),
+		thing("tower",604,622,"The watchtower","Nobody's climbed it since the last raid, except boys on a dare."),
 		thing("notice",633,182,"The mosque","Cool and swept. Somebody has left a lamp trimmed for the men who aren't back."),
-		thing("stall",576,424,"The stall","Maleh, stacked in salt. Yousef says it keeps for a year. Nobody's ever left it long enough to check.")]
+		spot("post",738,468,"The rope on the last post",old_rope),
+		thing("stall",576,424,"The stall","Fish, stacked in salt. Yousef says it keeps for a year. Nobody's ever left it long enough to check.")]
+
+## Somebody has kept this rope new for forty years. Nobody says so until they are asked the right way.
+func old_rope() -> void:
+	if not s.knows("old_rope"):
+		await tell("A rope, tied to the last post and running straight down into the water. The post is older than I am. The rope is nearly new.")
+		note("old_rope")
+	else: await tell("The rope on the last post.")
+	var pick := await ask(["One tug","Two tugs","Three tugs","Leave it"])
+	if pick==3: return
+	quiet()
+	for i in pick+1:
+		sfx("tug",-8)
+		await wait(.42)
+	await wait(1.6)
+	var late: bool = s.clock.is_night() or s.is_after("d2_net")
+	if pick==2 and late and not flag("rope_answered"):
+		mark("rope_answered")
+		sfx("creak",-10)
+		await wait(.6)
+		await tell("It pulled back. Only a little. The way a hand tightens on yours when its owner's asleep.")
+	else: await tell(["Nothing. The rope hung there and dripped.","Nothing. Whoever's down there didn't mind being left alone.","Nothing, for as long as I could hold my breath."][pick])
 
 func _stones(out: Array) -> void:
 	var pile := prop("investigation/savings_site",at(322,571))
@@ -288,7 +312,7 @@ func gathering() -> void:
 # ---------------------------------------------------------------- afternoon
 
 func salem_first() -> void:
-	await read(["salem|Don't stand in the wind. No, that's me. I'm the one who's been ill.","salem|It was my place, Thani. On the boat. I'd taken the captain's money for the season, and spent it.","salem|Then the fever came, and I couldn't stand up.","salem|Khalfan had promised Alya he'd stay home this year. He came to my bed and put his hand on my head.","salem|He said, 'Stay there. I'll take your place.'"])
+	await read(["salem|Don't stand in the wind. No, that's me. I'm the one who's been ill.","salem|It was my place, Thani. On the boat. I'd taken the captain's money for the season, and spent it.","salem|Then the fever came. Eight days on my back, watching the door curtain. It never moved. I got to know it very well.","salem|Khalfan had promised Alya he'd stay home this year. He came to my bed and put his hand on my head.","salem|He said, 'Stay there. I'll take your place.'"])
 	if await ask(["You couldn't have known.","And you let him?"])==0: await read(["salem|That's what everyone says. It's true, too.","salem|It doesn't help at all."])
 	else: await read(["salem|I couldn't lift a cup.","salem|But yes. I've asked it that way as well."])
 	mark("salem_met")
@@ -296,15 +320,14 @@ func salem_first() -> void:
 	await sort_gear()
 
 func sort_gear() -> void:
-	await read(["salem|Help me with this. It's what the crew left ashore. Their families will want it, and I can't make my eyes work.","salem|Bilal tied everything left-handed. Majid's mother sews red thread into whatever he owns, so he can't lose it.","salem|And Juma never kept a thing he couldn't sing to."])
-	var things := [["A nose clip on a cord. The knot leans the wrong way.",0,"Bilal's. I used to retie them when he wasn't looking. He'd tie them back."],["A leather finger guard. There's a line of red stitching inside the cuff.",1,"Majid's. Nineteen years old. She sewed his name in it, look, in case the sea wanted to return it."],["A little clay drum, cracked, with a new skin on it.",2,"Juma's. He'd mended it to take, and then left it so the boy could practise."]]
-	var wrong := ["No. Look at the knot again.","No. Majid's mother would have put her thread in it.","No. Can you hear Juma playing that?"]
+	await read(["salem|Help me with this. It's what the crew left ashore. Their families will want it, and I can't make my eyes work.","salem|Fatima puts something pretty on whatever Obaid owns. Majid's mother sews in red thread, so he can't lose it.","salem|And Juma never kept a thing he couldn't sing to."])
+	var things := [["A nose clip on a cord. There's one blue bead threaded next to it.",0,"Obaid's. She told him he had to look nice down there. He wore it in front of the whole crew."],["A leather finger guard. There's a line of red stitching inside the cuff.",1,"Majid's. Nineteen years old. She sewed his name in it, look, in case the sea wanted to return it."],["A little clay drum, cracked, with a new skin on it.",2,"Juma's. He'd mended it to take, and then left it so the boy could practise."]]
 	for item: Array in things:
 		while true:
 			await tell(item[0])
-			var guess := await ask(["Bilal's","Majid's","Juma's"])
+			var guess := await ask(["Obaid's","Majid's","Juma's"])
 			if guess==item[1]: break
-			await say("salem",["No. Bilal's knots lean the other way.","No. There'd be red thread in it somewhere.","No. You couldn't sing to that."][guess])
+			await say("salem",["No. There'd be something of Fatima's on it.","No. There'd be red thread in it somewhere.","No. You couldn't sing to that."][guess])
 		await say("salem",item[2])
 	await read(["salem|You take them round. Tomorrow, when they've slept.","salem|I hauled Khalfan's line for eleven years. He dived and I stood there and held on. That's all I ever did.","salem|You trust that man with your breath, Thani. And the one time it mattered, he had somebody else on the rope."])
 	mark("gear_sorted")
@@ -313,21 +336,21 @@ func sort_gear() -> void:
 func khalfan_coffee() -> void:
 	face("khalfan","thani")
 	cam(["khalfan","thani"])
-	await read(["khalfan|You brought it. Good. Put it there.","khalfan|Sit. Alya's made Gahwa. I'm told I used to like it."])
+	await read(["khalfan|You brought it. Good. Put it there.","khalfan|Sit. Alya's made coffee. I'm told I used to like it."])
 	sfx("pour",-8)
 	await tell("He poured with his left hand and held the little cup out with his right, the way you should.")
-	await read(["khalfan|The first cup's for the guest."])
+	await read(["khalfan|You drink it like Juma. As if somebody's going to take it off you."])
 	var cups := 1
 	if await ask(["Hold out the cup again","Shake the cup: enough"])==0:
 		sfx("pour",-8)
 		cups = 2
-		await say("khalfan","The second's for the pleasure of it.")
+		await say("khalfan","Good. Alya says I pour as if I'm bailing a boat.")
 		if await ask(["Hold out the cup again","Shake the cup: enough"])==0:
 			sfx("pour",-8)
 			cups = 3
-			await read(["khalfan|And the third is for the sword.","khalfan|You know what that means? If someone comes for my house now, you have to stand in the door with me.","thani|And you'd stand in mine.","khalfan|That's how it works."])
+			await read(["khalfan|That's three. You know what you've done, don't you?","khalfan|If anyone ever comes for this house, you've got to stand in the door with me.","thani|And you'd stand in mine.","khalfan|I would, you know."])
 	mark("cups",cups)
-	if cups<3: await say("khalfan","Careful man. Your grandfather would have had three and stayed for supper.")
+	if cups<3: await say("khalfan","Careful man. Juma would have had the pot.")
 	await read(["thani|Was it quick?"])
 	await wait(1.0)
 	await read(["khalfan:soft|It was quick. I'll say so as often as anybody needs me to.","khalfan|Juma was singing. I'll tell you that for nothing. I never did learn how that song ends."])
@@ -340,11 +363,11 @@ func khalfan_coffee() -> void:
 func alya_stones() -> void:
 	await read(["thani|You must be glad.","alya|Must I?"])
 	await wait(.8)
-	await read(["alya|Before he left, he said, 'If I don't come back, dig under the three stones. There's enough there to mend the roof.'","thani|But he came back.","alya|Yes. So now I don't know who it belongs to.","alya|Would you dig it up for me, Thani? They're south of Juma's house. I'd rather he didn't see me doing it.","alya|Maryam has a shovel. Bilal's."])
+	await read(["alya|Before he left, he said, 'If I don't come back, dig under the three stones. There's enough there to mend the roof.'","thani|But he came back.","alya|Yes. So now I don't know who it belongs to.","alya|Would you dig it up for me, Thani? They're south of Juma's house. I'd rather he didn't see me doing it.","alya|Maryam has a shovel. Obaid's."])
 	mark("alya_asked")
 
 func maryam_shovel() -> void:
-	await read(["maryam|Three bowls. Me, Fatima, and whoever's late.","maryam|I know what he said on the beach. I heard him. My hands haven't, that's all.","thani|I came to ask for a shovel.","maryam|Behind the door. Bring it back clean. Bilal never did."])
+	await read(["maryam|Three bowls. Me, Fatima, and whoever's late.","maryam|I know what he said on the beach. I heard him. My hands haven't, that's all.","thani|I came to ask for a shovel.","maryam|Behind the door. Bring it back clean. Obaid never did."])
 	mark("shovel")
 	sfx("wood",-12)
 	await tell("The handle was worn thin in two places. I put my hands somewhere else.")
@@ -360,7 +383,7 @@ func dig_savings() -> void:
 	var pouch := prop("investigation/savings_find",at(322,560))
 	pouch.create_tween().tween_property(pouch,"position:y",546.0,.4)
 	await wait(.9)
-	await tell("A pouch, knotted twice. Coins, two gold earrings, and a comb with a tooth missing. Nobody buries a comb to mend a roof.")
+	await tell("A pouch. Coins, two gold earrings, and a comb with a tooth missing. Nobody buries a comb to mend a roof.")
 	mark("savings")
 
 func alya_savings() -> void:
@@ -472,6 +495,7 @@ func sleep_one() -> void:
 	travel("endless_sea",at(300,160),Vector2.LEFT)
 	var water: Node2D = preload("res://scripts/story/sea_surface.gd").new()
 	water.z_index = -1
+	water.drowned = true
 	s.world.zone.add_child(water)
 	cam_off()
 	s.world.snap_camera()
@@ -480,13 +504,15 @@ func sleep_one() -> void:
 	await tell("I dreamed I was on our dock, and the village was gone from the end of it.")
 	quiet()
 	await _dream_walk(150)
-	await tell("There were men in the water. They'd been swimming for so long that they'd stopped going anywhere.")
+	await tell("Then I looked down. It was all there, a long way under the dock. Our houses, our well. Somebody had lit every lamp.")
 	quiet()
 	sfx("whistle",-6)
 	await wait(2.4)
 	await _dream_walk(108)
 	await tell("Somebody was whistling Juma's tune. He got as far as the last line, and waited.")
-	await tell("They were all looking at me. Not one of them looked angry. That was the worst of it.")
+	water.opened = .01
+	await wait(1.4)
+	await tell("Down in the water, one by one, the doors were opening.")
 	await fade(1,1.8)
 	note("dream_dock")
 	enter("d2_wake")

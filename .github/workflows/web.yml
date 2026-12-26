@@ -73,6 +73,9 @@ jobs:
       - name: Validate saves
         run: XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --script tests/saves.gd
 
+      - name: Work the notebook and the shared rope by touch
+        run: godot --headless --path . --fixed-fps 60 --script tests/notebook.gd
+
       - name: Play the whole game to every ending
         run: tests/run_routes.sh
 

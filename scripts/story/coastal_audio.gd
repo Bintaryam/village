@@ -1,6 +1,6 @@
 extends Node2D
 ## Music by place and hour, footsteps by surface, and short wordless syllables under dialogue.
-const EFFECTS := ["wood","wood_step","rug","dig","cry","pour","tug","creak","splash","bubbles","prise","pearl","heart","crack","slack","knock","calling","whistle","tune_a","tune_b","tune_end"]
+const EFFECTS := ["wood","wood_step","rug","dig","cry","pour","tug","creak","splash","bubbles","prise","pearl","heart","crack","slack","knock","calling","whistle","tune_a","tune_b","tune_end","three","haul_drum"]
 const MUSIC := {"land":-13.0,"nightfall":-9.0,"deep":-8.0,"dread":-9.0,"title":-9.0,"homeward":-7.0,"breath":-7.0,"under":-9.0}
 const SEA_ZONES := ["endless_sea","dhow","dwelling"]
 var story: Node
@@ -65,12 +65,12 @@ func play(id: String, volume := -10.0) -> void:
 	_sounds[id].play()
 
 func voice(profile: String, key: String) -> void:
-	if not audible or gain("effects")<=0: return
+	if not audible or gain("voices")<=0: return
 	var pitch: float = {"rough":.80,"man":.95,"elder":.70,"woman":1.16,"child":1.38,"sea":.62}.get(profile,1.0)
 	pitch *= 1+(hash(key)%9-4)*.012
 	_voice.stream = _voices[randi()%_voices.size()]
 	_voice.pitch_scale = pitch*randf_range(.95,1.06)
-	_voice.volume_db = level(-17,gain("effects"))
+	_voice.volume_db = level(-17,gain("voices"))
 	_voice.play()
 
 func force(id: String) -> void:

@@ -41,4 +41,8 @@ The desktop accepts WASD and arrow keys. Touch gets a directional control that s
 
 Scenes are ordinary coroutines written with the verbs in `kit.gd` (`say`, `tell`, `choose`, `walk`, `cam`, `note`, `flag`). `story.run(scene)` saves before and after and never during, so a scene is either done or not done. `dive.gd` is the side view under water, `line.gd` the rope held from above, `game_ui.gd` the text and menus, `coastal_audio.gd` the sound.
 
+`data/story/links.json` lists which notebook pages belong together and what is said when they are joined. Joining writes a page like any other, so chapters only ask `s.knows(id)`. No link may be the only way forward.
+
+Phase names are older than the calendar: `d2_food` is on Day Three and `d3_*` on Day Four (`DAYS`). Saves use the names, so they stay.
+
 `state.gd` holds flags, notes, phase, minutes, zone and position in `user://the_red_island.json`, with the previous save beside it as `.bak`. A damaged file falls back to the backup. Endings reached survive New Game. Test sessions use a separate file. Older games' saves are neither read nor removed.

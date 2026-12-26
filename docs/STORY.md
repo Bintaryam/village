@@ -34,6 +34,16 @@ Nobody explains the whole. Pages in the notebook can be held against each other,
 
 **The father is hidden in plain sight.** A sandal in a chest on the first day. Wax in a child's ears. The story of Bu Darya told to one boy before all the others. At daybreak the calling stops when Saeed answers, and then a different man sings. Nobody says what it adds up to. Below, the player tells him *I've seen him*, *He's asleep* or *It's me*, and calling back on the first night is remembered.
 
+## Three small things by daylight
+
+Nobody points at these. Each is remembered on the last morning of Twenty Hands.
+
+| By day | What it is | At the end |
+| --- | --- | --- |
+| Shells by Maryam's gate | Fatima puts one down for every night her father is late, and stops when she's told he was asleep | "Thirty-nine nights. You're in so much trouble." |
+| Seven heaps of dates | Matar feeds a donkey he doesn't own, so it won't see the other six eat | The seventh heap is gone |
+| Yousef's account book | He has marked the three houses' food as paid, and nobody paid him | He burns the pages. "It was damp" |
+
 ## Dreams
 
 On the first night, and on any mat after that, the player can walk the village under the water. Seven doors and a few other places lead to rooms that explain nothing. There is no goal and nothing can go wrong. Finding a lamp, being held, playing three drums in order and joining the donkeys each lend Thani a shape, and shapes open other rooms. A man with one bare foot walks away from him into the sea. When every room has been seen, the village comes to see him off.

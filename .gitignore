@@ -16,3 +16,6 @@ __pycache__/
 Thumbs.db
 *.tmp
 store/art/trailer.mp4
+
+# Godot Android build template, installed locally
+android/

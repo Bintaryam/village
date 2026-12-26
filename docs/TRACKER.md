@@ -25,7 +25,8 @@
 | Footsteps and voices | Rebuilt. Nobody has listened to them |
 | Performance | No measurable cost over 0.2.0 in a software renderer. No real device tried |
 | Windows, Linux, macOS, iOS project, store art, trailer, text | Done. Only Linux was started |
-| Android | Presets ready. Needs Google's SDK and a release key |
+| Android | The phone package builds, signs with a test key and verifies. No phone tried |
+| Small daytime secrets: shells, dates, the account book | Done |
 | Three playtest cycles | Done, by bot and by looking at pictures. No people |
 
 ## The three cycles
@@ -41,10 +42,10 @@ Marked hard, by the maker, out of ten. A first-time player outranks every number
 | | 0.2.0 | 0.3.0 | Why it is not ten |
 | --- | --- | --- | --- |
 | Narrative | 8 | 8.5 | The strongest part. No outside reader has tried it |
-| Characters | 8 | 8.5 | Yousef, Matar and Fatima stay thin |
-| Mystery and discovery | 6.5 | 8 | Eight deductions. Pairing pages at random still works |
+| Characters | 8 | 8.5 | Yousef, Matar and Fatima now have a secret each. Noura and Mohammed are still only children playing |
+| Mystery and discovery | 6.5 | 8 | Eight deductions among 48 pages. Pairing pages at random still works |
 | Gameplay | 5.5 | 6.5 | Two verbs and walking. Some players will call it reading |
-| Exploration and replay | 4 | 7.5 | The dreams help most here. The day village has few secrets |
+| Exploration and replay | 4 | 7.5 | The dreams help most here. By day there are now three small secrets, and there could be more |
 | Visuals | 7 | 8 | Small walking sprites, simple animation |
 | Sound | 6 | 6.5 | All synthesized, and unheard by any person |
 | Interface and access | 7 | 8.5 | English only. No key remapping |

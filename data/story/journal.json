@@ -178,5 +178,17 @@
  "sultan": {
   "title": "One sandal",
   "text": "He's twenty-six. He's looking for a boy of six. He asked me to say he's on his way in."
+ },
+ "shells": {
+  "title": "Fatima's shells",
+  "text": "One for every night her father is late, in rows by Maryam's gate. So he'll know how much trouble he's in."
+ },
+ "heaps": {
+  "title": "Seven heaps",
+  "text": "Matar puts out dates along the fence, a heap for each donkey. He has six. He puts out seven."
+ },
+ "account_book": {
+  "title": "Yousef's book",
+  "text": "The three houses have had flour and fish for five weeks. The book says they've paid. They haven't. Somebody with Yousef's handwriting has."
  }
 }

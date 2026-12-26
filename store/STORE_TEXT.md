@@ -20,7 +20,8 @@ Safe to publish: nothing here goes past the first night. Every claim is true of 
 > - A mystery you work out for yourself: the notebook never tells you what the pages mean
 > - A dream you can wander for as long as you like, and wake from whenever you want
 > - Nobody to fight and no way to fail
-> - An original score built on three low notes
+> - Small things in the village that nobody will point out to you
+- An original score built on three low notes
 > - Keyboard, mouse, touch or controller, large print, separate sound levels
 
 **Length to state:** about an hour and a half for one ending, two to three hours for everything. This is an estimate. Replace it with a measured figure after people have played.

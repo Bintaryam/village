@@ -355,8 +355,9 @@ func think() -> void:
 
 func optional() -> Array:
 	match story.state.phase:
-		"d1_after": return [{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"rope","zone":"village","at":Vector2(738,468)},{"key":"stall1","zone":"village","at":Vector2(568,455)},{"key":"stall2","zone":"village","at":Vector2(568,455)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
-		"d2_food": return [{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
+		"d1_after": return [{"key":"shells1","zone":"village","at":Vector2(380,360)},{"key":"feed","zone":"village","at":Vector2(252,400)},{"key":"ledger","zone":"village","at":Vector2(618,472)},{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"rope","zone":"village","at":Vector2(738,468)},{"key":"stall1","zone":"village","at":Vector2(568,455)},{"key":"stall2","zone":"village","at":Vector2(568,455)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
+		"d2_wake": return [{"key":"book2","zone":"village","at":Vector2(568,455)},{"key":"feed2","zone":"village","at":Vector2(204,404)},{"key":"shells2","zone":"village","at":Vector2(420,392)}]
+		"d2_food": return [{"key":"shells3","zone":"village","at":Vector2(380,360)},{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
 		"d1_night": return [{"key":"post1","zone":"village","at":Vector2(738,468)}]
 		"d2_net": return [{"key":"net_umm","zone":"village","at":Vector2(636,611)},{"key":"net_salem","zone":"village","at":Vector2(664,593)}]
 		"d2_eve": return [{"key":"eve_hamad","zone":"village","at":Vector2(388,358)},{"key":"eve_alya","zone":"village","at":Vector2(446,386)}]

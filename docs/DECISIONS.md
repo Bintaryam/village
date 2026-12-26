@@ -15,6 +15,8 @@ Version 0.1.0 was made under a full creative and technical approval from the cre
 | APPROVED DESIGN DIRECTION | One old man, not two. | Creative director suggested it. |
 | CONFIRMED CANON | Bu Darya joins Umm Al Duwais and Himarat Al Gayla. All three stay separate and unnamed in play. | Creative director. |
 | PROPOSED IDEA | The island goes on, changed, after an ending. | The director was not sure. Built this way so far. |
+| APPROVED DESIGN DIRECTION | Controls are shown as single keys and little pictures. No other text in play. | Creative director, 0.5.0 playtest: "people sort of need to know the controls". |
+| REJECTED | The child turning into a donkey. Walking with the donkeys now gives a bell. | Creative director: it ties Emirati culture to donkeys. |
 | REJECTED | Drums, and synthesized singing. | Creative director. |
 | REJECTED | The story game of 0.1.0 to 0.3.0: dialogue, notebook, four days, four endings. | A story is something the director would write themselves. |
 | UNRESOLVED | An Emirati reader's view of the folklore figures. Price. Publisher name and app identifier. | Need people, not code. |

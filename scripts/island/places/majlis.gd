@@ -47,7 +47,10 @@ func _turn(by: int) -> void:
 func _arrange() -> void:
 	for one: Sprite2D in company: one.queue_free()
 	company = []
-	for one: Dictionary in ways: one.sprite.queue_free()
+	for one: Dictionary in ways:
+		one.sprite.queue_free()
+		lanterns.erase(one.light)
+		one.light.queue_free()
 	ways = []
 	if loop in [6,7,8]:
 		for i in 9:
@@ -67,7 +70,7 @@ func _doorway(to: String, at: Vector2, kind: String, there: bool) -> void:
 	if not there: return
 	for one: Dictionary in ways:
 		if one.at==at: return
-	ways.append({"to":to,"at":at,"kind":kind,"land":Vector2.INF,"armed":false,"sprite":sprite("dream/door_small" if kind=="small" else "dream/door",at)})
+	ways.append({"to":to,"at":at,"kind":kind,"land":Vector2.INF,"armed":false,"sprite":sprite("dream/door_small" if kind=="small" else "dream/door",at),"light":lantern(at,func(on): _way_fill(on,to,at,kind))})
 
 func paint() -> void:
 	draw_texture(tex("dream/majlis"),Vector2.ZERO)

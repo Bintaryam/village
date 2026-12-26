@@ -43,6 +43,9 @@ func furnish() -> void:
 			sprite("architecture/%s_exterior" % HOUSES[which][0],foot)
 			_doors.append({"at":foot+Vector2(HOUSES[which][3],0),"key":which*3+row%3*31+column%3})
 			if (row*3+column)%4==1: sprite("furniture/"+["jar_clay","basket","sack","jar_sand"][(row+column)%4],foot+Vector2(44,5))
+	for one: Dictionary in _doors:
+		lantern(one.at,func(on):
+			if _lit.has(one.key): doorway_light(on,one.at,Color(str(HUES[_lit[one.key]])),14,14))
 	thing("well",_foot(4,4)-Vector2(0,18),func(): game.pass_to("garden",Vector2(250,250)),30)
 	_light()
 
@@ -73,6 +76,7 @@ func tick(delta: float) -> void:
 		world.update_camera()
 		_stride = Vector2.INF
 		for i in prints.size(): prints[i] += move
+		for i in petals.size(): petals[i] += move
 		if other!=Vector2.INF: other += move
 		if is_instance_valid(game.duwais): game.duwais.position += move
 		turns += 1
@@ -125,11 +129,3 @@ func over(on: Node2D) -> void:
 	for one: Dictionary in _doors:
 		if _lit.has(one.key) and seen(one.at,40): lights.append([one.at,36.0])
 	dark(on,lights,minf(.8,.5+turns*.03),Color(.02,.02,.1))
-
-func glow(on: Node2D) -> void:
-	for one: Dictionary in _doors:
-		if not _lit.has(one.key) or not seen(one.at,40): continue
-		var hue := Color(str(HUES[_lit[one.key]]))
-		var p: Vector2 = one.at
-		for j in 14: box(p.x-7,p.y-14+j,14,1,Color(hue,.85),on)
-		for j in 9: box(p.x-8-j*1.4,p.y+j*2,16+j*2.8,2,Color(hue,.36-j*.036),on)

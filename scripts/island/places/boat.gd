@@ -125,27 +125,15 @@ func paint() -> void:
 
 ## Bu Darya: shoulders, a head, and hands that reach the rail before the rest of him.
 func _him(at: Vector2, a: float) -> void:
-	var rise_by := roundf(118*a)
-	var skin := Color("12303a")
-	var wet := Color("2c5a64")
-	var top := at.y-rise_by
-	var level := at.y-6
-	for row in range(int(top),int(level),2):
-		var down := row-top
-		var half := 0.0
-		if down<62: half = 27*sqrt(maxf(0,1-pow((down-30)/32.0,2)))
-		if down>50: half = maxf(half,92*(1-exp(-(down-46)/17.0)))
-		if half<=0: continue
-		box(at.x-half,row,half*2,2,skin)
-		box(at.x-half,row,3,2,wet)
-		for s in 5: box(at.x-half+half*2*(s+.5)/5.0+sin(row*.2+s)*2,row,1,2,Color(.5,.8,.85,.22))
-	if a>.35:
-		for x in [-11,8]:
-			box(at.x+x,top+27,5,4,Color(.85,.95,.9))
-			box(at.x+x+2+signf(me().x-at.x),top+28,1,2,"0a1a20")
-		box(at.x-9,top+43,18,1+roundf(7*clampf((a-.7)*3,0,1)),"050d12")
-	for side in [-74,58]:
-		for i in 4: box(at.x+side+i*5,level-2-minf(a*3,1)*8,4,14,skin)
+	var rise_by := roundf(122*a)
+	var sway := roundf(sin(t*.9)*1.5)
+	var shown := clampf(rise_by-4,0,132)
+	draw_texture_rect_region(tex("dream/bu_darya"),Rect2(at.x-88+sway,at.y-rise_by,176,shown),Rect2(0,0,176,shown))
+	# Water runs off him, and breaks where he stands in it.
+	for i in 16:
+		var x := at.x-70+i*9.0+sway
+		box(x,at.y-rise_by+66+fposmod(t*34+i*23,60),1,5,Color(.6,.9,.95,.28)) if shown>70 else null
+	for i in 12: box(at.x-86+i*14+sin(t*2+i)*3,at.y-6+i%3,11,1,Color(.75,.95,1,.5*minf(1,a*3)))
 
 func over(on: Node2D) -> void:
 	var glow_at := [[me()-Vector2(0,8),110.0 if game.holding("lamp") else 64.0],[Vector2(214,190),50.0]]
@@ -157,7 +145,8 @@ func glow(on: Node2D) -> void:
 	if phase=="gives":
 		for i in 4: on.draw_circle(RAIL-Vector2(0,8),4+i*7+sin(t*2+i),Color(.9,1,1,.12))
 	if up>.35 and phase!="passes":
-		var top := 166-roundf(118*up)
-		for x in [319,338]:
-			box(x,top+27,5,4,Color(.85,.95,.9),on)
-			on.draw_circle(Vector2(x+2,top+29),9,Color(.7,1,.95,.08))
+		var top := 166-roundf(122*up)
+		for x in [317,340]:
+			var at := Vector2(x+1+roundf(sin(t*.9)*1.5)+signf(me().x-330),top+36)
+			box(at.x-1,at.y,3,2,Color(.85,1,.95),on)
+			halo(on,at,11,Color(.7,1,.95,.4))

@@ -46,8 +46,8 @@ func cast(zone: String) -> Array:
 func spots(zone: String) -> Array:
 	var out := []
 	if zone=="dates_sleep":
-		out.append(thing("bed",145,106,"My mat","Not yet."))
-		out.append(thing("mandoos",244,90,"My mother's chest","I took nothing from it. I wanted something here to come back to."))
+		out.append(bed("Not yet."))
+		out.append(thing("mandoos",244,90,"My mother's chest","I took nothing from it. I wanted something here to come back to.") if s.knows("other_sandal") else spot("mandoos",244,90,"My mother's chest",s.chapters[0].mothers_chest))
 	if zone=="dates_family" and s.state.phase=="d3_wake": out.append(thing("saeed_mat",139,120,"Saeed's mat","Empty, and cold. He'd left his sandals."))
 	if zone=="village": out.append_array(s.chapters[0].landmarks())
 	return out
@@ -116,6 +116,7 @@ func daybreak() -> void:
 	place("khalfan",at(690,466),Vector2.RIGHT)
 	await tell("It wasn't '...ani' at all. It never had been. The front had only been washed off.")
 	await say("thani","It's my name. He's calling my name.")
+	await say("saeed","No, that's the other... Shh. Khalfan's coming.")
 	note("his_name")
 	await walk("khalfan",[at(700,466)],34)
 	cam(["khalfan","thani"])
@@ -170,15 +171,16 @@ func _confession() -> void:
 	travel("dhow",at(82,108),Vector2.RIGHT)
 	s.world.player.hide()
 	place("khalfan",at(168,104),Vector2.DOWN)
+	s.dress = {"juma":"juma"}
 	var lying := [["bilal",130,122],["majid",200,122],["juma",232,120]]
 	for one: Array in lying: place(one[0],at(one[1],one[2]),Vector2.UP).lie()
 	cam(at(178,112),1.6)
 	s.world.snap_camera()
 	await fade(0,.8)
 	await tell("'So I came up my own rope, to ask them. They were so glad. Juma kissed my head.'")
-	await say("juma","He's cold as a fish! Get him a blanket. Get him two!")
+	await say("juma:work","He's cold as a fish! Get him a blanket. Get him two!")
 	await ask(["Let me go."])
-	await read(["juma|Never.","juma|You think I'd let go of you? I've got the scars. Go to sleep, you idiot. We've got you."])
+	await read(["juma:work|Never.","juma:work|You think I'd let go of you? I've got the scars. Go to sleep, you idiot. We've got you."])
 	await ask(["Please. Let go of the rope."])
 	await say("majid:land","He's dreaming. Khalfan, you're home. You're all right.")
 	quiet()
@@ -202,7 +204,7 @@ func _confession() -> void:
 		sfx("crack",-2)
 		await wait(1.1)
 	await wait(.8)
-	await say("juma","Khalfan? What's that noise?")
+	await say("juma:work","Khalfan? What's that noise?")
 	await say("khalfan:soft","Nothing. Go back to sleep.")
 	music("dread")
 	quiet()
@@ -211,6 +213,7 @@ func _confession() -> void:
 	await tell("'I told myself they'd come where I was. That it wasn't dying. I had a house there. I thought they'd have houses.'")
 	await tell("'They don't have houses. They have the end of a rope.'")
 	for one: Array in lying: remove(one[0])
+	s.dress = {}
 	remove("khalfan")
 	s.world.player.show()
 	travel("village",at(716,466),Vector2.LEFT)
@@ -223,7 +226,7 @@ func _confession() -> void:
 	await say("khalfan:soft","That's the worst thing I'll ever tell you.")
 	await wait(1.2)
 	var pick := await ask(["You killed them.","Why tell me now?","..."])
-	await read([["khalfan|Yes.","khalfan:soft|I keep waiting for somebody to say it. It isn't any lighter."],["khalfan|Because he's calling you. And because I'm tired of folding shirts."],["khalfan|No. I don't have anything to say to it either."]][pick])
+	await read([["khalfan|Yes.","khalfan:soft|I keep waiting for somebody to say it. It isn't any lighter."],["khalfan|Because you're being called. And because I'm tired of folding shirts."],["khalfan|No. I don't have anything to say to it either."]][pick])
 	await read(["thani|That was you. In Juma's house.","khalfan|I put everything back.","khalfan|He had a pearl. I told you, it shone. They come from down there, those. They're not jewels. They're doors.","khalfan|With that in your hand you can go all the way down, and it'll bring one up. That's what it's for."])
 	if await ask(["Then we'll bring Juma home.","Why not go yourself?"])==1: await read(["khalfan|I opened my own line. There's nothing holding me to anything. I'd never get past the first dark.","khalfan|It has to be somebody who's loved up here. I looked around the whole beach, Thani. It's you."])
 	await read(["khalfan|Find the pearl. I'll hold your rope."])
@@ -250,7 +253,7 @@ func maryam_hint() -> void:
 	if flag("hint_maryam"):
 		await chat("maryam").call()
 		return
-	await read(["thani|Did Juma ever talk about a pearl?","maryam|Juma talked about everything except that. But he and Bilal were giggling like boys all last winter.","maryam|He told Bilal, 'I've got a house in my pocket. A roof and four walls for the boy.' Then he said it wasn't in his pocket any more.","maryam|He'd given it to the one person who'd never lose it, and who'd never think to look."])
+	await read(["thani|Did Juma ever talk about a pearl?","maryam|Juma talked about everything except that. But he and Obaid were giggling like boys all last winter.","maryam|He told Obaid, 'I've got a house in my pocket. A roof and four walls for the boy.' Then he said it wasn't in his pocket any more.","maryam|He'd given it to the one person who'd never lose it, and who'd never think to look."])
 	mark("hint_maryam")
 	note("hint_pocket")
 
@@ -312,17 +315,17 @@ func ask_salem() -> void:
 
 func tell_maryam() -> void:
 	await read(["maryam|You've come to tell me something. You've got your hands behind you."])
-	var pick := await ask(["Tell her what happened to Bilal","Tell her Khalfan's story was true","Leave it for now"])
+	var pick := await ask(["Tell her what happened to Obaid","Tell her Khalfan's story was true","Leave it for now"])
 	if pick==2: return
 	if pick==1:
 		mark("told_maryam",2)
-		await read(["thani|Bilal was asleep. It was just as he said.","maryam|Mm."])
+		await read(["thani|Obaid was asleep. It was just as he said.","maryam|Mm."])
 		await wait(.8)
 		await say("maryam","You're a worse liar than he is. But thank you. I'll keep them both.")
 		return
 	mark("told_maryam",1)
 	await tell("I told her all of it. She went on folding the same cloth.")
-	await read(["maryam|And you're going down there. For Juma.","thani|Yes.","maryam|And Bilal?"])
+	await read(["maryam|And you're going down there. For Juma.","thani|Yes.","maryam|And Obaid?"])
 	await wait(1.6)
 	await tell("The pearl would bring up one. I'd known that since the morning. I hadn't thought of it as a thing I'd have to say to anybody.")
 	await say("maryam","No. Don't answer. I shouldn't have asked you.")
@@ -352,16 +355,33 @@ func tell_alya() -> void:
 		mark("alya_line")
 		note("alya_line")
 	else: await read(["alya|He'll be on that dock tonight, whatever he's promised.","alya|You remember what I said about shouting."])
+	if flag("dream_lamp"):
+		await wait(.6)
+		await read(["thani|Alya. Your lamp's in the roof.","alya|...I've turned this house over. Who told you that?","thani|I dreamed it was on the ceiling."])
+		await wait(1.0)
+		await tell("She stood on the chest and put her hand up between the palm trunks. It came out grey with dust, holding a lamp.")
+		await read(["alya|He used to hide it, so I'd have to call him in to light it.","alya|I'd forgotten that. I'd started remembering him as somebody who mended baskets."])
+		mark("found_lamp")
 
 func hamad_truth() -> void:
 	await read(["thani|You stopped too soon the other night. There's more of it.","hamad|There's always more of it."])
 	await wait(1.0)
 	await read(["hamad|My brother called for three nights. I was nine. I knew his voice like I know my own feet.","hamad|My father sat on my chest. He put his hands over my ears, and he was crying, and he said, 'It's Bu Darya. It's Bu Darya.'","hamad|On the fourth night it was quiet, and everybody thanked God."])
 	await wait(1.2)
-	await read(["hamad|I've told that story to every child in this village for forty years. I tell it very well.","thani|Why, if you knew?","hamad|Because my father did answer. Once, when he was young. He got his friend back.","hamad|And his own brother walked into the sea the same night, and nobody pushed him. The sea doesn't give, Thani. It trades."])
+	await read(["hamad|I've told that story to every child in this village for forty years. I tell it very well.","hamad|You had it before the others. All on your own, when you were six.","hamad|Your mother brought you. She said you kept getting up at night and going to the door.","thani|...Why, if you knew?","hamad|Because my father did answer. Once, when he was young. He got his friend back.","hamad|And his own brother walked into the sea the same night, and nobody pushed him. The sea doesn't give, Thani. It trades."])
 	mark("hamad_truth")
 	note("it_trades")
-	if await ask(["Then I'll be careful what I trade.","You should tell them the real one."])==1:
+	note("told_at_six")
+	var options := ["Then I'll be careful what I trade.","You should tell them the real one."]
+	if flag("dream_well"): options.append("Rashid says it's his turn to count.")
+	var pick := await ask(options)
+	if pick==2:
+		await wait(1.6)
+		await read(["hamad|Who told you his name?","thani|He did. He said you always hide in the same place.","hamad|...Behind the jars.","thani|He knows. He's been letting you win."])
+		await wait(1.4)
+		await tell("He laughed until he had to hold on to the coffee pot. I'd never told him anything before that he didn't already have a story for.")
+		mark("rashid_told")
+	elif pick==1:
 		await say("hamad","Yes.")
 		await wait(.6)
 		await say("hamad","If anybody calls from out there again, I believe I'll answer. I'm old. What would it want with me?")

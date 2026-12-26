@@ -1,6 +1,6 @@
 # Decision register
 
-Version 0.1.0 was made under a full creative and technical approval from the creative director to redesign, rewrite, remove or replace anything. Version 0.2.0 was made under a second one. Decisions before 0.1.0 are in the [archive](archive/DECISION_REGISTER.md) and are superseded where they conflict.
+Version 0.1.0 was made under a full creative and technical approval from the creative director to redesign, rewrite, remove or replace anything. Version 0.2.0 was made under a second one, and 0.3.0 under a third. Decisions before 0.1.0 are in the [archive](archive/DECISION_REGISTER.md) and are superseded where they conflict.
 
 | Status | Decision | Reason |
 | --- | --- | --- |
@@ -14,11 +14,16 @@ Version 0.1.0 was made under a full creative and technical approval from the cre
 | APPROVED DESIGN DIRECTION | Guidance is always shown (objective, arrow, notebook page) and can be turned off. | Playable on a phone in short sittings. |
 | CONFIRMED CANON | The diver is **Obaid** and the donkey keeper is **Matar**. Internal ids stay `bilal` and `obaid`, so saves and art still match. | Creative director, 0.2.0 brief. |
 | APPROVED DESIGN DIRECTION | The boat's sinking is played, as Khalfan, and not told. | Complicity instead of explanation. |
-| APPROVED DESIGN DIRECTION | Birds leave the way they face, over the roofs, and arrive only from outside the view. | Creative director, 0.2.0 brief. |
 | APPROVED DESIGN DIRECTION | Title art shows only the village and its reflection. | The older one gave away the lost men. |
 | APPROVED DESIGN DIRECTION | The fourth ending gives a night, not a resurrection. | Saving everyone would make the other three mean nothing. |
+| APPROVED DESIGN DIRECTION | Men wear white kandura and ghutra with a black agal, women all black (0.3.0). Khalfan alone has none ashore, and Alya notices. Divers wear a head wrap at sea. | Creative director. |
+| CONFIRMED CANON | The voice calling Thani is his father, Sultan (0.3.0). | "...ani" was easy to guess, and Thani had nothing of his own at stake. |
+| APPROVED DESIGN DIRECTION | Walkable dreams with no goal and no explanation (0.3.0). | Creative director asked for discoveries in the spirit of Yume Nikki. The rooms are all this story's own. |
+| APPROVED DESIGN DIRECTION | No gull ever lands in view. One that leaves is gone (0.3.0). | Creative director. |
+| APPROVED DESIGN DIRECTION | Steam first, then phones, from one project. The Web stays the test build. Nothing is submitted without the director. | Creative director. |
+| REJECTED | The name Bilal, anywhere a player can see. | Creative director. A test checks it. |
 | REJECTED | The earlier hauling tune and all synthesized singing in the music. | Creative director disliked it. |
 | REJECTED | Knots as a clue, lessons about coffee cups, and capitalised Arabic nouns used as decoration. | They read as a lecture. |
 | REJECTED | The Mandoos collection, sleep clock, weaving and hospitality chores, mirror puzzles, marked-mast sequence, developer clock tools. | They did not serve the story or repeat what the rope already does. |
 | INTENTIONALLY AMBIGUOUS | What Khalfan's wife is, and whether Alya chose what she became. | |
-| UNRESOLVED | An Emirati reader's review of the dialogue, names and folklore. An Arabic version. Price. | Need people, not code. |
+| UNRESOLVED | An Emirati reader's review of the dialogue, names and folklore. An Arabic version. Price. The publisher name and app identifier. | Need people, not code. |

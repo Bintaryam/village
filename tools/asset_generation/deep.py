@@ -89,7 +89,7 @@ def main():
         "man_0": sheet([upright(i * T / 4) for i in range(4)]),
         "man_1": sheet([upright(i * T / 4 + 1, "#6f9797", "#1f4650", "#37656f", "#142e38", "#5f8a8a") for i in range(4)]),
         "man_2": sheet([upright(i * T / 4 + 2, "#8bb0a6", "#2b5560", "#4c7f84", "#1a3a45", "#b0cbbf") for i in range(4)]),
-        "juma_up": sheet([upright(i * T / 4, "#9cc0ba", "#6b4350", "#9a5d5e", "#1a3a45", "#d7dfcf") for i in range(4)]),
+        "juma_up": sheet([upright(i * T / 4, "#9cc0ba", "#8f9f8d", "#cfd2b4", "#1a3a45", "#d7dfcf") for i in range(4)]),
         "wife": sheet([wife(i * T / 4) for i in range(4)]),
     }
     out.update(props())

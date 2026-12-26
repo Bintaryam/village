@@ -7,7 +7,7 @@
  "juma": {
   "name": "Juma",
   "voice": "rough",
-  "art": "juma",
+  "art": "juma_land",
   "known": [
    {
     "text": "He taught me to fish, to swim and to lie to my mother. He sings the hauling song and never finishes it."
@@ -40,7 +40,7 @@
  "khalfan": {
   "name": "Khalfan",
   "voice": "man",
-  "art": "sailor",
+  "art": "khalfan",
   "known": [
    {
     "when": "one_man",
@@ -64,7 +64,7 @@
  "alya": {
   "name": "Alya",
   "voice": "woman",
-  "art": "woman_indigo",
+  "art": "alya",
   "known": [
    {
     "when": "one_man",
@@ -83,7 +83,7 @@
  "salem": {
   "name": "Salem",
   "voice": "man",
-  "art": "diver_2",
+  "art": "salem",
   "known": [
    {
     "when": "salem_fever",
@@ -98,7 +98,7 @@
  "maryam": {
   "name": "Maryam",
   "voice": "woman",
-  "art": "woman_brown",
+  "art": "maryam",
   "known": [
    {
     "when": "one_man",
@@ -128,7 +128,7 @@
  "hamad": {
   "name": "Hamad",
   "voice": "elder",
-  "art": "man_elder",
+  "art": "hamad",
   "known": [
    {
     "when": "bu_darya",
@@ -143,7 +143,7 @@
  "obaid": {
   "name": "Matar",
   "voice": "rough",
-  "art": "obaid",
+  "art": "matar",
   "known": [
    {
     "when": "one_man",
@@ -213,8 +213,28 @@
  },
  "rashid": {
   "name": "A boy",
-  "voice": "child",
   "art": "boy_cream",
-  "face": "none"
+  "face": "rashid",
+  "voice": "child"
+ },
+ "sultan": {
+  "name": "My father",
+  "art": "sultan",
+  "voice": "man",
+  "known": [
+   {
+    "when": "other_sandal",
+    "text": "He went out for a net when I was six. My mother kept his other sandal."
+   },
+   {
+    "when": "since_six",
+    "text": "He's still calling."
+   },
+   {
+    "when": "sultan",
+    "replace": true,
+    "text": "He's looking for a boy of six. He's on his way in."
+   }
+  ]
  }
 }

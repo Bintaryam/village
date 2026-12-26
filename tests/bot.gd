@@ -3,16 +3,17 @@ extends SceneTree
 ## godot --headless --path . --script res://tests/bot.gd -- route=slack|juma|self|whole [from=phase] [shots=dir] [reload]
 const KEYS := {"l":KEY_LEFT,"r":KEY_RIGHT,"u":KEY_UP,"d":KEY_DOWN}
 const PICKS := {
-	"slack":["Pick up the mallet","Stop and listen","Call back","Give him the rope","Call up to them","HELP","It's time"],
-	"juma":["Pick up the mallet","Keep walking","The three stories","There was no wind","No bubbles","Tell her what happened","Tell her the truth","Tell him everything","Give him the rope","Say her name","Tie it round Juma","It's time"],
-	"self":["Pick up the mallet","Hold out the cup","The lamp","The three stories","Eat your supper","Tell her what happened","Tell her the truth","Give him the rope","Say her name","Go home","He's still calling","It's time"],
-	"whole":["Pick up the mallet","Hold out the cup","Where Alya goes","The three stories","There was no wind","Matar's not","Three tugs","Did Juma talk","Tell her what happened","Tell her the truth","Tell him everything","Come to the dock","The truth.","Give him the rope","It's time"]}
+	"slack":["He's asleep.","Pick up the mallet","Stop and listen","Call back","Give him the rope","Call up to them","HELP","It's time"],
+	"juma":["I've seen him.","Pick up the mallet","Keep walking","The three stories","There was no wind","No bubbles","Tell her what happened","Tell her the truth","Tell him everything","Give him the rope","Say her name","Tie it round Juma","It's time"],
+	"self":["It's me.","Pick up the mallet","Hold out the cup","The lamp","The three stories","Eat your supper","Tell her what happened","Tell her the truth","Give him the rope","Say her name","Go home","He's still calling","It's time"],
+	"whole":["It's me.","Pick up the mallet","Hold out the cup","Where Alya goes","The three stories","There was no wind","Matar's not","Three tugs","Did Juma talk","Tell her what happened","Tell her the truth","Tell him everything","Come to the dock","The truth.","Give him the rope","It's time"]}
 var world: Node
 var story: Node
 var route := "slack"
 var from := ""
 var shots := ""
 var reload := false
+var large := false
 var held := {}
 var failures: Array[String] = []
 var transcript: Array[String] = []
@@ -35,6 +36,7 @@ func _initialize() -> void:
 		elif word.begins_with("shots="): shots = word.trim_prefix("shots=")
 		elif word.begins_with("skip="): skip = int(word.trim_prefix("skip="))
 		elif word=="reload": reload = true
+		elif word=="large": large = true
 	play.call_deferred()
 
 func press(code: Key, down: bool) -> void:
@@ -90,6 +92,7 @@ func play() -> void:
 	await process_frame
 	attach()
 	story.ui.typewriter = false
+	story.settings.values.large = large
 	if from=="":
 		await snap("title")
 		await wait_frames(20)
@@ -97,6 +100,7 @@ func play() -> void:
 		await wait_frames(5)
 		if current_scene!=world: attach()
 	story.ui.typewriter = false
+	story.settings.values.large = large
 	var limit := 400000
 	while limit>0:
 		limit -= 1
@@ -106,6 +110,7 @@ func play() -> void:
 			if current_scene==null or not current_scene.is_inside_tree(): continue
 			attach()
 			story.ui.typewriter = false
+			story.settings.values.large = large
 			if story.title.visible: break
 		await step()
 		if limit%400==0 and OS.has_environment("BOT_DEBUG"): print(Time.get_ticks_msec()," ",story.state.phase," ",world.zone_id," ",world.player.position," mode=",story.ui.mode," busy=",story.busy," ",story.ui.words.text.left(50))
@@ -113,6 +118,7 @@ func play() -> void:
 	if limit<=0: fail("Ran out of time in "+story.state.phase)
 	if not reached: fail("Did not reach ending "+route+", stopped at "+story.state.phase)
 	print("BOT %s: %d lines, %d words, %d failures" % [route,transcript.size()," ".join(transcript).split(" ").size(),failures.size()])
+	print("BOT time without reading: %d min" % (Engine.get_process_frames()/3600))
 	if shots!="":
 		var file := FileAccess.open(shots+"/"+route+".txt",FileAccess.WRITE)
 		file.store_string("\n".join(transcript))
@@ -183,6 +189,10 @@ func step() -> void:
 	if story.dive.active:
 		await swim()
 		return
+	if story.dream.active:
+		if story.dream.free: await sleepwalk()
+		else: await process_frame
+		return
 	if story.busy or world._transitioning or story.title.visible:
 		await process_frame
 		idle += 1
@@ -198,7 +208,7 @@ func step() -> void:
 func check_words() -> void:
 	var size: Vector2 = story.ui.words.size
 	var lines: int = story.ui.words.get_line_count()
-	var room := 3 if story.ui.speaker!="" else 3
+	var room := 4 if story.ui.large() else 3
 	if lines>room: fail("Line does not fit (%d): %s" % [lines,story.ui.words.text])
 	var id: String = story.ui.actor
 	if id=="thani" and not story.dive.active and not world.player.visible: fail("Thani speaks but is hidden: "+story.ui.words.text)
@@ -207,10 +217,22 @@ func check_words() -> void:
 		if body==null: fail("%s speaks but is not here: %s" % [id,story.ui.words.text])
 		else:
 			var at: Vector2 = body.get_global_transform_with_canvas().origin+Vector2(0,-14*world._zoom)
-			var box := Rect2(6,140,372,72) if not story.ui.top else Rect2(6,4,372,72)
+			if story.ui.large(): at = world.settled(body.position)-Vector2(0,28 if story.cam_active else 14)
+			var box: Rect2 = story.ui.box()
 			if not Rect2(0,0,384,216).has_point(at) and not story.cam_active: hidden += 1
 			elif not Rect2(0,0,384,216).has_point(at): fail("%s speaks off screen at %s: %s" % [id,at,story.ui.words.text])
 			elif box.has_point(at): fail("%s is behind the words at %s: %s" % [id,at,story.ui.words.text])
+
+## Look round, go through one door and back if there is time, and wake.
+func sleepwalk() -> void:
+	await snap("dream")
+	await wait_frames(30)
+	steer(Vector2(0,40))
+	await wait_frames(20)
+	steer(Vector2.ZERO)
+	while story.dream.active:
+		await tap(KEY_ESCAPE)
+		await wait_frames(20)
 
 func swim() -> void:
 	var dive: Node2D = story.dive
@@ -333,8 +355,9 @@ func think() -> void:
 
 func optional() -> Array:
 	match story.state.phase:
-		"d1_after": return [{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"rope","zone":"village","at":Vector2(738,468)},{"key":"stall1","zone":"village","at":Vector2(568,455)},{"key":"stall2","zone":"village","at":Vector2(568,455)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
-		"d2_food": return [{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
+		"d1_after": return [{"key":"shells1","zone":"village","at":Vector2(380,360)},{"key":"feed","zone":"village","at":Vector2(252,400)},{"key":"ledger","zone":"village","at":Vector2(618,472)},{"key":"dock","zone":"village","at":Vector2(716,466)},{"key":"rope","zone":"village","at":Vector2(738,468)},{"key":"stall1","zone":"village","at":Vector2(568,455)},{"key":"stall2","zone":"village","at":Vector2(568,455)},{"key":"umm","zone":"guest","at":Vector2(171,142)}]
+		"d2_wake": return [{"key":"book2","zone":"village","at":Vector2(568,455)},{"key":"feed2","zone":"village","at":Vector2(204,404)},{"key":"shells2","zone":"village","at":Vector2(420,392)}]
+		"d2_food": return [{"key":"shells3","zone":"village","at":Vector2(380,360)},{"key":"donkeys","zone":"village","at":Vector2(204,404)},{"key":"noon","zone":"fisher","at":Vector2(160,150)}]
 		"d1_night": return [{"key":"post1","zone":"village","at":Vector2(738,468)}]
 		"d2_net": return [{"key":"net_umm","zone":"village","at":Vector2(636,611)},{"key":"net_salem","zone":"village","at":Vector2(664,593)}]
 		"d2_eve": return [{"key":"eve_hamad","zone":"village","at":Vector2(388,358)},{"key":"eve_alya","zone":"village","at":Vector2(446,386)}]

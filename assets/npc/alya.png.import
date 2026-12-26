@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfdbq6xjmhgwc"
-path="res://.godot/imported/obaid.png-f298d9b285e6dcb768c192b96ee9dac2.ctex"
+uid="uid://cqwr4mowqa4vf"
+path="res://.godot/imported/alya.png-6ffba4b22e459252f480b91da0e49987.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/npc/obaid.png"
-dest_files=["res://.godot/imported/obaid.png-f298d9b285e6dcb768c192b96ee9dac2.ctex"]
+source_file="res://assets/npc/alya.png"
+dest_files=["res://.godot/imported/alya.png-6ffba4b22e459252f480b91da0e49987.ctex"]
 
 [params]
 

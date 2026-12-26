@@ -21,7 +21,7 @@ func cast(zone: String) -> Array:
 func spots(zone: String) -> Array:
 	var out := []
 	if s.state.phase!="d3_dusk": return out
-	if zone=="dates_sleep": out.append(thing("bed",145,106,"My mat","If I lay down now I'd never get up again."))
+	if zone=="dates_sleep": out.append(bed("If I lay down now I'd never get up again."))
 	if zone=="village":
 		out.append_array(s.chapters[0].landmarks())
 	return out
@@ -51,7 +51,13 @@ func the_offer() -> void:
 	if flag("saw_salem"): await tell("It was the kindest thing I'd ever heard him say. I'd heard him say it before. We both had.")
 	while true:
 		var options := ["Give him the rope","What does it cost?","Did you do this to Salem?","Not yet"]
+		if s.knows("since_six") and not flag("asked_who"): options.append("It isn't Juma who calls me.")
 		var pick := await ask(options)
+		if pick==4:
+			mark("asked_who")
+			await wait(1.0)
+			await read(["khalfan|No.","thani|You let me think it was.","khalfan:soft|You'd have gone down for Juma. You'd have gone down for him. I didn't know which was kinder, so I said nothing. I'm very good at that."])
+			continue
 		if pick==0: break
 		if pick==3:
 			await say("khalfan","There's light for a little while.")
@@ -146,17 +152,17 @@ func _next() -> String:
 	s.dive.used.disconnect(catch)
 	return got[0]
 
-const PLACES := {"stranger":[Vector2(268,780),"An old man"],"captain":[Vector2(150,890),"The captain"],"bilal":[Vector2(390,880),"Bilal"],"majid":[Vector2(276,1000),"Majid"],"juma":[Vector2(566,1010),"Juma"]}
+const PLACES := {"stranger":[Vector2(268,780),"An old man"],"captain":[Vector2(150,890),"The captain"],"bilal":[Vector2(390,880),"Obaid"],"majid":[Vector2(276,1000),"Majid"],"juma":[Vector2(566,1010),"Juma"],"sultan":[Vector2(664,900),"A man with one sandal"]}
 
 func _people() -> void:
 	s.dive.points = []
 	for id: String in PLACES:
-		if not met.has(id): s.dive.points.append({"id":id,"at":PLACES[id][0],"label":PLACES[id][1]})
+		if id!="sultan" and not met.has(id): s.dive.points.append({"id":id,"at":PLACES[id][0],"label":PLACES[id][1]})
 	_bodies()
 
 func _bodies() -> void:
 	# Give each of them a body near where they speak.
-	var kinds := {"stranger":2,"captain":1,"bilal":0,"majid":0}
+	var kinds := {"stranger":2,"captain":1,"bilal":0,"majid":0,"sultan":0}
 	s.dive.men = s.dive.men.filter(func(man): return not man.has("name"))
 	for id: String in kinds: s.dive.men.append({"at":PLACES[id][0],"far":false,"kind":kinds[id],"phase":1.0,"name":id})
 
@@ -198,6 +204,8 @@ func _juma() -> void:
 	await wait(.6)
 	await read(["juma_sea|How's my boy?","thani|He's angry. He's taller. He answered you.","juma_sea|I know. I nearly drowned."])
 	await wait(1.0)
+	await _who_called()
+	await wait(.6)
 	await read(["thani|I've got the pearl. It brings one up. Come on. Come on, take hold of me.","juma_sea|Thani."])
 	await wait(1.2)
 	await say("juma_sea","Who's holding your line?")
@@ -245,6 +253,74 @@ func _juma() -> void:
 	await fade(1,1.0)
 	await _on_the_dock()
 
+## Nobody ever said it was Juma who was calling. Everybody only thought so, and one man let them.
+func _who_called() -> void:
+	if s.knows("since_six"):
+		await read(["thani|You never called me, did you?","juma_sea|Never. I call Saeed. I shouldn't, but I do.","thani|Then he's here.","juma_sea|...You worked that out by yourself? He's behind you. Go gently. He won't be told."])
+	else:
+		await read(["thani|I'd have come sooner. I didn't know it was my name you were calling.","juma_sea|I never called your name."])
+		await wait(1.4)
+		await read(["juma_sea|I call Saeed. I shouldn't, but I do. I'd never call you, Thani. You'd come."])
+		await wait(1.6)
+		await read(["thani|Then who's been...","juma_sea|He was here before any of us. He's behind you. Go gently. He won't be told."])
+	quiet()
+	s.dive.look = null
+	s.dive.near_up = false
+	s.dive.points = [{"id":"sultan","at":PLACES.sultan[0],"label":PLACES.sultan[1]}]
+	s.dive.look = PLACES.sultan[0]
+	await wait(1.6)
+	s.dive.look = null
+	s.dive.control = true
+	await _next()
+	s.dive.control = false
+	s.dive.points = []
+	s.dive.look = PLACES.sultan[0]+at(8,0)
+	s.dive.near_up = true
+	_slide_to(PLACES.sultan[0]+at(22,6),.9)
+	s.dive.face = -1
+	await wait(1.4)
+	await tell("He was younger than I'd have thought. He was wearing one sandal.")
+	await read(["sultan|Excuse me. You've come from up there. Have you seen a boy?","sultan|He's six. About so high. He'll be awake, he never sleeps when I'm out."])
+	await wait(1.4)
+	await read(["sultan|I call him, so he'll know which way I am. Thani, I say. Thani. Thani."])
+	await wait(1.2)
+	if flag("answered"):
+		await read(["sultan|Somebody answered, a few nights ago. 'I'm here!' I stopped, to be polite. But it was a man."])
+		await wait(1.4)
+	var pick := await ask(["I've seen him.","He's asleep.","It's me."])
+	mark("sultan",pick+1)
+	match pick:
+		0:
+			await read(["sultan|You have? Is he all right?","thani|He eats too much fish. He's learning to dive.","sultan|He's too small to dive! Who's letting him dive?","thani|A man called Juma."])
+			await wait(.6)
+			await read(["sultan|The one who sings?","thani|Yes.","sultan|Oh, well. That's all right, then."])
+		1:
+			await read(["sultan|Good. That's good. I'll be quieter."])
+			await wait(1.0)
+			await tell("He was. He went on saying it, under his breath, the way you'd say it over a cradle.")
+		2:
+			await wait(.8)
+			await tell("He looked at me for a long time, the way you'd look at your own street with a house missing.")
+			await say("sultan","No. Mine's only small.")
+			await wait(1.4)
+			await tell("Then he put out his thumb, and wiped something off my cheek that wasn't there. My father used to do that. I'd forgotten that anybody ever had.")
+			await say("sultan","You got tall.")
+			await wait(.8)
+			await say("sultan","I only went out for the net.")
+	await wait(.8)
+	await say("sultan","If you're going back up, tell him I'm on my way in.")
+	note("sultan")
+	quiet()
+	await wait(1.2)
+	s.dive.near_up = false
+	s.dive.look = at(552,1006)
+	await wait(.6)
+	s.dive.near_up = true
+	_slide_to(at(538,1012),1.8)
+	await wait(2.0)
+	s.dive.face = 1
+	await say("juma_sea","He's been looking for you for thirteen years. I didn't know how to tell you. I taught you to fish instead.")
+
 func _slide_to(goal: Vector2, seconds: float) -> void:
 	var move := create_tween()
 	move.tween_property(s.dive,"pos",goal,seconds).set_trans(Tween.TRANS_SINE)
@@ -277,6 +353,8 @@ func _on_the_dock() -> void:
 	await say("khalfan:soft","I'm here. I told you I'd be here.")
 	await wait(1.0)
 	face("khalfan",at(700,466))
+	if flag("dream_house"):
+		await tell("She poured something into her left hand, and held it out to the water where I was. Three times. As if I'd sat at her table once, and been polite.")
 	await tell("He looked down at the place where the rope had gone in.")
 	await read(["khalfan:soft|I'm sorry, Thani.","khalfan:soft|I know what it is to call up, and have no one answer."])
 	quiet()
@@ -360,7 +438,8 @@ func _slack_line() -> void:
 	await wait(.6)
 	await fade(0,2.0)
 	await wait(1.0)
-	await tell("I don't know how many nights it took. There's a boat, sometimes. They have a lamp.")
+	await tell("I don't know how many nights it took. My father and I call together. He's calling a boy of six. I've stopped correcting him.")
+	await tell("There's a boat, sometimes. They have a lamp.")
 	quiet()
 	var drift := create_tween()
 	drift.tween_property(s.dive,"ship",at(400,12),7.0)
@@ -462,7 +541,8 @@ func _fathers_hand() -> void:
 	await wait(1.4)
 	await say("juma_sea","...Who's going to look after you?")
 	if met.has("majid"): await say("thani","Majid. God help me.")
-	else: await say("thani","There's company.")
+	await wait(.6)
+	await say("thani","And my father's here. He only got as far as six. I'll tell him the rest.")
 	quiet()
 	await wait(.6)
 	s.dive.show_rope = false
@@ -478,7 +558,9 @@ func _fathers_hand() -> void:
 	s.world.player.hide()
 	s.state.minutes = 6.2*60+4320
 	s.clock.minutes = s.state.minutes
+	s.dress = {"juma":"juma"}
 	place("juma",at(722,466),Vector2.RIGHT)
+	s.dress = {}
 	place("alya",at(684,462),Vector2.RIGHT)
 	cam(at(714,464))
 	s.world.snap_camera()
@@ -492,7 +574,7 @@ func _fathers_hand() -> void:
 	cam(at(706,464))
 	await say("saeed","You're late.")
 	await wait(1.4)
-	await say("juma","I dropped something.")
+	await say("juma:work","I dropped something.")
 	quiet()
 	await wait(1.6)
 	face("saeed",at(760,470))
@@ -540,7 +622,7 @@ func _whole() -> void:
 	s.dive.points = []
 	_bodies()
 	s.dive.allow_haul = false
-	var left := ["bilal","majid","captain","stranger"]
+	var left := ["bilal","majid","captain","stranger","sultan"]
 	for id: String in left: s.dive.points.append({"id":id,"at":PLACES[id][0],"label":"Give him the rope"})
 	while left.size():
 		s.dive.control = true
@@ -560,6 +642,9 @@ func _whole() -> void:
 			"majid": await read(["majid|She's going to be furious.","majid|...Which way is up?"])
 			"captain": await say("captain","All hands. Easy, now. All hands. Thirteen.")
 			"stranger": await read(["stranger|This isn't mine, boy. There's nobody left to hold mine.","thani|They don't know that. They're just pulling."])
+			"sultan":
+				await tell("There was one rope over. I knew the fray in it. It was mine, the one Juma taught me on. I'd left it on its hook, and somebody had thought of it.")
+				await read(["sultan|Whose is this?","thani|Yours. Pull three times, and they'll bring you in.","sultan|My boy's up there.","thani|I know. He'll be there when you land."])
 		quiet()
 		s.dive.near_up = false
 		s.dive.look = null
@@ -575,6 +660,9 @@ func _whole() -> void:
 	await read(["juma_sea|Who taught them to do that?","thani|You did. You all did. Somebody just told them to stop."])
 	await wait(.7)
 	await read(["juma_sea|We won't be stopping up there. You know that. You can't un-ring it.","thani|I know.","juma_sea|...Is my boy on one of these?","thani|That one. It pulls to the left."])
+	await read(["juma_sea|And what are you going up on?","thani|Yours. You never let anyone hold your line."])
+	await wait(.6)
+	await say("juma_sea","You're not anyone.")
 	quiet()
 	s.dive.points = []
 	await wait(.8)
@@ -623,7 +711,8 @@ func _everybody_hauls() -> void:
 	s.go("village",at(690,608),Vector2.RIGHT)
 	s.state.minutes = 5.3*60+5760
 	s.clock.minutes = s.state.minutes
-	for one: Array in [["umm_majid",662,600],["majid",676,602],["maryam",646,618],["bilal",658,620],["fatima",652,628],["captain",700,586],["saeed",712,614],["juma",724,612],["hamad",640,588],["rashid",654,588],["salem",628,604],["alya",604,578]]: place(one[0],at(one[1],one[2]),Vector2.RIGHT)
+	s.dress = {"juma":"juma","sultan":"diver_1"}
+	for one: Array in [["sultan",688,560],["umm_majid",662,600],["majid",676,602],["maryam",646,618],["bilal",658,620],["fatima",652,628],["captain",696,592],["saeed",712,614],["juma",724,612],["hamad",640,588],["rashid",654,588],["salem",628,604],["alya",604,578]]: place(one[0],at(one[1],one[2]),Vector2.RIGHT)
 	for pair: Array in [["umm_majid","majid"],["maryam","bilal"],["fatima","bilal"],["saeed","juma"],["hamad","rashid"]]:
 		face(pair[0],pair[1])
 		face(pair[1],pair[0])
@@ -638,13 +727,17 @@ func _everybody_hauls() -> void:
 	await read(["bilal:land|He told you I was asleep.","maryam|I know you weren't."])
 	await wait(.7)
 	await tell("She'd brought the third bowl.")
+	if flag("saw_shells"):
+		await read(["fatima|Thirty-nine nights.","bilal:land|You counted?","fatima|You're in so much trouble."])
+		await wait(.7)
+		await say("bilal:land","I know. I know I am.")
 	cam(["hamad","rashid"])
 	await tell("Hamad had taken his rope off the post. It had come up light. The boy on the end of it was eleven, and he always would be.")
 	await read(["rashid|You got old.","hamad|I was waiting for you."])
 	cam(["juma","saeed"])
-	await read(["saeed|Can you stay?","juma|Till the sun's up."])
+	await read(["saeed|Can you stay?","juma:work|Till the sun's up."])
 	await wait(1.4)
-	await read(["saeed|That's not very long.","juma|No. So don't let's waste it. How does the end go?"])
+	await read(["saeed|That's not very long.","juma:work|No. So don't let's waste it. How does the end go?"])
 	quiet()
 	await wait(1.6)
 	await tell("So they sang it. He got the words wrong. Juma said it was the best he'd ever heard it done.")
@@ -652,11 +745,25 @@ func _everybody_hauls() -> void:
 	await wait(2.4)
 	cam(["juma","thani"])
 	face("juma","thani")
-	await read(["juma|I told you to look after him.","thani|I tried.","juma|You stopped to think. Didn't you?","thani|A bit."])
+	await read(["juma:work|I told you to look after him.","thani|I tried.","juma:work|You stopped to think. Didn't you?","thani|A bit."])
 	await wait(.8)
-	await say("juma","Good.")
+	await say("juma:work","Good.")
+	quiet()
+	await wait(1.0)
+	await walk("thani",[at(704,584),at(674,562)],40)
+	face("thani","sultan")
+	face("sultan","thani")
+	cam(["sultan","thani"])
+	await tell("My father had come up last. He was sitting where the water stops, looking along the beach for somebody small.")
+	await tell("I'd brought the other sandal. I put it down next to him, and he looked at it, and then he looked at me.")
+	await wait(1.2)
+	await read(["sultan:land|You got tall.","thani|You were late.","sultan:land|I only went out for the net."])
+	quiet()
+	await wait(1.8)
+	await tell("He put it on. We sat there with our feet in the edge of it until the sun was all the way up.")
 	await fade(1,2.6)
-	for id in ["majid","bilal","captain","juma","rashid"]: remove(id)
+	s.dress = {}
+	for id in ["majid","bilal","captain","juma","rashid","sultan"]: remove(id)
 	s.state.minutes = 6.6*60+5760
 	s.clock.minutes = s.state.minutes
 	cam(at(660,622),1.5)
@@ -668,8 +775,10 @@ func _everybody_hauls() -> void:
 	quiet()
 	await wait(2.4)
 	await tell("Khalfan had gone in the night. He'd coiled his rope and left it on the last post, neatly, for whoever needed it next.")
-	if flag("told_alya"): await tell("Alya has the lamp now. She found it in the roof. She lights it at noon, and people wave to her, and she can't get used to it.")
+	if flag("told_alya"): await tell("Alya has the lamp now. It was in the roof. She lights it at noon, and people wave to her, and she can't get used to it.")
 	else: await tell("Alya sits in her doorway at noon now, where anybody can see her.")
+	if flag("saw_heaps"): await tell("The seventh heap of dates was gone. Alya says she's never liked dates. Nobody has told Matar.")
+	if flag("saw_book"): await tell("Yousef tore three pages out of his book and lit his fire with them. He says it was damp.")
 	await tell("It's quiet at night. If anyone ever calls, we know what to do. Hamad tells it to the children differently.")
 	cam(["hamad","fatima"])
 	await say("hamad","...and you hear a man calling from the water. So what do you do?")
@@ -684,6 +793,7 @@ func _whole_song(text: String) -> void:
 	await fade(1,1.2)
 	s.state.minutes = 18.8*60+4320
 	s.clock.minutes = s.state.minutes
+	remove("juma")
 	place("juma",at(728,462),Vector2.RIGHT)
 	place("saeed",at(712,470),Vector2.RIGHT)
 	remove("alya")
@@ -741,7 +851,7 @@ func _came_home() -> void:
 		await tell("It was so easy to say. It came out in Khalfan's voice.")
 		await say("saeed","That's what HE said.")
 		await wait(1.6)
-		await tell("He never asked me again. I hear them every night. I turn my face to the land, and I keep walking, and I know every one of their names.")
+		await tell("He never asked me again. I hear them every night. I turn my face to the land, and I keep walking, and I know every one of their names. One of them knows mine.")
 		mark("home_lied")
 	else:
 		await wait(.8)
@@ -749,7 +859,7 @@ func _came_home() -> void:
 		await say("hamad","Boy...")
 		await wait(.8)
 		cam(["thani","saeed"])
-		await read(["thani|They're all still calling. It was never Bu Darya. It's Juma, and Bilal, and Majid. It's your brother, Hamad.","thani|They know we can hear them."])
+		await read(["thani|They're all still calling. It was never Bu Darya. It's Juma, and Obaid, and Majid. It's your brother, Hamad. It's my father.","thani|They know we can hear them."])
 		await wait(2.0)
 		await say("umm_majid","WELL? What are you all standing there for?")
 		quiet()

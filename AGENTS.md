@@ -1,6 +1,6 @@
 # The Red Island
 
-Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. The game tells one story in four days with four endings, set out in [docs/STORY.md](docs/STORY.md). It has two verbs: holding a rope, and holding two notebook pages against each other. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
+Build a warm, restrained, fictional Emirati coastal village inspired by the traditional settlements of Ras Al Khaimah. Treat the creative director's phone playtest as the main feedback loop. The game tells one story in four days with four endings, set out in [docs/STORY.md](docs/STORY.md). Between days the player can walk a dream of the village under the water. It has two verbs: holding a rope, and holding two notebook pages against each other. Preserve the village and reusable controls. Do not add further story chapters, puzzles, identities, transformations or supernatural encounters without creative direction.
 
 - Pin editor, CI, and official export templates to Godot **4.5.1-stable**. Use GDScript, Compatibility, and a single-threaded Web export. Keep runtime dependencies native to Godot.
 - Keep the 384 × 216 viewport, 16 px construction grid, nearest filtering, and integer world art placement. Read [ART_DIRECTION.md](docs/ART_DIRECTION.md) before adding assets. Preserve projection, palette, shadow direction, and feet anchors.
@@ -12,7 +12,7 @@ Build a warm, restrained, fictional Emirati coastal village inspired by the trad
 
 ## Permanent continuity rules
 
-The Red Island as of version 0.1.0 is the permanent foundation. Develop it incrementally. Never restart it or replace the village with generated content. Preserve completed architecture, houses, interiors, environments and artwork unless a specific refinement is requested. Extend existing systems in place and avoid duplicate or unnecessary architecture. Preserve movement, mobile controls, interaction, existing dialogue, notebook, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
+The Red Island as of version 0.3.0 is the permanent foundation. Develop it incrementally. Never restart it or replace the village with generated content. Preserve completed architecture, houses, interiors, environments and artwork unless a specific refinement is requested. Extend existing systems in place and avoid duplicate or unnecessary architecture. Preserve movement, mobile controls, interaction, existing dialogue, notebook, autosave, Web export and deployment. A documentation request does not authorize runtime changes.
 
 Check the branch and working tree before editing. Make a Git checkpoint before significant changes. Preserve uncommitted developer work, using a separate branch or worktree if needed. Never use destructive Git commands to solve ordinary development problems. Obtain approval before merging or publishing.
 

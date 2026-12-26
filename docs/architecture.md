@@ -41,6 +41,12 @@ The desktop accepts WASD and arrow keys. Touch gets a directional control that s
 
 Scenes are ordinary coroutines written with the verbs in `kit.gd` (`say`, `tell`, `choose`, `walk`, `cam`, `note`, `flag`). `story.run(scene)` saves before and after and never during, so a scene is either done or not done. `dive.gd` is the side view under water, `line.gd` the rope held from above, `game_ui.gd` the text and menus, `coastal_audio.gd` the sound.
 
+`dream.gd` owns the walkable dreams and `dream_room.gd` paints them. Rooms are built in memory, not in `data/zones/`, and nothing is saved while asleep. A new room needs an entry in `ROOMS`, a painter, a page in `PAGES` and a step in `tests/dreams.gd`.
+
+`tools/extract_text.py` collects every line for a translator. Text already passes through `tr()`. Arabic would also need a new bitmap font and a mirrored notebook.
+
+Export features: `production` hides the test chapters, and `demo` ends after the first night.
+
 `data/story/links.json` lists which notebook pages belong together and what is said when they are joined. Joining writes a page like any other, so chapters only ask `s.knows(id)`. No link may be the only way forward.
 
 Phase names are older than the calendar: `d2_food` is on Day Three and `d3_*` on Day Four (`DAYS`). Saves use the names, so they stay.

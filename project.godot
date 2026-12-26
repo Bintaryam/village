@@ -5,7 +5,12 @@ config_version=5
 [application]
 
 config/name="The Red Island"
-config/version="0.2.0"
+config/version="0.3.0"
+config/description="A fishing village, four days, and somebody calling from the water."
+config/quit_on_go_back=false
+config/icon="res://assets/icon.png"
+boot_splash/bg_color=Color(0.0392157, 0.0588235, 0.0862745, 1)
+boot_splash/show_image=false
 run/main_scene="res://scenes/world/world.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
@@ -18,6 +23,7 @@ window/size/window_height_override=648
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [input]
 
@@ -52,6 +58,7 @@ pointing/emulate_touch_from_mouse=false
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 textures/default_filters/use_nearest_mipmap_filter=false
 textures/canvas_textures/default_texture_filter=0
 2d/snap/snap_2d_transforms_to_pixel=true

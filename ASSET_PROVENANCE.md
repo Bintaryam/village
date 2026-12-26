@@ -1,5 +1,16 @@
 # Asset provenance
 
+## Version 0.3.0
+
+All original, drawn or synthesized here, except the typeface.
+
+| Files | Source |
+| --- | --- |
+| `assets/npc/` men and women, `assets/portraits/` | `dress.py`, `portraits.py`, `cast.py`: white kanduras, black agals, black abayas |
+| `assets/audio/dream.ogg`, footsteps, `voice_0` to `voice_5` | `score.py`, synthesized with NumPy |
+| `assets/fonts/red_island_large.*` | `large_font.py`, from **Jersey 20**, The Soft Type Project, SIL Open Font License 1.1, in `assets/fonts/OFL-Jersey.txt` |
+| `assets/icon.png`, `store/icons/`, `store/art/` | `store_art.py`. Screenshots and the trailer are the running game |
+
 ## Version 0.2.0
 
 All original, drawn or synthesized here. `score.py` was rewritten with a new theme: every `.ogg` except `under` replaced, along with the tune, whistle, `three` and `haul_drum`. It uses reed, plucked string, low string and hand drum, with no singing. The distant calling voice is the one from 0.1.0. `portraits.py` adds `majid_land` and `bilal_land`. The title, gulls, net, footprints and sunken village are drawn in code (`title.gd`, `gulls.gd`, `net.gd`, `footprints.gd`, `sea_surface.gd`).

@@ -92,5 +92,40 @@ func spot(id: String, x: float, y: float, label: String, act: Callable, importan
 func thing(id: String, x: float, y: float, label: String, text: String) -> Dictionary:
 	return spot(id,x,y,label,func(): await tell(text))
 
+## The mat is always there. Once you have dreamed properly, you can go back whenever nothing is waiting for you.
+func bed(text: String) -> Dictionary:
+	return spot("bed",145,106,"My mat",func():
+		await tell(text)
+		if not flag("dreamt") and not s.knows("dream_dock"): return
+		if await ask(["Lie down for a while","Not now"])==0: await nap())
+
+func nap() -> void:
+	var back := here()
+	await fade(1,1.2)
+	s.audio.silence()
+	await s.dream.play()
+	s.go(s.HOME,back)
+	s.audio.release()
+	await wait(.4)
+	await fade(0,1.0)
+
 func chat(id: String) -> Callable:
+	if id=="yousef" and flag("saw_book") and not flag("asked_book"): return _asked_book
+	if id=="obaid" and flag("saw_heaps") and not flag("asked_heaps"): return _asked_heaps
+	if id=="fatima" and flag("saw_shells") and not flag("asked_shells"): return _asked_shells
 	return s.small_talk.bind(id)
+
+func _asked_book() -> void:
+	mark("asked_book")
+	await read(["thani|Your book was open.","yousef|What book? That's private. That's business."])
+	if await ask(["It says they've paid.","I didn't read it."])==0: await read(["yousef|They will. It's a loan. Fish goes off, Thani. I'd only have thrown it out.","thani|You salt it.","yousef|...","yousef|Do you want something, or are you just standing in my light?"])
+	else: await read(["yousef|Good. Because if you had, you'd have seen how badly you all treat me."])
+
+func _asked_heaps() -> void:
+	mark("asked_heaps")
+	await read(["thani|Who's the seventh heap for?","obaid|There's one that comes by at noon. It never touches them.","thani|Then why put them out?","obaid|Well. It would see the other six."])
+
+func _asked_shells() -> void:
+	mark("asked_shells")
+	if s.day_of(s.state.phase)<3: await read(["fatima|One for every night he's late. So he knows how much trouble he's in."])
+	else: await read(["fatima|Somebody put one down. It wasn't me. It's too neat." if flag("shell_added") else "fatima|I didn't do one. If I do one it's for how long he's dead, and I don't know how to count that."])

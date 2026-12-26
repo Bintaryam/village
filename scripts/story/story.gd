@@ -9,6 +9,7 @@ const HOURS := {"prologue":17.9,"d1_wake":7.0,"d1_after":14.5,"d1_fire":19.7,"d1
 const DAYS := {"prologue":1,"d1":1,"d2_wake":2,"d2_net":2,"d2_eve":2,"d2":3,"d3":4,"end":5}
 const HOME := "dates_sleep"
 static var boot := "title"
+static var _windowed := false
 var world: Node2D
 var state: RefCounted = STATE.new()
 var settings: RefCounted = preload("res://scripts/foundation/preferences.gd").new()
@@ -16,6 +17,7 @@ var clock: RefCounted = CLOCK.new()
 var ui: Control
 var line: Control
 var dive: Node2D
+var dream: Node
 var title: Control
 var audio: Node2D
 var control: Control
@@ -35,10 +37,14 @@ var cam_zoom := 1.0
 var focused := true
 var graph: Dictionary = {}
 var said: Dictionary = {}
+## What somebody has on for one scene, when it is not what they wear ashore.
+var dress: Dictionary = {}
 var faces: Dictionary = {}
 var _cool := 0.0
+var _demo_over := false
 var _touch_shown := false
 var _pips_age := 0.0
+var _quit_row := false
 var _pips: Array = []
 
 func setup(owner_world: Node2D) -> void:
@@ -57,6 +63,9 @@ func setup(owner_world: Node2D) -> void:
 	dive.story = self
 	hud.add_child(dive)
 	hud.move_child(dive,0)
+	dream = preload("res://scripts/story/dream.gd").new()
+	dream.story = self
+	add_child(dream)
 	title = preload("res://scripts/story/title.gd").new()
 	title.story = self
 	hud.add_child(title)
@@ -77,6 +86,9 @@ func setup(owner_world: Node2D) -> void:
 	ui.menu_requested.connect(pause_menu)
 	ui.babble.connect(func(id: String): audio.voice(people.get(id,{}).get("voice","man"),id))
 	ui.typewriter = settings.values.typewriter
+	if settings.values.fullscreen and boot=="title" and not _windowed:
+		_windowed = true
+		window()
 	var light: Node2D = preload("res://scripts/foundation/atmosphere.gd").new()
 	light.clock = clock
 	light.world = world
@@ -137,6 +149,13 @@ func begin() -> void:
 	if mode.begins_with("test:"):
 		jump(mode.trim_prefix("test:"))
 		return
+	if mode=="dream" and state.read(PHASES):
+		world.open_zone(HOME)
+		world._curtain.modulate.a = 1
+		run(func():
+			await dream.play()
+			restart("title"))
+		return
 	if mode=="continue" and state.read(PHASES):
 		resume()
 		return
@@ -147,13 +166,17 @@ func _fresh() -> void:
 	var kept := {}
 	if state.read(PHASES):
 		for key: String in state.flags:
-			if key.begins_with("ending_") or key=="finished": kept[key] = state.flags[key]
+			if _keeps(key): kept[key] = state.flags[key]
 	state.flags = kept
 	state.journal = []
 	state.phase = "prologue"
 	state.minutes = HOURS.prologue*60
 	clock.minutes = state.minutes
 	run(chapters[0].prologue)
+
+## Endings, and anywhere you have been asleep, belong to the player and not to one telling.
+func _keeps(key: String) -> bool:
+	return key.begins_with("ending_") or key.begins_with("dream_") or key.begins_with("shape_") or key in ["finished","dreamt"]
 
 func resume() -> void:
 	clock.minutes = state.minutes
@@ -195,7 +218,7 @@ func restart(mode: String) -> void:
 	get_tree().reload_current_scene()
 
 func save() -> void:
-	if state.phase in ["prologue"] or not is_instance_valid(world.player): return
+	if state.phase=="prologue" or dream.active or not is_instance_valid(world.player): return
 	if graph.has(world.zone_id):
 		state.zone = world.zone_id
 		state.at = world.player.position
@@ -203,12 +226,17 @@ func save() -> void:
 	if not state.write(): ui.notify("This device would not keep the save.")
 
 func enter(phase: String) -> void:
+	if demo() and is_later(phase,"d2_wake"):
+		_demo_over = true
+		phase = "d2_wake"
 	state.phase = phase
 	said.clear()
 	state.minutes = _minutes(phase)
 	refresh()
 	for chapter: Node in chapters:
 		if chapter.has_method("on_phase"): chapter.on_phase(phase)
+
+func is_later(a: String, b: String) -> bool: return PHASES.find(a)>=PHASES.find(b)
 
 func _minutes(phase: String) -> float:
 	return HOURS[phase]*60+(day_of(phase)-1)*1440
@@ -230,6 +258,10 @@ func run(scene: Callable) -> void:
 	_lock()
 	await scene.call()
 	if leaving: return
+	if _demo_over:
+		await chapters[0].demo_end()
+		restart("title")
+		return
 	busy = false
 	cam_active = false
 	ui.hide_words()
@@ -265,7 +297,7 @@ func speak(who: String, text: String) -> void:
 		var body: Node2D = world.player if id=="thani" else npcs.get(id)
 		ui.top = false
 		if body!=null and not dive.active:
-			ui.top = (body.get_global_transform_with_canvas().origin.y)>158
+			ui.top = body.get_global_transform_with_canvas().origin.y>158 if not ui.large() else world.settled(body.position).y>136
 			if body!=world.player: body.speaking = true
 		ui.say(id,info.get("name",id.capitalize()),load(path) if ResourceLoader.exists(path) else null,text)
 	await ui.advanced
@@ -298,7 +330,7 @@ func place(id: String, spot: Vector2, direction := Vector2.DOWN) -> Node2D:
 		npcs[id].look(direction)
 		return npcs[id]
 	var body: Node2D = NPC.instantiate()
-	body.configure(id,people[id].art)
+	body.configure(id,dress.get(id,people[id].art))
 	body.position = spot
 	world.zone.get_node("Foreground").add_child(body)
 	body.look(direction)
@@ -351,6 +383,9 @@ func prepare(data: Dictionary) -> Dictionary:
 
 func on_zone() -> void:
 	npcs.clear()
+	if dream.active:
+		dream.on_zone()
+		return
 	refresh()
 
 func on_travel(_from: String, _to: String) -> void:
@@ -382,6 +417,7 @@ func refresh() -> void:
 		body.watch = world.player
 		if entry.get("lying",false): body.lie()
 	spots = chapter().spots(world.zone_id)
+	if world.zone_id=="village" and state.has("dream_stairs"): spots.append({"id":"low_door","at":Vector2(604,622),"label":"The watchtower","mark":false,"act":func(): await speak("","There's no low door in this wall. I put my hand where it would have been. The clay was warm.")})
 	for entry: Dictionary in chapter().cast(world.zone_id):
 		spots.append({"id":"npc:"+entry.id,"at":entry.at,"label":people[entry.id].name,"act":entry.talk,"mark":entry.mark,"body":npcs[entry.id]})
 	_pips_age = 0
@@ -393,8 +429,8 @@ func _process(delta: float) -> void:
 	if absf(clock.minutes-state.minutes)>1 and not title.visible: clock.minutes = move_toward(clock.minutes,state.minutes,delta*maxf(90,absf(clock.minutes-state.minutes)*.8))
 	for id: String in npcs:
 		if is_instance_valid(npcs[id]) and not ui.mode in ["say","choose"]: npcs[id].speaking = false
-	control.visible = not busy and ui.mode=="" and not title.visible and touch() and not world._transitioning
-	control.available = not nearest.is_empty()
+	control.visible = (not busy or dream.active and dream.free) and ui.mode=="" and not title.visible and touch() and not world._transitioning
+	if not dream.active: control.available = not nearest.is_empty()
 	if dive.active: world._touch.visible = dive.control and touch() and ui.mode==""
 	elif not busy and not title.visible:
 		if ui.mode!="":
@@ -422,7 +458,7 @@ func _find_nearest() -> void:
 			nearest = entry
 			ui.prompt_at = world.get_viewport().canvas_transform*(where)+Vector2(0,-30 if entry.has("body") else -14)
 	ui.prompt = nearest.get("label","")
-	if ui.prompt!="" and not touch(): ui.prompt = "E: "+tr(ui.prompt)
+	if ui.prompt!="" and not touch(): ui.prompt = ui.key("interact")+": "+tr(ui.prompt)
 
 ## Nobody holds a conversation standing inside somebody else.
 func _step_back(body: Node2D) -> void:
@@ -447,6 +483,9 @@ func _input(event: InputEvent) -> void:
 		interact()
 
 func interact() -> void:
+	if dream.active:
+		dream.act()
+		return
 	if busy or _cool>0 or ui.mode!="" or nearest.is_empty() or world._transitioning or title.visible: return
 	_cool = .3
 	var entry := nearest
@@ -526,6 +565,7 @@ func book_page(tab: int) -> Array:
 			var entry: Dictionary = notes.get(state.journal[i],{})
 			if not entry.is_empty(): list.append({"title":entry.title,"text":entry.text,"id":state.journal[i],"worked":links.any(func(one): return one.id==state.journal[i])})
 		if list.is_empty(): list.append({"title":"","text":"Nothing yet."})
+	elif tab==3: list = dream.pages()
 	else:
 		for id: String in people:
 			var lines: Array = people[id].get("known",[])
@@ -555,14 +595,19 @@ func show_title() -> void:
 	_lock()
 	var rows := []
 	if state.read(PHASES) and state.phase!="prologue":
-		if state.phase!="end": rows.append({"label":"Continue","detail":phase_name(),"run":func(): restart("continue")})
+		if state.phase!="end" and not (demo() and is_after("d2_wake")): rows.append({"label":"Continue","detail":phase_name(),"run":func(): restart("continue")})
 	rows.append({"label":"New Game","run":func():
 		if rows.size()>2 and rows[0].label=="Continue": ui.open_menu("Begin again?",[{"label":"Yes, begin again","run":func(): restart("new")},{"label":"No, go back","run":show_title}],show_title)
 		else: restart("new")})
-	if state.has("finished"): rows.append({"label":"Chapters","run":chapter_menu})
+	if state.has("finished"):
+		rows.append({"label":"Chapters","run":chapter_menu})
+		if state.has("dreamt"): rows.append({"label":"Lie down","run":func(): restart("dream")})
+	if demo(): rows = rows.filter(func(row): return not row.label in ["Chapters"])
 	rows.append({"label":"Settings","run":settings_menu})
+	if OS.has_feature("pc") and not OS.has_feature("web"): _quit_row = true
 	rows.append({"label":"Credits","run":credits_menu})
 	if test_build(): rows.append({"label":"Test chapters","run":test_menu})
+	if _quit_row and not test_build(): rows.append({"label":"Leave the game","run":get_tree().quit})
 	ui.open_menu("The Red Island",rows)
 	ui.mode = "title"
 
@@ -580,7 +625,7 @@ func _replay(phase: String) -> void:
 		return
 	jump(phase)
 	for key: String in kept:
-		if key.begins_with("ending_") or key=="finished": state.flags[key] = kept[key]
+		if _keeps(key): state.flags[key] = kept[key]
 	if phase in ["d3_line","d3_dusk"]:
 		for key in ["alya_line","answered","listened","cups","promise"]+(["hamad_truth","told_maryam","told_umm","told_alya","message_bilal","message_majid","hold_maryam","hold_umm","hold_hamad","hold_saeed"] if phase=="d3_dusk" else []):
 			if kept.has(key): state.flags[key] = kept[key]
@@ -600,12 +645,33 @@ func settings_menu() -> void:
 			var next := snappedf(settings.values[pair[0]]+.25,.25)
 			_change(pair[0],0.0 if next>1 else next)})
 	rows.append({"label":"Text","detail":"Letter by letter" if settings.values.typewriter else "All at once","run":func(): _change("typewriter",not settings.values.typewriter)})
+	rows.append({"label":"Text size","detail":"Large" if settings.values.large else "Normal","run":func(): _change("large",not settings.values.large)})
 	rows.append({"label":"Guidance","detail":"Shown" if settings.values.guidance else "Hidden","run":func(): _change("guidance",not settings.values.guidance)})
 	if not OS.has_feature("web") and not OS.has_feature("mobile"): rows.append({"label":"Full screen","detail":"On" if DisplayServer.window_get_mode()>=DisplayServer.WINDOW_MODE_FULLSCREEN else "Off","run":func():
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()>=DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
-		settings_menu()})
+		settings.values.fullscreen = DisplayServer.window_get_mode()<DisplayServer.WINDOW_MODE_FULLSCREEN
+		window()
+		_change("fullscreen",settings.values.fullscreen)})
+	if not OS.has_feature("web") and not OS.has_feature("mobile") and not settings.values.fullscreen: rows.append({"label":"Window size","detail":"%d × %d" % [384*int(settings.values.scale),216*int(settings.values.scale)],"run":func():
+		var most := maxi(2,mini(DisplayServer.screen_get_usable_rect().size.x/384,DisplayServer.screen_get_usable_rect().size.y/216))
+		settings.values.scale = float(2 if int(settings.values.scale)>=most else int(settings.values.scale)+1)
+		window()
+		_change("scale",settings.values.scale)})
 	rows.append({"label":"All sound","detail":"Off" if settings.values.muted else "On","run":func(): _change("muted",not settings.values.muted)})
 	ui.open_menu("Settings",rows,show_title if title.visible else pause_menu)
+
+## Always a whole number of screen pixels to every painted one.
+func window() -> void:
+	if OS.has_feature("web") or OS.has_feature("mobile") or DisplayServer.get_name()=="headless": return
+	if settings.values.fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	var want := Vector2i(384,216)*int(settings.values.scale)
+	var room := DisplayServer.screen_get_usable_rect()
+	DisplayServer.window_set_size(want)
+	DisplayServer.window_set_position(room.position+(room.size-want)/2)
+
+func demo() -> bool: return OS.has_feature("demo") or "--demo" in OS.get_cmdline_user_args()
 
 func _change(key: String, value: Variant) -> void:
 	settings.values[key] = value
@@ -616,7 +682,7 @@ func _change(key: String, value: Variant) -> void:
 	ui.selected = keep
 
 func credits_menu() -> void:
-	ui.open_menu("The Red Island",[{"label":"Created by Bintaryam"},{"label":"Umm Al Duwais, Bu Darya and the noon donkey"},{"label":"belong to the people of this coast."},{"label":"What they do in this story is invented."},{"label":"Handjet typeface: The Handjet Project, OFL"},{"label":"Made with Godot Engine"}],show_title if title.visible else pause_menu)
+	ui.open_menu("The Red Island",[{"label":"Created by Bintaryam"},{"label":"Umm Al Duwais, Bu Darya and the noon donkey"},{"label":"belong to the people of this coast."},{"label":"What they do in this story is invented."},{"label":"Type: Handjet and Jersey 20, OFL"},{"label":"Made with Godot Engine"}],show_title if title.visible else pause_menu)
 
 func pause_menu() -> void:
 	if busy: return
@@ -629,4 +695,11 @@ func _unpause() -> void:
 	_free()
 
 func _notification(what: int) -> void:
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and world!=null and not busy and is_instance_valid(world.player) and not title.visible and not world._transitioning: save()
+	# Back on a phone means what Esc means at a desk.
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST:
+		for down in [true,false]:
+			var event := InputEventAction.new()
+			event.action = "menu"
+			event.pressed = down
+			Input.parse_input_event(event)
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_CLOSE_REQUEST] and world!=null and not busy and is_instance_valid(world.player) and not title.visible and not world._transitioning: save()

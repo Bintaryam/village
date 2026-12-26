@@ -120,8 +120,8 @@ func spots(zone: String) -> Array:
 	var phase: String = s.state.phase
 	if zone=="dates_sleep":
 		if phase=="d1_night": out.append(spot("bed",145,106,"Sleep",sleep_one,true))
-		else: out.append(thing("bed",145,106,"My mat","Still warm. I'd been sleeping badly since the boats came in."))
-		out.append(thing("mandoos",244,90,"My mother's chest","She brought it here when she married. It smells of her when the lid opens, so I don't open it often."))
+		else: out.append(bed("Still warm. I'd been sleeping badly since the boats came in."))
+		out.append(spot("mandoos",244,90,"My mother's chest",mothers_chest))
 	if zone=="dates":
 		if not flag("basket") and phase in ["d1_wake","d1_after"]:
 			prop("furniture/basket",at(196,160)).add_to_group("dressing")
@@ -141,12 +141,62 @@ func spots(zone: String) -> Array:
 func landmarks() -> Array:
 	var post := prop("investigation/mooring_post",at(739,459))
 	post.add_to_group("dressing")
+	_row(at(358,354),false)
+	_row(at(228,397),true)
 	return [
+		spot("shells",380,360,"Shells by the wall",shells),
+		spot("feed",252,400,"Dates by the fence",seven_heaps),
+		spot("ledger",618,472,"Yousef's account book",account_book),
 		thing("well",424,378,"The well","The rope has worn a groove in the stone as deep as my finger. My grandfather's hands, and his."),
 		thing("tower",604,622,"The watchtower","Nobody's climbed it since the last raid, except boys on a dare."),
 		thing("notice",633,182,"The mosque","Cool and swept. Somebody has left a lamp trimmed for the men who aren't back."),
 		spot("post",738,468,"The rope on the last post",old_rope),
 		thing("stall",576,424,"The stall","Fish, stacked in salt. Yousef says it keeps for a year. Nobody's ever left it long enough to check.")]
+
+func _row(where: Vector2, heaps: bool) -> void:
+	var row := preload("res://scripts/story/shells.gd").new()
+	row.heaps = heaps
+	row.count = 35 if s.day_of(s.state.phase)<2 else 36
+	if flag("shell_added"): row.count += 1
+	row.position = where
+	row.z_index = -1
+	row.add_to_group("dressing")
+	s.world.zone.get_node("Foreground").add_child(row)
+
+## Three things nobody asks you to look at. Each comes back on the last morning.
+func shells() -> void:
+	mark("saw_shells")
+	if s.day_of(s.state.phase)==1: await tell("Three rows of shells, pushed into the sand by Maryam's gate. Thirty-five. There was a small thumbprint next to each one.")
+	elif s.day_of(s.state.phase)==2: await tell("Thirty-six. She's been told he's dead, and she put one down last night anyway.")
+	elif flag("shell_added"): await tell("Mine was still there. She'd straightened it.")
+	elif s.day_of(s.state.phase)==3:
+		await tell("Thirty-six. There was a hole ready for the next one, and nothing in it.")
+		if await ask(["Put a shell in it","Leave it"])==0:
+			mark("shell_added")
+			sfx("sand",-10)
+			for old in s.world.zone.get_node("Foreground").get_children():
+				if old.is_in_group("dressing") and "count" in old and not old.heaps:
+					old.count = 37
+					old.queue_redraw()
+			await tell("I found one with no chips in it. It took me longer than I'd have liked.")
+		else: await tell("It wasn't mine to fill.")
+	else: await tell("Thirty-six, and the hole for the next one. The wind had started to fill it in.")
+	note("shells")
+
+func seven_heaps() -> void:
+	mark("saw_heaps")
+	await tell("Dates, in small heaps along the fence. Matar has six donkeys. There were seven heaps.")
+	note("heaps")
+
+func account_book() -> void:
+	if flag("saw_book"):
+		await tell("Shut, with a fish on it.")
+		return
+	mark("saw_book")
+	await tell("It was open. Every house has a page. On Juma's, and Obaid's, and Majid's, there were five weeks of flour and fish.")
+	await tell("Under every week, in the same tidy hand, it said 'paid'. I know for a fact that nobody has paid him.")
+	if await ask(["Turn to the last page","Close it"])==0: await tell("The last page was Yousef's own. He owed himself a great deal of money.")
+	note("account_book")
 
 ## Somebody has kept this rope new for forty years. Nobody says so until they are asked the right way.
 func old_rope() -> void:
@@ -309,6 +359,19 @@ func gathering() -> void:
 	await fade(0,.8)
 	s.ui.chapter("Afternoon","There were things to be done, so people did them")
 
+## The only thing Thani ever says about his father, unless he is made to.
+func mothers_chest() -> void:
+	await tell("My mother's chest. It smells of her when the lid opens, so I don't open it often.")
+	if s.knows("other_sandal"): return
+	await tell("Under the cloth there's one sandal, a man's. My father went out one evening when I was six, to bring in a net. She kept the other one, in case he needed it.")
+	note("other_sandal")
+
+func demo_end() -> void:
+	await fade(1,1.0)
+	quiet()
+	s.ui.chapter("The Red Island","Three more days, if you want them.",5.0)
+	await wait(5.2)
+
 # ---------------------------------------------------------------- afternoon
 
 func salem_first() -> void:
@@ -389,7 +452,7 @@ func dig_savings() -> void:
 func alya_savings() -> void:
 	await wait(.4)
 	await tell("She held it without opening it.")
-	await read(["alya|It's lighter than I remember. It took both of us to bury it. He held the lamp.","alya|I asked him last night where the lamp was. He didn't know we had one."])
+	await read(["alya|It's lighter than I remember. It took both of us to bury it. He held the lamp.","alya|I asked him last night where the lamp was. He didn't know we had one.","alya|His agal's on its nail. He keeps hanging his scarf on it, as if it were only a nail."])
 	if await ask(["He's been through a lot.","What do you mean?"])==0: await say("alya","So everyone tells me.")
 	else: await say("alya","I mean we've lost a lamp, Thani.")
 	await say("alya","Thank you. You're a good boy. Don't let anybody make use of it.")
@@ -515,6 +578,7 @@ func sleep_one() -> void:
 	await tell("Down in the water, one by one, the doors were opening.")
 	await fade(1,1.8)
 	note("dream_dock")
+	await s.dream.play()
 	enter("d2_wake")
 	travel(s.HOME,at(158,122))
 	s.clock.minutes = s.state.minutes

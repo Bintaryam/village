@@ -1,6 +1,6 @@
 # Red Island · Art direction
 
-A fictional Emirati Gulf village drawn from the coastal building traditions of Al Jazirah Al Hamra in Ras Al Khaimah. The visual setting is a pre-oil coastal settlement at a warm, settled hour. The name is a working title for the exploration prototype.
+A fictional Emirati Gulf village drawn from the coastal building traditions of Al Jazirah Al Hamra in Ras Al Khaimah. The visual setting is a pre-oil coastal settlement at a warm, settled hour. 
 
 ## Drawing standard
 
@@ -37,10 +37,10 @@ The local heritage reference documents varied courtyard plans, sikkas connecting
 
 ## Character identity and home
 
-Keep 16 × 24 feet-anchored four-direction cells, shared idle/walk timing, and the existing pixel density. Men vary in complexion, facial hair and age. Ordinary villagers wear white kanduras and ghitras, with black agals where appropriate. Rashed alone wears a weathered maritime shirt, striped wizar and overlapping isama. Adult women have shaded black abayas and black shaylas, and a few bronze/gold facial pixels suggesting the brow, cheek wings and nose ridge of an Emirati burqa. Keep the eye opening readable from the front and side. Girls are smaller, in patterned dresses with uncovered hair and no burqa; boys have simple child-sized clothing. All designs are original, with no Freej characters or costumes copied.
+Keep 16 × 24 feet-anchored four-direction cells, shared idle/walk timing, and the existing pixel density. Men vary in complexion, facial hair and age. Every man ashore wears a white kandura and ghutra with a black agal, which is the only dark thing on him. Khalfan alone wears a white head wrap and no agal. Divers at sea wear undyed work clothes and a head wrap. Adult women have shaded black abayas and black shaylas, and a few bronze/gold facial pixels suggesting the brow, cheek wings and nose ridge of an Emirati burqa. Keep the eye opening readable from the front and side. Girls are smaller, in patterned dresses with uncovered hair and no burqa; boys have simple child-sized clothing. All designs are original, with no Freej characters or costumes copied.
 
 The home reuses the modest dates compound. A small woven threshold identifies it. The mandoos uses warm dark timber, brass bands, corner ornaments, latch and a hinged lid, at the established furnishing scale. Day/night palette modulation stays readable; interiors retain warmer light than outdoors.
 
-## Returned Sailor · v0.0.5
+## Dreams
 
-v0.0.5 extends adult abaya sleeves to the cuffs and gives boys white wrapped headwear. Native frame sizes and anchors are preserved.
+Dream rooms are drawn in code by `scripts/story/dream_room.gd` in flat, wrong colours, one strong idea each, at the same pixel size. Big things may be enlarged whole. Lamplight is never tinted. Leave the mosque lit, closed and unaltered.

@@ -76,7 +76,7 @@ def beard(d, colour, light, full=True, stubble=False):
         d.line((x, y, x, y + 2), fill=light)
 
 
-def kandura(d, c=("#ece3cf", "#c9bda6", "#a4967f")):
+def kandura(d, c=("#f4efe3", "#d2cabb", "#a59c8c")):
     poly(d, [(3, 52), (6, 45), (15, 41), (21, 39), (24, 44), (28, 39), (33, 41), (42, 45), (45, 52)], c[0])
     poly(d, [(28, 39), (33, 41), (42, 45), (45, 52), (31, 52)], c[1])
     d.line((24, 44, 24, 51), fill=c[2])
@@ -91,15 +91,16 @@ def work_shirt(d, c, wet=False):
     d.line((28, 40, 24, 45), fill=c[2])
 
 
-def ghutra(d, c=("#f3ead6", "#d3c7b0", "#ab9d86"), agal=True, right_over_left=True):
+def ghutra(d, c=("#fbf6ea", "#dad2c3", "#aca292"), agal=True, right_over_left=True):
     poly(d, [(13, 16), (15, 9), (20, 6), (28, 6), (33, 9), (35, 16), (38, 30), (41, 43), (33, 45), (32, 30), (32, 17), (16, 17), (15, 30), (13, 45), (6, 43), (9, 30)], c[0])
     poly(d, [(32, 17), (35, 16), (38, 30), (41, 43), (33, 45), (32, 30)], c[1])
     d.line((12, 24, 9, 40), fill=c[1])
     d.line((36, 24, 38, 40), fill=c[2])
     d.line((16, 17, 32, 17), fill=c[2])
     if agal:
-        d.rectangle((14, 11, 34, 12), fill="#2b2526")
-        d.rectangle((14, 14, 34, 14), fill="#2b2526")
+        d.rectangle((14, 10, 34, 11), fill="#17141a")
+        d.rectangle((14, 13, 34, 14), fill="#17141a")
+        d.line((16, 10, 24, 10), fill="#4a434c")
 
 
 def isama(d, c=("#ece4d0", "#cbbfa8", "#a09379"), left=False):
@@ -148,6 +149,17 @@ def burqa(d):
     d.line((15, 30, 21, 30), fill=lit)
 
 
+def kohl(d, s):
+    for x in (17, 27):
+        d.line((x, 23, x + 4, 23), fill="#17141a")
+    dots(d, [(16, 24), (32, 24)], "#17141a")
+
+
+def tired(d, s):
+    for x in (17, 27):
+        d.line((x, 27, x + 4, 27), fill=s[1])
+
+
 def hair_child(d, c):
     poly(d, [(13, 22), (13, 12), (17, 7), (25, 5), (32, 8), (35, 14), (34, 24), (32, 18), (27, 14), (18, 15), (15, 19)], c)
 
@@ -176,35 +188,40 @@ def sea_line(im):
 def build():
     out = {}
     S = SKIN
-    # Thani: young, slight moustache, white ghutra thrown back without a cord.
+    # Thani: young, slight moustache, white ghutra thrown back with a black agal.
     im, d = base("land"); kandura(d); head(d, S["tan"]); face(d, S["tan"], mood="calm")
     d.line((20, 31, 27, 31), fill="#6b4436"); ghutra(d); out["thani"] = im
     im, d = base("sea"); work_shirt(d, ("#c48a63", "#a06a4c", "#7d4e3b")); head(d, S["tan"]); face(d, S["tan"], mood="sad")
     d.line((20, 31, 27, 31), fill="#6b4436"); hair_child(d, "#241c20"); out["thani_sea"] = im
     # Saeed
-    im, d = base("land"); kandura(d, ("#e9e0c8", "#c4b897", "#9d9275")); head(d, S["brown"], True); hair_child(d, "#2d2322")
+    im, d = base("land"); kandura(d); head(d, S["brown"], True); hair_child(d, "#2d2322")
     face(d, S["brown"], young=True, mood="sad"); out["saeed"] = im
-    im, d = base("land"); kandura(d, ("#d7ccb0", "#b5a98a", "#8e8468")); head(d, S["tan"], True); hair_child(d, "#3a2a24")
+    im, d = base("land"); kandura(d); head(d, S["tan"], True); hair_child(d, "#3a2a24")
     face(d, S["tan"], young=True); out["mohammed"] = im
     im, d = base("land"); work_shirt(d, ("#c97a48", "#a65c38", "#7e4530")); poly(d, [(11, 40), (11, 12), (18, 5), (30, 5), (37, 13), (37, 40), (31, 42), (31, 20), (16, 20), (16, 42)], "#33231f")
     head(d, S["brown"], True); hair_child(d, "#33231f"); face(d, S["brown"], young=True); out["fatima"] = im
     # Khalfan: lean, sun-darkened, short beard. The wound cloth hangs on the wrong side.
     for name, bg, mood, closed in (("khalfan", "land", "calm", False), ("khalfan_soft", "land", "sad", True), ("khalfan_dusk", "dusk", "calm", False)):
-        im, d = base(bg); work_shirt(d, ("#c9bb93", "#a39570", "#7b6f55")); head(d, S["deep"]); face(d, S["deep"], mood=mood, closed=closed, eye="#1f4a50")
+        im, d = base(bg); kandura(d); head(d, S["deep"]); face(d, S["deep"], mood=mood, closed=closed, eye="#1f4a50")
         beard(d, "#2a2020", "#4a3831", full=False)
         d.rectangle((20, 33, 27, 33), fill="#6d3f35"); isama(d, left=True); out[name] = im
     # Salem: grey at the temples, hollow, kind.
-    im, d = base("land"); work_shirt(d, ("#6d8f93", "#4f7076", "#38545a")); head(d, S["brown"]); face(d, S["brown"], brow="#5b4a43", mood="sad", old=True)
-    beard(d, "#5d4f49", "#8b7b70"); isama(d, ("#dccfb4", "#b9ab8f", "#8d8069")); out["salem"] = im
+    im, d = base("land"); kandura(d); head(d, S["brown"]); face(d, S["brown"], brow="#5b4a43", mood="sad", old=True)
+    beard(d, "#5d4f49", "#8b7b70"); ghutra(d); out["salem"] = im
     # Juma: broad, laughing, open collar.
-    def juma(bg, skin):
-        im, d = base(bg); work_shirt(d, ("#b5574a", "#8c4039", "#662f2d") if bg != "sea" else ("#2f626b", "#234d56", "#183a43"))
+    def juma(bg, skin, work=False):
+        im, d = base(bg)
+        if skin != "drowned" and not work: kandura(d)
+        else: work_shirt(d, ("#e4dac3", "#bdb199", "#8d816c") if bg != "sea" else ("#2f626b", "#234d56", "#183a43"))
         head(d, S[skin], wide=1); face(d, S[skin], mood="calm", brow="#2b2120")
         beard(d, "#2b2120" if skin != "drowned" else "#1f3d46", "#544039" if skin != "drowned" else "#3d6871")
         d.rectangle((19, 33, 28, 34), fill="#f0e2cb" if skin != "drowned" else "#8fb6b0")
-        d.line((19, 35, 28, 35), fill="#5e3630" if skin != "drowned" else "#24464f"); isama(d, ("#ece4d0", "#cbbfa8", "#a09379") if skin != "drowned" else ("#8fb3b0", "#64898b", "#42656b"))
+        d.line((19, 35, 28, 35), fill="#5e3630" if skin != "drowned" else "#24464f")
+        if skin != "drowned" and not work: ghutra(d)
+        else: isama(d, ("#ece4d0", "#cbbfa8", "#a09379") if skin != "drowned" else ("#8fb3b0", "#64898b", "#42656b"))
         return im
     out["juma"] = juma("dusk", "brown")
+    out["juma_work"] = juma("night", "brown", True)
     out["juma_sea"] = juma("sea", "drowned")
     # Obaid (file name bilal), Majid, the captain and a stranger, seen only in the water.
     for name, style in (("bilal", "stubble"), ("majid", "none"), ("captain", "full"), ("stranger", "full")):
@@ -216,21 +233,28 @@ def build():
         else: isama(d, ("#8fb3b0", "#64898b", "#42656b"))
         out[name] = im
     # The same two men with the colour still in them.
-    im, d = base("land"); work_shirt(d, ("#8fa07c", "#6f8063", "#526049")); head(d, S["tan"], True); hair_child(d, "#2b2020"); face(d, S["tan"], young=True); out["majid_land"] = im
-    im, d = base("land"); work_shirt(d, ("#a9835c", "#876545", "#664a34")); head(d, S["brown"]); face(d, S["brown"]); beard(d, "#33261f", "#33261f", stubble=True); isama(d); out["bilal_land"] = im
+    im, d = base("land"); work_shirt(d, ("#e4dac3", "#bdb199", "#8d816c")); head(d, S["tan"], True); hair_child(d, "#2b2020"); face(d, S["tan"], young=True); out["majid_land"] = im
+    im, d = base("land"); work_shirt(d, ("#e4dac3", "#bdb199", "#8d816c")); head(d, S["brown"]); face(d, S["brown"]); beard(d, "#33261f", "#33261f", stubble=True); isama(d); out["bilal_land"] = im
     # Alya: indigo cloth, level gaze.
     for name, bg in (("alya", "land"), ("alya_night", "night")):
-        im, d = base(bg); c = ("#34435e", "#263248", "#5a6e90") if bg == "land" else ("#1f2a45", "#171f35", "#5d73a8")
+        im, d = base(bg); c = ("#232128", "#17151b", "#4b4955") if bg == "land" else ("#16151f", "#0e0d15", "#474a63")
         shayla(d, c); head(d, S["tan"]); face(d, S["tan"], mood="calm", eye="#2b2030" if bg == "land" else "#8a5a1e")
-        d.line((21, 33, 26, 33), fill="#8b4a45"); shayla_front(d, c, "#8fa3c4" if bg == "land" else "#a9b9e0"); out[name] = im
-    im, d = base("land"); c = ("#7a4f43", "#5d3a34", "#a3745f"); shayla(d, c); head(d, S["brown"], wide=1); face(d, S["brown"], mood="sad")
-    d.line((21, 33, 26, 33), fill="#7d3f3a"); shayla_front(d, c, "#d9a066"); out["maryam"] = im
+        d.line((21, 33, 26, 33), fill="#8b4a45"); kohl(d, S["tan"]); shayla_front(d, c); out[name] = im
+    im, d = base("land"); c = ("#26221f", "#191614", "#514a45"); shayla(d, c); head(d, S["brown"], wide=1); face(d, S["brown"], mood="sad")
+    d.line((21, 33, 26, 33), fill="#7d3f3a"); tired(d, S["brown"]); shayla_front(d, c); out["maryam"] = im
     im, d = base("land"); c = ("#2e2a30", "#211e24", "#514a55"); shayla(d, c); head(d, S["tan"]); face(d, S["tan"], brow="#8b8078", mood="sad", old=True); burqa(d); shayla_front(d, c); out["umm_majid"] = im
     # Hamad, Matar (file name obaid), Yousef.
     im, d = base("land"); kandura(d); head(d, S["tan"]); face(d, S["tan"], brow="#d9cfc0", mood="stern", old=True); beard(d, "#e4dccd", "#bdb2a2"); ghutra(d); out["hamad"] = im
-    im, d = base("land"); kandura(d, ("#cfc3a2", "#aa9e7e", "#83795f")); head(d, S["brown"], wide=1); face(d, S["brown"], mood="calm", old=True); beard(d, "#7a6a5f", "#a4958a", full=False); isama(d, ("#d9b98a", "#b89668", "#8c6d4a")); out["obaid"] = im
-    im, d = base("land"); kandura(d, ("#b9c0a0", "#949c7c", "#6f7660")); head(d, S["brown"]); face(d, S["brown"], mood="sad", brow="#2b2120")
-    d.rectangle((19, 30, 28, 31), fill="#2b2120"); ghutra(d, ("#ead9b8", "#c8b48f", "#a08c69"), agal=False); out["yousef"] = im
+    im, d = base("land"); kandura(d); head(d, S["deep"], wide=1); face(d, S["deep"], mood="calm", old=True); beard(d, "#7a6a5f", "#a4958a", full=False); ghutra(d); out["obaid"] = im
+    im, d = base("land"); kandura(d); head(d, S["brown"]); face(d, S["brown"], mood="sad", brow="#2b2120")
+    d.rectangle((19, 30, 28, 31), fill="#2b2120"); d.line((18, 32, 18, 33), fill="#2b2120"); d.line((29, 32, 29, 33), fill="#2b2120"); ghutra(d); out["yousef"] = im
+    # Sultan went out at twenty-six, and is twenty-six.
+    im, d = base("sea"); work_shirt(d, ("#3c6f76", "#2b565f", "#1c3f49")); head(d, S["drowned"]); face(d, S["drowned"], brow="#1f3d46", eye="#14303a", mood="sad")
+    d.line((20, 31, 27, 31), fill="#24464f"); isama(d, ("#8fb3b0", "#64898b", "#42656b")); out["sultan"] = im
+    im, d = base("land"); work_shirt(d, ("#e4dac3", "#bdb199", "#8d816c")); head(d, S["tan"]); face(d, S["tan"])
+    d.line((20, 31, 27, 31), fill="#6b4436"); isama(d); out["sultan_land"] = im
+    # The boy on the last post.
+    im, d = base("sea"); work_shirt(d, ("#3c6f76", "#2b565f", "#1c3f49")); head(d, S["drowned"], True); hair_child(d, "#17313a"); face(d, S["drowned"], young=True, eye="#14303a"); out["rashid"] = im
     return out
 
 

@@ -1,7 +1,7 @@
 extends Node2D
 ## Music by place and hour, footsteps by surface, and short wordless syllables under dialogue.
 const EFFECTS := ["wood","wood_step","rug","dig","cry","pour","tug","creak","splash","bubbles","prise","pearl","heart","crack","slack","knock","calling","whistle","tune_a","tune_b","tune_end","three","haul_drum"]
-const MUSIC := {"land":-13.0,"nightfall":-9.0,"deep":-8.0,"dread":-9.0,"title":-9.0,"homeward":-7.0,"breath":-7.0,"under":-9.0}
+const MUSIC := {"land":-13.0,"nightfall":-9.0,"deep":-8.0,"dread":-9.0,"title":-9.0,"homeward":-7.0,"breath":-7.0,"under":-9.0,"dream":-9.0}
 const SEA_ZONES := ["endless_sea","dhow","dwelling"]
 var story: Node
 var audible := true
@@ -21,6 +21,7 @@ var _voices: Array[AudioStream] = []
 var _foot := AudioStreamPlayer.new()
 var _stride := 0.0
 var _step := 0
+var _own_pitch := false
 var _shore_level := 0.0
 
 func _ready() -> void:
@@ -60,9 +61,18 @@ static func level(base: float, amount: float) -> float:
 	return base+linear_to_db(maxf(.0001,amount))
 
 func play(id: String, volume := -10.0) -> void:
+	if _sounds.has(id) and not _own_pitch: _sounds[id].pitch_scale = 1.0
+	_own_pitch = false
 	if not audible or not _sounds.has(id) or gain("effects")<=0: return
 	_sounds[id].volume_db = level(volume,gain("effects"))
 	_sounds[id].play()
+
+
+func pitched(id: String, pitch: float, volume := -10.0) -> void:
+	if not audible or not _sounds.has(id): return
+	_sounds[id].pitch_scale = pitch
+	_own_pitch = true
+	play(id,volume)
 
 func voice(profile: String, key: String) -> void:
 	if not audible or gain("voices")<=0: return
@@ -97,6 +107,7 @@ func _wanted() -> String:
 	if forced!="": return forced
 	if story.title.visible: return "title"
 	if story.dive.active: return "under"
+	if story.dream.active: return story.dream.music()
 	if story.world.zone_id in SEA_ZONES: return "deep"
 	return "nightfall" if story.clock.is_night() else "land"
 
@@ -121,6 +132,7 @@ func _process(delta: float) -> void:
 	var target := near_sea if outside else (.10 if story.world.zone.kind in ["room","courtyard"] and not story.world.zone_id in SEA_ZONES else .3)
 	if story.dive.active: target = .0
 	if story.title.visible: target = 0.0
+	if story.dream.active: target = .06
 	_shore_level = move_toward(_shore_level,target,delta*.7)
 	_ambient(shore,-6,_shore_level)
 	_ambient(crowd,-13,1.0 if crowd_on and outside else 0.0)

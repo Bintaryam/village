@@ -5,6 +5,7 @@ signal picked(index: int)
 signal menu_requested
 signal babble(actor: String)
 const FONT := preload("res://assets/fonts/red_island_17.fnt")
+const BIG := preload("res://assets/fonts/red_island_large.fnt")
 const BODY := 17
 const SMALL := 17
 const INK := Color("3d2f28")
@@ -13,11 +14,12 @@ const EDGE := Color("6d4a39")
 const NIGHT := Color("10222a")
 const CREAM := Color("fff3d8")
 const GOLD := Color("ebce9a")
-const BOX := Rect2(6,140,372,72)
 const NOTE_BUTTON := Rect2(4,3,88,24)
 const MENU_BUTTON := Rect2(326,3,54,24)
 var story: Node
 var mode := ""
+var pad := false
+var pad_kind := ""
 var speaker := ""
 var actor := ""
 var portrait: Texture2D
@@ -65,6 +67,23 @@ func _ready() -> void:
 	words.hide()
 	add_child(words)
 
+func large() -> bool: return story.settings.values.large
+
+## The words box. Large print takes more of the picture, and only when it is asked for.
+func box() -> Rect2:
+	var high := 100.0 if large() else 72.0
+	return Rect2(6,212-high if not top else 4.0,372,high)
+
+func _face() -> void:
+	words.add_theme_font_override("font",BIG if large() else FONT)
+	words.add_theme_font_size_override("font_size",20 if large() else BODY)
+
+## What to press, named the way the thing in your hands names it.
+func key(action: String) -> String:
+	if not pad: return {"interact":"E","notebook":"J","menu":"Esc"}[action]
+	var sony := pad_kind.contains("PS") or pad_kind.contains("Sony") or pad_kind.contains("DualS")
+	return {"interact":"X" if sony else "A","notebook":"Triangle" if sony else "Y","menu":"Options" if sony else "Start"}[action]
+
 static func set_type(text: String) -> String:
 	return (" "+text).replace(" '"," ‘").replace("('","(‘").trim_prefix(" ").replace("'","’").replace("...","…")
 
@@ -73,10 +92,10 @@ func say(id: String, title: String, face: Texture2D, text: String) -> void:
 	actor = id
 	speaker = title
 	portrait = face
-	var box := BOX if not top else Rect2(6,4,372,72)
+	var box := self.box()
 	var left := 64.0 if face!=null else 14.0
 	words.position = box.position+Vector2(left,19 if title!="" else 11)
-	words.size = Vector2(box.size.x-left-12,52)
+	words.size = Vector2(box.size.x-left-12,box.size.y-20)
 	words.add_theme_color_override("font_color",INK)
 	words.text = set_type(tr(text))
 	_open()
@@ -87,14 +106,15 @@ func narrate(text: String) -> void:
 	actor = ""
 	speaker = ""
 	portrait = null
-	var box := BOX if not top else Rect2(6,4,372,72)
-	words.position = box.position+Vector2(26,11)
-	words.size = Vector2(320,52)
+	var box := self.box()
+	words.position = box.position+Vector2(20,11)
+	words.size = Vector2(332,box.size.y-20)
 	words.add_theme_color_override("font_color",CREAM)
 	words.text = set_type(tr(text))
 	_open()
 
 func _open() -> void:
+	_face()
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if mode=="narrate" else HORIZONTAL_ALIGNMENT_LEFT
 	words.visible_characters = 0 if typewriter else -1
 	words.show()
@@ -157,7 +177,7 @@ func _process(delta: float) -> void:
 	_cool = maxf(0,_cool-delta)
 	toast_time = maxf(0,toast_time-delta)
 	card_time = maxf(0,card_time-delta)
-	bars = move_toward(bars,1.0 if story.busy and not story.dive.active else 0.0,delta*4)
+	bars = move_toward(bars,1.0 if story.busy and not story.dive.active and not story.dream.active else 0.0,delta*4)
 	if words.visible and words.visible_characters>=0: _reveal(delta)
 	queue_redraw()
 
@@ -245,17 +265,25 @@ func _scroll(amount: float) -> void:
 
 func choice_box(index: int) -> Rect2:
 	var height := options.size()*21.0
-	var base: float = (BOX.position.y-6-height) if not top else 80.0
+	var base: float = (box().position.y-6-height) if not top else box().end.y+4
 	return Rect2(96,base+index*21,282,19)
 
 func menu_box(index: int) -> Rect2:
 	return Rect2(52,50+(index-menu_scroll)*26,280,24)
 
 func title_box(index: int) -> Rect2:
-	return Rect2(66,94+index*21,132,19)
+	var step := mini(21,120/maxi(1,rows.size()))
+	return Rect2(66,94+index*step,132,mini(19,step))
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion and absf(event.axis_value)>.5:
+		pad = true
+		pad_kind = Input.get_joy_name(event.device)
+	elif event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch: pad = false
 	if story.line.active: return
+	if story.dream.active and mode=="":
+		if story.dream.input(event): _used()
+		return
 	if event is InputEventKey and event.echo and not mode=="book": return
 	if mode=="":
 		if story.busy or story.dive.active: return
@@ -280,8 +308,15 @@ func _input(event: InputEvent) -> void:
 	_pointer(event)
 
 func _tab(step: int) -> void:
-	book_tab = posmod(book_tab+step,3)
+	book_tab = posmod(book_tab+step,tabs().size())
 	_turn()
+
+func tabs() -> Array:
+	return ["Now","Pages","People"]+(["Dreams"] if story.state.has("dreamt") else [])
+
+func _tab_box(i: int) -> Rect2:
+	var wide := 280.0/tabs().size()
+	return Rect2(20+wide*i,12,wide,30)
 
 func _turn() -> void:
 	book_scroll = 0
@@ -290,6 +325,10 @@ func _turn() -> void:
 	page_says = ""
 
 func _pointer(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and mode in ["choose","menu","title"]:
+		for i in (options.size() if mode=="choose" else rows.size()):
+			var spot := choice_box(i) if mode=="choose" else (menu_box(i) if mode=="menu" else title_box(i))
+			if spot.has_point(event.position) and (mode=="choose" or rows[i].has("run") and (mode=="title" or i>=menu_scroll and i<menu_scroll+6)): selected = i
 	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 		if mode=="book": _scroll(-24 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 24)
 		elif mode=="menu": _move(-1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1)
@@ -344,7 +383,7 @@ func _tap(point: Vector2) -> bool:
 		"book":
 			if Rect2(310,10,60,32).has_point(point): close()
 			elif Rect2(20,12,280,30).has_point(point):
-				book_tab = clampi(int((point.x-20)/92),0,2)
+				for i in tabs().size(): if _tab_box(i).has_point(point): book_tab = i
 				_turn()
 			elif book_tab==1 and pages.size()>1:
 				for i in pages.size():
@@ -386,13 +425,13 @@ func _draw() -> void:
 	if toast_time>0 and mode in ["","say","narrate"]:
 		var alpha := minf(1,toast_time*2)
 		var width := FONT.get_string_size(toast,HORIZONTAL_ALIGNMENT_LEFT,-1,SMALL).x+16
-		var y := 32.0 if mode=="" else (13.0 if not top else 80.0)
+		var y := (46.0 if story.dive.active else 32.0) if mode=="" else (13.0 if not top else 80.0)
 		draw_rect(Rect2(192-width/2,y,width,19),Color(NIGHT,.8*alpha))
 		_text(Vector2(0,y+14),toast,Color(CREAM,alpha),384,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _draw_words() -> void:
 	if not words.visible: return
-	var box := BOX if not top else Rect2(6,4,372,72)
+	var box := self.box()
 	if speaker=="" and portrait==null:
 		draw_rect(box,Color(NIGHT,.86))
 		draw_rect(Rect2(box.position.x,box.position.y,box.size.x,1),Color("8d7350"))
@@ -413,6 +452,13 @@ func _draw_words() -> void:
 			_text(row.position+Vector2(10,15),options[i],NIGHT if i==selected else CREAM,264,BODY)
 
 func _draw_hud() -> void:
+	if story.dream.active and story.dream.free:
+		draw_rect(MENU_BUTTON,Color(NIGHT,.5))
+		_text(Vector2(326,20),"Wake",CREAM,54,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+		if story.dream.owned().size()>1:
+			draw_rect(NOTE_BUTTON,Color(NIGHT,.5))
+			_text(Vector2(4,20),story.dream.SHAPE_NAMES[story.dream.shape],CREAM,88,SMALL,HORIZONTAL_ALIGNMENT_CENTER)
+		return
 	if story.busy or story.dive.active or story.line.active or story.title.visible: return
 	draw_rect(NOTE_BUTTON,Color(NIGHT,.62))
 	draw_rect(Rect2(10,8,11,14),Color("e5bd81"))
@@ -454,8 +500,8 @@ func _draw_title_rows() -> void:
 		var box := title_box(i)
 		if i==selected:
 			draw_rect(box,Color(NIGHT,.7))
-			draw_rect(Rect2(box.position,Vector2(2,19)),GOLD)
-		_text(box.position+Vector2(0,15),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
+			draw_rect(Rect2(box.position,Vector2(2,box.size.y)),GOLD)
+		_text(box.position+Vector2(0,box.size.y-4),rows[i].label,GOLD if i==selected else CREAM,132,BODY,HORIZONTAL_ALIGNMENT_CENTER)
 		if rows[i].get("detail","")!="" and i==selected: _text(Vector2(0,212),rows[i].detail,Color(CREAM,.8),378,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _draw_menu() -> void:
@@ -478,9 +524,10 @@ func _draw_menu() -> void:
 func _draw_book() -> void:
 	draw_rect(Rect2(0,0,384,216),Color(NIGHT,.6))
 	_paper(Rect2(14,8,356,202))
-	for i in 3:
-		_text(Vector2(20+92*i,31),["Now","What happened","People"][i],Color("8a3f2c") if i==book_tab else Color("856b52"),92,SMALL if i==1 else BODY,HORIZONTAL_ALIGNMENT_CENTER)
-		if i==book_tab: draw_rect(Rect2(32+92*i,36,68,1),Color("8a3f2c"))
+	for i in tabs().size():
+		var tab := _tab_box(i)
+		_text(Vector2(tab.position.x,31),tabs()[i],Color("8a3f2c") if i==book_tab else Color("856b52"),tab.size.x,BODY,HORIZONTAL_ALIGNMENT_CENTER)
+		if i==book_tab: draw_rect(Rect2(tab.get_center().x-26,36,52,1),Color("8a3f2c"))
 	_text(Vector2(316,31),"Close",Color("8a3f2c"),46,SMALL,HORIZONTAL_ALIGNMENT_RIGHT)
 	var clip := Rect2(24,42,336,162)
 	if book_tab==1:
@@ -497,7 +544,7 @@ func _draw_book() -> void:
 		var face: Texture2D = entry.get("face")
 		var text := set_type(tr(entry.text))
 		var inset := 56.0 if face!=null else 0.0
-		var height := FONT.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,BODY).y
+		var height := (BIG if large() else FONT).get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,318-inset,20 if large() else BODY).y
 		var head := 18.0 if entry.title!="" else 0.0
 		var block := maxf(height+4+head,60.0 if face!=null else 0.0)
 		if entry.has("id"):
@@ -520,8 +567,10 @@ func _draw_book() -> void:
 func _lines(text: String, at: Vector2, width: float, clip: Rect2) -> void:
 	var paragraph := TextParagraph.new()
 	paragraph.width = width
-	paragraph.add_string(text,FONT,BODY)
-	var step := FONT.get_height(BODY)-1
+	var font: Font = BIG if large() else FONT
+	var size_now := 20 if large() else BODY
+	paragraph.add_string(text,font,size_now)
+	var step := font.get_height(size_now)-1
 	for i in paragraph.get_line_count():
 		var y := at.y+i*step
-		if y>clip.position.y+8 and y<clip.end.y: paragraph.draw_line(get_canvas_item(),Vector2(at.x,roundf(y-FONT.get_ascent(BODY))),i,INK)
+		if y>clip.position.y+8 and y<clip.end.y: paragraph.draw_line(get_canvas_item(),Vector2(at.x,roundf(y-font.get_ascent(size_now))),i,INK)

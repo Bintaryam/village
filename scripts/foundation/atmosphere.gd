@@ -18,6 +18,9 @@ func _process(_delta: float) -> void:
 		last_zone = world.zone_id
 		last_beams = beams
 		queue_redraw()
+	if world.story.dream.active:
+		modulation.color = world.story.dream.tint()
+		return
 	if OTHERWORLD.has(world.zone_id):
 		modulation.color = Color(OTHERWORLD[world.zone_id])
 		return

@@ -64,7 +64,7 @@ func spots(zone: String) -> Array:
 	if zone=="dates_sleep":
 		if phase=="d2_night": out.append(spot("bed",145,106,"Sleep",sleep_two,true))
 		else: out.append(thing("bed",145,106,"My mat","I'd slept. I wouldn't say I'd rested."))
-		out.append(thing("mandoos",244,90,"My mother's chest","My grandfather's pearl scales are at the bottom, wrapped in a prayer cloth."))
+		out.append(thing("mandoos",244,90,"My mother's chest","My grandfather's pearl scales, wrapped in a cloth. And under them, the sandal.") if s.knows("other_sandal") else spot("mandoos",244,90,"My mother's chest",s.chapters[0].mothers_chest))
 	if zone=="dates":
 		if phase=="d2_wake" and not flag("basket_back"):
 			prop("furniture/basket",at(196,160)).add_to_group("dressing")
@@ -282,6 +282,8 @@ func umm_story() -> void:
 	if await ask(["(shout) GOD HAVE MERCY ON HIM!","(quietly) At dawn?"])==0: await read(["umm_majid|He was NINETEEN, not deaf."])
 	else: await read(["umm_majid|Dawn. That's what I said.","umm_majid|I can hear you perfectly well when you whisper, Thani. It's shouting I can't stand."])
 	await _heard("heard_umm","story_dawn")
+	await read(["umm_majid|You've got your mother's ears, you know. She used to stop them up for you. Candle wax, every night, the year your father went.","umm_majid|I said to her, he'll end up like me. She said, 'God willing.'"])
+	note("wax_ears")
 
 func fish_with_saeed() -> void:
 	cam(["saeed","thani"])

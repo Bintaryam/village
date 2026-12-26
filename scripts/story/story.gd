@@ -35,6 +35,8 @@ var cam_zoom := 1.0
 var focused := true
 var graph: Dictionary = {}
 var said: Dictionary = {}
+## What somebody has on for one scene, when it is not what they wear ashore.
+var dress: Dictionary = {}
 var faces: Dictionary = {}
 var _cool := 0.0
 var _touch_shown := false
@@ -298,7 +300,7 @@ func place(id: String, spot: Vector2, direction := Vector2.DOWN) -> Node2D:
 		npcs[id].look(direction)
 		return npcs[id]
 	var body: Node2D = NPC.instantiate()
-	body.configure(id,people[id].art)
+	body.configure(id,dress.get(id,people[id].art))
 	body.position = spot
 	world.zone.get_node("Foreground").add_child(body)
 	body.look(direction)

@@ -1,9 +1,9 @@
 extends Node2D
 ## Gulls come and go. One that is frightened leaves for good, facing where it is going, over the roofs.
-## Others arrive now and then from beyond the edge of the view, and never land where somebody is standing.
+## None ever lands in sight. Others are already standing somewhere the next time you come round the corner.
 const PERCHES := [Vector2(375,238),Vector2(388,234),Vector2(457,387),Vector2(592,497),Vector2(604,503),Vector2(696,458),Vector2(305,539),
 	Vector2(640,560),Vector2(668,628),Vector2(712,640),Vector2(520,470),Vector2(655,540),Vector2(540,560),Vector2(480,330)]
-enum { STAND, LEAVE, ARRIVE, PASS }
+enum { STAND, LEAVE, PASS }
 var world: Node2D
 var gulls: Array[Dictionary] = []
 var light := 0.0
@@ -24,7 +24,7 @@ func _ready() -> void:
 		if spots[i].distance_to(world.player.position)>60: _add(STAND,spots[i])
 
 func _add(state: int, at: Vector2) -> Dictionary:
-	var gull := {"state":state,"at":at,"high":0.0,"vel":Vector2.ZERO,"face":1.0 if _rng.randf()<.5 else -1.0,"goal":at,"phase":_rng.randf()*9,"nerve":_rng.randf_range(26,44),"turn":_rng.randf_range(2,9)}
+	var gull := {"state":state,"at":at,"high":0.0,"vel":Vector2.ZERO,"face":1.0 if _rng.randf()<.5 else -1.0,"phase":_rng.randf()*9,"nerve":_rng.randf_range(26,44),"turn":_rng.randf_range(2,9)}
 	gulls.append(gull)
 	return gull
 
@@ -64,39 +64,22 @@ func _process(delta: float) -> void:
 				gull.at += gull.vel*delta
 			PASS:
 				gull.at += gull.vel*delta
-			ARRIVE:
-				# A straight glide that slows into the last few steps, always moving forwards.
-				var left: float = absf(gull.goal.x-gull.at.x)
-				var pace := clampf(left*1.5,16,78)
-				var step := minf(pace*delta,left)
-				gull.at.y = move_toward(gull.at.y,gull.goal.y,absf(gull.goal.y-gull.at.y)*step/maxf(left,.01))
-				gull.at.x += gull.face*step
-				gull.high = minf(gull.high,left*.42)
-				for feet: Vector2 in walkers:
-					if feet.distance_to(gull.goal)<gull.nerve+14: gull.state = LEAVE
-				if left<.4 and gull.state==ARRIVE:
-					gull.high = 0
-					gull.state = STAND
 	var seen := view().grow(40)
-	gulls = gulls.filter(func(gull): return gull.state in [STAND,ARRIVE] or seen.has_point(gull.at-Vector2(0,gull.high)))
+	gulls = gulls.filter(func(gull): return gull.state==STAND or seen.has_point(gull.at-Vector2(0,gull.high)))
 	_next -= delta
 	if _next<0:
 		_next = _rng.randf_range(7,19)
-		if light<.3: _arrive() if _rng.randf()<.6 else _pass()
+		if light<.3: _settle() if _rng.randf()<.65 else _pass()
 	queue_redraw()
 
-func _arrive() -> void:
+## A gull is only ever put down where nobody can see it done.
+func _settle() -> void:
 	if gulls.size()>=6: return
 	var goal: Vector2 = PERCHES[_rng.randi_range(0,PERCHES.size()-1)]
-	if goal.distance_to(world.player.position)<80: return
+	if view().grow(24).has_point(goal) or goal.distance_to(world.player.position)<90: return
 	for gull: Dictionary in gulls:
-		if gull.goal.distance_to(goal)<10: return
-	var box := view()
-	var side := 1.0 if _rng.randf()<.5 else -1.0
-	var gull := _add(ARRIVE,Vector2((minf(box.position.x,goal.x)-60) if side>0 else (maxf(box.end.x,goal.x)+60),goal.y+_rng.randf_range(-24,24)))
-	gull.face = side
-	gull.goal = goal
-	gull.high = 70.0
+		if gull.at.distance_to(goal)<10: return
+	_add(STAND,goal)
 
 func _pass() -> void:
 	var box := view()
@@ -134,7 +117,6 @@ func _gull(gull: Dictionary) -> void:
 		return
 	# Level body, head first. The wings beat when it climbs and lie flat when it glides.
 	var beat := sin(clock*(15 if gull.state==LEAVE else 5)+gull.phase)
-	if gull.state==ARRIVE and gull.high>8: beat = .35+.12*sin(clock*2+gull.phase)
 	_block(at,f,-4,-4,8,2,white)
 	_block(at,f,-6,-4,2,1,grey)
 	_block(at,f,3,-5,3,2,white)

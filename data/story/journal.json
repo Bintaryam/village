@@ -41,7 +41,7 @@
  },
  "dream_dock": {
   "title": "A dream of the dock",
-  "text": "The village was gone. The water was full of men swimming, and somebody was whistling Juma's tune. He stopped where Juma always stops."
+  "text": "The village was gone from the end of the dock. It was underneath, a long way down, with every lamp lit. Somebody was whistling Juma's tune, and he stopped where Juma always stops."
  },
  "mended": {
   "title": "The basket",
@@ -85,7 +85,7 @@
  },
  "noon_donkey": {
   "title": "The seventh donkey",
-  "text": "Obaid owns six. At noon there are seven. At noon, Alya is always out."
+  "text": "Matar owns six. At noon there are seven. At noon, Alya is always out."
  },
  "alya_noon": {
   "title": "Where Alya goes",
@@ -117,7 +117,7 @@
  },
  "his_name": {
   "title": "The name",
-  "text": "The voice sings Juma's song, and stops where Juma stops. It isn't calling '...ani.' It's calling Thani."
+  "text": "It isn't calling '...ani.' It's calling Thani. When Saeed answered it, the calling stopped, and somebody sang Juma's song as far as Juma ever sings it."
  },
  "khalfan_truth": {
   "title": "What Khalfan did",
@@ -158,5 +158,25 @@
  "hold_them": {
   "title": "If somebody held them",
   "text": "Every one of them still has his end of a rope. It never mattered how deep they were. It's that nobody up here has hold of the other end. We've been told not to."
+ },
+ "other_sandal": {
+  "title": "The other sandal",
+  "text": "My father went out for a net one evening when I was six. My mother kept the one he left, in case he needed it."
+ },
+ "wax_ears": {
+  "title": "Candle wax",
+  "text": "The year my father went, my mother stopped my ears with wax every night. Umm Majid thought it was a strange thing to do to a child."
+ },
+ "told_at_six": {
+  "title": "The first to hear it",
+  "text": "Hamad told me about Bu Darya before he told any of the others. I was six, and I kept getting up at night and going to the door."
+ },
+ "since_six": {
+  "title": "Not since the summer",
+  "text": "Juma has been gone five weeks. Somebody has been calling my name for thirteen years, and everybody was very careful not to tell me."
+ },
+ "sultan": {
+  "title": "One sandal",
+  "text": "He's twenty-six. He's looking for a boy of six. He asked me to say he's on his way in."
  }
 }

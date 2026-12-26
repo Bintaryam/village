@@ -121,7 +121,7 @@ func spots(zone: String) -> Array:
 	if zone=="dates_sleep":
 		if phase=="d1_night": out.append(spot("bed",145,106,"Sleep",sleep_one,true))
 		else: out.append(thing("bed",145,106,"My mat","Still warm. I'd been sleeping badly since the boats came in."))
-		out.append(thing("mandoos",244,90,"My mother's chest","She brought it here when she married. It smells of her when the lid opens, so I don't open it often."))
+		out.append(spot("mandoos",244,90,"My mother's chest",mothers_chest))
 	if zone=="dates":
 		if not flag("basket") and phase in ["d1_wake","d1_after"]:
 			prop("furniture/basket",at(196,160)).add_to_group("dressing")
@@ -309,6 +309,13 @@ func gathering() -> void:
 	await fade(0,.8)
 	s.ui.chapter("Afternoon","There were things to be done, so people did them")
 
+## The only thing Thani ever says about his father, unless he is made to.
+func mothers_chest() -> void:
+	await tell("My mother's chest. It smells of her when the lid opens, so I don't open it often.")
+	if s.knows("other_sandal"): return
+	await tell("Under the cloth there's one sandal, a man's. My father went out one evening when I was six, to bring in a net. She kept the other one, in case he needed it.")
+	note("other_sandal")
+
 # ---------------------------------------------------------------- afternoon
 
 func salem_first() -> void:
@@ -389,7 +396,7 @@ func dig_savings() -> void:
 func alya_savings() -> void:
 	await wait(.4)
 	await tell("She held it without opening it.")
-	await read(["alya|It's lighter than I remember. It took both of us to bury it. He held the lamp.","alya|I asked him last night where the lamp was. He didn't know we had one."])
+	await read(["alya|It's lighter than I remember. It took both of us to bury it. He held the lamp.","alya|I asked him last night where the lamp was. He didn't know we had one.","alya|His agal's on its nail. He keeps hanging his scarf on it, as if it were only a nail."])
 	if await ask(["He's been through a lot.","What do you mean?"])==0: await say("alya","So everyone tells me.")
 	else: await say("alya","I mean we've lost a lamp, Thani.")
 	await say("alya","Thank you. You're a good boy. Don't let anybody make use of it.")

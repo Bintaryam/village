@@ -43,17 +43,9 @@ def boy(hair, robe=None):
         if robe and not skin and light(p) > 120: return ramp(p, *robe)
     return change
 
-def merchant(p, x, y, row):
-    if y < 8:
-        if light(p) < 80 and y < 5: return (214, 196, 158, 255)
-        return ramp(p, (178, 152, 108), (236, 217, 176)) if cloth(p) else None
-    if cloth(p): return ramp(p, (112, 128, 96), (190, 202, 164))
-
 for name, source, change in [
-    ("juma", "diver_1", shirt((120, 44, 40), (196, 84, 68))),
-    ("obaid", "diver_3", shirt((140, 122, 88), (214, 196, 156), ((150, 108, 58), (216, 172, 104)))),
+    ("juma", "diver_1", shirt((176, 160, 132), (232, 220, 194))),
     ("saeed", "boy_cream", boy((44, 30, 28))),
     ("mohammed", "boy_green", boy((58, 38, 30), ((150, 132, 104), (218, 202, 170)))),
-    ("yousef", "man_white", merchant),
 ]:
     frames(sheet(source), change).save(NPC / f"{name}.png")

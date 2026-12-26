@@ -54,6 +54,54 @@ func secrets() -> Array: return []
 func found() -> void:
 	if is_instance_valid(elder) and _elder!="leave": _elder = "leave"
 
+# ---- light
+
+static var _soft: Dictionary = {}
+## Round light that fades to nothing, in small steps, with no edge.
+static func soft() -> GradientTexture2D:
+	if not _soft.has("round"):
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0,.25,.55,1])
+		g.colors = PackedColorArray([Color(1,1,1,1),Color(1,1,1,.55),Color(1,1,1,.18),Color(1,1,1,0)])
+		var made := GradientTexture2D.new()
+		made.gradient = g
+		made.fill = GradientTexture2D.FILL_RADIAL
+		made.fill_from = Vector2(.5,.5)
+		made.fill_to = Vector2(1,.5)
+		made.width = 48
+		made.height = 48
+		_soft.round = made
+	return _soft.round
+
+func halo(on: Node2D, at: Vector2, r: float, colour: Color, flat := 1.0) -> void:
+	on.draw_texture_rect(soft(),Rect2(at.x-r,at.y-r*flat,r*2,r*2*flat),false,colour)
+
+## Draws in the ordinary order of things standing on the ground: over the wall behind, under a child in front.
+func lantern(at: Vector2, painter: Callable) -> Node2D:
+	var one := Node2D.new()
+	one.position = at+Vector2(0,.5)
+	var plain := CanvasItemMaterial.new()
+	plain.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	one.material = plain
+	one.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
+	one.draw.connect(func():
+		if not seen(at,90): return
+		one.draw_set_transform(-one.position)
+		painter.call(one))
+	world.zone.get_node("Foreground").add_child(one)
+	lanterns.append(one)
+	return one
+var lanterns: Array = []
+
+## An open doorway with somewhere else behind it.
+func doorway_light(on: Node2D, at: Vector2, hue: Color, wide: float, high: float, a := 1.0) -> void:
+	for j in int(high):
+		var up := j/high
+		box(at.x-wide/2,at.y-1-j,wide,1,Color(hue.lerp(Color.WHITE,.34*(1-absf(up-.45)*1.6)),a*lerpf(1.0,.72,up)),on)
+	var spread := wide*.75
+	on.draw_polygon(PackedVector2Array([at+Vector2(-wide/2,0),at+Vector2(wide/2,0),at+Vector2(wide/2+spread,wide*1.7),at+Vector2(-wide/2-spread,wide*1.7)]),PackedColorArray([Color(hue,.42*a),Color(hue,.42*a),Color(hue,0),Color(hue,0)]))
+	halo(on,at+Vector2(0,2),wide*1.7,Color(hue,.3*a),.5)
+
 # ---- doors: always the same doorway, lit in the colour of wherever it leads
 
 ## kind: door, small (only for somebody small), hidden (only by lamplight), static (only with static)
@@ -61,6 +109,13 @@ func way(to: String, at: Vector2, kind := "door", land := Vector2.INF) -> void:
 	ways.append({"to":to,"at":at,"kind":kind,"land":land,"armed":false})
 	if kind=="hidden": return
 	sprite("dream/door_small" if kind=="small" else "dream/door",at)
+	lantern(at,func(on): _way_fill(on,to,at,kind))
+
+func _way_fill(on: Node2D, to: String, at: Vector2, kind: String) -> void:
+	var hue := Color(str(HUES.get(to,"ffffff")))
+	if kind=="static": noise(on,Rect2(at.x-8,at.y-32,16,31))
+	elif kind=="small": doorway_light(on,at,hue,8,13)
+	else: doorway_light(on,at,hue,16,31)
 
 func open_way(one: Dictionary) -> bool:
 	match one.kind:
@@ -83,6 +138,7 @@ func _ways_tick() -> void:
 			one.armed = false
 			game.pass_to(one.to,one.land)
 			return
+		elif one.kind in ["small","static"] and absf(d.x)<16 and absf(d.y)<16 and not open_way(one): game.hud.wants(one.kind)
 
 func _ways_glow(on: Node2D) -> void:
 	var v := view()
@@ -92,24 +148,15 @@ func _ways_glow(on: Node2D) -> void:
 		var shows: float = 1.0
 		if one.kind=="hidden": shows = 1.0 if game.holding("lamp") and at.distance_to(me())<120 else 0.0
 		if shows<=0: continue
-		if one.kind=="small":
-			box(at.x-4,at.y-13,8,13,Color(hue,.85),on)
-			for i in 4: box(at.x-5-i,at.y+i*2,10+i*2,2,Color(hue,.28-i*.06),on)
-			continue
 		if not v.grow(60).has_point(at):
 			# Something is lit, a long way off, over there.
 			var d := v.get_center().distance_to(at)
-			if d<1000:
+			if d<1000 and one.kind!="small":
 				var edge := at.clamp(v.position+Vector2(3,3),v.end-Vector2(3,3))
-				var near_it := (1.0-d/1000.0)*(.75+.25*sin(t*1.3+at.x))
-				for i in 4: on.draw_circle(edge,5+i*9,Color(hue,.1*near_it))
+				halo(on,edge,40,Color(hue,.55*(1.0-d/1000.0)*(.75+.25*sin(t*1.3+at.x))))
 			continue
-		if one.kind=="static": noise(on,Rect2(at.x-8,at.y-32,16,30))
-		elif one.kind=="hidden": on.draw_rect(Rect2(at.x-9,at.y-34,18,34),Color(hue,.7),false,1)
-		else:
-			box(at.x-8,at.y-32,16,30,Color(hue,.9),on)
-			box(at.x-5,at.y-29,10,27,Color(1,1,1,.25+.08*sin(t*2+at.x)),on)
-		for i in 8: box(at.x-9-i*1.6,at.y+i*2,18+i*3.2,2,Color(hue,.3-i*.036),on)
+		if one.kind=="hidden": on.draw_rect(Rect2(at.x-9,at.y-34,18,34),Color(hue,.7),false,1)
+		halo(on,at-Vector2(0,8 if one.kind=="small" else 16),18 if one.kind=="small" else 38,Color(hue,.16))
 
 # ---- the old man. Always further off, always with his back to you, always beside what you have not found.
 
@@ -168,7 +215,11 @@ func rest(id: String) -> void:
 	match resting:
 		"none":
 			var goal := lost_thing(me())
-			if goal==Vector2.INF or is_instance_valid(elder): return
+			if goal==Vector2.INF: return
+			if is_instance_valid(elder):
+				_elder = "lead"
+				_elder_goal = goal
+				return
 			elder_at(me()+(goal-me()).limit_length(70)+Vector2(0,-6),"lead")
 			elder.modulate.a = 0
 			create_tween().tween_property(elder,"modulate:a",1.0,2.0)
@@ -179,9 +230,16 @@ func rest(id: String) -> void:
 		"cup": game.sfx("pour",-12)
 		"static": game.sfx("creak",-10,.6)
 
+## The moment the child sits: the ground answers, always.
+func settle() -> void:
+	_settled = 0.0
+	game.sfx("frag_%d" % (int(t)%5),-22,.5)
+var _settled := INF
+
 func stop_resting() -> void: resting = ""
 
 func _rest_tick(delta: float) -> void:
+	_settled += delta
 	reveal = maxf(0,reveal-delta)
 	if resting=="": return
 	_rest += delta
@@ -194,6 +252,10 @@ func _rest_tick(delta: float) -> void:
 		game.pass_to(fresh[randi()%fresh.size()])
 
 func _rest_paint() -> void:
+	if _settled<2.4:
+		for i in 2:
+			var r := _settled*26-i*9
+			if r>0: draw_arc(me(),r,0,TAU,36,Color(1,1,.92,.5*(1-_settled/2.4)),1)
 	if resting=="": return
 	var at := me()
 	var a := clampf(_rest/2.5,0,1)
@@ -219,10 +281,14 @@ func _rest_paint() -> void:
 				box(p.x,p.y-5,2,4,Color(.96,.94,.88,a))
 				box(p.x,p.y-7,2,2,Color(.6,.4,.3,a))
 		"donkey":
-			for i in 5:
-				var angle := PI+.3+i*.63
-				var p := at+Vector2(cos(angle)*lerpf(130,46,a),sin(angle)*lerpf(80,30,a))
-				draw_texture(tex("investigation/noon_donkey_%d" % (i%3)),(p-Vector2(14,20)).round(),Color(1,1,1,a))
+			# The bell: a line of light toward the nearest door not yet opened.
+			var goal := lost_thing(at)
+			if goal!=Vector2.INF:
+				var d := goal-at
+				for i in 14:
+					var far := fposmod(_rest*26+i*13,182)
+					if far<d.length(): box(at.x+d.normalized().x*far,at.y+d.normalized().y*far,2,2,Color(1,.86,.5,a*(1-far/182)))
+			for i in 3: draw_arc(at,fmod(_rest*30+i*22,66),0,TAU,36,Color(1,.86,.5,.35*a*(1-fmod(_rest*30+i*22,66)/66)),1)
 		"perfume":
 			for i in 26:
 				if i>_rest*5: break
@@ -234,6 +300,7 @@ func _rest_paint() -> void:
 # ---- what a carried thing does as you walk
 
 var prints: Array = []
+var petals: Array = []
 var _stride := Vector2.INF
 var _call := 0.0
 var _shade := Vector2.INF
@@ -247,6 +314,11 @@ func _carried(delta: float) -> void:
 			prints.append(at.round())
 			if prints.size()>90: prints.pop_front()
 	elif not prints.is_empty(): prints.clear()
+	# Petals fall behind whoever carries the flowers. She follows them.
+	if game.holding("perfume"):
+		if petals.is_empty() or at.distance_to(petals[-1])>13: petals.append(at+Vector2(randi_range(-4,4),randi_range(-3,3)))
+		if petals.size()>60: petals.pop_front()
+	elif not petals.is_empty(): petals.clear()
 	var goal := lost_thing(at)
 	if game.holding("shell") and goal!=Vector2.INF:
 		_call -= delta
@@ -279,7 +351,6 @@ func _absent(on: Node2D) -> void:
 func _shared_glow(on: Node2D) -> void:
 	_glints(on)
 	_absent(on)
-	for one: Array in _tvs: _tv_glow(on,one)
 	if reveal>0:
 		for i in 5: on.draw_circle(me()-Vector2(0,8),20+i*26*minf(1,9-reveal),Color(1,.85,.5,.05*minf(1,reveal)))
 	if not is_instance_valid(game.duwais): return
@@ -323,6 +394,7 @@ var _tvs: Array = []
 
 func television(at: Vector2, picture := "") -> void:
 	sprite("dream/tv",at)
+	lantern(at,func(on): _tv_glow(on,_tvs.filter(func(one): return one[0]==at)[0]))
 	_tvs.append([at,picture])
 	thing("tv",at+Vector2(0,8),func():
 		if game.dreaming and game.place_id()!="majlis": game.pass_to("majlis")
@@ -341,7 +413,7 @@ func _tv_glow(on: Node2D, one: Array) -> void:
 		on.draw_rect(r,Color("2b4650"))
 		for i in 9: box(r.position.x+fposmod(i*13+t*4,28),r.position.y+3+i*2.4,5,1,Color(.7,.9,.95,.5),on)
 	else: noise(on,r)
-	for i in 4: on.draw_circle(at-Vector2(0,20),18+i*14+(0.0 if game.settings.values.calm else sin(t*13+i)*1.5),Color(.7,.8,1,.035))
+	halo(on,at-Vector2(0,16),58+(0.0 if game.settings.values.calm else sin(t*13)*1.5),Color(.7,.8,1,.16))
 
 func noise(on: Node2D, r: Rect2, a := 1.0) -> void:
 	on.draw_rect(r,Color(.44,.45,.47,a))
@@ -363,6 +435,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	_over.queue_redraw()
 	_glow.queue_redraw()
+	for one: Node2D in lanterns:
+		if is_instance_valid(one): one.queue_redraw()
 
 func _draw() -> void:
 	if tile!="":
@@ -378,6 +452,7 @@ func _draw() -> void:
 		var one: Vector2 = prints[i]
 		box(one.x-5,one.y-2,4,7,Color(.02,.12,.18,.55))
 		box(one.x+2,one.y,4,7,Color(.02,.12,.18,.55))
+	for i in petals.size(): box(petals[i].x,petals[i].y,2,2,["e98aa0","f3b6c1","fbe6e4","d9647f"][i%4])
 	if _shade!=Vector2.INF:
 		box(_shade.x-4,_shade.y-2,8,3,Color(0,0,0,.45))
 		box(_shade.x-2,_shade.y-14,5,12,Color(0,0,0,.45))

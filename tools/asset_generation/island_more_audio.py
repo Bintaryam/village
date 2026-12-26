@@ -22,6 +22,12 @@ def main():
         at = 1 + k * 1.72 + rng.random(); f = 2100 + rng.random() * 1500
         for j in range(rng.integers(2, 5)): add(g, fade(slide(f, f * (1.12 if j % 2 else .9), .09), .01, .05) * .09, at + j * .13)
     write("bed_garden", g, .5, True)
+    # Washing: a dry hum and cloth snapping in a light wind. Nothing that comes and goes like waves.
+    w = bed([87.3, 130.8, 174.2, 261.6], air=.02, shine=.015); 
+    for k in range(17):
+        n = int(.22 * R); flap = highpass(lowpass(rng.normal(size=n), 900, 2), 120) * np.exp(-np.linspace(0, 7, n)); m = .4 + 1.4 * k + rng.random() * .5
+        for j in range(rng.integers(1, 4)): add(w, fade(flap, .008, .1) * (1.5 - j * .4), m + j * .11)
+    write("bed_washing", w, .5, True)
     # Her: a glass edge, slightly out of tune with itself.
     s = t(3.4); x = sum(np.sin(2 * np.pi * f * s) * np.exp(-s * d) for f, d in ((1174.7, .9), (1181, 1.0), (1760, 1.5), (2637, 2.4), (880, .8)))
     write("her", reverb(fade(x, .25, 1.2), 3, .5), .5)

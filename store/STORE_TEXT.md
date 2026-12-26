@@ -1,6 +1,6 @@
 # Store text
 
-Safe to publish. Every claim is true of version 0.5.0. Check it again before each release.
+Safe to publish. Every claim is true of version 0.5.1. Check it again before each release.
 
 ## Steam
 

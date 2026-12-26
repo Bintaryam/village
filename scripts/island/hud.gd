@@ -17,6 +17,13 @@ var t := 0.0
 var _item := 0.0
 var _credit := 0.0
 var _confirm := 0.0
+var dim := 0.0
+## Which way of playing was used last: keys, pad or touch.
+var by := "keys"
+var _fly := 0.0
+var _wants := ""
+var _want := 0.0
+var _walked := 0.0
 
 func _ready() -> void:
 	layer = 5
@@ -29,6 +36,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	t += delta
 	_item = maxf(0,_item-delta)
+	_fly = maxf(0,_fly-delta)
+	_want = maxf(0,_want-delta)
+	if game.mode=="play" and game.world.player.velocity.length()>5:
+		_walked += delta
+		if _walked>1.2: learn("walk")
 	_confirm = maxf(0,_confirm-delta)
 	if game.mode=="credits":
 		_credit += delta
@@ -36,12 +48,31 @@ func _process(delta: float) -> void:
 	canvas.queue_redraw()
 
 func show_item() -> void: _item = 2.0
+## Something was just picked up: it goes from the child to where it is kept.
+func taken() -> void:
+	_item = 4.0
+	_fly = 1.6
+
+## This door needs something. Show what.
+func wants(id: String) -> void:
+	_wants = id
+	if _want<=0: game.sfx("knock",-14)
+	_want = 1.2
+
+func learn(id: String) -> void:
+	var knows: Dictionary = game.save.data.knows
+	knows[id] = int(knows.get(id,0))+1
+func new_to(id: String, times := 1) -> bool: return int(game.save.data.knows.get(id,0))<times
+
 func roll_credits() -> void: _credit = 0.0
 
 # ---- input
 
 func input(event: InputEvent) -> bool:
 	var tap := Vector2.INF
+	if event is InputEventScreenTouch: by = "touch"
+	elif event is InputEventJoypadButton: by = "pad"
+	elif event is InputEventKey: by = "keys"
 	if event is InputEventScreenTouch and event.pressed and not event.canceled: tap = event.position
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT: tap = event.position
 	var key: bool = event.is_pressed() and (event is InputEventKey or event is InputEventJoypadButton)
@@ -70,6 +101,7 @@ func input(event: InputEvent) -> bool:
 				return true
 			if event.is_action_pressed("menu") or (tap!=Vector2.INF and WAKE.grow(5).has_point(tap)):
 				if game.dreaming:
+					learn("wake")
 					if game.place_id()!="deep": game.wake()
 				else:
 					game.mode = "menu"
@@ -196,7 +228,9 @@ func box(x: float, y: float, w: float, h: float, colour: Color) -> void:
 
 func _draw_all() -> void:
 	match game.mode:
-		"title": _title()
+		"title","leaving":
+			_title()
+			box(0,0,384,216,Color(.02,.01,.03,dim))
 		"credits": _credits()
 		"menu": _menu_draw()
 		"test": _test_draw()
@@ -229,7 +263,7 @@ func _play() -> void:
 		icon(data.held,HELD.position+Vector2(12,12),ink)
 		if _item>0:
 			for i in data.items.size():
-				var at := Vector2(20+i*20,44)
+				var at := Vector2(20+i*20,62)
 				box(at.x-9,at.y-9,18,18,Color(0,0,0,(.5 if data.items[i]==data.held else .25)*a))
 				icon(data.items[i],at,ink if data.items[i]==data.held else Color(1,1,1,.45*a))
 	if game.mode=="play":
@@ -256,9 +290,66 @@ func _play() -> void:
 				box(m.x-2,m.y-8,4,4,Color(INK,b*.6))
 				box(m.x-4,m.y-3,8,5,Color(INK,b*.6))
 				box(m.x-7,m.y+2,14,3,Color(INK,b*.6))
-	if not game.near.is_empty() and game.mode=="play":
-		var at: Vector2 = game.world.player.get_global_transform_with_canvas().origin-Vector2(0,30+roundf(sin(t*4)))
-		for i in 3: box(at.x-4+i*3,at.y,2,2,INK)
+	if game.mode!="play": return
+	var head: Vector2 = game.world.player.get_global_transform_with_canvas().origin-Vector2(0,34)
+	if _fly>0:
+		var go := smoothstep(0,1,clampf((1.1-_fly)/1.1,0,1))
+		var at := head.lerp(HELD.get_center(),go)
+		canvas.draw_circle(at,13,Color(0,0,0,.45))
+		icon(data.held,at,INK)
+	elif _want>0:
+		canvas.draw_circle(head-Vector2(0,4),12,Color(0,0,0,.5*minf(1,_want*2)))
+		icon(_wants,head-Vector2(0,4),Color(INK,minf(1,_want*2)*(.65+.35*sin(t*6))))
+	elif not game.near.is_empty():
+		var at := head+Vector2(0,roundf(sin(t*4)))
+		if by=="touch":
+			for i in 3: box(at.x-4+i*3,at.y+4,2,2,INK)
+		else: cap("A" if by=="pad" else "E",at)
+	_teach(data,a)
+
+func _teach(data: Dictionary, a: float) -> void:
+	if not data.items.is_empty() and by!="touch" and a>0: cap("Y" if by=="pad" else "J",HELD.get_center()+Vector2(0,20),a)
+	if by!="touch" and a>0 and game.dreaming: cap("B" if by=="pad" else "Esc",WAKE.get_center()+Vector2(0,20),a)
+	if by=="touch":
+		# A slow ring round what has not been pressed yet.
+		if not data.items.is_empty() and new_to("carry",2): _pulse(HELD.get_center(),14)
+		if new_to("use",2): _pulse(ACT.get_center(),23)
+		if new_to("walk"): _pulse(Vector2(35,181),30)
+		return
+	if new_to("walk"):
+		_keys_walk(Vector2(150,186))
+		_figure(Vector2(196,196),false)
+	elif new_to("use",2) and game.near.is_empty() and game.still<3:
+		cap("A" if by=="pad" else "E",Vector2(178,192))
+		_figure(Vector2(200,196),true)
+
+func _pulse(c: Vector2, r: float) -> void:
+	var k := fmod(t,1.6)/1.6
+	canvas.draw_arc(c,r+k*9,0,TAU,36,Color(INK,.8*(1-k)),1)
+
+func _keys_walk(c: Vector2) -> void:
+	if by=="pad":
+		canvas.draw_circle(c+Vector2(0,4),11,Color(0,0,0,.5))
+		canvas.draw_circle(c+Vector2(sin(t*2)*4,4+cos(t*2)*4),6,INK)
+		return
+	cap("W",c-Vector2(0,8))
+	for i in 3: cap("ASD"[i],c+Vector2(-18+i*18,9))
+
+## A little person walking on the spot, or sitting down.
+func _figure(at: Vector2, sitting: bool) -> void:
+	box(at.x-10,at.y-20,20,24,Color(0,0,0,.4))
+	if sitting and fmod(t,2.0)>.8: canvas.draw_texture_rect_region(load("res://assets/dream/child_rest.png"),Rect2(at.x-8,at.y-22,16,24),Rect2(0,0,16,24))
+	else: canvas.draw_texture_rect_region(load("res://assets/sprites/child.png"),Rect2(at.x-8,at.y-22,16,24),Rect2(0 if sitting else [1,2,3,2][int(t*7)%4]*16,0 if sitting else 48,16,24))
+
+## One key, as it looks on a keyboard.
+func cap(letter: String, c: Vector2, a := 1.0) -> void:
+	var wide := maxf(14,font.get_string_size(letter,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+7)
+	var x := roundf(c.x-wide/2)
+	var y := roundf(c.y-8)
+	box(x,y,wide,16,Color(.12,.08,.1,.85*a))
+	box(x+1,y,wide-2,14,Color(INK,a))
+	box(x+1,y+13,wide-2,2,Color(.72,.62,.5,a))
+	canvas.draw_string(font,Vector2(x+4,y+13),letter,HORIZONTAL_ALIGNMENT_LEFT,-1,17,Color(.2,.12,.12,a))
 
 func icon(id: String, c: Vector2, ink: Color) -> void:
 	var x := c.x
@@ -280,10 +371,11 @@ func icon(id: String, c: Vector2, ink: Color) -> void:
 		"static":
 			for i in 24: box(x-7+(i*5)%14,y-6+(i*7)%12,2,1,ink)
 		"donkey":
-			box(x-6,y-1,10,5,ink)
-			box(x+3,y-7,2,7,ink)
-			box(x-5,y+4,2,3,ink)
-			box(x+1,y+4,2,3,ink)
+			# A bell.
+			box(x-1,y-7,3,2,ink)
+			box(x-3,y-5,7,5,Color(1,.86,.5,ink.a))
+			box(x-5,y,11,3,Color(1,.86,.5,ink.a))
+			box(x-1,y+4,3,3,ink)
 		"shadow":
 			canvas.draw_circle(c+Vector2(0,4),6,Color(0,0,0,ink.a))
 			box(x-2,y-7,4,9,ink)
@@ -403,6 +495,19 @@ func _menu_draw() -> void:
 				canvas.draw_colored_polygon(PackedVector2Array([c+Vector2(3,-9),c+Vector2(11,-6),c+Vector2(5,-1)]),ink)
 	var level := int(round(game.volume()*4))
 	for i in 4: box(168+i*12,136,8,4,INK if i<level else Color(1,1,1,.2))
+	# How to play, for whoever looks.
+	if by=="touch": return
+	_keys_walk(Vector2(70,168))
+	_figure(Vector2(108,176),false)
+	cap("A" if by=="pad" else "E",Vector2(160,172))
+	_figure(Vector2(182,176),true)
+	cap("Y" if by=="pad" else "J",Vector2(230,172))
+	box(242,162,20,20,Color(0,0,0,.4))
+	icon("lamp",Vector2(252,172),INK)
+	cap("B" if by=="pad" else "Esc",Vector2(300,172))
+	canvas.draw_arc(Vector2(326,176),9,PI*1.22,PI*1.78,12,INK,1)
+	canvas.draw_arc(Vector2(326,168),9,PI*.22,PI*.78,12,INK,1)
+	box(325,171,3,3,INK)
 
 func _test_draw() -> void:
 	box(0,0,384,216,Color(0,0,0,.88))

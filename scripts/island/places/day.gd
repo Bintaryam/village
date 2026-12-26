@@ -1,7 +1,7 @@
 extends "res://scripts/island/place.gd"
 ## The island by day. Nobody is here. But it is never quite as you left it.
 const TV := Vector2(192,92)
-const SILL := {"lamp":"e2bd68","wet":"5f8a92","small":"c9a57a","cloth":"f4efe3","static":"9aa0a6","donkey":"8a7a6a","shadow":"2c2630","perfume":"d9788c","cup":"f3ead6","shell":"e8b9a0","pearl":"ffffff"}
+const SILL := {"lamp":"e2bd68","wet":"5f8a92","small":"c9a57a","cloth":"f4efe3","static":"9aa0a6","donkey":"d9a94e","shadow":"2c2630","perfume":"d9788c","cup":"f3ead6","shell":"e8b9a0","pearl":"ffffff"}
 ## What can be different today, and where. Two of these a day, from the second day on.
 const TODAY := {"chairs":"village","tvbeach":"village","second":"village","dhowlight":"village","gathered":"village","hanging":"dates","coffee":"dates_family","longlegs":"village","flowers":"dates","head":"village","tracks":"village","openchest":"dates_sleep","sleeper":"guest_sleep","guests":"merchant_majlis","jars":"dates","firepit":"village"}
 var man: Sprite2D
@@ -57,13 +57,10 @@ func furnish() -> void:
 
 func _line() -> void:
 	for i in clampi(int(game.save.data.visits.get("washing",1))+1,2,4):
-		sprite("dream/kandura_"+["a","b","c"][i%3],Vector2(136+i*30,166))
+		sprite("dream/washing_"+["a","b","c"][i%3],Vector2(142+i*26,151))
 
 func _village(data: Dictionary) -> void:
 	sprite("investigation/mooring_post",Vector2(739,459))
-	thing("rail",Vector2(734,466),func(): 
-		world.player.turn(Vector2.RIGHT)
-		game.sit(),20)
 	if data.nights>=2 and not game.has("shell"):
 		thing("shell",Vector2(694,618),func():
 			game.take("shell")
@@ -151,7 +148,7 @@ func paint() -> void:
 				for i in 9: draw_texture(tex("furniture/jar_sand"),Vector2(150+i%5*13,150+i/5*13))
 			if "desert" in seen_places:
 				for i in 90: box(196+i*37%58,160+i*13%26,2,1,"e8cf9c")
-			if today("hanging") or "washing" in seen_places: box(118,126,140,1,"6a4a34")
+			if today("hanging") or "washing" in seen_places: box(118,127,124,1,"6a4a34")
 		"guest_sleep":
 			if today("sleeper"): draw_texture_rect_region(tex("dream/child_rest"),Rect2(134,92,32,24),Rect2(64,0,32,24))
 		"village":

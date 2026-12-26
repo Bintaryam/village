@@ -70,10 +70,15 @@ jobs:
       - name: Play the whole island, every rare event, both endings and the saves
         run: |
           for part in routes first worlds rest rare end; do
-            XDG_DATA_HOME="$(mktemp -d)" RED_ISLAND_SAVE=1 godot --headless --path . --fixed-fps 60 --script tests/island.gd -- only=$part &
+            XDG_DATA_HOME="$(mktemp -d)" RED_ISLAND_SAVE=1 godot --headless --path . --fixed-fps 60 --script tests/island.gd -- only=$part > "$RUNNER_TEMP/island-$part.log" 2>&1 &
             pids="$pids $!"
           done
-          for pid in $pids; do wait "$pid"; done
+          failed=0
+          for pid in $pids; do wait "$pid" || failed=1; done
+          cat "$RUNNER_TEMP"/island-*.log
+          # A script error can end a part early without failing it.
+          if grep -q "SCRIPT ERROR" "$RUNNER_TEMP"/island-*.log; then failed=1; fi
+          exit $failed
 
       - name: Export the Web build
         run: tools/export_web.sh

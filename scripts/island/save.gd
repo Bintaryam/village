@@ -9,7 +9,7 @@ var enabled := true
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
-	return {"game":"red_island_dreams","items":[],"held":"","nights":0,"visits":{},"seen":[],"rare":[],"stairs":false,"ending":"","tv":false,"bed":["dates_sleep",145,116],"met":0,"sat":false,"ended":0,"caught":false,"quiet":[],"nameless":false}
+	return {"game":"red_island_dreams","items":[],"held":"","nights":0,"visits":{},"seen":[],"rare":[],"stairs":false,"ending":"","tv":false,"bed":["dates_sleep",145,116],"met":0,"sat":false,"ended":0,"caught":false,"quiet":[],"nameless":false,"knows":{}}
 
 func path() -> String:
 	return TEST_PATH if testing else PATH
@@ -45,7 +45,8 @@ func write() -> bool:
 
 func read() -> bool:
 	if not enabled: return false
-	for candidate in [path(),path()+".bak"]:
+	# The first visit to the test address starts from the ordinary save, and leaves it alone.
+	for candidate in [path(),path()+".bak"]+([PATH] if testing else []):
 		if not FileAccess.file_exists(candidate): continue
 		var parser := JSON.new()
 		if parser.parse(FileAccess.get_file_as_string(candidate))==OK and apply(parser.data): return true

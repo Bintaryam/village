@@ -1,6 +1,6 @@
 # Design (spoils everything)
 
-Version 0.5.0. Never ship this file or quote it in the game or a store page.
+Version 0.5.1. Never ship this file or quote it in the game or a store page.
 
 ## The idea
 
@@ -32,7 +32,7 @@ Every world has several doors. A door is lit in the colour of where it leads, an
 | White place | A crowd that stands a little closer every night | Small (stand still until it parts) |
 | Endless majlis | The same room, going wrong a little each time. The twelfth has a way out | Static (sit by the television) |
 | Desert fire | Something you reach by walking away from it | Cup, flowers |
-| Noon | Donkeys walking in a ring. One of the six is not a donkey | Donkey (walk round with them) |
+| Noon | Donkeys walking in a ring. One of the six is not a donkey | Bell (walk round with them) |
 | Washing | Lines of white kanduras. Some have feet | White cloth (stand still by the bright one) |
 | Upside-down sky | Somebody walks above you, matching you | Shadow (wait in the middle) |
 | Dhow | Somebody in the water asks for help. Do not answer | Pearl (sit until he passes) |
@@ -46,21 +46,21 @@ The shell waits on the day beach from the second night.
 
 **The old man.** One man, the same one everywhere. Always further off, always with his back to you, beside something not yet found. He leaves when you come close. Each sighting plays one piece of a tune. The whole tune is heard in the garden and at the end.
 
-**Hints without words.** Undiscovered things glint, even at the edge of the picture. What only comes to somebody who stands still draws a ring that closes round you as you do.
+**Hints without words.** Undiscovered things glint, even at the edge of the picture. What only comes to somebody who stands still draws a ring that closes round you as you do. A door that needs something shows a picture of it. Keys are drawn beside what they do.
 
 ## Things
 
 | Thing | Walking | Sitting down with it |
 | --- | --- | --- |
-| Nothing | | The old man comes and leads you |
+| Nothing | | A ring in the ground, then the old man comes and leads you |
 | Lamp | Widens light, shows hidden doors | A great slow light |
 | Wet feet | Prints, and larger ones that follow | The sea comes up. You are there |
 | Small | Fits low doors | Tiny people gather |
 | White cloth | The crowd ignores you | Everyone else in white stands round you |
 | Static | Passes doors of static | You come out somewhere you have not been |
 | Cup | You are joined at the fire | Somebody sits with you |
-| Donkey | Fast | The others lie down with you |
-| Perfume | Brings her | Flowers grow |
+| Bell (saved as `donkey`) | Faster. The sixth cannot come near | A line of light runs toward a door not yet opened |
+| Perfume | Petals fall behind you. Brings her | Flowers grow |
 | Shadow | Walks towards what is lost | |
 | Shell | Knocks faster the closer you are | A piece of the tune. On the dhow, he comes to listen |
 | Pearl | Shows who is absent, by night and in the empty village by day | |

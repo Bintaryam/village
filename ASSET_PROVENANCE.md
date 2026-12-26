@@ -1,5 +1,9 @@
 # Asset provenance
 
+## Version 0.5.1
+
+`playtest_art.py` redraws `seated_*`, `child_rest` and adds `child_small`, `child_rest_small`, `washing_*` and `bu_darya`, all from this project's own sheets or drawn with Pillow. `bed_washing` now comes from `island_more_audio.py`.
+
 ## Version 0.5.0
 
 All original, drawn or synthesized here.

@@ -264,7 +264,7 @@ func worlds() -> void:
 		Input.action_press("move_up")
 		await process_frame
 	Input.action_release("move_up")
-	check(game.has("donkey"),"Walking with them makes one of them")
+	check(game.has("donkey"),"Walking with them gives the bell")
 	hold("")
 	game.place.legs = 30
 	await put(Vector2(700,520))

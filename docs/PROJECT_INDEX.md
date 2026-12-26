@@ -1,6 +1,6 @@
 # The Red Island project index
 
-Version 0.5.0, Godot **4.5.1-stable**. The repository is public, and [the design](DESIGN.md) spoils everything: keep it out of exports and the game's text.
+Version 0.5.1, Godot **4.5.1-stable**. The repository is public, and [the design](DESIGN.md) spoils everything: keep it out of exports and the game's text.
 
 | Document | Holds | Read it when |
 | --- | --- | --- |

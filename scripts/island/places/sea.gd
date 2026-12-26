@@ -40,11 +40,16 @@ func furnish() -> void:
 		gates[a] = gates[b]
 		gates[b] = keep
 	if game.some("lamps",9): _out = 14.0
+	for door: Dictionary in doors:
+		var p := Vector2(door.arrival[0],door.arrival[1]-18)
+		lantern(p,func(on):
+			var to: String = gates.get(door.id,"")
+			doorway_light(on,p,Color(str(HUES[to])),14,14,(.5 if game.done(to) else 1.0)*(.05 if _out>0 else 1.0)))
 	for i in 6:
 		var pen: Vector2 = [Vector2(188,352),Vector2(214,351),Vector2(244,351),Vector2(186,379),Vector2(216,379),Vector2(244,378)][i]
 		sprite("investigation/noon_donkey_%d" % (i%3),pen-Vector2(0,5+i%3*3))
 	thing("noon",Vector2(204,404),func(): game.pass_to("noon"),28)
-	thing("tower",Vector2(606,622),_tower,36,func(): return game.holding("small"))
+	thing("tower",Vector2(606,622),_tower,36)
 	thing("rope",Vector2(738,464),func(): game.pass_to("boat"),20)
 	way("alley",Vector2(420,186))
 	if not game.has("lamp"):
@@ -61,7 +66,9 @@ func landing(from: String) -> Vector2:
 
 func _tower() -> void:
 	if game.holding("small"): game.pass_to("stairs")
-	else: game.sfx("knock",-8)
+	else:
+		game.sfx("knock",-8)
+		game.hud.wants("small")
 
 func secrets() -> Array:
 	var out := []
@@ -124,15 +131,7 @@ func over(on: Node2D) -> void:
 	if _out>0: dark(on,[[me()-Vector2(0,8),34.0 if not game.holding("lamp") else 90.0]],.8*minf(1,_out/2))
 
 func glow(on: Node2D) -> void:
-	for door: Dictionary in doors:
-		var to: String = gates.get(door.id,"")
-		var hue := Color(str(HUES[to]))
-		var a: float = (.42 if game.done(to) else 1.0)*(.05 if _out>0 else 1.0)
-		var p := Vector2(door.arrival[0],door.arrival[1]-20)
-		for j in 9: box(p.x-8-j*1.4,p.y+2*j,16+j*2.8,2,Color(hue,(.4-j*.04)*a),on)
-		for j in 14: box(p.x-7,p.y-12+j,14,1,Color(hue,.85*a),on)
-		for i in 3: on.draw_circle(p,12+i*10,Color(hue,.06*a))
 	if not game.has("lamp"):
-		for i in 4: on.draw_circle(Vector2(700,458),4+i*8+sin(t*5+i),Color(1,.8,.42,.13))
+		halo(on,Vector2(700,458),34+sin(t*5),Color(1,.8,.42,.6))
 		box(697,458,6,4,"e2bd68",on)
 		box(700,453,1,5,"fff6d0",on)

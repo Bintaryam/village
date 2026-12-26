@@ -71,7 +71,8 @@ func setup(w: Node2D) -> void:
 	world = w
 	process_priority = 1
 	save.enabled = DisplayServer.get_name()!="headless" or OS.has_environment("RED_ISLAND_SAVE")
-	save.testing = test_build() and "--test-save" in OS.get_cmdline_user_args()
+	# On the Web the test address keeps a save of its own.
+	save.testing = test_build() and (OS.has_feature("web") or "--test-save" in OS.get_cmdline_user_args())
 	settings.load_settings()
 	save.read()
 	add_child(tint)
@@ -205,22 +206,27 @@ func _to_bed() -> void:
 
 func begin() -> void:
 	if mode!="title": return
+	var dim := create_tween()
+	dim.tween_property(hud,"dim",1.0,.8)
+	mode = "leaving"
+	await dim.finished
 	mode = "busy"
-	await world.fade_to(1,.8).finished
+	world._curtain.modulate.a = 1
 	hud.shore_figure = false
 	hour = 0
 	_new_day()
 	_to_bed()
 	lie()
 	lids = 1
+	hud.dim = 0
 	await world.fade_to(0,.1).finished
 	await _open_eyes()
 
 func _open_eyes() -> void:
 	var open := create_tween()
-	open.tween_property(self,"lids",.55,1.1)
-	open.tween_property(self,"lids",.85,.5)
-	open.tween_property(self,"lids",0.0,1.3)
+	open.tween_property(self,"lids",.6,.9)
+	open.tween_interval(.35)
+	open.tween_property(self,"lids",0.0,1.2)
 	await open.finished
 	stand()
 	mode = "play"
@@ -336,12 +342,15 @@ func sit_beside(at: Vector2) -> void:
 # ---- sitting down, lying down
 
 var _rest_sprite: Sprite2D
+func _rest_art() -> Texture2D:
+	return load("res://assets/dream/child_rest_small.png" if dreaming and holding("small") else "res://assets/dream/child_rest.png")
+
 func _pose(frame: int, wide := false) -> void:
 	var player: CharacterBody2D = world.player
 	if not is_instance_valid(player): return
 	if not is_instance_valid(_rest_sprite):
 		_rest_sprite = Sprite2D.new()
-		_rest_sprite.texture = load("res://assets/dream/child_rest.png")
+		_rest_sprite.texture = _rest_art()
 		_rest_sprite.region_enabled = true
 		_rest_sprite.centered = false
 		player.appearance.add_child(_rest_sprite)
@@ -398,7 +407,7 @@ func take(id: String) -> void:
 	save.data.held = id
 	save.write()
 	sfx("pearl",-6)
-	hud.show_item()
+	hud.taken()
 	_dress()
 	place.found()
 
@@ -407,26 +416,20 @@ func cycle() -> void:
 	var round: Array = [""]+save.data.items
 	save.data.held = round[(round.find(save.data.held)+1)%round.size()]
 	sfx("bubbles",-16)
+	hud.learn("carry")
 	hud.show_item()
 	stand()
 	_dress()
 
-var _donkey: Sprite2D
 func _dress() -> void:
 	var player: CharacterBody2D = world.player
 	if not is_instance_valid(player): return
 	var held: String = save.data.held if dreaming else ""
-	if held=="donkey" and sitting: held = ""
-	player.appearance.scale = Vector2(.6,.6) if held=="small" else Vector2.ONE
-	player.appearance.visible = held!="donkey"
-	player.speed = {"small":52.0,"donkey":90.0}.get(held,62.0)
+	# Drawn small, not shrunk, so that nothing flickers.
+	player.appearance.sprite.texture = load("res://assets/dream/child_small.png" if held=="small" else "res://assets/sprites/child.png")
+	if is_instance_valid(_rest_sprite): _rest_sprite.texture = _rest_art()
+	player.speed = {"small":52.0,"donkey":80.0}.get(held,62.0)
 	player.appearance.modulate = Color(1.25,1.25,1.3) if held=="cloth" else Color.WHITE
-	if is_instance_valid(_donkey): _donkey.queue_free()
-	if held=="donkey":
-		_donkey = Sprite2D.new()
-		_donkey.texture = load("res://assets/investigation/donkey_1.png")
-		_donkey.offset = Vector2(0,-11)
-		player.add_child(_donkey)
 
 # ---- Umm Al Duwais. She mostly watches. Carry her flowers and she comes, a little nearer each time you look away.
 
@@ -526,9 +529,6 @@ func _process(delta: float) -> void:
 		if distance<thing.reach and distance<best and (not thing.ready.is_valid() or thing.ready.call()):
 			best = distance
 			near = thing
-	if is_instance_valid(_donkey):
-		if absf(player.facing.x)>.1: _donkey.flip_h = player.facing.x>0
-		_donkey.position.y = -roundf(absf(sin(Time.get_ticks_msec()*.009))*2) if player.velocity.length()>5 else 0.0
 	sound.static_level = 0.0
 	place.tick(delta)
 	if dreaming: _duwais(delta)
@@ -573,7 +573,10 @@ func act() -> void:
 		else:
 			sit()
 			still = maxf(still,.6)
+			hud.learn("use")
+			if dreaming: place.settle()
 		return
+	hud.learn("use")
 	near.act.call()
 
 func sfx(id: String, volume := -10.0, pitch := 1.0) -> void:

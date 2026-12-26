@@ -64,7 +64,9 @@ func tick(delta: float) -> void:
 		game.wake(true)
 	elif at.distance_to(other.position)<90 and fmod(t,1.4)<delta: game.sfx("heart",-12)
 	if close and world.player.velocity.length()>5: walked += delta
-	if walked>3.0 and not game.has("donkey"): game.take("donkey")
+	if walked>3.0 and not game.has("donkey"):
+		game.sfx("far_2",-12,1.6)
+		game.take("donkey")
 
 func paint() -> void:
 	draw_circle(CENTRE,64,Color("fffbee"))
@@ -75,10 +77,17 @@ func paint() -> void:
 		if seen(p): box(p.x,p.y,3,2,"cfb682")
 	if legs>0:
 		var other: Vector2 = beasts[5].position
-		# Feet that are not a donkey's.
-		for dx in [-7,-3,4,8]:
-			box(other.x+dx,other.y-legs-5,2,legs+5,"5a4636")
-			box(other.x+dx-1,other.y-1,4,2,"33261d")
+		# The legs go on too long, and bend the wrong way.
+		var top: float = other.y-legs-6
+		var turn := 1 if beasts[5].flip_h else -1
+		for k in 4:
+			var x: float = other.x+[-6,-3,6,9][k]*-turn
+			var bend := roundf(legs*.16)*(1 if k<2 else -1)+roundf(sin(t*2+k*1.6))
+			var knee: float = top+(other.y-top)*.52
+			draw_line(Vector2(x,top),Vector2(x+bend,knee),Color("5b4a3f"),2)
+			draw_line(Vector2(x+bend,knee),Vector2(x,other.y-2),Color("4a3b33"),2 if k%2 else 1)
+			box(x+bend-1,knee-1,3,3,"75604f")
+			box(x-1,other.y-2,3,2,"2a201b")
 
 func over(on: Node2D) -> void:
 	var v := view()
